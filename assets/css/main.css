@@ -1359,7 +1359,7 @@ body {
 .nav-link.is-active { color:#fff; background:linear-gradient(145deg,#e52b2b,#bd171f); box-shadow:0 8px 20px rgba(217,35,35,.28); }
 .lang-switch { position:relative; flex:0 0 auto; }
 #langToggle { position:static; width:48px; height:48px; min-width:48px; min-height:48px; background:rgba(255,255,255,.055); }
-#langMenu { position:absolute; inset-inline-end:0; top:calc(100% + 10px); bottom:auto; right:auto; min-width:176px; padding:6px; border-radius:16px; background:rgba(21,24,29,.97); border-color:var(--border-strong); }
+#langMenu { position:absolute; left:auto; right:auto; inset-inline-end:0; top:calc(100% + 10px); bottom:auto; min-width:176px; max-width:calc(100vw - 28px); padding:6px; border-radius:16px; background:rgba(21,24,29,.97); border-color:var(--border-strong); }
 #langMenu button { border-radius:11px; text-align:start; background:transparent; }
 .container { padding-block:28px 56px; }
 .breadcrumb { width:fit-content; max-width:100%; margin-bottom:18px; background:rgba(21,24,29,.72); backdrop-filter:blur(12px); }
