@@ -4,6 +4,8 @@ import {
   escapeHtml, dubSyncDecision, validateComment, resolvePendingComment, commentFlags,
 } from '../assets/js/logic.js';
 import { i18nResources } from '../assets/js/translations.js';
+import { totalDuration, positionAt, guideSlots, upcoming } from '../assets/js/broadcast-schedule.js';
+import { BROADCAST_BLOCKS, BROADCAST_EPOCH_MS } from '../assets/js/broadcast-data.js';
 
 // Escaping covers attributes too.
 assert.equal(escapeHtml(`<a href="x">'&`), '&lt;a href=&quot;x&quot;&gt;&#39;&amp;');
@@ -50,6 +52,57 @@ for (const [lang, resource] of languages) {
   const keys = new Set(Object.keys(resource.translation));
   assert.deepEqual([...keys].filter((k) => !base.has(k)), [], `${lang} extra keys`);
   assert.deepEqual([...base].filter((k) => !keys.has(k)), [], `${lang} missing keys`);
+}
+
+
+// Broadcast schedule: position, wrap-around, now/next, guide.
+const blocks = [
+  { title: 'A', url: 'a.mp4', durationSeconds: 100 },
+  { title: 'B', url: 'b.mp4', durationSeconds: 50 },
+  { title: 'C', url: 'c.mp4', durationSeconds: 200 },
+];
+const epoch = 1_000_000;
+assert.equal(totalDuration(blocks), 350);
+assert.equal(positionAt([], epoch, epoch), null);
+let pos = positionAt(blocks, epoch, epoch);
+assert.deepEqual([pos.index, pos.offsetSec, pos.nextIndex, pos.cycle], [0, 0, 1, 0]);
+pos = positionAt(blocks, epoch, epoch + 120_000);
+assert.deepEqual([pos.index, pos.offsetSec, pos.remainingSec, pos.nextIndex], [1, 20, 30, 2]);
+assert.equal(pos.startMs, epoch + 100_000);
+assert.equal(pos.endMs, epoch + 150_000);
+// Exactly at a boundary the next block starts.
+pos = positionAt(blocks, epoch, epoch + 150_000);
+assert.deepEqual([pos.index, pos.offsetSec], [2, 0]);
+// Wrap-around: after the archive ends it loops from block 0.
+pos = positionAt(blocks, epoch, epoch + 350_000);
+assert.deepEqual([pos.index, pos.offsetSec, pos.cycle], [0, 0, 1]);
+pos = positionAt(blocks, epoch, epoch + (350 * 3 + 320) * 1000);
+assert.deepEqual([pos.index, pos.offsetSec, pos.cycle, pos.nextIndex], [2, 170, 3, 0]);
+// Before the epoch clamps to the start.
+pos = positionAt(blocks, epoch, epoch - 60_000);
+assert.deepEqual([pos.index, pos.offsetSec], [0, 0]);
+// Two visitors at the same moment agree exactly.
+assert.deepEqual(
+  positionAt(blocks, epoch, epoch + 123_456),
+  positionAt(blocks, epoch, epoch + 123_456));
+// Guide slots cover the window with past/live/upcoming states.
+const guide = guideSlots(blocks, epoch, epoch, epoch + 400_000, epoch + 120_000);
+assert.deepEqual(guide.map((g) => g.index), [0, 1, 2, 0]);
+assert.deepEqual(guide.map((g) => g.state), ['past', 'live', 'upcoming', 'upcoming']);
+assert.equal(guide[1].startMs, epoch + 100_000);
+assert.equal(guide[1].endMs, epoch + 150_000);
+assert.deepEqual(guideSlots([], epoch, epoch, epoch + 1000), []);
+// Upcoming starts with the live block.
+const up = upcoming(blocks, epoch, epoch + 120_000, 1);
+assert.equal(up[0].index, 1);
+assert.equal(up[0].state, 'live');
+// Seeded sample archive is well-formed and replaceable.
+assert.ok(BROADCAST_BLOCKS.length >= 4);
+assert.ok(Number.isFinite(BROADCAST_EPOCH_MS));
+for (const block of BROADCAST_BLOCKS) {
+  assert.match(block.url, /^https:\/\/archive\.org\/download\//);
+  assert.ok(block.durationSeconds > 0);
+  for (const lang of ['ar', 'en', 'fr', 'ja']) assert.ok(block.title[lang], `${lang} title`);
 }
 
 console.log('logic tests: all passed');

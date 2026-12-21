@@ -44,6 +44,7 @@
             <nav class="main-nav" aria-label="Primary">
                 <button type="button" class="nav-link is-active" data-nav="home" data-action="home"><svg class="icon icon-nav" aria-hidden="true" focusable="false"><use href="#i-home"></use></svg><span data-i18n="navHome">الرئيسية</span></button>
                 <button type="button" class="nav-link" data-nav="series" data-action="library"><svg class="icon icon-nav" aria-hidden="true" focusable="false"><use href="#i-tv"></use></svg><span data-i18n="navSeries">المسلسلات</span></button>
+                <button type="button" class="nav-link nav-live" data-nav="broadcast" data-action="broadcast"><svg class="icon icon-nav" aria-hidden="true" focusable="false"><use href="#i-broadcast"></use></svg><span data-i18n="navBroadcast">البث</span><span class="nav-live-dot" aria-hidden="true"></span></button>
             </nav>
             <div class="lang-switch">
                 <button type="button" id="langToggle" data-i18n-title="langButtonLabel" data-i18n-aria="langButtonLabel" aria-label="Language" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu"><svg class="icon icon-globe" aria-hidden="true" focusable="false"><use href="#i-globe"></use></svg></button>
@@ -223,6 +224,74 @@
 </div>
 </div> <!-- comments-section -->
 </div> <!-- videoView -->
+
+        <!-- Broadcast View -->
+        <div id="broadcastView" class="hidden">
+            <section class="broadcast-section" aria-labelledby="broadcastChannelName">
+                <div class="broadcast-head">
+                    <div class="broadcast-head-main">
+                        <p class="broadcast-live-line">
+                            <span class="live-badge"><span class="live-dot" aria-hidden="true"></span><span data-i18n="liveBadge">مباشر الآن</span></span>
+                            <span class="broadcast-sample" id="broadcastSampleNote" data-i18n="broadcastSample"></span>
+                        </p>
+                        <h1 class="broadcast-channel" id="broadcastChannelName" data-i18n="broadcastChannel">قناة Darnafull</h1>
+                        <p class="broadcast-tagline" data-i18n="broadcastTagline"></p>
+                    </div>
+                    <div class="broadcast-now-card" id="broadcastNowCard">
+                        <p class="broadcast-now-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg><span data-i18n="nowOnAir">يُعرض الآن</span></p>
+                        <p class="broadcast-now-title" id="broadcastNowTitle"></p>
+                        <p class="broadcast-now-time" id="broadcastNowTime"></p>
+                        <div class="broadcast-progress" aria-hidden="true"><span id="broadcastProgressBar"></span></div>
+                        <p class="broadcast-next"><span data-i18n="nextUp">التالي</span>: <span id="broadcastNextTitle"></span> · <span id="broadcastNextTime"></span></p>
+                    </div>
+                </div>
+
+                <div class="broadcast-stage" id="broadcastStage">
+                    <div class="broadcast-frame" id="broadcastFrame">
+                        <video class="broadcast-video is-active" id="broadcastVideoA" playsinline preload="auto" disablepictureinpicture></video>
+                        <video class="broadcast-video" id="broadcastVideoB" playsinline preload="auto" disablepictureinpicture></video>
+                        <img class="broadcast-watermark" src="assets/favicon.svg" alt="" aria-hidden="true" width="48" height="48">
+                        <div class="broadcast-buffering hidden" id="broadcastBuffering" role="status">
+                            <span class="broadcast-spinner" aria-hidden="true"></span>
+                            <span data-i18n="broadcastBuffering">جارٍ الاتصال بالبث…</span>
+                        </div>
+                        <div class="broadcast-join" id="broadcastJoin">
+                            <img class="broadcast-join-logo" src="assets/logo.svg" alt="" aria-hidden="true" width="640" height="282">
+                            <button type="button" class="broadcast-join-btn" id="broadcastJoinBtn">
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-play"></use></svg>
+                                <span data-i18n="joinBroadcast">انضم إلى البث</span>
+                            </button>
+                            <p class="broadcast-join-hint" data-i18n="joinBroadcastHint"></p>
+                        </div>
+                        <div class="broadcast-soon hidden" id="broadcastSoon">
+                            <svg class="icon broadcast-soon-icon" aria-hidden="true" focusable="false"><use href="#i-broadcast"></use></svg>
+                            <h2 data-i18n="broadcastSoon">البث قريبًا</h2>
+                            <p data-i18n="broadcastSoonText"></p>
+                        </div>
+                        <div class="broadcast-controls hidden" id="broadcastControls">
+                            <button type="button" class="broadcast-ctl" id="broadcastPlayBtn" data-i18n-aria="pauseBroadcast" aria-label="Pause">
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pause"></use></svg>
+                            </button>
+                            <span class="broadcast-ctl-live"><span class="live-dot" aria-hidden="true"></span><span data-i18n="liveBadge">مباشر الآن</span></span>
+                            <span class="broadcast-ctl-spacer"></span>
+                            <button type="button" class="broadcast-ctl" id="broadcastMuteBtn" data-i18n-aria="muteBroadcast" aria-label="Mute">
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-volume"></use></svg>
+                            </button>
+                            <input type="range" class="broadcast-volume" id="broadcastVolume" min="0" max="1" step="0.05" value="1" data-i18n-aria="volumeLabel" aria-label="Volume">
+                            <button type="button" class="broadcast-ctl" id="broadcastFsBtn" data-i18n-aria="fullscreenLabel" aria-label="Fullscreen">
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-expand"></use></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <p class="broadcast-status" id="broadcastStatus" role="status" aria-live="polite"></p>
+                </div>
+
+                <div class="broadcast-guide">
+                    <h2 class="broadcast-guide-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg><span data-i18n="scheduleToday">جدول اليوم</span></h2>
+                    <ol class="broadcast-guide-list" id="broadcastGuideList"></ol>
+                </div>
+            </section>
+        </div> <!-- broadcastView -->
     </main>
 
   

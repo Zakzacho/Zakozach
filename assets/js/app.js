@@ -6,6 +6,7 @@ import { Utils } from './utils.js';
 import { DubEngine } from './player.js';
 import { Comments } from './comments.js';
 import { Modal } from './modal.js';
+import { Broadcast } from './broadcast.js';
 
 const esc = Utils.escapeHtml;
 
@@ -27,10 +28,12 @@ export const App = {
   },
 
   _bindStaticControls() {
-    document.querySelector('[data-action="home"]')
-      ?.addEventListener('click', () => this.renderHome());
+    document.querySelectorAll('[data-action="home"]').forEach((el) =>
+      el.addEventListener('click', () => this.renderHome()));
     document.querySelector('[data-action="library"]')
       ?.addEventListener('click', () => this.goLibrary());
+    document.querySelector('[data-action="broadcast"]')
+      ?.addEventListener('click', () => this.goBroadcast());
     document.querySelector('[data-action="back"]')
       ?.addEventListener('click', () => this.goHome());
     document.querySelector('[data-action="privacy"]')
@@ -60,6 +63,9 @@ export const App = {
       if (state?.view === 'video') {
         this.currentSeries = LIBRARY.series.find((s) => s.id === state.seriesId) ?? null;
         if (this.currentSeries) { this.playEpisode(state.episodeId); return; }
+      } else if (state?.view === 'broadcast') {
+        this.goBroadcast();
+        return;
       } else if (state?.view === 'series') {
         this.viewSeries(state.seriesId);
         return;
@@ -107,6 +113,11 @@ export const App = {
   _refreshTexts() {
     if (this.currentView === 'home') this.renderHome(false);
     else if (this.currentView === 'series' && this.currentSeries) this.viewSeries(this.currentSeries.id, false);
+    else if (this.currentView === 'broadcast') {
+      const breadcrumb = document.getElementById('breadcrumbText');
+      if (breadcrumb) { breadcrumb.dataset.i18n = 'navBroadcast'; }
+      Broadcast.refreshLanguage();
+    }
     else if (this.currentView === 'video' && this.currentEpisode) {
       this._setWatchTexts();
       this._setupDubButtons(DubEngine.state.currentMode);
@@ -181,7 +192,7 @@ export const App = {
   _setView(view) {
     document.body.dataset.view = view;
     document.querySelectorAll('[data-nav]').forEach((link) => {
-      const active = link.dataset.nav === (view === 'home' ? 'home' : 'series');
+      const active = link.dataset.nav === (view === 'home' ? 'home' : view === 'broadcast' ? 'broadcast' : 'series');
       link.classList.toggle('is-active', active);
       if (active) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
@@ -191,6 +202,7 @@ export const App = {
   _leaveWatch() {
     Comments.leaveView();
     DubEngine.cleanup();
+    Broadcast.leave();
     this.dubEnabled = false;
     this.dubSelectorVisible = false;
   },
@@ -203,12 +215,30 @@ export const App = {
 
   goHome() {
     if (this.currentView === 'video' && this.currentSeries) this.viewSeries(this.currentSeries.id);
-    else if (this.currentView === 'series') this.renderHome();
+    else if (this.currentView === 'series' || this.currentView === 'broadcast') this.renderHome();
+  },
+
+  goBroadcast() {
+    this._leaveWatch();
+    document.getElementById('libraryView')?.classList.add('hidden');
+    document.getElementById('videoView')?.classList.add('hidden');
+    document.getElementById('broadcastView')?.classList.remove('hidden');
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) backBtn.style.display = 'inline-flex';
+    const breadcrumb = document.getElementById('breadcrumbText');
+    if (breadcrumb) breadcrumb.dataset.i18n = 'navBroadcast';
+    this.currentView = 'broadcast';
+    this._setView('broadcast');
+    sessionStorage.setItem(STORAGE_KEYS.lastView, JSON.stringify({ view: 'broadcast' }));
+    Broadcast.enter();
+    I18n.translatePage();
+    document.getElementById('broadcastView')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   },
 
   _showLibraryChrome({ back, titleKey, subtitleKey, breadcrumbKey, titleText, subtitleText }) {
     document.getElementById('libraryView')?.classList.remove('hidden');
     document.getElementById('videoView')?.classList.add('hidden');
+    document.getElementById('broadcastView')?.classList.add('hidden');
     const backBtn = document.getElementById('backBtn');
     if (backBtn) backBtn.style.display = back ? 'inline-flex' : 'none';
     const set = (id, key, text) => {
@@ -321,6 +351,7 @@ export const App = {
     this.currentEpisode = episode;
     document.getElementById('libraryView')?.classList.add('hidden');
     document.getElementById('videoView')?.classList.remove('hidden');
+    document.getElementById('broadcastView')?.classList.add('hidden');
     const backBtn = document.getElementById('backBtn');
     if (backBtn) backBtn.style.display = 'inline-flex';
     this._setWatchTexts();

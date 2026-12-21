@@ -15,6 +15,10 @@ export const ICON_SPRITE = `<svg width="0" height="0" style="position:absolute" 
 <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7L19 8.5v12H7z"/><path d="M14 3.5v5h5"/><path d="M10 13h5M10 16.5h5"/></g></symbol>
 <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></g></symbol>
 <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></g></symbol>
+<symbol id="i-broadcast" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8M15.4 8.6a4.8 4.8 0 0 1 0 6.8"/><path d="M6 6a8.5 8.5 0 0 0 0 12M18 6a8.5 8.5 0 0 1 0 12"/></g></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5v13M15 5.5v13" stroke-width="2.6"/></g></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4.5A.5.5 0 0 1 4.5 4H9M15 4h4.5a.5.5 0 0 1 .5.5V9M20 15v4.5a.5.5 0 0 1-.5.5H15M9 20H4.5A.5.5 0 0 1 4 19.5V15"/></g></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></g></symbol>
 <symbol id="i-send" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3.5 10.8 13.7"/><path d="M21 3.5 14.5 20.5l-3.7-6.8L4 10z"/></g></symbol>
 </svg>
 `;
@@ -29,6 +33,10 @@ export const ICONS = {
     episodes: '<svg class="icon icon-badge" aria-hidden="true" focusable="false"><use href="#i-episodes"></use></svg>',
     headphones: '<svg class="icon icon-badge" aria-hidden="true" focusable="false"><use href="#i-headphones"></use></svg>',
     send: '<svg class="icon icon-btn" aria-hidden="true" focusable="false"><use href="#i-send"></use></svg>',
+    broadcast: '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-broadcast"></use></svg>',
+    pause: '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pause"></use></svg>',
+    expand: '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-expand"></use></svg>',
+    clock: '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg>',
     chevronBackward: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>',
     chevronForward: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg>'
 };

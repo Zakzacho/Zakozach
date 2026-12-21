@@ -18,6 +18,9 @@ assets/
     icons.js                Inline SVG line-icon sprite + icon snippets
     logic.js                Pure helpers (sync, validation, escaping)
     player.js               YouTube player + dub synchronization engine
+    broadcast-data.js       Broadcast archive: epoch + ordered blocks (edit me)
+    broadcast-schedule.js   Pure schedule engine (position / guide / loop)
+    broadcast.js            Broadcast channel player (two-video crossfade)
     comments.js             Comments API, moderation lock, auto-refresh
     modal.js                Privacy / terms dialog (focus-trapped)
     utils.js                Shared browser helpers
@@ -53,6 +56,37 @@ covers under `covers/` (800×450 and 1280×720, plus a JPG fallback).
 Each episode `versions` entry maps a version key (`original`, `arabic`,
 `japanese`, ...) to a YouTube video id; `original` is the visible video,
 the others are hidden audio players kept in sync by `player.js`.
+
+## Broadcast channel (simulated 24/7 live)
+
+The «البث / Live» section is a simulated TV channel: a fixed epoch plus an
+ordered archive of blocks hosted as direct files on Internet Archive
+(free, no platform logo or ads, played in Darnafull's own player). Every
+visitor computes the same position — `(now - epoch) mod total duration` —
+joins the current block at the exact second, and the player preloads the
+next block into a second `<video>` element and crossfades, so transitions
+are seamless. When the archive ends it loops. There is no seek bar;
+pausing is allowed but resuming returns to the live edge. Drift is only
+corrected when playback is more than 5 seconds from the live edge (one
+seek, no periodic seek loop).
+
+To replace the seeded sample blocks (public-domain vintage cartoons) with
+the real archive, edit only `assets/js/broadcast-data.js`:
+
+1. Upload each day to Internet Archive as one item, e.g.
+   `darnafull-day01` containing `day01-block1.mp4` … `day01-block8.mp4`
+   (8 blocks × 3 hours). Block specs: MP4 (H.264 + AAC), max 480p,
+   700–1000 kbps, preserve 4:3 without stretching, Fast Start /
+   Web Optimized export if available.
+2. List one entry per block in broadcast order with its direct file URL
+   (`https://archive.org/download/<item>/<file>.mp4`), a title per
+   language, and `durationSeconds` set to the file's **exact** length
+   (the metadata API `https://archive.org/metadata/<item>` lists it).
+   Wrong durations make visitors drift apart.
+3. Set `BROADCAST_EPOCH_MS` once to the launch moment and never change
+   it afterwards, or the whole schedule shifts.
+4. Adding a new day later = appending its blocks. An empty
+   `BROADCAST_BLOCKS` shows the «قريبًا / Coming soon» state.
 
 ## Comments backend — required server-side work
 
