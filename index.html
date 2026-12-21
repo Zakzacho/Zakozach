@@ -3,10 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" data-i18n-content="metaDescription">
-    <title data-i18n="appTitle"></title>
+    <meta name="description" content="منصة Darnafull لمشاهدة المسلسلات العائلية مع دبلجة متعددة اللغات" data-i18n-content="metaDescription">
+    <meta name="theme-color" content="#0B0D10">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Darnafull">
+    <meta property="og:title" content="Darnafull — مشاهدة المسلسلات مع دبلجة متعددة اللغات">
+    <meta property="og:description" content="منصة Darnafull لمشاهدة المسلسلات العائلية مع دبلجة متعددة اللغات">
+    <meta property="og:image" content="https://darnafull.online/covers/doraemon.jpg">
+    <title data-i18n="appTitle">Darnafull</title>
     
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet">
     
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RXK5ZKJD6"></script>
@@ -35,16 +41,51 @@
         }
 
         :root {
-            --primary-color: #ff0000;
-            --secondary-color: #282828;
-            --bg-dark: #0f0f0f;
-            --bg-light: #1f1f1f;
-            --text-primary: #ffffff;
-            --text-secondary: #aaaaaa;
-            --border-color: #303030;
-            --success-color: #00ff00;
-            --verified-color: #1da1f2;
-            --shadow: 0 2px 10px rgba(0,0,0,0.3);
+            color-scheme: dark;
+            --bg: #0B0D10;
+            --bg-subtle: #101318;
+            --surface: #15181D;
+            --surface-raised: #1C2027;
+            --surface-hover: #232833;
+            --border: rgba(255,255,255,0.09);
+            --border-strong: rgba(255,255,255,0.16);
+            --text: #F5F7FA;
+            --text-muted: #B6BDC9;
+            --text-faint: #8D96A5;
+            --primary: #D92323;
+            --primary-hover: #F03A3A;
+            --primary-soft: rgba(217,35,35,0.14);
+            --success: #2FBF71;
+            --info: #4DA3FF;
+            --warning: #F5B544;
+            --danger: #FF5A5A;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --radius-pill: 999px;
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 12px;
+            --space-4: 16px;
+            --space-6: 24px;
+            --space-8: 32px;
+            --space-12: 48px;
+            --space-16: 64px;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.28);
+            --shadow-md: 0 8px 24px rgba(0,0,0,0.32);
+            --shadow-lg: 0 18px 48px rgba(0,0,0,0.42);
+            /* Legacy aliases keep existing component rules on the new system. */
+            --primary-color: var(--primary);
+            --secondary-color: var(--surface-raised);
+            --bg-dark: var(--bg);
+            --bg-light: var(--surface);
+            --text-primary: var(--text);
+            --text-secondary: var(--text-muted);
+            --border-color: var(--border);
+            --success-color: var(--success);
+            --verified-color: var(--info);
+            --shadow: var(--shadow-md);
         }
 
         html[data-lang="ar"] body {
@@ -73,17 +114,19 @@
         .container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 20px;
+            padding: var(--space-6) var(--space-4);
         }
 
         .breadcrumb {
             display: flex;
             align-items: center;
-            gap: 10px;
-            margin-bottom: 20px;
-            padding: 10px 15px;
-            background: var(--bg-light);
-            border-radius: 6px;
+            gap: var(--space-3);
+            margin-bottom: var(--space-6);
+            padding: var(--space-2) var(--space-4);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
             font-size: 0.9rem;
         }
 
@@ -94,8 +137,8 @@
             cursor: pointer;
             text-decoration: none;
             padding: 8px 15px;
-            border-radius: 6px;
-            transition: all 0.3s;
+            border-radius: var(--radius-sm);
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
             font-size: 0.9rem;
             font-family: inherit;
         }
@@ -107,49 +150,67 @@
         }
 
         .library-view {
-            margin-bottom: 30px;
+            margin-bottom: var(--space-8);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
         }
 
         .library-header {
-            padding: 15px 20px;
-            background: var(--secondary-color);
-            border-radius: 12px 12px 0 0;
-            border-bottom: 1px solid var(--border-color);
+            padding: var(--space-6);
+            background: var(--surface-raised);
+            border-bottom: 1px solid var(--border);
         }
 
         .library-header h1 {
-            font-size: 1.5rem;
-            font-weight: 600;
+            font-size: clamp(1.375rem, 3vw, 1.75rem);
+            font-weight: 700;
+            line-height: 1.35;
         }
 
         .library-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 20px;
-            padding: 20px;
-            background: var(--bg-light);
-            border-radius: 0 0 12px 12px;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+            gap: var(--space-6);
+            padding: var(--space-6);
+            background: var(--surface);
+        }
+
+        /* A single series/episode becomes a balanced featured card instead
+           of a small card stranded in a wide, mostly empty panel. */
+        .library-grid:has(> .library-item:only-child) {
+            grid-template-columns: minmax(0, 860px);
+            justify-content: center;
         }
 
         .library-item {
             cursor: pointer;
-            transition: all 0.3s;
-            border-radius: 8px;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            border-radius: var(--radius-md);
             overflow: hidden;
-            background: var(--secondary-color);
-            border: 2px solid transparent;
+            background: var(--surface-raised);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            text-align: start;
+            font: inherit;
+            color: inherit;
+            width: 100%;
+            padding: 0;
         }
 
         .library-item:hover {
-            border-color: var(--primary-color);
-            transform: translateY(-5px);
-            box-shadow: var(--shadow);
+            border-color: var(--border-strong);
+            background: var(--surface-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
         }
 
         .item-cover {
             width: 100%;
             aspect-ratio: 16 / 9;
-            background-color: #000;
+            background-color: var(--bg);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -157,45 +218,96 @@
             overflow: hidden;
         }
 
-        .item-cover.episode {
-            background-size: cover;
-            background-position: 25% center;
-        }
-
         .item-cover img {
             width: 100%;
             height: 100%;
+            display: block;
             object-fit: cover;
+            object-position: center;
+        }
+
+        .item-cover::after {
+            content: "";
+            position: absolute;
+            inset: auto 0 0;
+            height: 42%;
+            background: linear-gradient(to top, rgba(8,10,13,0.42), transparent);
+            pointer-events: none;
         }
 
         .play-icon {
             position: absolute;
-            font-size: 3rem;
-            color: rgba(255, 255, 255, 0.9);
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+            z-index: 1;
+            width: 64px;
+            height: 64px;
+            aspect-ratio: 1;
+            display: grid;
+            place-items: center;
+            border-radius: var(--radius-pill);
+            background: rgba(8,10,13,0.58);
+            border: 1px solid rgba(255,255,255,0.28);
+            color: var(--text);
+            box-shadow: var(--shadow-md);
             pointer-events: none;
         }
 
+        .play-icon svg {
+            width: 26px;
+            height: 26px;
+            margin-inline-start: 3px;
+            display: block;
+        }
+
         .item-info {
-            padding: 15px;
+            display: block;
+            padding: var(--space-4);
         }
 
         .item-title {
+            display: block;
+            font-size: 1.125rem;
             font-weight: 600;
-            margin-bottom: 8px;
+            line-height: 1.45;
+            margin-bottom: var(--space-2);
             overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
         }
 
         .item-subtitle {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
+            display: block;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+
+        @media (min-width: 769px) {
+            .library-grid:has(> .library-item:only-child) .library-item {
+                display: grid;
+                grid-template-columns: minmax(0, 1.45fr) minmax(240px, 1fr);
+                min-height: 300px;
+            }
+
+            .library-grid:has(> .library-item:only-child) .item-cover {
+                height: 100%;
+                min-height: 300px;
+                aspect-ratio: auto;
+            }
+
+            .library-grid:has(> .library-item:only-child) .item-info {
+                align-self: center;
+                padding: var(--space-8);
+            }
+
+            .library-grid:has(> .library-item:only-child) .item-title {
+                font-size: 1.75rem;
+            }
         }
 
         .video-section {
             background: var(--bg-light);
-            border-radius: 12px;
+            border-radius: var(--radius-md);
             overflow: hidden;
             margin-bottom: 30px;
             box-shadow: var(--shadow);
@@ -232,7 +344,7 @@
             background: #000;
         }
 
-        .video-container iframe {
+        .video-container iframe { background:#000; color-scheme:dark;
             position: absolute;
             top: 0;
             left: 0;
@@ -252,27 +364,27 @@
             height: 50px;
             border-radius: 50%;
             border: none;
-            background: #2a2a2a;
-            color: #aaa;
+            background: var(--surface-raised);
+            color: var(--text-muted);
             font-size: 20px;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.25s ease;
-            box-shadow: inset 0 0 0 2px #333;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: var(--shadow-sm);
             font-family: inherit;
             user-select: none;
         }
 
         .sys-toggle:hover {
-            background: #333;
+            background: var(--surface-hover);
         }
 
         .sys-toggle.active {
             background: var(--primary-color);
             color: #fff;
-            box-shadow: 0 0 12px rgba(255, 0, 0, 0.6), inset 0 0 0 2px rgba(255,255,255,0.3);
+            box-shadow: var(--shadow-md);
         }
 
         .control-panel {
@@ -311,12 +423,12 @@
             width: 55px;
             height: 55px;
             border-radius: 50%;
-            background: #1f1f1f;
-            border: 2px solid #333;
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
             color: #fff;
             font-size: 20px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -327,8 +439,8 @@
         .control-btn:hover:not(:disabled) {
             background: var(--primary-color);
             border-color: var(--primary-color);
-            transform: scale(1.1);
-            box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
         }
 
         .control-btn:active:not(:disabled) {
@@ -344,13 +456,13 @@
             width: 45px;
             height: 45px;
             font-size: 16px;
-            background: #151515;
-            border: 2px solid #282828;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
         }
 
         .control-btn-small:hover:not(:disabled) {
-            background: #cc0000;
-            border-color: #cc0000;
+            background: var(--primary-hover);
+            border-color: var(--primary-hover);
         }
 
         .btn-label {
@@ -399,11 +511,11 @@
             background: var(--bg-dark);
             border: 2px solid var(--border-color);
             color: var(--text-primary);
-            border-radius: 8px;
+            border-radius: var(--radius-sm);
             cursor: pointer;
             font-size: 0.9rem;
             font-weight: 500;
-            transition: all 0.3s;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
             font-family: inherit;
             display: flex;
             align-items: center;
@@ -420,7 +532,7 @@
             background: var(--primary-color);
             color: var(--text-primary);
             font-weight: 600;
-            box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+            box-shadow: var(--shadow-sm);
         }
 
         .dub-icon {
@@ -432,19 +544,19 @@
             align-items: center;
             gap: 10px;
             padding: 12px 15px;
-            background: rgba(255, 0, 0, 0.1);
-            border-radius: 6px;
+            background: rgba(217, 35, 35, 0.1);
+            border-radius: var(--radius-sm);
             margin-bottom: 15px;
             font-size: 0.9rem;
-            color: #ff0000;
-            border: 1px solid rgba(255, 0, 0, 0.2);
+            color: var(--primary);
+            border: 1px solid rgba(217, 35, 35, 0.2);
         }
 
         .dub-status-dot {
             display: inline-block;
             width: 8px;
             height: 8px;
-            background: #aaa;
+            background: var(--text-faint);
             border-radius: 50%;
         }
 
@@ -470,7 +582,7 @@
 
         .comments-section {
             background: var(--bg-light);
-            border-radius: 12px;
+            border-radius: var(--radius-md);
             padding: 20px;
             box-shadow: var(--shadow);
         }
@@ -492,7 +604,7 @@
         .comments-count {
             background: var(--secondary-color);
             padding: 5px 12px;
-            border-radius: 20px;
+            border-radius: var(--radius-pill);
             font-size: 0.9rem;
             color: var(--text-secondary);
         }
@@ -501,7 +613,7 @@
             margin-bottom: 30px;
             padding: 20px;
             background: var(--secondary-color);
-            border-radius: 8px;
+            border-radius: var(--radius-sm);
         }
 
         .form-group {
@@ -522,7 +634,7 @@
             padding: 12px 15px;
             background: var(--bg-dark);
             border: 1px solid var(--border-color);
-            border-radius: 6px;
+            border-radius: var(--radius-sm);
             color: var(--text-primary);
             font-size: 0.95rem;
             font-family: inherit;
@@ -558,17 +670,17 @@
             background: var(--primary-color);
             color: var(--text-primary);
             border: 1px solid var(--primary-color);
-            border-radius: 6px;
+            border-radius: var(--radius-sm);
             font-size: 1rem;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
             font-family: inherit;
         }
 
         .submit-btn:hover:not(:disabled) {
-            background: #cc0000;
-            border-color: #cc0000;
+            background: var(--primary-hover);
+            border-color: var(--primary-hover);
         }
 
         .submit-btn:disabled {
@@ -578,7 +690,7 @@
 
         .status-message {
             padding: 12px 15px;
-            border-radius: 6px;
+            border-radius: var(--radius-sm);
             margin-bottom: 15px;
             font-size: 0.9rem;
             display: none;
@@ -589,19 +701,19 @@
         }
 
         .status-message.success {
-            background: rgba(0, 255, 0, 0.1);
+            background: rgba(47, 191, 113, 0.1);
             border: 1px solid var(--success-color);
             color: var(--success-color);
         }
 
         .status-message.error {
-            background: rgba(255, 0, 0, 0.1);
+            background: rgba(217, 35, 35, 0.1);
             border: 1px solid var(--primary-color);
             color: var(--primary-color);
         }
 
         .status-message.info {
-            background: rgba(29, 161, 242, 0.1);
+            background: rgba(77, 163, 255, 0.1);
             border: 1px solid var(--verified-color);
             color: var(--verified-color);
         }
@@ -615,9 +727,9 @@
         .comment-item {
             background: var(--secondary-color);
             padding: 15px;
-            border-radius: 8px;
+            border-radius: var(--radius-sm);
             border: 1px solid var(--border-color);
-            transition: all 0.3s;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
             cursor: pointer;
         }
 
@@ -627,12 +739,12 @@
 
         .comment-item.user-comment {
             border: 2px solid var(--primary-color);
-            background: rgba(255, 0, 0, 0.05);
+            background: rgba(217, 35, 35, 0.05);
         }
 
         .comment-item.admin-comment {
             border: 2px solid var(--verified-color);
-            background: rgba(29, 161, 242, 0.05);
+            background: rgba(77, 163, 255, 0.05);
         }
 
         .comment-header {
@@ -657,7 +769,7 @@
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: #fff;
             padding: 3px 10px;
-            border-radius: 12px;
+            border-radius: var(--radius-md);
             font-size: 0.75rem;
             font-weight: 700;
             text-transform: uppercase;
@@ -724,10 +836,10 @@
             color: var(--verified-color);
             border: 1px solid var(--border-color);
             padding: 8px 15px;
-            border-radius: 6px;
+            border-radius: var(--radius-sm);
             cursor: pointer;
             font-size: 0.9rem;
-            transition: all 0.3s;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
             font-family: inherit;
             font-weight: 500;
         }
@@ -742,37 +854,44 @@
             position: fixed;
             right: 20px;
             bottom: 20px;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: var(--primary-color);
-            color: var(--text-primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            width: 52px;
+            height: 52px;
+            min-width: 52px;
+            min-height: 52px;
+            aspect-ratio: 1;
+            border-radius: var(--radius-pill);
+            background: var(--surface-raised);
+            color: var(--text);
+            display: grid;
+            place-items: center;
             cursor: pointer;
             z-index: 9999;
-            font-size: 1.2rem;
-            font-weight: 600;
-            border: 2px solid var(--text-primary);
-            transition: all 0.3s;
-            box-shadow: var(--shadow);
-            text-align: center;
-            padding: 5px;
+            border: 1px solid var(--border-strong);
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: var(--shadow-md);
+            padding: 0;
+            line-height: 1;
+        }
+
+        #langToggle svg {
+            width: 24px;
+            height: 24px;
+            display: block;
         }
 
         #langToggle:hover {
-            transform: scale(1.1);
-            background: #cc0000;
+            transform: translateY(-2px);
+            background: var(--surface-hover);
+            border-color: var(--primary);
         }
 
         #langMenu {
             position: fixed;
             right: 20px;
-            bottom: 80px;
+            bottom: 84px;
             background: var(--bg-light);
             border: 1px solid var(--border-color);
-            border-radius: 8px;
+            border-radius: var(--radius-sm);
             overflow: hidden;
             z-index: 9999;
             box-shadow: var(--shadow);
@@ -788,7 +907,7 @@
             color: var(--text-primary);
             cursor: pointer;
             text-align: center;
-            transition: all 0.3s;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
             font-size: 0.9rem;
             font-family: inherit;
             font-weight: 500;
@@ -850,7 +969,7 @@
             }
         }
 
-        .library-item, .comment-item {
+        .comment-item {
             animation: fadeIn 0.3s ease-out;
         }
 
@@ -923,7 +1042,7 @@
 
         .modal-content {
             background: var(--bg-light);
-            border-radius: 12px;
+            border-radius: var(--radius-md);
             max-width: 800px;
             width: 100%;
             max-height: 90vh;
@@ -954,13 +1073,13 @@
             color: var(--text-secondary);
             font-size: 1.8rem;
             cursor: pointer;
-            width: 40px;
-            height: 40px;
+            width: 44px;
+            height: 44px;
             display: flex;
             align-items: center;
             justify-content: center;
             border-radius: 50%;
-            transition: all 0.3s;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
         }
 
         .modal-close:hover {
@@ -1013,21 +1132,36 @@
         }
 
         .highlight-box {
-            background: rgba(255, 0, 0, 0.1);
-            border: 1px solid rgba(255, 0, 0, 0.2);
-            border-radius: 8px;
+            background: rgba(217, 35, 35, 0.1);
+            border: 1px solid rgba(217, 35, 35, 0.2);
+            border-radius: var(--radius-sm);
             padding: 15px;
             margin: 20px 0;
         }
 
         @media (max-width: 768px) {
             .container {
-                padding: 15px;
+                padding: var(--space-4);
             }
 
             .library-grid {
-                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-                gap: 15px;
+                grid-template-columns: 1fr;
+                gap: var(--space-4);
+                padding: var(--space-4);
+            }
+
+            .library-header {
+                padding: var(--space-4);
+            }
+
+            .play-icon {
+                width: 56px;
+                height: 56px;
+            }
+
+            .play-icon svg {
+                width: 23px;
+                height: 23px;
             }
 
             .video-header {
@@ -1084,8 +1218,8 @@
             }
 
             .control-btn-small {
-                width: 40px;
-                height: 40px;
+                width: 44px;
+                height: 44px;
                 font-size: 14px;
             }
 
@@ -1115,20 +1249,6 @@
     inset: 0;
     z-index: 9000;
     background: transparent;
-}
-
-#kidsHandle {
-    position: fixed;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    background: var(--primary-color);
-    color: #fff;
-    padding: 14px 10px;
-    border-radius: 0 12px 12px 0;
-    cursor: pointer;
-    font-size: 20px;
-    box-shadow: var(--shadow);
 }
 
 .kids-drawer {
@@ -1165,7 +1285,7 @@
     border: 1px solid var(--border-color);
     color: #fff;
     padding: 8px;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     cursor: pointer;
 }
 
@@ -1191,7 +1311,7 @@
 
 .kids-card {
     background: var(--secondary-color);
-    border-radius: 10px;
+    border-radius: var(--radius-md);
     padding: 20px;
     text-align: center;
     font-size: 18px;
@@ -1200,14 +1320,269 @@
 }
 
 .kids-card:hover {
-    transform: scale(1.05);
+    transform: translateY(-2px);
     background: var(--primary-color);
 }
+
+        /* Phase A/B: focus, touch targets, and reduced motion */
+        button, a, input, textarea, [tabindex] {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible,
+        .library-item:focus-visible {
+            outline: 3px solid var(--info);
+            outline-offset: 3px;
+        }
+
+        .breadcrumb button,
+        .back-btn,
+        #langMenu button,
+        .dub-btn,
+        .submit-btn,
+        .kids-tab {
+            min-height: 44px;
+        }
+
+        .dub-icon,
+        .status-icon,
+        .sys-toggle .icon {
+            display: inline-grid;
+            place-items: center;
+            flex: 0 0 auto;
+            line-height: 1;
+        }
+
+        .dub-icon svg,
+        .status-icon svg {
+            width: 20px;
+            height: 20px;
+            display: block;
+        }
+
+        .sys-toggle .icon svg,
+        .control-btn svg {
+            width: 24px;
+            height: 24px;
+            display: block;
+        }
+
+        .control-btn-small svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .site-footer {
+            background: var(--surface);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .library-item:hover,
+            #langToggle:hover {
+                transform: none;
+            }
+        }
+
+        /* ============================================================
+           Phase C-G: cinematic Darnafull identity, remaining surfaces
+           ============================================================ */
+        html { scroll-behavior:smooth; }
+        body {
+            background:
+                radial-gradient(900px 520px at 85% -10%, rgba(217,35,35,.16), transparent 62%),
+                radial-gradient(760px 480px at 8% 8%, rgba(77,163,255,.10), transparent 60%),
+                linear-gradient(180deg,#0d1015 0%,var(--bg) 42%,#090b0e 100%);
+            background-attachment:fixed;
+        }
+        ::selection { background:rgba(217,35,35,.55); color:#fff; }
+        * { scrollbar-width:thin; scrollbar-color:#394150 transparent; }
+        *::-webkit-scrollbar { width:10px; height:10px; }
+        *::-webkit-scrollbar-thumb { background:#394150; border:3px solid var(--bg); border-radius:999px; }
+        .skip-link { position:fixed; inset-block-start:-80px; inset-inline-start:16px; z-index:10001; background:var(--primary); color:#fff; padding:12px 18px; border-radius:0 0 12px 12px; font-weight:700; transition:inset-block-start .2s; }
+        .skip-link:focus { inset-block-start:0; }
+        .site-header { position:sticky; top:0; z-index:900; background:rgba(11,13,16,.82); backdrop-filter:blur(18px) saturate(1.25); border-bottom:1px solid rgba(255,255,255,.08); box-shadow:0 10px 36px rgba(0,0,0,.24); }
+        .header-inner { max-width:1200px; min-height:72px; margin:0 auto; padding:10px 20px; display:flex; align-items:center; gap:24px; }
+        .brand { display:flex; align-items:center; gap:12px; border:0; background:transparent; color:var(--text); cursor:pointer; font:inherit; text-align:start; padding:4px; border-radius:14px; }
+        .brand-mark { width:44px; height:44px; flex:0 0 44px; display:grid; place-items:center; color:#fff; background:linear-gradient(145deg,#f03a3a,#b9151d); border:1px solid rgba(255,255,255,.22); border-radius:14px; box-shadow:0 10px 24px rgba(217,35,35,.32), inset 0 1px 0 rgba(255,255,255,.28); }
+        .brand-mark svg { width:22px; height:22px; margin-inline-start:2px; }
+        .brand-text { display:grid; line-height:1.15; }
+        .brand-text strong { font-size:1.35rem; letter-spacing:.01em; }
+        .brand-text small { color:var(--text-muted); font-size:.76rem; font-weight:600; }
+        .main-nav { display:flex; align-items:center; gap:6px; margin-inline-start:auto; padding:5px; background:rgba(255,255,255,.045); border:1px solid var(--border); border-radius:999px; }
+        .nav-link { min-height:44px; border:0; border-radius:999px; background:transparent; color:var(--text-muted); padding:9px 18px; font:inherit; font-weight:700; cursor:pointer; transition:.2s; }
+        .nav-link:hover { color:var(--text); background:rgba(255,255,255,.07); }
+        .nav-link.is-active { color:#fff; background:linear-gradient(145deg,#e52b2b,#bd171f); box-shadow:0 8px 20px rgba(217,35,35,.28); }
+        .nav-kids:not(.is-active) { color:#ffd7a8; }
+        .lang-switch { position:relative; flex:0 0 auto; }
+        #langToggle { position:static; width:48px; height:48px; min-width:48px; min-height:48px; background:rgba(255,255,255,.055); }
+        #langMenu { position:absolute; inset-inline-end:0; top:calc(100% + 10px); bottom:auto; right:auto; min-width:176px; padding:6px; border-radius:16px; background:rgba(21,24,29,.97); border-color:var(--border-strong); }
+        #langMenu button { border-radius:11px; text-align:start; background:transparent; }
+        .container { padding-block:28px 56px; }
+        .breadcrumb { width:fit-content; max-width:100%; margin-bottom:18px; background:rgba(21,24,29,.72); backdrop-filter:blur(12px); }
+        body[data-view="home"] .breadcrumb { display:none; }
+        .library-view { border-radius:24px; background:linear-gradient(180deg,rgba(28,32,39,.92),rgba(16,19,24,.96)); box-shadow:var(--shadow-lg); }
+        .library-header { position:relative; overflow:hidden; padding:clamp(26px,4vw,42px); background:radial-gradient(620px 300px at 88% 0%,rgba(217,35,35,.22),transparent 64%),radial-gradient(520px 280px at 8% 110%,rgba(77,163,255,.13),transparent 62%),linear-gradient(135deg,#202631,#14181f 62%); }
+        .hero-copy { position:relative; z-index:1; max-width:760px; }
+        .hero-eyebrow,.section-eyebrow,.kids-eyebrow { display:flex; align-items:center; gap:9px; color:#ffb3b3; font-size:.86rem; font-weight:800; letter-spacing:.02em; margin-bottom:12px; }
+        .hero-eyebrow>span:first-child { width:28px; height:3px; border-radius:99px; background:var(--primary-hover); box-shadow:0 0 18px rgba(240,58,58,.65); }
+        .library-header h1 { font-size:clamp(2.15rem,5vw,3.55rem); line-height:1.12; letter-spacing:-.025em; text-wrap:balance; }
+        .hero-subtitle { max-width:650px; margin-top:16px; color:#cbd3df; font-size:clamp(1rem,2vw,1.14rem); line-height:1.85; }
+        .hero-badges { display:flex; flex-wrap:wrap; gap:9px; margin-top:24px; }
+        .hero-badges span,.card-badge { display:inline-flex; align-items:center; min-height:34px; padding:6px 12px; border-radius:999px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.13); color:#e8edf5; font-size:.84rem; font-weight:700; }
+        .hero-badges span:first-child { background:var(--primary-soft); border-color:rgba(240,58,58,.35); color:#ffd0d0; }
+        .hero-orb { position:absolute; width:340px; height:340px; inset-inline-end:-110px; top:-150px; border-radius:50%; border:1px solid rgba(255,255,255,.10); background:radial-gradient(circle,rgba(217,35,35,.20),transparent 66%); }
+        .hero-orb span { position:absolute; inset:58px; border-radius:50%; border:1px dashed rgba(255,255,255,.14); }
+        .library-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); background:transparent; }
+        .library-grid:has(> .library-item:only-child) { grid-template-columns:minmax(0,1020px); }
+        .library-item { position:relative; border-radius:20px; background:linear-gradient(180deg,#20252f,#171b22); }
+        .library-item:hover { border-color:rgba(240,58,58,.48); box-shadow:0 20px 44px rgba(0,0,0,.42); }
+        .item-cover { isolation:isolate; background:#10141b; }
+        .item-cover::before { content:""; position:absolute; inset:-24px; z-index:0; background-image:var(--cover); background-size:cover; background-position:center; filter:blur(26px) saturate(1.08) brightness(.72); transform:scale(1.12); opacity:.72; }
+        .item-cover img { position:relative; z-index:1; flex:0 0 133.333%; width:133.333%; max-width:none; height:100%; object-fit:cover; object-position:center; filter:saturate(.98) contrast(1.02); }
+        .item-cover::after { z-index:2; height:48%; background:linear-gradient(to top,rgba(5,7,10,.58),transparent); }
+        .play-icon { z-index:3; background:rgba(10,12,16,.62); backdrop-filter:blur(8px); }
+        .library-item:hover .play-icon { background:var(--primary); border-color:rgba(255,255,255,.42); transform:scale(1.05); }
+        .play-icon { transition:.2s; }
+        .item-info { padding:22px; }
+        .item-title { font-size:1.28rem; }
+        .item-description { display:block; color:var(--text-muted); line-height:1.75; margin-top:8px; }
+        .card-meta { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+        .card-badge { min-height:30px; font-size:.78rem; background:rgba(255,255,255,.055); }
+        .card-cta { display:inline-flex; align-items:center; gap:9px; margin-top:22px; min-height:48px; padding:11px 20px; border-radius:999px; background:linear-gradient(145deg,#e52b2b,#bd171f); color:#fff; font-weight:800; box-shadow:0 12px 26px rgba(217,35,35,.28); }
+        .card-cta svg { width:18px; height:18px; }
+        @media (min-width:769px) {
+            .library-grid:has(> .library-item:only-child) .library-item { grid-template-columns:minmax(0,1.5fr) minmax(300px,.85fr); min-height:380px; }
+            .library-grid:has(> .library-item:only-child) .item-cover { min-height:380px; }
+            .library-grid:has(> .library-item:only-child) .item-info { padding:40px; }
+            .library-grid:has(> .library-item:only-child) .item-title { font-size:2.35rem; }
+        }
+        .video-section,.comments-section { border:1px solid var(--border); border-radius:24px; background:linear-gradient(180deg,rgba(28,32,39,.96),rgba(16,19,24,.98)); box-shadow:var(--shadow-lg); overflow:hidden; }
+        .video-header { padding:20px 24px; background:radial-gradient(520px 180px at 90% 0%,rgba(217,35,35,.18),transparent 65%),var(--surface-raised); }
+        .section-eyebrow { margin:0 0 4px; }
+        .dub-hint { color:var(--text-muted); font-size:.88rem; }
+        .sys-toggle { width:54px; height:54px; border:1px solid var(--border-strong); }
+        .video-container { padding-bottom:0; height:auto; aspect-ratio:16/9; background:radial-gradient(circle at 50% 45%,#202631,#000 72%); box-shadow:inset 0 0 0 1px rgba(255,255,255,.08); }
+        .video-container::before { content:""; position:absolute; inset:0; background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.055) 48%,transparent 66%); background-size:220% 100%; animation:playerSheen 2.2s ease-in-out infinite; pointer-events:none; }
+        @keyframes playerSheen { from{background-position:120% 0} to{background-position:-120% 0} }
+        .control-panel { justify-content:space-between; padding:18px 24px; background:rgba(21,24,29,.92); }
+        .dub-notice { text-align:start; padding:0; }
+        .dub-selector { padding:22px 24px; background:linear-gradient(135deg,rgba(217,35,35,.10),transparent 46%),var(--surface); }
+        .dub-selector h3 { color:var(--text); font-size:1.05rem; font-weight:800; }
+        .dub-btn { min-height:50px; border-width:1px; border-radius:999px; padding-inline:20px; background:rgba(255,255,255,.045); }
+        .dub-btn.active { background:linear-gradient(145deg,#e52b2b,#bd171f); box-shadow:0 10px 24px rgba(217,35,35,.26); }
+        .dub-status-indicator { width:fit-content; max-width:100%; margin:0; border-radius:999px; color:#ffd0d0; }
+        .status-text,.dub-status-indicator span { display:inline-flex; align-items:center; gap:8px; }
+        .video-info { padding:26px 28px 30px; }
+        .video-title { font-size:clamp(1.55rem,3.4vw,2.35rem); line-height:1.35; }
+        .video-description { font-size:1rem; line-height:1.85; }
+        .comments-section { max-width:880px; margin:28px auto 0; padding:clamp(20px,4vw,34px); }
+        .comments-header { margin-bottom:8px; }
+        .comments-subtitle { color:var(--text-muted); margin-bottom:22px; }
+        .comment-form { border:1px solid var(--border); border-radius:18px; background:rgba(255,255,255,.035); }
+        .form-group input,.form-group textarea { min-height:52px; border-radius:13px; background:rgba(8,10,13,.72); }
+        .form-group textarea { min-height:124px; }
+        .form-group input:focus,.form-group textarea:focus { box-shadow:0 0 0 4px rgba(217,35,35,.16); }
+        .submit-btn { min-height:54px; border-radius:999px; background:linear-gradient(145deg,#e52b2b,#bd171f); box-shadow:0 12px 26px rgba(217,35,35,.24); }
+        .comment-item { border-radius:17px; padding:18px; background:rgba(255,255,255,.038); cursor:default; }
+        .comment-item.user-comment,.comment-item.admin-comment { border-width:1px; }
+        .comment-avatar { width:42px; height:42px; flex:0 0 42px; display:grid; place-items:center; border-radius:50%; background:linear-gradient(145deg,#394150,#202631); border:1px solid var(--border-strong); color:#fff; font-weight:800; }
+        .comment-author { gap:11px; }
+        .admin-badge { background:var(--primary-soft); color:#ffd0d0; border:1px solid rgba(240,58,58,.32); box-shadow:none; border-radius:999px; text-transform:none; letter-spacing:0; }
+        .no-comments,.loading { border:1px dashed var(--border-strong); border-radius:18px; background:rgba(255,255,255,.028); padding:44px 22px; }
+        .loading::after { content:""; display:block; width:min(420px,80%); height:12px; margin:18px auto 0; border-radius:99px; background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(255,255,255,.16),rgba(255,255,255,.06)); background-size:220% 100%; animation:skeleton 1.4s ease-in-out infinite; }
+        @keyframes skeleton { from{background-position:120% 0} to{background-position:-120% 0} }
+        .kids-page { z-index:1000; }
+        .kids-backdrop { position:absolute; inset:0; width:100%; height:100%; border:0; background:rgba(4,6,9,.68); backdrop-filter:blur(5px); cursor:pointer; }
+        .kids-drawer { width:min(390px,94vw); height:100dvh; padding:26px; overflow-y:auto; background:radial-gradient(420px 260px at 90% 0%,rgba(245,181,68,.20),transparent 62%),radial-gradient(420px 320px at 0% 100%,rgba(77,163,255,.16),transparent 62%),#171b23; border-inline-end:1px solid var(--border-strong); transform:translateX(-105%); }
+        html[dir="ltr"] .kids-drawer { transform:translateX(-105%); }
+        .kids-drawer.show { transform:translateX(0); }
+        .kids-drawer-head { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:22px; }
+        .kids-eyebrow { color:#ffd7a8; margin-bottom:4px; }
+        .kids-title { text-align:start; font-size:1.8rem; margin:0; }
+        .kids-close { width:46px; height:46px; flex:0 0 46px; display:grid; place-items:center; border-radius:50%; border:1px solid var(--border-strong); background:rgba(255,255,255,.06); color:var(--text); cursor:pointer; }
+        .kids-close svg { width:22px; height:22px; }
+        .kids-tabs { padding:5px; background:rgba(255,255,255,.05); border:1px solid var(--border); border-radius:999px; }
+        .kids-tab { min-height:46px; border:0; border-radius:999px; background:transparent; color:var(--text-muted); font:inherit; font-weight:800; }
+        .kids-tab.active { background:linear-gradient(145deg,#f5b544,#e07b39); color:#241407; }
+        .kids-page-content.active { gap:14px; }
+        .kids-card { min-height:132px; display:grid; place-items:center; align-content:center; gap:10px; border:1px solid var(--border); background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.025)); color:var(--text); font:inherit; }
+        .kids-card span { font-size:2rem; line-height:1; }
+        .kids-card strong { font-size:.96rem; }
+        .kids-card:hover { background:linear-gradient(160deg,rgba(245,181,68,.22),rgba(217,35,35,.12)); border-color:rgba(245,181,68,.42); }
+        .kids-card-wide { grid-column:1/-1; }
+        .site-footer { margin-top:72px; padding:54px 20px 28px; background:radial-gradient(700px 300px at 88% 0%,rgba(217,35,35,.12),transparent 62%),#101318; }
+        .footer-content { grid-template-columns:1.45fr 1fr 1fr 1fr; gap:36px; }
+        .footer-logo { display:flex; align-items:center; gap:11px; margin-bottom:16px; font-size:1.3rem; }
+        .footer-logo .brand-mark { width:40px; height:40px; flex-basis:40px; border-radius:12px; }
+        .footer-section a { min-height:44px; display:flex; align-items:center; margin:0; }
+        .footer-section a:hover { color:#ffb3b3; }
+        .modal-overlay { background:rgba(4,6,9,.78); backdrop-filter:blur(8px); }
+        .modal-content { border:1px solid var(--border-strong); border-radius:22px; }
+        @media (max-width:860px) {
+            .header-inner { gap:12px; padding-inline:14px; }
+            .brand-text small { display:none; }
+            .main-nav { order:3; }
+            .nav-link { padding-inline:13px; }
+        }
+        @media (max-width:680px) {
+            .header-inner { min-height:64px; flex-wrap:wrap; padding-block:8px; }
+            .brand { margin-inline-end:auto; }
+            .brand-mark { width:40px; height:40px; flex-basis:40px; }
+            .brand-text strong { font-size:1.18rem; }
+            .main-nav { order:3; width:100%; justify-content:space-between; }
+            .nav-link { flex:1; padding-inline:8px; font-size:.92rem; }
+            .container { padding:18px 14px 44px; }
+            .library-view,.video-section,.comments-section { border-radius:20px; }
+            .library-header { padding:30px 22px; }
+            .library-grid { padding:16px; }
+            .item-info { padding:19px; }
+            .card-cta { width:100%; justify-content:center; }
+            .video-header,.control-panel,.dub-selector { padding-inline:18px; }
+            .control-panel { align-items:stretch; }
+            .dub-notice { text-align:center; }
+            .comments-section { padding:20px 16px; }
+            .comment-form { padding:16px; }
+            .footer-content { grid-template-columns:1fr; gap:24px; }
+            .site-footer { padding-bottom:34px; }
+        }
     </style>
     
 </head>
-<body>
-    <div class="container">
+<body data-view="home">
+    <a class="skip-link" href="#mainContent" data-i18n="skipToContent">تخطي إلى المحتوى</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <button type="button" class="brand" onclick="App.renderHome()" aria-label="Darnafull">
+                <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+                <span class="brand-text"><strong>Darnafull</strong><small data-i18n="brandTagline">دبلجة تجمع العائلة</small></span>
+            </button>
+            <nav class="main-nav" aria-label="Primary">
+                <button type="button" class="nav-link is-active" data-nav="home" onclick="App.renderHome()" data-i18n="navHome">الرئيسية</button>
+                <button type="button" class="nav-link" data-nav="series" onclick="App.goLibrary()" data-i18n="navSeries">المسلسلات</button>
+                <button type="button" class="nav-link nav-kids" data-nav="kids" onclick="App.openKids()" data-i18n="navKids">Kids Fun</button>
+            </nav>
+            <div class="lang-switch">
+                <button type="button" id="langToggle" data-i18n-title="langButtonLabel" aria-label="Language" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14.5 14.5 0 0 1 0 18"/><path d="M12 3a14.5 14.5 0 0 0 0 18"/></svg></button>
+                <div id="langMenu" class="hidden">
+        <button data-lang="ar" data-i18n="langAr"></button>
+        <button data-lang="en" data-i18n="langEn"></button>
+        <button data-lang="fr" data-i18n="langFr"></button>
+        <button data-lang="ja" data-i18n="langJa"></button>
+    </div>
+            </div>
+        </div>
+    </header>
+    <main class="container" id="mainContent">
 
         <!-- Breadcrumb -->
         <div class="breadcrumb" id="breadcrumb">
@@ -1224,7 +1599,17 @@
         <!-- Library View -->
         <div id="libraryView" class="library-view">
             <div class="library-header">
-                <h1 id="libraryTitle" data-i18n="library"></h1>
+                <div class="hero-copy">
+                    <p class="hero-eyebrow"><span aria-hidden="true"></span><span data-i18n="heroEyebrow">مشاهدة عائلية بدبلجة متعددة اللغات</span></p>
+                    <h1 id="libraryTitle" data-i18n="library">المسلسلات</h1>
+                    <p class="hero-subtitle" id="librarySubtitle" data-i18n="heroSubtitle">قصص محبوبة بصورة أوضح وصوت أقرب إليك، في تجربة داكنة هادئة مصممة للعائلة.</p>
+                    <div class="hero-badges" aria-label="Darnafull features">
+                        <span data-i18n="badgeDub">دبلجة عربية ويابانية</span>
+                        <span data-i18n="badgeFamily">محتوى عائلي</span>
+                        <span data-i18n="badgeLanguages">4 لغات</span>
+                    </div>
+                </div>
+                <div class="hero-orb" aria-hidden="true"><span></span></div>
             </div>
             <div class="library-grid" id="libraryGrid"></div>
         </div>
@@ -1234,20 +1619,20 @@
             <div class="video-section">
 
                 <div class="video-header">
-                    <h1>
-                        <span id="appTitle" data-i18n="appTitle"></span>
-                        <div id="dubLongPressHint" data-i18n="dubLongPressHint"
-                             style="font-size:12px;color:#aaa;margin-top:4px;">
-                        </div>
-                    </h1>
+                    <div class="video-heading">
+                        <p class="section-eyebrow" data-i18n="nowWatching">تشاهد الآن</p>
+                        <p class="dub-hint" id="dubLongPressHint" data-i18n="dubLongPressHint"></p>
+                    </div>
 
                     <div class="video-controls">
                         <div class="quick-toggle">
                             <button
                                 id="dubToggle"
+                                type="button"
                                 class="sys-toggle"
+                                aria-pressed="false"
                                 data-i18n-title="dubTitle">
-                                <span class="icon">X</span>
+                                <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="none"/><path d="m16 9.5 5 5"/><path d="m21 9.5-5 5"/></svg></span>
                             </button>
                         </div>
                     </div>
@@ -1262,14 +1647,14 @@
                         <!-- Backward Controls -->
                         <div class="control-btn-group">
                             <button class="control-btn control-btn-small" onclick="DubEngine.adjustTime(-1.5)" aria-label="backward 1.5s">
-                                &lt;
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
                             </button>
                             <span class="btn-label">1.5s</span>
                         </div>
 
                         <div class="control-btn-group">
                             <button class="control-btn" onclick="DubEngine.adjustTime(-1)" aria-label="backward 1s">
-                                &lt;
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
                             </button>
                             <span class="btn-label">1s</span>
                         </div>
@@ -1277,21 +1662,21 @@
                         <!-- Forward Controls -->
                         <div class="control-btn-group">
                             <button class="control-btn" onclick="DubEngine.adjustTime(1)" aria-label="forward 1s">
-                                &gt;
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg>
                             </button>
                             <span class="btn-label">1s</span>
                         </div>
 
                         <div class="control-btn-group">
                             <button class="control-btn control-btn-small" onclick="DubEngine.adjustTime(1.5)" aria-label="forward 1.5s">
-                                &gt;
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg>
                             </button>
                             <span class="btn-label">1.5s</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="dub-selector" id="dubSelector" style="display: none;">
+                <div class="dub-selector" id="dubSelector">
                     <h3 id="dubTitle" data-i18n="dubTitle"></h3>
                     <div class="dub-buttons" id="dubButtons"></div>
 
@@ -1301,7 +1686,7 @@
                 </div>
 
                 <div class="video-info">
-                    <h2 class="video-title" id="videoTitle"></h2>
+                    <h1 class="video-title" id="videoTitle"></h1>
                     <p class="video-description" id="videoDescription"></p>
                 </div>
             </div>
@@ -1321,7 +1706,8 @@
                     </span>
                 </div>
 
-                <div class="status-message" id="statusMessage"></div>
+                <p class="comments-subtitle" data-i18n="commentsSubtitle">شارك رأيك باحترام، وستظهر التعليقات بعد مراجعتها.</p>
+                <div class="status-message" id="statusMessage" role="status" aria-live="polite"></div>
 
                 <div class="comment-form">
                     <form id="commentForm">
@@ -1354,51 +1740,55 @@
 </form>
 </div>
 
-<div id="commentsListContainer">
+<div id="commentsListContainer" aria-live="polite">
     <div class="loading" id="loadingText" data-i18n="loading"></div>
 </div>
 </div> <!-- comments-section -->
 </div> <!-- videoView -->
-</div> <!-- container -->
+    </main>
 
 <!-- Kids Fun Page -->
-<div id="kidsPage" class="kids-page hidden">
-    <!-- Swipe Handle -->
-    <div id="kidsHandle">🌪️</div>
-
-        <!-- Side Drawer -->
-        <div id="kidsDrawer" class="kids-drawer hidden">
-            <h2 class="kids-title">🫧 عالم التسلية</h2>
-
-            <div class="kids-tabs">
-                <button class="kids-tab active" data-page="games">🤸🏻‍♂️ ألعاب</button>
-                <button class="kids-tab" data-page="characters">🕳️ شخصيات</button>
-                <button class="kids-tab" data-page="surprise">🫆 مفاجآت</button>
+<div id="kidsPage" class="kids-page hidden" aria-hidden="true">
+    <button type="button" class="kids-backdrop" onclick="App.closeKids()" aria-label="Close Kids Fun"></button>
+    <aside id="kidsDrawer" class="kids-drawer" role="dialog" aria-modal="true" aria-labelledby="kidsTitle">
+        <div class="kids-drawer-head">
+            <div>
+                <p class="kids-eyebrow">Darnafull</p>
+                <h2 class="kids-title" id="kidsTitle" data-i18n="kidsTitle">عالم التسلية</h2>
             </div>
-
-            <div class="kids-content">
-                <div class="kids-page-content active" id="kids-games">
-                    <div class="kids-card">❄️ لعبة 1</div>
-                    <div class="kids-card">☄️ لعبة 2</div>
-                    <div class="kids-card">🛞 لعبة 3</div>
-                </div>
-
-                <div class="kids-page-content" id="kids-characters">
-                    <div class="kids-card">🤸🏻‍♂️ شخصية 1</div>
-                    <div class="kids-card">🕳️ شخصية 2</div>
-                </div>
-
-                <div class="kids-page-content" id="kids-surprise">
-                    <div class="kids-card">🫧 مفاجأة اليوم</div>
-                </div>
+            <button type="button" class="kids-close" onclick="App.closeKids()" aria-label="Close">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+            </button>
+        </div>
+        <div class="kids-tabs" role="tablist" aria-label="Kids Fun">
+            <button type="button" class="kids-tab active" data-page="games" role="tab" aria-selected="true" data-i18n="kidsGames">ألعاب</button>
+            <button type="button" class="kids-tab" data-page="characters" role="tab" aria-selected="false" data-i18n="kidsCharacters">شخصيات</button>
+            <button type="button" class="kids-tab" data-page="surprise" role="tab" aria-selected="false" data-i18n="kidsSurprise">مفاجآت</button>
+        </div>
+        <div class="kids-content">
+            <div class="kids-page-content active" id="kids-games">
+                <button type="button" class="kids-card"><span aria-hidden="true">❄️</span><strong data-i18n="kidsGameOne">لعبة الثلج</strong></button>
+                <button type="button" class="kids-card"><span aria-hidden="true">☄️</span><strong data-i18n="kidsGameTwo">لعبة النجوم</strong></button>
+                <button type="button" class="kids-card"><span aria-hidden="true">🛞</span><strong data-i18n="kidsGameThree">لعبة العجلات</strong></button>
+            </div>
+            <div class="kids-page-content" id="kids-characters">
+                <button type="button" class="kids-card"><span aria-hidden="true">🤸🏻‍♂️</span><strong data-i18n="kidsCharacterOne">صديق مرح</strong></button>
+                <button type="button" class="kids-card"><span aria-hidden="true">🕳️</span><strong data-i18n="kidsCharacterTwo">باب المغامرة</strong></button>
+            </div>
+            <div class="kids-page-content" id="kids-surprise">
+                <button type="button" class="kids-card kids-card-wide"><span aria-hidden="true">🫧</span><strong data-i18n="kidsSurpriseToday">مفاجأة اليوم</strong></button>
             </div>
         </div>
-    </div>
-
+    </aside>
+</div>
   
     <!-- Footer -->
     <footer class="site-footer">
         <div class="footer-content">
+            <div class="footer-section footer-brand">
+                <div class="footer-logo"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><strong>Darnafull</strong></div>
+                <p data-i18n="footerTagline">مسلسلات عائلية بدبلجة تجعل القصة أقرب إلى كل بيت.</p>
+            </div>
             <div class="footer-section">
                 <h3 data-i18n="footerAbout"></h3>
                 <p data-i18n="footerAboutText"></p>
@@ -1414,19 +1804,10 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 <span data-i18n="appTitle"></span>. <span data-i18n="footerRights"></span></p>
+            <p><span aria-hidden="true">©</span> 2026 <bdi dir="ltr">Darnafull</bdi> · <span data-i18n="footerRights"></span></p>
         </div>
     </footer>
 
-    <!-- Language Switch -->
-    <div id="langToggle" data-i18n-title="langButtonLabel">🌐</div>
-
-    <div id="langMenu" class="hidden">
-        <button data-lang="ar" data-i18n="langAr"></button>
-        <button data-lang="en" data-i18n="langEn"></button>
-        <button data-lang="fr" data-i18n="langFr"></button>
-        <button data-lang="ja" data-i18n="langJa"></button>
-    </div>
 
     <!-- Modal Container -->
     <div id="modalContainer"></div>
@@ -1518,7 +1899,7 @@ const i18nResources = {
             footerRights: 'جميع الحقوق محفوظة',
             privacyPolicy: 'سياسة الخصوصية',
             termsOfService: 'شروط الاستخدام',
-            adminBadge: 'المسؤول'
+            skipToContent:'تخطي إلى المحتوى',brandTagline:'دبلجة تجمع العائلة',navHome:'الرئيسية',navSeries:'المسلسلات',navKids:'Kids Fun',heroEyebrow:'مشاهدة عائلية بدبلجة متعددة اللغات',heroSubtitle:'قصص محبوبة بصورة أوضح وصوت أقرب إليك، في تجربة داكنة هادئة مصممة للعائلة.',badgeDub:'دبلجة عربية ويابانية',badgeFamily:'محتوى عائلي',badgeLanguages:'4 لغات',watchNow:'شاهد الآن',viewEpisodes:'عرض الحلقات',dubVersions:'نسخ دبلجة',nowWatching:'تشاهد الآن',commentsSubtitle:'شارك رأيك باحترام، وستظهر التعليقات بعد مراجعتها.',kidsTitle:'عالم التسلية',kidsGames:'ألعاب',kidsCharacters:'شخصيات',kidsSurprise:'مفاجآت',kidsGameOne:'لعبة الثلج',kidsGameTwo:'لعبة النجوم',kidsGameThree:'لعبة العجلات',kidsCharacterOne:'صديق مرح',kidsCharacterTwo:'باب المغامرة',kidsSurpriseToday:'مفاجأة اليوم',footerTagline:'مسلسلات عائلية بدبلجة تجعل القصة أقرب إلى كل بيت.',seriesDescription:'مغامرات دورايمون ونوبيتا في مدينة الأحلام، مع نسخ أصلية ومدبلجة.',adminBadge: 'المسؤول'
         }
     },
     en: {
@@ -1577,7 +1958,7 @@ const i18nResources = {
             footerRights: 'All Rights Reserved',
             privacyPolicy: 'Privacy Policy',
             termsOfService: 'Terms of Service',
-            adminBadge: 'Admin'
+            skipToContent:'Skip to content',brandTagline:'Dubbing that brings family together',navHome:'Home',navSeries:'Series',navKids:'Kids Fun',heroEyebrow:'Family viewing with multi-language dubbing',heroSubtitle:'Beloved stories with a clearer picture and a voice closer to you, in a calm cinematic experience made for family.',badgeDub:'Arabic & Japanese dubbing',badgeFamily:'Family content',badgeLanguages:'4 languages',watchNow:'Watch now',viewEpisodes:'View episodes',dubVersions:'dub versions',nowWatching:'Now watching',commentsSubtitle:'Share your thoughts respectfully. Comments appear after review.',kidsTitle:'Fun World',kidsGames:'Games',kidsCharacters:'Characters',kidsSurprise:'Surprises',kidsGameOne:'Snow Game',kidsGameTwo:'Star Game',kidsGameThree:'Wheel Game',kidsCharacterOne:'Playful Friend',kidsCharacterTwo:'Adventure Door',kidsSurpriseToday:'Today’s Surprise',footerTagline:'Family series with dubbing that brings every story closer to home.',seriesDescription:'Doraemon and Nobita’s adventures in Dream City, with original and dubbed versions.',adminBadge: 'Admin'
         }
     },
     fr: {
@@ -1636,7 +2017,7 @@ const i18nResources = {
             footerRights: 'Tous Droits Réservés',
             privacyPolicy: 'Politique de Confidentialité',
             termsOfService: 'Conditions d\'Utilisation',
-            adminBadge: 'Administrateur'
+            skipToContent:'Aller au contenu',brandTagline:'Le doublage qui rassemble la famille',navHome:'Accueil',navSeries:'Séries',navKids:'Kids Fun',heroEyebrow:'Visionnage familial avec doublage multilingue',heroSubtitle:'Des histoires aimées, une image plus claire et une voix plus proche, dans une expérience cinématographique calme pour la famille.',badgeDub:'Doublage arabe et japonais',badgeFamily:'Contenu familial',badgeLanguages:'4 langues',watchNow:'Regarder',viewEpisodes:'Voir les épisodes',dubVersions:'versions doublées',nowWatching:'En cours de lecture',commentsSubtitle:'Partagez votre avis avec respect. Les commentaires apparaissent après modération.',kidsTitle:'Monde de jeux',kidsGames:'Jeux',kidsCharacters:'Personnages',kidsSurprise:'Surprises',kidsGameOne:'Jeu de neige',kidsGameTwo:'Jeu des étoiles',kidsGameThree:'Jeu des roues',kidsCharacterOne:'Ami joyeux',kidsCharacterTwo:'Porte d’aventure',kidsSurpriseToday:'Surprise du jour',footerTagline:'Des séries familiales doublées pour rapprocher chaque histoire de la maison.',seriesDescription:'Les aventures de Doraemon et Nobita dans la Ville des Rêves, en versions originale et doublées.',adminBadge: 'Administrateur'
         }
     },
     ja: {
@@ -1695,9 +2076,19 @@ const i18nResources = {
             footerRights: '全著作権所有',
             privacyPolicy: 'プライバシーポリシー',
             termsOfService: '利用規約',
-            adminBadge: '管理者'
+            skipToContent:'コンテンツへ移動',brandTagline:'家族をつなぐ吹き替え',navHome:'ホーム',navSeries:'シリーズ',navKids:'Kids Fun',heroEyebrow:'多言語吹き替えの家族向け視聴',heroSubtitle:'愛される物語を、より鮮明な映像と身近な声で。家族のための穏やかなシネマ体験です。',badgeDub:'アラビア語・日本語吹き替え',badgeFamily:'家族向けコンテンツ',badgeLanguages:'4言語',watchNow:'今すぐ見る',viewEpisodes:'エピソードを見る',dubVersions:'吹き替え版',nowWatching:'再生中',commentsSubtitle:'思いやりを持って感想を共有してください。コメントは確認後に表示されます。',kidsTitle:'たのしい世界',kidsGames:'ゲーム',kidsCharacters:'キャラクター',kidsSurprise:'サプライズ',kidsGameOne:'雪のゲーム',kidsGameTwo:'星のゲーム',kidsGameThree:'車輪のゲーム',kidsCharacterOne:'元気な友だち',kidsCharacterTwo:'冒険のドア',kidsSurpriseToday:'今日のサプライズ',footerTagline:'物語を家に近づける吹き替え付き家族シリーズ。',seriesDescription:'ドリームシティでのドラえもんとのび太の冒険。オリジナル版と吹き替え版があります。',adminBadge: '管理者'
         }
     }
+};
+
+
+const ICONS = {
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>',
+    volume: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="none"/><path d="M15 9.5a4 4 0 0 1 0 5"/><path d="M17.5 7a7.5 7.5 0 0 1 0 10"/></svg>',
+    volumeOff: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="none"/><path d="m16 9.5 5 5"/><path d="m21 9.5-5 5"/></svg>',
+    language: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9"/><path d="M8.5 3v2c0 4-2.2 7.4-5.5 9.5"/><path d="M5.5 8.5c1.2 2.8 3.6 5.2 6.5 6.5"/><path d="m13 21 4.5-10L22 21"/><path d="M14.8 17h5.4"/></svg>',
+    chevronBackward: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>',
+    chevronForward: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg>'
 };
 
 // ============================================
@@ -1708,27 +2099,32 @@ const LIBRARY = {
         {
             id: 'doraemon',
             titleKey: 'series.doraemon.title',
-            cover: 'covers/doraemon.jpg',
+            descriptionKey: 'seriesDescription',
+            cover: 'covers/optimized/doraemon-800.svg',
+            coverLarge: 'covers/optimized/doraemon-1280.svg',
+            coverFallback: 'covers/doraemon.jpg',
             episodes: [
                 {
                     id: 'ep01',
                     titleKey: 'series.doraemon.episode.ep01.title',
                     descriptionKey: 'series.doraemon.episode.ep01.description',
-                    cover: 'covers/ep01.jpg',
+                    cover: 'covers/optimized/ep01-800.svg',
+                    coverLarge: 'covers/optimized/ep01-1280.svg',
+                    coverFallback: 'covers/ep01.jpg',
                     versions: {
                         original: {
                             nameKey: 'original',
-                            icon: '&#9658;',
+                            icon: 'play',
                             id: 'ZYycK1Paq4M'
                         },
                         arabic: {
                             nameKey: 'arabicDub',
-                            icon: '&#128266;',
+                            icon: 'volume',
                             id: 'B_Ha4vu-qc8'
                         },
                         japanese: {
                             nameKey: 'japaneseDub',
-                            icon: '&#12289;&#12289;',
+                            icon: 'language',
                             id: 'xYJpOiuPohQ'
                         }
                     }
@@ -1747,11 +2143,11 @@ const Modal = {
         if (!container) return;
 
         container.innerHTML = `
-            <div class="modal-overlay" onclick="Modal.close(event)">
+            <div class="modal-overlay" role="dialog" aria-modal="true" onclick="Modal.close(event)">
                 <div class="modal-content" onclick="event.stopPropagation()">
                     <div class="modal-header">
                         <h2>${title}</h2>
-                        <button class="modal-close" onclick="Modal.close()">&times;</button>
+                        <button type="button" class="modal-close" onclick="Modal.close()" aria-label="Close">&times;</button>
                     </div>
                     <div class="modal-body">
                         ${content}
@@ -2611,13 +3007,17 @@ const App = {
 
         if (!langToggle || !langMenu) return;
 
+        langToggle.setAttribute('aria-expanded', 'false');
         langToggle.addEventListener('click', () => {
+            const willOpen = langMenu.classList.contains('hidden');
             langMenu.classList.toggle('hidden');
+            langToggle.setAttribute('aria-expanded', String(willOpen));
         });
 
         document.addEventListener('click', (e) => {
             if (!langToggle.contains(e.target) && !langMenu.contains(e.target)) {
                 langMenu.classList.add('hidden');
+                langToggle.setAttribute('aria-expanded', 'false');
             }
         });
 
@@ -2626,7 +3026,7 @@ const App = {
                 const lang = btn.getAttribute('data-lang');
                 I18n.changeLanguage(lang);
                 langMenu.classList.add('hidden');
-                
+                langToggle.setAttribute('aria-expanded', 'false');
                 langMenu.querySelectorAll('button').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
             });
@@ -2726,15 +3126,15 @@ const App = {
         const dubControls = document.getElementById('dubControls');
         
         if (this.dubEnabled) {
-            if (btn) btn.classList.add('active');
-            if (iconEl) iconEl.innerHTML = '&#128266;';
+            if (btn) { btn.classList.add('active'); btn.setAttribute('aria-pressed','true'); }
+            if (iconEl) iconEl.innerHTML = ICONS.volume;
             DubEngine.setMode(this.lastDubMode);
             
             if (preDubNotice) preDubNotice.classList.add('hidden');
             if (dubControls) dubControls.classList.remove('hidden');
         } else {
-            if (btn) btn.classList.remove('active');
-            if (iconEl) iconEl.textContent = 'X';
+            if (btn) { btn.classList.remove('active'); btn.setAttribute('aria-pressed','false'); }
+            if (iconEl) iconEl.innerHTML = ICONS.volumeOff;
             DubEngine.setMode('original');
             
             if (dubControls) dubControls.classList.add('hidden');
@@ -2756,6 +3156,43 @@ const App = {
         }
     },
 
+    setView(view) {
+        document.body.dataset.view = view;
+        document.querySelectorAll('[data-nav]').forEach(link => {
+            link.classList.toggle('is-active', link.dataset.nav === (view === 'home' ? 'home' : 'series'));
+        });
+    },
+
+    goLibrary() {
+        if (this.currentView === 'video' && this.currentSeries) {
+            this.viewSeries(this.currentSeries.id);
+        } else {
+            this.renderHome();
+        }
+        document.getElementById('libraryView')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    },
+
+    openKids() {
+        const page = document.getElementById('kidsPage');
+        const drawer = document.getElementById('kidsDrawer');
+        if (!page || !drawer) return;
+        page.classList.remove('hidden');
+        page.setAttribute('aria-hidden', 'false');
+        requestAnimationFrame(() => drawer.classList.add('show'));
+        document.body.style.overflow = 'hidden';
+        drawer.querySelector('.kids-close')?.focus();
+    },
+
+    closeKids() {
+        const page = document.getElementById('kidsPage');
+        const drawer = document.getElementById('kidsDrawer');
+        if (!page || !drawer) return;
+        drawer.classList.remove('show');
+        page.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        setTimeout(() => page.classList.add('hidden'), 240);
+    },
+
     renderHome() {
         const libraryView = document.getElementById('libraryView');
         const videoView = document.getElementById('videoView');
@@ -2771,22 +3208,42 @@ const App = {
             I18n.translateElement(breadcrumb);
         }
 
+        const libraryTitle = document.getElementById('libraryTitle');
+        const librarySubtitle = document.getElementById('librarySubtitle');
+        if (libraryTitle) {
+            libraryTitle.setAttribute('data-i18n', 'library');
+            I18n.translateElement(libraryTitle);
+        }
+        if (librarySubtitle) {
+            librarySubtitle.setAttribute('data-i18n', 'heroSubtitle');
+            I18n.translateElement(librarySubtitle);
+        }
+
         const grid = document.getElementById('libraryGrid');
         if (grid) {
-            grid.innerHTML = LIBRARY.series.map(series => `
-                <div class="library-item" onclick="App.viewSeries('${series.id}')">
-                    <div class="item-cover">
-                        <img src="${series.cover}" alt="${I18n.t(series.titleKey)}">
-                    </div>
-                    <div class="item-info">
-                        <div class="item-title">${Utils.sanitize(I18n.t(series.titleKey))}</div>
-                        <div class="item-subtitle">${I18n.t('episodeCount', {count: series.episodes.length})}</div>
-                    </div>
-                </div>
-            `).join('');
+            grid.innerHTML = LIBRARY.series.map(series => {
+                const dubCount = Math.max(...series.episodes.map(ep => Object.keys(ep.versions || {}).length), 0);
+                return `
+                <button type="button" class="library-item" onclick="App.viewSeries('${series.id}')" aria-label="${Utils.sanitize(I18n.t(series.titleKey))}">
+                    <span class="item-cover" style="--cover:url('${series.cover}')">
+                        <img src="${series.cover}" srcset="${series.cover} 800w, ${series.coverLarge} 1280w" sizes="(max-width: 768px) calc(100vw - 64px), 760px" width="800" height="450" alt="${Utils.sanitize(I18n.t(series.titleKey))}" fetchpriority="high" onerror="this.onerror=null;this.src='${series.coverFallback}'">
+                    </span>
+                    <span class="item-info">
+                        <span class="item-title">${Utils.sanitize(I18n.t(series.titleKey))}</span>
+                        <span class="item-description">${Utils.sanitize(I18n.t(series.descriptionKey))}</span>
+                        <span class="card-meta">
+                            <span class="card-badge">${I18n.t('episodeCount', {count: series.episodes.length})}</span>
+                            <span class="card-badge">${dubCount} ${I18n.t('dubVersions')}</span>
+                            <span class="card-badge">${I18n.t('badgeFamily')}</span>
+                        </span>
+                        <span class="card-cta">${ICONS.play}<span>${I18n.t('viewEpisodes')}</span></span>
+                    </span>
+                </button>`;
+            }).join('');
         }
 
         this.currentView = 'home';
+        this.setView('home');
         this.dubSelectorVisible = false;
         Comments.pauseAutoRefresh();
         DubEngine.cleanup();
@@ -2815,9 +3272,16 @@ const App = {
         const breadcrumbText = document.getElementById('breadcrumbText');
 
         if (libraryTitle) {
+            libraryTitle.removeAttribute('data-i18n');
             libraryTitle.textContent = I18n.t(this.currentSeries.titleKey);
         }
+        const librarySubtitle = document.getElementById('librarySubtitle');
+        if (librarySubtitle) {
+            librarySubtitle.removeAttribute('data-i18n');
+            librarySubtitle.textContent = I18n.t(this.currentSeries.descriptionKey);
+        }
         if (breadcrumbText) {
+            breadcrumbText.removeAttribute('data-i18n');
             breadcrumbText.textContent = I18n.t(this.currentSeries.titleKey);
         }
 
@@ -2825,20 +3289,27 @@ const App = {
         if (grid) {
             grid.innerHTML = this.currentSeries.episodes.map(ep => {
                 return `
-                    <div class="library-item" onclick="App.playEpisode('${ep.id}')">
-                        <div class="item-cover episode" style="background-image: url('${ep.cover}')">
-                            <span class="play-icon">&#9658;</span>
-                        </div>
-                        <div class="item-info">
-                            <div class="item-title">${Utils.sanitize(I18n.t(ep.titleKey))}</div>
-                            <div class="item-subtitle">${Utils.sanitize(I18n.t(ep.descriptionKey))}</div>
-                        </div>
-                    </div>
+                    <button type="button" class="library-item" onclick="App.playEpisode('${ep.id}')" aria-label="${Utils.sanitize(I18n.t(ep.titleKey))}">
+                        <span class="item-cover episode" style="--cover:url('${ep.cover}')">
+                            <img src="${ep.cover}" srcset="${ep.cover} 800w, ${ep.coverLarge} 1280w" sizes="(max-width: 768px) calc(100vw - 64px), 760px" width="800" height="450" alt="${Utils.sanitize(I18n.t(ep.titleKey))}" loading="lazy" onerror="this.onerror=null;this.src='${ep.coverFallback}'">
+                            <span class="play-icon" aria-hidden="true">${ICONS.play}</span>
+                        </span>
+                        <span class="item-info">
+                            <span class="item-title">${Utils.sanitize(I18n.t(ep.titleKey))}</span>
+                            <span class="item-description">${Utils.sanitize(I18n.t(ep.descriptionKey))}</span>
+                            <span class="card-meta">
+                                <span class="card-badge">${Object.keys(ep.versions || {}).length} ${I18n.t('dubVersions')}</span>
+                                <span class="card-badge">${I18n.t('badgeDub')}</span>
+                            </span>
+                            <span class="card-cta">${ICONS.play}<span>${I18n.t('watchNow')}</span></span>
+                        </span>
+                    </button>
                 `;
             }).join('');
         }
 
         this.currentView = 'series';
+        this.setView('series');
         this.dubSelectorVisible = false;
         Comments.pauseAutoRefresh();
         DubEngine.cleanup();
@@ -2873,6 +3344,7 @@ const App = {
         const videoDescription = document.getElementById('videoDescription');
 
         if (breadcrumbText) {
+            breadcrumbText.removeAttribute('data-i18n');
             breadcrumbText.textContent = I18n.t(this.currentEpisode.titleKey);
         }
         if (videoTitle) {
@@ -2888,14 +3360,13 @@ const App = {
         await DubEngine.init(mainId, this.currentEpisode.versions);
 
         this.dubEnabled = false;
-        this.dubSelectorVisible = false;
-        
+        this.dubSelectorVisible = true;
         const dubToggleBtn = document.getElementById('dubToggle');
         if (dubToggleBtn) {
             dubToggleBtn.classList.remove('active');
             const iconEl = dubToggleBtn.querySelector('.icon');
             if (iconEl) {
-                iconEl.textContent = 'X';
+                iconEl.innerHTML = ICONS.volumeOff;
             }
         }
 
@@ -2906,6 +3377,7 @@ const App = {
         if (dubControls) dubControls.classList.add('hidden');
 
         this.currentView = 'video';
+        this.setView('video');
         Comments.load();
 
         sessionStorage.setItem('last_view', JSON.stringify({
@@ -2929,16 +3401,17 @@ const App = {
             return;
         }
 
-        dubSelector.style.display = 'none';
-        this.dubSelectorVisible = false;
+        dubSelector.style.display = 'block';
+        this.dubSelectorVisible = true;
 
         dubButtons.innerHTML = Object.entries(versions).map(([key, version]) => {
-            const icon = version.icon;
+            const icon = ICONS[version.icon] || ICONS.play;
             const name = I18n.t(version.nameKey);
             
             return `
-                <button 
-                    class="dub-btn ${key === 'original' ? 'active' : ''}" 
+                <button type="button"
+                    class="dub-btn ${key === 'original' ? 'active' : ''}"
+                    aria-pressed="${key === 'original'}"
                     onclick="App.selectDubVersion('${key}', this)"
                 >
                     <span class="dub-icon">${icon}</span>
@@ -2961,15 +3434,15 @@ const App = {
         };
 
         const icons = {
-            original: '&#9658;',
-            arabic: '&#128266;',
-            japanese: '&#12289;&#12289;'
+            original: ICONS.play,
+            arabic: ICONS.volume,
+            japanese: ICONS.language
         };
 
         const statusIcon = icons[mode] || icons.original;
         const statusMessage = I18n.t(statusKeys[mode] || statusKeys.original);
         
-        statusText.innerHTML = `${statusIcon} ${statusMessage}`;
+        statusText.innerHTML = `<span class="status-icon" aria-hidden="true">${statusIcon}</span> ${statusMessage}`;
     },
 
     selectDubVersion(versionKey, button) {
@@ -2977,8 +3450,12 @@ const App = {
 
         document.querySelectorAll('.dub-btn').forEach(btn => {
             btn.classList.remove('active');
+            btn.setAttribute('aria-pressed', 'false');
         });
-        if (button) button.classList.add('active');
+        if (button) {
+            button.classList.add('active');
+            button.setAttribute('aria-pressed', 'true');
+        }
 
         this.updateStatusIndicator(versionKey);
 
@@ -2989,8 +3466,8 @@ const App = {
 
         if (versionKey === 'original') {
             this.dubEnabled = false;
-            if (dubToggle) dubToggle.classList.remove('active');
-            if (iconEl) iconEl.textContent = 'X';
+            if (dubToggle) { dubToggle.classList.remove('active'); dubToggle.setAttribute('aria-pressed','false'); }
+            if (iconEl) iconEl.innerHTML = ICONS.volumeOff;
             DubEngine.setMode('original');
             
             if (dubControls) dubControls.classList.add('hidden');
@@ -2999,8 +3476,8 @@ const App = {
             this.lastDubMode = versionKey;
             localStorage.setItem('last_dub', versionKey);
             this.dubEnabled = true;
-            if (dubToggle) dubToggle.classList.add('active');
-            if (iconEl) iconEl.innerHTML = '&#128266;';
+            if (dubToggle) { dubToggle.classList.add('active'); dubToggle.setAttribute('aria-pressed','true'); }
+            if (iconEl) iconEl.innerHTML = ICONS.volume;
             DubEngine.setMode(versionKey);
             
             if (preDubNotice) preDubNotice.classList.add('hidden');
@@ -3166,9 +3643,10 @@ const Comments = {
                                  data-id="${c.commentId}">
                                 <div class="comment-header">
                                     <div class="comment-author">
-                                        ${Utils.sanitize(c.displayName)}
-                                        ${isAdmin ? `<span class="admin-badge">👑 ${I18n.t('adminBadge')}</span>` : ''}
-                                        ${c.verified && !isAdmin ? `<svg class="verified-svg" viewBox="0 0 24 24" fill="#1da1f2">
+                                        <span class="comment-avatar" aria-hidden="true">${Utils.sanitize((c.displayName || '?').trim().charAt(0).toUpperCase() || '?')}</span>
+                                        <span>${Utils.sanitize(c.displayName)}</span>
+                                        ${isAdmin ? `<span class="admin-badge">${I18n.t('adminBadge')}</span>` : ''}
+                                        ${c.verified && !isAdmin ? `<svg class="verified-svg" viewBox="0 0 24 24" fill="#4DA3FF" aria-hidden="true">
                                             <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
                                         </svg>` : ''}
                                     </div>
@@ -3212,26 +3690,26 @@ document.addEventListener('DOMContentLoaded', () => {
     App.init();
 });
 
-// ===========================
+// ============================
 // Kids Fun Logic
-// ===========================
-const kidsHandle = document.getElementById('kidsHandle');
-const kidsDrawer = document.getElementById('kidsDrawer');
-
-kidsHandle.addEventListener('click', () => {
-    kidsDrawer.classList.toggle('show');
-});
-
+// ============================
 document.querySelectorAll('.kids-tab').forEach(tab => {
     tab.addEventListener('click', () => {
-        document.querySelectorAll('.kids-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.kids-tab').forEach(t => {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+        });
         tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
 
         const page = tab.dataset.page;
-
         document.querySelectorAll('.kids-page-content').forEach(p => p.classList.remove('active'));
-        document.getElementById(`kids-${page}`).classList.add('active');
+        document.getElementById(`kids-${page}`)?.classList.add('active');
     });
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') App.closeKids();
 });
     </script>
 </body>
