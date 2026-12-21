@@ -1240,90 +1240,7 @@
                 padding: 20px;
             }
         }
-        /* ===========================
-   Kids Fun Page
-=========================== */
-
-.kids-page {
-    position: fixed;
-    inset: 0;
-    z-index: 9000;
-    background: transparent;
-}
-
-.kids-drawer {
-    position: fixed;
-    left: 0;
-    top: 0;
-    width: 300px;
-    height: 100%;
-    background: var(--bg-light);
-    box-shadow: 4px 0 20px rgba(0,0,0,.6);
-    padding: 20px;
-    transform: translateX(-100%);
-    transition: transform .35s ease;
-}
-
-.kids-drawer.show {
-    transform: translateX(0);
-}
-
-.kids-title {
-    text-align: center;
-    margin-bottom: 15px;
-}
-
-.kids-tabs {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 15px;
-}
-
-.kids-tab {
-    flex: 1;
-    background: var(--secondary-color);
-    border: 1px solid var(--border-color);
-    color: #fff;
-    padding: 8px;
-    border-radius: var(--radius-sm);
-    cursor: pointer;
-}
-
-.kids-tab.active {
-    background: var(--primary-color);
-}
-
-.kids-content {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.kids-page-content {
-    display: none;
-}
-
-.kids-page-content.active {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-}
-
-.kids-card {
-    background: var(--secondary-color);
-    border-radius: var(--radius-md);
-    padding: 20px;
-    text-align: center;
-    font-size: 18px;
-    cursor: pointer;
-    transition: transform .2s;
-}
-
-.kids-card:hover {
-    transform: translateY(-2px);
-    background: var(--primary-color);
-}
-
+        
         /* Phase A/B: focus, touch targets, and reduced motion */
         button, a, input, textarea, [tabindex] {
             -webkit-tap-highlight-color: transparent;
@@ -1342,8 +1259,7 @@
         .back-btn,
         #langMenu button,
         .dub-btn,
-        .submit-btn,
-        .kids-tab {
+        .submit-btn {
             min-height: 44px;
         }
 
@@ -1422,7 +1338,6 @@
         .nav-link { min-height:44px; border:0; border-radius:999px; background:transparent; color:var(--text-muted); padding:9px 18px; font:inherit; font-weight:700; cursor:pointer; transition:.2s; }
         .nav-link:hover { color:var(--text); background:rgba(255,255,255,.07); }
         .nav-link.is-active { color:#fff; background:linear-gradient(145deg,#e52b2b,#bd171f); box-shadow:0 8px 20px rgba(217,35,35,.28); }
-        .nav-kids:not(.is-active) { color:#ffd7a8; }
         .lang-switch { position:relative; flex:0 0 auto; }
         #langToggle { position:static; width:48px; height:48px; min-width:48px; min-height:48px; background:rgba(255,255,255,.055); }
         #langMenu { position:absolute; inset-inline-end:0; top:calc(100% + 10px); bottom:auto; right:auto; min-width:176px; padding:6px; border-radius:16px; background:rgba(21,24,29,.97); border-color:var(--border-strong); }
@@ -1433,13 +1348,13 @@
         .library-view { border-radius:24px; background:linear-gradient(180deg,rgba(28,32,39,.92),rgba(16,19,24,.96)); box-shadow:var(--shadow-lg); }
         .library-header { position:relative; overflow:hidden; padding:clamp(26px,4vw,42px); background:radial-gradient(620px 300px at 88% 0%,rgba(217,35,35,.22),transparent 64%),radial-gradient(520px 280px at 8% 110%,rgba(77,163,255,.13),transparent 62%),linear-gradient(135deg,#202631,#14181f 62%); }
         .hero-copy { position:relative; z-index:1; max-width:760px; }
-        .hero-eyebrow,.section-eyebrow,.kids-eyebrow { display:flex; align-items:center; gap:9px; color:#ffb3b3; font-size:.86rem; font-weight:800; letter-spacing:.02em; margin-bottom:12px; }
+        .hero-eyebrow,.section-eyebrow { display:flex; align-items:center; gap:9px; color:#ffb3b3; font-size:.86rem; font-weight:800; letter-spacing:.02em; margin-bottom:12px; }
         .hero-eyebrow>span:first-child { width:28px; height:3px; border-radius:99px; background:var(--primary-hover); box-shadow:0 0 18px rgba(240,58,58,.65); }
         .library-header h1 { font-size:clamp(2.15rem,5vw,3.55rem); line-height:1.12; letter-spacing:-.025em; text-wrap:balance; }
         .hero-subtitle { max-width:650px; margin-top:16px; color:#cbd3df; font-size:clamp(1rem,2vw,1.14rem); line-height:1.85; }
         .hero-badges { display:flex; flex-wrap:wrap; gap:9px; margin-top:24px; }
-        .hero-badges span,.card-badge { display:inline-flex; align-items:center; min-height:34px; padding:6px 12px; border-radius:999px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.13); color:#e8edf5; font-size:.84rem; font-weight:700; }
-        .hero-badges span:first-child { background:var(--primary-soft); border-color:rgba(240,58,58,.35); color:#ffd0d0; }
+        .hero-badges>span,.card-badge { display:inline-flex; align-items:center; min-height:34px; padding:6px 12px; border-radius:999px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.13); color:#e8edf5; font-size:.84rem; font-weight:700; }
+        .hero-badges>span:first-child { background:var(--primary-soft); border-color:rgba(240,58,58,.35); color:#ffd0d0; }
         .hero-orb { position:absolute; width:340px; height:340px; inset-inline-end:-110px; top:-150px; border-radius:50%; border:1px solid rgba(255,255,255,.10); background:radial-gradient(circle,rgba(217,35,35,.20),transparent 66%); }
         .hero-orb span { position:absolute; inset:58px; border-radius:50%; border:1px dashed rgba(255,255,255,.14); }
         .library-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); background:transparent; }
@@ -1501,25 +1416,6 @@
         .no-comments,.loading { border:1px dashed var(--border-strong); border-radius:18px; background:rgba(255,255,255,.028); padding:44px 22px; }
         .loading::after { content:""; display:block; width:min(420px,80%); height:12px; margin:18px auto 0; border-radius:99px; background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(255,255,255,.16),rgba(255,255,255,.06)); background-size:220% 100%; animation:skeleton 1.4s ease-in-out infinite; }
         @keyframes skeleton { from{background-position:120% 0} to{background-position:-120% 0} }
-        .kids-page { z-index:1000; }
-        .kids-backdrop { position:absolute; inset:0; width:100%; height:100%; border:0; background:rgba(4,6,9,.68); backdrop-filter:blur(5px); cursor:pointer; }
-        .kids-drawer { width:min(390px,94vw); height:100dvh; padding:26px; overflow-y:auto; background:radial-gradient(420px 260px at 90% 0%,rgba(245,181,68,.20),transparent 62%),radial-gradient(420px 320px at 0% 100%,rgba(77,163,255,.16),transparent 62%),#171b23; border-inline-end:1px solid var(--border-strong); transform:translateX(-105%); }
-        html[dir="ltr"] .kids-drawer { transform:translateX(-105%); }
-        .kids-drawer.show { transform:translateX(0); }
-        .kids-drawer-head { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:22px; }
-        .kids-eyebrow { color:#ffd7a8; margin-bottom:4px; }
-        .kids-title { text-align:start; font-size:1.8rem; margin:0; }
-        .kids-close { width:46px; height:46px; flex:0 0 46px; display:grid; place-items:center; border-radius:50%; border:1px solid var(--border-strong); background:rgba(255,255,255,.06); color:var(--text); cursor:pointer; }
-        .kids-close svg { width:22px; height:22px; }
-        .kids-tabs { padding:5px; background:rgba(255,255,255,.05); border:1px solid var(--border); border-radius:999px; }
-        .kids-tab { min-height:46px; border:0; border-radius:999px; background:transparent; color:var(--text-muted); font:inherit; font-weight:800; }
-        .kids-tab.active { background:linear-gradient(145deg,#f5b544,#e07b39); color:#241407; }
-        .kids-page-content.active { gap:14px; }
-        .kids-card { min-height:132px; display:grid; place-items:center; align-content:center; gap:10px; border:1px solid var(--border); background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.025)); color:var(--text); font:inherit; }
-        .kids-card span { font-size:2rem; line-height:1; }
-        .kids-card strong { font-size:.96rem; }
-        .kids-card:hover { background:linear-gradient(160deg,rgba(245,181,68,.22),rgba(217,35,35,.12)); border-color:rgba(245,181,68,.42); }
-        .kids-card-wide { grid-column:1/-1; }
         .site-footer { margin-top:72px; padding:54px 20px 28px; background:radial-gradient(700px 300px at 88% 0%,rgba(217,35,35,.12),transparent 62%),#101318; }
         .footer-content { grid-template-columns:1.45fr 1fr 1fr 1fr; gap:36px; }
         .footer-logo { display:flex; align-items:center; gap:11px; margin-bottom:16px; font-size:1.3rem; }
@@ -1555,24 +1451,97 @@
             .footer-content { grid-template-columns:1fr; gap:24px; }
             .site-footer { padding-bottom:34px; }
         }
-    </style>
+    
+        /* Modern line-icon system: one stroke, one quiet color, depth from surfaces */
+        .icon { width:20px; height:20px; flex:0 0 auto; color:currentColor; }
+        .brand-mark { width:42px; height:42px; flex-basis:42px; background:linear-gradient(145deg,#e52b2b,#c1161e); border:1px solid rgba(255,255,255,.16); border-radius:12px; box-shadow:0 8px 20px rgba(217,35,35,.28); }
+        .brand-mark .icon { width:20px; height:20px; margin-inline-start:2px; color:#fff; }
+        .footer-logo .brand-mark { width:38px; height:38px; flex-basis:38px; border-radius:11px; }
+        .footer-logo .brand-mark .icon { width:18px; height:18px; }
+        .nav-link { display:inline-flex; align-items:center; gap:8px; }
+        .icon-nav { width:19px; height:19px; opacity:.85; }
+        .nav-link.is-active .icon-nav { opacity:1; }
+        .main-nav { box-shadow:none; }
+        .nav-link.is-active { box-shadow:0 8px 20px rgba(217,35,35,.28); }
+        #langToggle { width:48px; height:48px; min-width:48px; min-height:48px; border-radius:50%; background:rgba(255,255,255,.055); border:1px solid var(--border); color:#dbe2ec; box-shadow:none; display:grid; place-items:center; }
+        #langToggle:hover { background:rgba(255,255,255,.1); color:#fff; }
+        .icon-globe { width:22px; height:22px; }
+        .hero-badges>span,.card-badge { gap:7px; background:rgba(255,255,255,.055); box-shadow:none; }
+        .hero-badges>span { min-height:38px; padding:7px 14px; font-size:.88rem; }
+        .icon-badge { width:18px; height:18px; color:#aeb9c8; }
+        .hero-badges>span:first-child .icon-badge { color:#ff9d9d; }
+        .card-badge { min-height:34px; padding:6px 12px; }
+        .card-badge .icon-badge { width:16px; height:16px; }
+        .hero-stats { position:absolute; inset-inline-end:44px; top:50%; transform:translateY(-50%); width:228px; padding:8px 18px; border-radius:18px; background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.1); backdrop-filter:blur(10px); }
+        .hero-stat { display:flex; align-items:center; gap:12px; padding:13px 0; }
+        .hero-stat + .hero-stat { border-top:1px solid rgba(255,255,255,.08); }
+        .hero-stat .stat-chip { width:36px; height:36px; flex:0 0 36px; display:grid; place-items:center; border-radius:11px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.09); color:#c6d0de; }
+        .hero-stat .stat-chip .icon { width:18px; height:18px; }
+        .hero-stat:first-child .stat-chip { color:#ff9d9d; background:rgba(217,35,35,.12); border-color:rgba(240,58,58,.28); }
+        .hero-stat strong { display:block; font-size:1.22rem; line-height:1.1; letter-spacing:.01em; }
+        .hero-stat small { color:var(--text-muted); font-size:.8rem; font-weight:600; }
+        @media (max-width:1080px){ .hero-stats{display:none;} }
+        .library-item { box-shadow:0 18px 42px rgba(0,0,0,.34); transition:transform .25s,box-shadow .25s,border-color .25s; }
+        .library-item:hover { transform:translateY(-3px); }
+        .card-cta { box-shadow:0 12px 26px rgba(217,35,35,.28); }
+        .card-cta .icon { width:17px; height:17px; }
+        .play-icon { width:64px; height:64px; display:grid; place-items:center; border-radius:50%; background:rgba(10,12,16,.58); border:1px solid rgba(255,255,255,.35); backdrop-filter:blur(8px); box-shadow:0 14px 34px rgba(0,0,0,.42); color:#fff; }
+        .play-icon .icon { width:26px; height:26px; margin-inline-start:3px; }
+        .library-item:hover .play-icon { background:var(--primary); border-color:rgba(255,255,255,.42); transform:scale(1.05); }
+        .icon-toggle { width:23px; height:23px; }
+        .sys-toggle { border-radius:50%; background:rgba(255,255,255,.055); box-shadow:none; color:#dbe2ec; display:grid; place-items:center; }
+        .sys-toggle:hover { background:rgba(255,255,255,.1); color:#fff; }
+        .dub-btn { display:inline-flex; align-items:center; gap:8px; box-shadow:none; transition:transform .18s,background .18s,border-color .18s; }
+        .dub-btn .icon,.dub-icon .icon,.status-icon .icon { width:19px; height:19px; }
+        .dub-btn:not(.active) .icon { color:#aeb9c8; }
+        .dub-btn.active { box-shadow:0 10px 24px rgba(217,35,35,.26); }
+        .control-btn { box-shadow:none; }
+        .comments-header h2 { display:flex; align-items:center; gap:10px; }
+        .icon-section { width:22px; height:22px; color:#ff9d9d; }
+        .submit-btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; box-shadow:0 12px 26px rgba(217,35,35,.24); }
+        .icon-btn { width:18px; height:18px; }
+        .footer-h { display:flex; align-items:center; gap:9px; }
+        .footer-section a { gap:8px; }
+        .icon-link { width:17px; height:17px; color:#8d99ab; }
+        .footer-section a:hover .icon-link { color:#ffb3b3; }
+        .comment-avatar { box-shadow:none; }
+</style>
     
 </head>
 <body data-view="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-play" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></g></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></g></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/></g></symbol>
+<symbol id="i-family" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.7-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.6"/><path d="M16.2 15.2c2.3.3 3.9 1.9 4.3 4.8"/></g></symbol>
+<symbol id="i-lang" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9M8.5 4v2c0 4-2.3 7.4-5 9.5M6 9.5c1.2 2.8 3.6 5.2 6.5 6.5"/><path d="m13.5 20 4-9 4 9M15 16.8h5"/></g></symbol>
+<symbol id="i-episodes" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="2.5"/><path d="M10.5 9.2v4.6l4-2.3z" fill="currentColor" stroke="none"/><path d="M8.5 21h7"/></g></symbol>
+<symbol id="i-headphones" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 15v-2.5a7.5 7.5 0 0 1 15 0V15"/><rect x="3" y="14" width="4.5" height="7" rx="2"/><rect x="16.5" y="14" width="4.5" height="7" rx="2"/></g></symbol>
+<symbol id="i-comment" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8c-1.2 0-2.4-.3-3.4-.7L4 20.5l1.3-4A8 8 0 1 1 21 12z"/></g></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4 11 8-7 8 7"/><path d="M6.5 9.5V20h11V9.5"/><path d="M10 20v-5h4v5"/></g></symbol>
+<symbol id="i-tv" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="m8.5 3 3.5 3 3.5-3"/></g></symbol>
+<symbol id="i-volume" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5z"/><path d="M16.5 9.5a4 4 0 0 1 0 5M19 7a7.5 7.5 0 0 1 0 10"/></g></symbol>
+<symbol id="i-volume-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5z"/><path d="m16.5 9.5 5 5M21.5 9.5l-5 5"/></g></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 19 6v6c0 4.4-2.9 7.4-7 8.5C7.9 19.4 5 16.4 5 12V6z"/><path d="m9 11.8 2.2 2.2 3.8-4.2"/></g></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7L19 8.5v12H7z"/><path d="M14 3.5v5h5"/><path d="M10 13h5M10 16.5h5"/></g></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></g></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></g></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3.5 10.8 13.7"/><path d="M21 3.5 14.5 20.5l-3.7-6.8L4 10z"/></g></symbol>
+</svg>
+
     <a class="skip-link" href="#mainContent" data-i18n="skipToContent">تخطي إلى المحتوى</a>
     <header class="site-header">
         <div class="header-inner">
             <button type="button" class="brand" onclick="App.renderHome()" aria-label="Darnafull">
-                <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+                <span class="brand-mark" aria-hidden="true"><svg class="icon icon-brand" aria-hidden="true" focusable="false"><use href="#i-play"></use></svg></span>
                 <span class="brand-text"><strong>Darnafull</strong><small data-i18n="brandTagline">دبلجة تجمع العائلة</small></span>
             </button>
             <nav class="main-nav" aria-label="Primary">
-                <button type="button" class="nav-link is-active" data-nav="home" onclick="App.renderHome()" data-i18n="navHome">الرئيسية</button>
-                <button type="button" class="nav-link" data-nav="series" onclick="App.goLibrary()" data-i18n="navSeries">المسلسلات</button>
-                <button type="button" class="nav-link nav-kids" data-nav="kids" onclick="App.openKids()" data-i18n="navKids">Kids Fun</button>
+                <button type="button" class="nav-link is-active" data-nav="home" onclick="App.renderHome()"><svg class="icon icon-nav" aria-hidden="true" focusable="false"><use href="#i-home"></use></svg><span data-i18n="navHome">الرئيسية</span></button>
+                <button type="button" class="nav-link" data-nav="series" onclick="App.goLibrary()"><svg class="icon icon-nav" aria-hidden="true" focusable="false"><use href="#i-tv"></use></svg><span data-i18n="navSeries">المسلسلات</span></button>
             </nav>
             <div class="lang-switch">
-                <button type="button" id="langToggle" data-i18n-title="langButtonLabel" aria-label="Language" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14.5 14.5 0 0 1 0 18"/><path d="M12 3a14.5 14.5 0 0 0 0 18"/></svg></button>
+                <button type="button" id="langToggle" data-i18n-title="langButtonLabel" aria-label="Language" aria-haspopup="true"><svg class="icon icon-globe" aria-hidden="true" focusable="false"><use href="#i-globe"></use></svg></button>
                 <div id="langMenu" class="hidden">
         <button data-lang="ar" data-i18n="langAr"></button>
         <button data-lang="en" data-i18n="langEn"></button>
@@ -1604,12 +1573,17 @@
                     <h1 id="libraryTitle" data-i18n="library">المسلسلات</h1>
                     <p class="hero-subtitle" id="librarySubtitle" data-i18n="heroSubtitle">قصص محبوبة بصورة أوضح وصوت أقرب إليك، في تجربة داكنة هادئة مصممة للعائلة.</p>
                     <div class="hero-badges" aria-label="Darnafull features">
-                        <span data-i18n="badgeDub">دبلجة عربية ويابانية</span>
-                        <span data-i18n="badgeFamily">محتوى عائلي</span>
-                        <span data-i18n="badgeLanguages">4 لغات</span>
+                        <span><svg class="icon icon-badge" aria-hidden="true" focusable="false"><use href="#i-mic"></use></svg><span data-i18n="badgeDub">دبلجة عربية ويابانية</span></span>
+                        <span><svg class="icon icon-badge" aria-hidden="true" focusable="false"><use href="#i-family"></use></svg><span data-i18n="badgeFamily">محتوى عائلي</span></span>
+                        <span><svg class="icon icon-badge" aria-hidden="true" focusable="false"><use href="#i-lang"></use></svg><span data-i18n="badgeLanguages">4 لغات</span></span>
                     </div>
                 </div>
                 <div class="hero-orb" aria-hidden="true"><span></span></div>
+                <aside class="hero-stats" aria-label="Darnafull">
+                    <div class="hero-stat"><span class="stat-chip"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-episodes"></use></svg></span><span><strong>01</strong><small data-i18n="statEpisodes">حلقة متاحة</small></span></div>
+                    <div class="hero-stat"><span class="stat-chip"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-headphones"></use></svg></span><span><strong>03</strong><small data-i18n="statDub">نسخ دبلجة</small></span></div>
+                    <div class="hero-stat"><span class="stat-chip"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-globe"></use></svg></span><span><strong>04</strong><small data-i18n="statLanguages">لغات واجهة</small></span></div>
+                </aside>
             </div>
             <div class="library-grid" id="libraryGrid"></div>
         </div>
@@ -1632,7 +1606,7 @@
                                 class="sys-toggle"
                                 aria-pressed="false"
                                 data-i18n-title="dubTitle">
-                                <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="none"/><path d="m16 9.5 5 5"/><path d="m21 9.5-5 5"/></svg></span>
+                                <span class="icon" aria-hidden="true"><svg class="icon icon-toggle" aria-hidden="true" focusable="false"><use href="#i-volume-off"></use></svg></span>
                             </button>
                         </div>
                     </div>
@@ -1696,7 +1670,7 @@
                 <div class="comments-header">
                     <h2>
                         <span class="comments-update-indicator paused" id="updateIndicator"></span>
-                        <span id="commentsTitle" data-i18n="comments"></span>
+                        <svg class="icon icon-section" aria-hidden="true" focusable="false"><use href="#i-comment"></use></svg><span id="commentsTitle" data-i18n="comments"></span>
                     </h2>
                     <span
                         class="comments-count"
@@ -1731,12 +1705,7 @@
                             </textarea>
                         </div>
 
-                        <button
-    type="submit"
-    class="submit-btn"
-    id="submitBtn"
-    data-i18n="submit">
-</button>
+                        <button type="submit" class="submit-btn" id="submitBtn"><svg class="icon icon-btn" aria-hidden="true" focusable="false"><use href="#i-send"></use></svg><span data-i18n="submit"></span></button>
 </form>
 </div>
 
@@ -1747,59 +1716,25 @@
 </div> <!-- videoView -->
     </main>
 
-<!-- Kids Fun Page -->
-<div id="kidsPage" class="kids-page hidden" aria-hidden="true">
-    <button type="button" class="kids-backdrop" onclick="App.closeKids()" aria-label="Close Kids Fun"></button>
-    <aside id="kidsDrawer" class="kids-drawer" role="dialog" aria-modal="true" aria-labelledby="kidsTitle">
-        <div class="kids-drawer-head">
-            <div>
-                <p class="kids-eyebrow">Darnafull</p>
-                <h2 class="kids-title" id="kidsTitle" data-i18n="kidsTitle">عالم التسلية</h2>
-            </div>
-            <button type="button" class="kids-close" onclick="App.closeKids()" aria-label="Close">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
-            </button>
-        </div>
-        <div class="kids-tabs" role="tablist" aria-label="Kids Fun">
-            <button type="button" class="kids-tab active" data-page="games" role="tab" aria-selected="true" data-i18n="kidsGames">ألعاب</button>
-            <button type="button" class="kids-tab" data-page="characters" role="tab" aria-selected="false" data-i18n="kidsCharacters">شخصيات</button>
-            <button type="button" class="kids-tab" data-page="surprise" role="tab" aria-selected="false" data-i18n="kidsSurprise">مفاجآت</button>
-        </div>
-        <div class="kids-content">
-            <div class="kids-page-content active" id="kids-games">
-                <button type="button" class="kids-card"><span aria-hidden="true">❄️</span><strong data-i18n="kidsGameOne">لعبة الثلج</strong></button>
-                <button type="button" class="kids-card"><span aria-hidden="true">☄️</span><strong data-i18n="kidsGameTwo">لعبة النجوم</strong></button>
-                <button type="button" class="kids-card"><span aria-hidden="true">🛞</span><strong data-i18n="kidsGameThree">لعبة العجلات</strong></button>
-            </div>
-            <div class="kids-page-content" id="kids-characters">
-                <button type="button" class="kids-card"><span aria-hidden="true">🤸🏻‍♂️</span><strong data-i18n="kidsCharacterOne">صديق مرح</strong></button>
-                <button type="button" class="kids-card"><span aria-hidden="true">🕳️</span><strong data-i18n="kidsCharacterTwo">باب المغامرة</strong></button>
-            </div>
-            <div class="kids-page-content" id="kids-surprise">
-                <button type="button" class="kids-card kids-card-wide"><span aria-hidden="true">🫧</span><strong data-i18n="kidsSurpriseToday">مفاجأة اليوم</strong></button>
-            </div>
-        </div>
-    </aside>
-</div>
   
     <!-- Footer -->
     <footer class="site-footer">
         <div class="footer-content">
             <div class="footer-section footer-brand">
-                <div class="footer-logo"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><strong>Darnafull</strong></div>
+                <div class="footer-logo"><span class="brand-mark" aria-hidden="true"><svg class="icon icon-brand" aria-hidden="true" focusable="false"><use href="#i-play"></use></svg></span><strong>Darnafull</strong></div>
                 <p data-i18n="footerTagline">مسلسلات عائلية بدبلجة تجعل القصة أقرب إلى كل بيت.</p>
             </div>
             <div class="footer-section">
-                <h3 data-i18n="footerAbout"></h3>
+                <h3 class="footer-h"><span data-i18n="footerAbout"></span></h3>
                 <p data-i18n="footerAboutText"></p>
             </div>
             <div class="footer-section">
-                <h3 data-i18n="footerLinks"></h3>
-                <a href="#" onclick="Modal.showPrivacy(); return false;" data-i18n="privacyPolicy"></a>
-                <a href="#" onclick="Modal.showTerms(); return false;" data-i18n="termsOfService"></a>
+                <h3 class="footer-h"><span data-i18n="footerLinks"></span></h3>
+                <a href="#" onclick="Modal.showPrivacy(); return false;"><svg class="icon icon-link" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg><span data-i18n="privacyPolicy"></span></a>
+                <a href="#" onclick="Modal.showTerms(); return false;"><svg class="icon icon-link" aria-hidden="true" focusable="false"><use href="#i-doc"></use></svg><span data-i18n="termsOfService"></span></a>
             </div>
             <div class="footer-section">
-                <h3 data-i18n="footerContact"></h3>
+                <h3 class="footer-h"><span data-i18n="footerContact"></span></h3>
                 <p data-i18n="footerContactText"></p>
             </div>
         </div>
@@ -1899,7 +1834,7 @@ const i18nResources = {
             footerRights: 'جميع الحقوق محفوظة',
             privacyPolicy: 'سياسة الخصوصية',
             termsOfService: 'شروط الاستخدام',
-            skipToContent:'تخطي إلى المحتوى',brandTagline:'دبلجة تجمع العائلة',navHome:'الرئيسية',navSeries:'المسلسلات',navKids:'Kids Fun',heroEyebrow:'مشاهدة عائلية بدبلجة متعددة اللغات',heroSubtitle:'قصص محبوبة بصورة أوضح وصوت أقرب إليك، في تجربة داكنة هادئة مصممة للعائلة.',badgeDub:'دبلجة عربية ويابانية',badgeFamily:'محتوى عائلي',badgeLanguages:'4 لغات',watchNow:'شاهد الآن',viewEpisodes:'عرض الحلقات',dubVersions:'نسخ دبلجة',nowWatching:'تشاهد الآن',commentsSubtitle:'شارك رأيك باحترام، وستظهر التعليقات بعد مراجعتها.',kidsTitle:'عالم التسلية',kidsGames:'ألعاب',kidsCharacters:'شخصيات',kidsSurprise:'مفاجآت',kidsGameOne:'لعبة الثلج',kidsGameTwo:'لعبة النجوم',kidsGameThree:'لعبة العجلات',kidsCharacterOne:'صديق مرح',kidsCharacterTwo:'باب المغامرة',kidsSurpriseToday:'مفاجأة اليوم',footerTagline:'مسلسلات عائلية بدبلجة تجعل القصة أقرب إلى كل بيت.',seriesDescription:'مغامرات دورايمون ونوبيتا في مدينة الأحلام، مع نسخ أصلية ومدبلجة.',adminBadge: 'المسؤول'
+            skipToContent:'تخطي إلى المحتوى',brandTagline:'دبلجة تجمع العائلة',navHome:'الرئيسية',navSeries:'المسلسلات',heroEyebrow:'مشاهدة عائلية بدبلجة متعددة اللغات',heroSubtitle:'قصص محبوبة بصورة أوضح وصوت أقرب إليك، في تجربة داكنة هادئة مصممة للعائلة.',badgeDub:'دبلجة عربية ويابانية',badgeFamily:'محتوى عائلي',badgeLanguages:'4 لغات',statEpisodes:'حلقة متاحة',statDub:'نسخ دبلجة',statLanguages:'لغات واجهة',watchNow:'شاهد الآن',viewEpisodes:'عرض الحلقات',dubVersions:'نسخ دبلجة',nowWatching:'تشاهد الآن',commentsSubtitle:'شارك رأيك باحترام، وستظهر التعليقات بعد مراجعتها.',footerTagline:'مسلسلات عائلية بدبلجة تجعل القصة أقرب إلى كل بيت.',seriesDescription:'مغامرات دورايمون ونوبيتا في مدينة الأحلام، مع نسخ أصلية ومدبلجة.',adminBadge: 'المسؤول'
         }
     },
     en: {
@@ -1958,7 +1893,7 @@ const i18nResources = {
             footerRights: 'All Rights Reserved',
             privacyPolicy: 'Privacy Policy',
             termsOfService: 'Terms of Service',
-            skipToContent:'Skip to content',brandTagline:'Dubbing that brings family together',navHome:'Home',navSeries:'Series',navKids:'Kids Fun',heroEyebrow:'Family viewing with multi-language dubbing',heroSubtitle:'Beloved stories with a clearer picture and a voice closer to you, in a calm cinematic experience made for family.',badgeDub:'Arabic & Japanese dubbing',badgeFamily:'Family content',badgeLanguages:'4 languages',watchNow:'Watch now',viewEpisodes:'View episodes',dubVersions:'dub versions',nowWatching:'Now watching',commentsSubtitle:'Share your thoughts respectfully. Comments appear after review.',kidsTitle:'Fun World',kidsGames:'Games',kidsCharacters:'Characters',kidsSurprise:'Surprises',kidsGameOne:'Snow Game',kidsGameTwo:'Star Game',kidsGameThree:'Wheel Game',kidsCharacterOne:'Playful Friend',kidsCharacterTwo:'Adventure Door',kidsSurpriseToday:'Today’s Surprise',footerTagline:'Family series with dubbing that brings every story closer to home.',seriesDescription:'Doraemon and Nobita’s adventures in Dream City, with original and dubbed versions.',adminBadge: 'Admin'
+            skipToContent:'Skip to content',brandTagline:'Dubbing that brings family together',navHome:'Home',navSeries:'Series',heroEyebrow:'Family viewing with multi-language dubbing',heroSubtitle:'Beloved stories with a clearer picture and a voice closer to you, in a calm cinematic experience made for family.',badgeDub:'Arabic & Japanese dubbing',badgeFamily:'Family content',badgeLanguages:'4 languages',statEpisodes:'episode available',statDub:'dub versions',statLanguages:'interface languages',watchNow:'Watch now',viewEpisodes:'View episodes',dubVersions:'dub versions',nowWatching:'Now watching',commentsSubtitle:'Share your thoughts respectfully. Comments appear after review.',footerTagline:'Family series with dubbing that brings every story closer to home.',seriesDescription:'Doraemon and Nobita’s adventures in Dream City, with original and dubbed versions.',adminBadge: 'Admin'
         }
     },
     fr: {
@@ -2017,7 +1952,7 @@ const i18nResources = {
             footerRights: 'Tous Droits Réservés',
             privacyPolicy: 'Politique de Confidentialité',
             termsOfService: 'Conditions d\'Utilisation',
-            skipToContent:'Aller au contenu',brandTagline:'Le doublage qui rassemble la famille',navHome:'Accueil',navSeries:'Séries',navKids:'Kids Fun',heroEyebrow:'Visionnage familial avec doublage multilingue',heroSubtitle:'Des histoires aimées, une image plus claire et une voix plus proche, dans une expérience cinématographique calme pour la famille.',badgeDub:'Doublage arabe et japonais',badgeFamily:'Contenu familial',badgeLanguages:'4 langues',watchNow:'Regarder',viewEpisodes:'Voir les épisodes',dubVersions:'versions doublées',nowWatching:'En cours de lecture',commentsSubtitle:'Partagez votre avis avec respect. Les commentaires apparaissent après modération.',kidsTitle:'Monde de jeux',kidsGames:'Jeux',kidsCharacters:'Personnages',kidsSurprise:'Surprises',kidsGameOne:'Jeu de neige',kidsGameTwo:'Jeu des étoiles',kidsGameThree:'Jeu des roues',kidsCharacterOne:'Ami joyeux',kidsCharacterTwo:'Porte d’aventure',kidsSurpriseToday:'Surprise du jour',footerTagline:'Des séries familiales doublées pour rapprocher chaque histoire de la maison.',seriesDescription:'Les aventures de Doraemon et Nobita dans la Ville des Rêves, en versions originale et doublées.',adminBadge: 'Administrateur'
+            skipToContent:'Aller au contenu',brandTagline:'Le doublage qui rassemble la famille',navHome:'Accueil',navSeries:'Séries',heroEyebrow:'Visionnage familial avec doublage multilingue',heroSubtitle:'Des histoires aimées, une image plus claire et une voix plus proche, dans une expérience cinématographique calme pour la famille.',badgeDub:'Doublage arabe et japonais',badgeFamily:'Contenu familial',badgeLanguages:'4 langues',statEpisodes:'épisode disponible',statDub:'versions doublées',statLanguages:"langues d'interface",watchNow:'Regarder',viewEpisodes:'Voir les épisodes',dubVersions:'versions doublées',nowWatching:'En cours de lecture',commentsSubtitle:'Partagez votre avis avec respect. Les commentaires apparaissent après modération.',footerTagline:'Des séries familiales doublées pour rapprocher chaque histoire de la maison.',seriesDescription:'Les aventures de Doraemon et Nobita dans la Ville des Rêves, en versions originale et doublées.',adminBadge: 'Administrateur'
         }
     },
     ja: {
@@ -2076,19 +2011,23 @@ const i18nResources = {
             footerRights: '全著作権所有',
             privacyPolicy: 'プライバシーポリシー',
             termsOfService: '利用規約',
-            skipToContent:'コンテンツへ移動',brandTagline:'家族をつなぐ吹き替え',navHome:'ホーム',navSeries:'シリーズ',navKids:'Kids Fun',heroEyebrow:'多言語吹き替えの家族向け視聴',heroSubtitle:'愛される物語を、より鮮明な映像と身近な声で。家族のための穏やかなシネマ体験です。',badgeDub:'アラビア語・日本語吹き替え',badgeFamily:'家族向けコンテンツ',badgeLanguages:'4言語',watchNow:'今すぐ見る',viewEpisodes:'エピソードを見る',dubVersions:'吹き替え版',nowWatching:'再生中',commentsSubtitle:'思いやりを持って感想を共有してください。コメントは確認後に表示されます。',kidsTitle:'たのしい世界',kidsGames:'ゲーム',kidsCharacters:'キャラクター',kidsSurprise:'サプライズ',kidsGameOne:'雪のゲーム',kidsGameTwo:'星のゲーム',kidsGameThree:'車輪のゲーム',kidsCharacterOne:'元気な友だち',kidsCharacterTwo:'冒険のドア',kidsSurpriseToday:'今日のサプライズ',footerTagline:'物語を家に近づける吹き替え付き家族シリーズ。',seriesDescription:'ドリームシティでのドラえもんとのび太の冒険。オリジナル版と吹き替え版があります。',adminBadge: '管理者'
+            skipToContent:'コンテンツへ移動',brandTagline:'家族をつなぐ吹き替え',navHome:'ホーム',navSeries:'シリーズ',heroEyebrow:'多言語吹き替えの家族向け視聴',heroSubtitle:'愛される物語を、より鮮明な映像と身近な声で。家族のための穏やかなシネマ体験です。',badgeDub:'アラビア語・日本語吹き替え',badgeFamily:'家族向けコンテンツ',badgeLanguages:'4言語',statEpisodes:'公開エピソード',statDub:'吹き替え版',statLanguages:'表示言語',watchNow:'今すぐ見る',viewEpisodes:'エピソードを見る',dubVersions:'吹き替え版',nowWatching:'再生中',commentsSubtitle:'思いやりを持って感想を共有してください。コメントは確認後に表示されます。',footerTagline:'物語を家に近づける吹き替え付き家族シリーズ。',seriesDescription:'ドリームシティでのドラえもんとのび太の冒険。オリジナル版と吹き替え版があります。',adminBadge: '管理者'
         }
     }
 };
 
 
 const ICONS = {
-    play: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>',
-    volume: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="none"/><path d="M15 9.5a4 4 0 0 1 0 5"/><path d="M17.5 7a7.5 7.5 0 0 1 0 10"/></svg>',
-    volumeOff: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="none"/><path d="m16 9.5 5 5"/><path d="m21 9.5-5 5"/></svg>',
-    language: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9"/><path d="M8.5 3v2c0 4-2.2 7.4-5.5 9.5"/><path d="M5.5 8.5c1.2 2.8 3.6 5.2 6.5 6.5"/><path d="m13 21 4.5-10L22 21"/><path d="M14.8 17h5.4"/></svg>',
-    chevronBackward: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>',
-    chevronForward: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg>'
+    play: '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-play"></use></svg>',
+    volume: '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-volume"></use></svg>',
+    volumeOff: '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-volume-off"></use></svg>',
+    language: '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lang"></use></svg>',
+    mic: '<svg class="icon icon-badge" aria-hidden="true" focusable="false"><use href="#i-mic"></use></svg>',
+    family: '<svg class="icon icon-badge" aria-hidden="true" focusable="false"><use href="#i-family"></use></svg>',
+    episodes: '<svg class="icon icon-badge" aria-hidden="true" focusable="false"><use href="#i-episodes"></use></svg>',
+    headphones: '<svg class="icon icon-badge" aria-hidden="true" focusable="false"><use href="#i-headphones"></use></svg>',
+    chevronBackward: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>',
+    chevronForward: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg>'
 };
 
 // ============================================
@@ -3172,26 +3111,6 @@ const App = {
         document.getElementById('libraryView')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     },
 
-    openKids() {
-        const page = document.getElementById('kidsPage');
-        const drawer = document.getElementById('kidsDrawer');
-        if (!page || !drawer) return;
-        page.classList.remove('hidden');
-        page.setAttribute('aria-hidden', 'false');
-        requestAnimationFrame(() => drawer.classList.add('show'));
-        document.body.style.overflow = 'hidden';
-        drawer.querySelector('.kids-close')?.focus();
-    },
-
-    closeKids() {
-        const page = document.getElementById('kidsPage');
-        const drawer = document.getElementById('kidsDrawer');
-        if (!page || !drawer) return;
-        drawer.classList.remove('show');
-        page.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-        setTimeout(() => page.classList.add('hidden'), 240);
-    },
 
     renderHome() {
         const libraryView = document.getElementById('libraryView');
@@ -3232,9 +3151,9 @@ const App = {
                         <span class="item-title">${Utils.sanitize(I18n.t(series.titleKey))}</span>
                         <span class="item-description">${Utils.sanitize(I18n.t(series.descriptionKey))}</span>
                         <span class="card-meta">
-                            <span class="card-badge">${I18n.t('episodeCount', {count: series.episodes.length})}</span>
-                            <span class="card-badge">${dubCount} ${I18n.t('dubVersions')}</span>
-                            <span class="card-badge">${I18n.t('badgeFamily')}</span>
+                            <span class="card-badge">${ICONS.episodes}<span>${I18n.t('episodeCount', {count: series.episodes.length})}</span></span>
+                            <span class="card-badge">${ICONS.headphones}<span>${dubCount} ${I18n.t('dubVersions')}</span></span>
+                            <span class="card-badge">${ICONS.family}<span>${I18n.t('badgeFamily')}</span></span>
                         </span>
                         <span class="card-cta">${ICONS.play}<span>${I18n.t('viewEpisodes')}</span></span>
                     </span>
@@ -3298,8 +3217,8 @@ const App = {
                             <span class="item-title">${Utils.sanitize(I18n.t(ep.titleKey))}</span>
                             <span class="item-description">${Utils.sanitize(I18n.t(ep.descriptionKey))}</span>
                             <span class="card-meta">
-                                <span class="card-badge">${Object.keys(ep.versions || {}).length} ${I18n.t('dubVersions')}</span>
-                                <span class="card-badge">${I18n.t('badgeDub')}</span>
+                                <span class="card-badge">${ICONS.headphones}<span>${Object.keys(ep.versions || {}).length} ${I18n.t('dubVersions')}</span></span>
+                                <span class="card-badge">${ICONS.mic}<span>${I18n.t('badgeDub')}</span></span>
                             </span>
                             <span class="card-cta">${ICONS.play}<span>${I18n.t('watchNow')}</span></span>
                         </span>
@@ -3690,27 +3609,7 @@ document.addEventListener('DOMContentLoaded', () => {
     App.init();
 });
 
-// ============================
-// Kids Fun Logic
-// ============================
-document.querySelectorAll('.kids-tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-        document.querySelectorAll('.kids-tab').forEach(t => {
-            t.classList.remove('active');
-            t.setAttribute('aria-selected', 'false');
-        });
-        tab.classList.add('active');
-        tab.setAttribute('aria-selected', 'true');
 
-        const page = tab.dataset.page;
-        document.querySelectorAll('.kids-page-content').forEach(p => p.classList.remove('active'));
-        document.getElementById(`kids-${page}`)?.classList.add('active');
-    });
-});
-
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') App.closeKids();
-});
     </script>
 </body>
 </html>
