@@ -1488,3 +1488,11 @@ body[data-view="home"] .breadcrumb { display:none; }
 }
 .retry-btn:hover { background: var(--surface-hover); }
 .retry-btn:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
+
+/* Approved Darnafull logo (animated house + melting wordmark) */
+.brand-logo { display:block; height:64px; width:auto; max-width:46vw; object-fit:contain; }
+.footer-brand-logo { display:block; height:68px; width:auto; max-width:min(280px,80vw); object-fit:contain; }
+@media (max-width:680px) {
+    .brand-logo { height:56px; max-width:58vw; }
+    .footer-brand-logo { height:58px; }
+}

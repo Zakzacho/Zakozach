@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 26 200 220" role="img" aria-label="Darnafull"><rect x="40" y="26" width="200" height="220" rx="42" fill="#0B0D10"/>
+  <defs>
+    <linearGradient id="fill" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#B91C1C"/><stop offset=".55" stop-color="#D92323"/><stop offset="1" stop-color="#F03A3A"/>
+    </linearGradient>
+    <clipPath id="houseClip"><path d="M70 118 L140 52 L210 118 V216 Q210 230 196 230 H84 Q70 230 70 216 Z"/></clipPath>
+    <style>
+      .level{animation:rise 3.2s ease-in-out infinite alternate}
+      .wave{animation:drift 3.2s ease-in-out infinite alternate}
+      .play{transform-origin:140px 160px;animation:pulse 3.2s ease-in-out infinite}
+      .spark{animation:twinkle 2.4s ease-in-out infinite}
+      @keyframes rise{from{transform:translateY(26px)}to{transform:translateY(0)}}
+      @keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+      @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+      @keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+      @media (prefers-reduced-motion: reduce){*{animation:none!important}}
+    </style>
+  </defs>
+  <!-- The house (Darna), filled (full) with stories -->
+  <g clip-path="url(#houseClip)">
+    <rect x="60" y="44" width="160" height="196" fill="#15181D"/>
+    <g class="level">
+      <path class="wave" d="M40 132 Q75 116 110 132 T180 132 T250 132 V250 H40 Z" fill="url(#fill)"/>
+    </g>
+    <circle cx="102" cy="176" r="5" fill="#fff" opacity=".35"/>
+    <circle cx="184" cy="198" r="4" fill="#fff" opacity=".3"/>
+    <circle cx="168" cy="158" r="3" fill="#fff" opacity=".4"/>
+  </g>
+  <path d="M58 122 L140 44 L222 122" fill="none" stroke="#F5F7FA" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M70 118 V216 Q70 230 84 230 H196 Q210 230 210 216 V118" fill="none" stroke="#F5F7FA" stroke-width="11" stroke-linecap="round"/>
+  <path class="play" d="M126 136 L168 160 L126 184 Z" fill="#FFFFFF"/>
+  <circle class="spark" cx="226" cy="62" r="6" fill="#F03A3A"/>
+  <circle class="spark" cx="248" cy="92" r="4" fill="#F5F7FA" style="animation-delay:.7s"/>
+</svg>
