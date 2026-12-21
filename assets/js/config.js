@@ -6,9 +6,6 @@ export const CONFIG = Object.freeze({
   SUBMIT_COOLDOWN_MS: 3_000,
   LONG_PRESS_DURATION_MS: 500,
   NETWORK_TIMEOUT_MS: 12_000,
-  SYNC_INTERVAL_MS: 500,
-  // Correct dub drift only beyond this threshold to avoid audible jumps.
-  SYNC_DRIFT_THRESHOLD_S: 0.35,
   MAX_NAME_LENGTH: 50,
   MAX_COMMENT_LENGTH: 500,
 });

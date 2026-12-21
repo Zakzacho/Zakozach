@@ -1,12 +1,12 @@
-import { CONFIG } from './config.js';
 import { dubSyncDecision } from './logic.js';
 
 const YT_STATE = { UNSTARTED: -1, ENDED: 0, PLAYING: 1, PAUSED: 2, BUFFERING: 3, CUED: 5 };
 
 /**
- * YouTube main player + hidden dub-audio players with continuous sync.
- * The main video is the clock; dub audio follows it. Drift is corrected
- * only beyond CONFIG.SYNC_DRIFT_THRESHOLD_S to avoid audible jumps.
+ * YouTube main player + hidden dub-audio players.
+ * Dub audio is aligned once when a version is activated, then left to
+ * play freely: periodic seek corrections caused audible stutter, and
+ * the previous free-running behaviour was audibly better.
  */
 export const DubEngine = {
   state: {
@@ -17,7 +17,6 @@ export const DubEngine = {
     mainState: YT_STATE.UNSTARTED,
     manualOffset: 0,
   },
-  _syncTimer: null,
   _setupTimer: null,
   _generation: 0,
   _versions: {},
@@ -92,27 +91,18 @@ export const DubEngine = {
         console.error(`Dub player ${key} setup failed`, error);
       }
     }
-    this._startSyncLoop();
   },
 
   _onMainStateChange(state) {
     this.state.mainState = state;
     if (state === YT_STATE.PLAYING) {
-      this._syncNow(true);
+      // Resume without seeking: both players paused together, so the
+      // dub is still aligned and a seek would only cause stutter.
+      this._activeAudio()?.playVideo?.();
     } else {
       // Pause, buffering, ended, cued: dub audio must never run alone.
       this._pauseAllAudio();
     }
-  },
-
-  _startSyncLoop() {
-    this._stopSyncLoop();
-    this._syncTimer = setInterval(() => this._syncNow(false), CONFIG.SYNC_INTERVAL_MS);
-  },
-
-  _stopSyncLoop() {
-    if (this._syncTimer) clearInterval(this._syncTimer);
-    this._syncTimer = null;
   },
 
   _activeAudio() {
@@ -132,7 +122,7 @@ export const DubEngine = {
         audioTime: audio.getCurrentTime?.(),
         audioState: audio.getPlayerState?.(),
         manualOffset: this.state.manualOffset,
-        threshold: forceSeek ? 0 : CONFIG.SYNC_DRIFT_THRESHOLD_S,
+        threshold: 0,
         playingState: YT_STATE.PLAYING,
       });
       if (decision.action === 'pause') audio.pauseVideo?.();
@@ -205,7 +195,6 @@ export const DubEngine = {
 
   cleanup() {
     this._generation += 1;
-    this._stopSyncLoop();
     if (this._setupTimer) clearTimeout(this._setupTimer);
     this._setupTimer = null;
     const stop = (player) => {
