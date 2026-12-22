@@ -1,4 +1,4 @@
-import { I18n } from './i18n.js?v=20261222-14';
+import { I18n } from './i18n.js?v=20261222-15';
 
 export const Modal = {
     _previouslyFocused: null,
@@ -22,7 +22,7 @@ export const Modal = {
         `;
         container.querySelector('#modalTitle').textContent = title;
         const closeBtn = container.querySelector('.modal-close');
-        closeBtn.textContent = '\u00d7';
+        closeBtn.innerHTML = '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg>';
         closeBtn.setAttribute('aria-label', I18n.t('close'));
         closeBtn.addEventListener('click', () => this.close());
         // Legal copy below is static, trusted, in-repo content.
@@ -70,7 +70,7 @@ export const Modal = {
 
         if (lang === 'ar') {
             content = `
-                <h3>🔐 سياسة الخصوصية</h3>
+                <h3><svg class="icon modal-inline-icon" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg> سياسة الخصوصية</h3>
                 <p><strong>تاريخ السريان:</strong> 16 يناير 2026</p>
 
                 <h3>1. المعلومات التي نجمعها</h3>
@@ -110,7 +110,7 @@ export const Modal = {
                 </ul>
 
                 <div class="highlight-box">
-                    <p><strong>⚠️ ملاحظة مهمة:</strong> نحن لا نبيع أو نشارك بياناتك الشخصية مع أطراف ثالثة باستثناء الخدمات الضرورية مثل Google Analytics و YouTube.</p>
+                    <p><strong><svg class="icon modal-inline-icon is-alert" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg> ملاحظة مهمة:</strong> نحن لا نبيع أو نشارك بياناتك الشخصية مع أطراف ثالثة باستثناء الخدمات الضرورية مثل Google Analytics و YouTube.</p>
                 </div>
 
                 <h3>6. الاتصال</h3>
@@ -118,7 +118,7 @@ export const Modal = {
             `;
         } else if (lang === 'en') {
             content = `
-                <h3>🔐 Privacy Policy</h3>
+                <h3><svg class="icon modal-inline-icon" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg> Privacy Policy</h3>
                 <p><strong>Effective Date:</strong> January 16, 2026</p>
 
                 <h3>1. Information We Collect</h3>
@@ -158,7 +158,7 @@ export const Modal = {
                 </ul>
 
                 <div class="highlight-box">
-                    <p><strong>⚠️ Important Note:</strong> We do not sell or share your personal data with third parties except for necessary services like Google Analytics and YouTube.</p>
+                    <p><strong><svg class="icon modal-inline-icon is-alert" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg> Important Note:</strong> We do not sell or share your personal data with third parties except for necessary services like Google Analytics and YouTube.</p>
                 </div>
 
                 <h3>6. Contact</h3>
@@ -166,7 +166,7 @@ export const Modal = {
             `;
         } else if (lang === 'fr') {
             content = `
-                <h3>🔐 Politique de Confidentialité</h3>
+                <h3><svg class="icon modal-inline-icon" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg> Politique de Confidentialité</h3>
                 <p><strong>Date d'entrée en vigueur:</strong> 16 janvier 2026</p>
 
                 <h3>1. Informations que nous collectons</h3>
@@ -206,7 +206,7 @@ export const Modal = {
                 </ul>
 
                 <div class="highlight-box">
-                    <p><strong>⚠️ Note importante:</strong> Nous ne vendons ni ne partageons vos données personnelles avec des tiers, sauf pour les services nécessaires comme Google Analytics et YouTube.</p>
+                    <p><strong><svg class="icon modal-inline-icon is-alert" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg> Note importante:</strong> Nous ne vendons ni ne partageons vos données personnelles avec des tiers, sauf pour les services nécessaires comme Google Analytics et YouTube.</p>
                 </div>
 
                 <h3>6. Contact</h3>
@@ -214,7 +214,7 @@ export const Modal = {
             `;
         } else {
             content = `
-                <h3>🔐 プライバシーポリシー</h3>
+                <h3><svg class="icon modal-inline-icon" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg> プライバシーポリシー</h3>
                 <p><strong>発効日:</strong> 2026年1月16日</p>
 
                 <h3>1. 収集する情報</h3>
@@ -254,7 +254,7 @@ export const Modal = {
                 </ul>
 
                 <div class="highlight-box">
-                    <p><strong>⚠️ 重要な注意:</strong> Google AnalyticsやYouTubeなどの必要なサービスを除き、お客様の個人データを第三者に販売または共有することはありません。</p>
+                    <p><strong><svg class="icon modal-inline-icon is-alert" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg> 重要な注意:</strong> Google AnalyticsやYouTubeなどの必要なサービスを除き、お客様の個人データを第三者に販売または共有することはありません。</p>
                 </div>
 
                 <h3>6. お問い合わせ</h3>
@@ -271,7 +271,7 @@ export const Modal = {
 
         if (lang === 'ar') {
             content = `
-                <h3>📋 شروط الاستخدام</h3>
+                <h3><svg class="icon modal-inline-icon" aria-hidden="true" focusable="false"><use href="#i-doc"></use></svg> شروط الاستخدام</h3>
                 <p><strong>تاريخ السريان:</strong> 16 يناير 2026</p>
 
                 <h3>1. قبول الشروط</h3>
@@ -312,7 +312,7 @@ export const Modal = {
                 <p>نحتفظ بالحق في تعديل شروط الاستخدام في أي وقت. سيتم نشر التغييرات على هذه الصفحة.</p>
 
                 <div class="highlight-box">
-                    <p><strong>⚠️ ملاحظة:</strong> استمرارك في استخدام الموقع بعد التغييرات يعني موافقتك على الشروط المعدلة.</p>
+                    <p><strong><svg class="icon modal-inline-icon is-alert" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg> ملاحظة:</strong> استمرارك في استخدام الموقع بعد التغييرات يعني موافقتك على الشروط المعدلة.</p>
                 </div>
 
                 <h3>8. الاتصال</h3>
@@ -320,7 +320,7 @@ export const Modal = {
             `;
         } else if (lang === 'en') {
             content = `
-                <h3>📋 Terms of Service</h3>
+                <h3><svg class="icon modal-inline-icon" aria-hidden="true" focusable="false"><use href="#i-doc"></use></svg> Terms of Service</h3>
                 <p><strong>Effective Date:</strong> January 16, 2026</p>
 
                 <h3>1. Acceptance of Terms</h3>
@@ -361,7 +361,7 @@ export const Modal = {
                 <p>We reserve the right to modify the Terms of Service at any time. Changes will be posted on this page.</p>
 
                 <div class="highlight-box">
-                    <p><strong>⚠️ Note:</strong> Your continued use of the site after changes means you agree to the modified terms.</p>
+                    <p><strong><svg class="icon modal-inline-icon is-alert" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg> Note:</strong> Your continued use of the site after changes means you agree to the modified terms.</p>
                 </div>
 
                 <h3>8. Contact</h3>
@@ -369,7 +369,7 @@ export const Modal = {
             `;
         } else if (lang === 'fr') {
             content = `
-                <h3>📋 Conditions d'Utilisation</h3>
+                <h3><svg class="icon modal-inline-icon" aria-hidden="true" focusable="false"><use href="#i-doc"></use></svg> Conditions d'Utilisation</h3>
                 <p><strong>Date d'entrée en vigueur:</strong> 16 janvier 2026</p>
 
                 <h3>1. Acceptation des Conditions</h3>
@@ -410,7 +410,7 @@ export const Modal = {
                 <p>Nous nous réservons le droit de modifier les Conditions d'Utilisation à tout moment. Les modifications seront publiées sur cette page.</p>
 
                 <div class="highlight-box">
-                    <p><strong>⚠️ Note:</strong> Votre utilisation continue du site après les modifications signifie que vous acceptez les conditions modifiées.</p>
+                    <p><strong><svg class="icon modal-inline-icon is-alert" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg> Note:</strong> Votre utilisation continue du site après les modifications signifie que vous acceptez les conditions modifiées.</p>
                 </div>
 
                 <h3>8. Contact</h3>
@@ -418,7 +418,7 @@ export const Modal = {
             `;
         } else {
             content = `
-                <h3>📋 利用規約</h3>
+                <h3><svg class="icon modal-inline-icon" aria-hidden="true" focusable="false"><use href="#i-doc"></use></svg> 利用規約</h3>
                 <p><strong>発効日:</strong> 2026年1月16日</p>
 
                 <h3>1. 規約の承認</h3>
@@ -459,7 +459,7 @@ export const Modal = {
                 <p>いつでも利用規約を変更する権利を留保します。変更はこのページに掲載されます。</p>
 
                 <div class="highlight-box">
-                    <p><strong>⚠️ 注意:</strong> 変更後もサイトを継続して使用すると、変更された規約に同意したものとみなされます。</p>
+                    <p><strong><svg class="icon modal-inline-icon is-alert" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg> 注意:</strong> 変更後もサイトを継続して使用すると、変更された規約に同意したものとみなされます。</p>
                 </div>
 
                 <h3>8. お問い合わせ</h3>

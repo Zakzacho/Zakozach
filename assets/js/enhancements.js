@@ -4,13 +4,13 @@
 // The watch view intentionally has no extra control buttons.
 // Everything here is progressive enhancement: failures degrade quietly
 // and never block navigation, dubbing or the broadcast.
-import { I18n } from './i18n.js?v=20261222-14';
-import { ICONS } from './icons.js?v=20261222-14';
-import { STORAGE_KEYS } from './config.js?v=20261222-14';
-import { DubEngine } from './player.js?v=20261222-14';
+import { I18n } from './i18n.js?v=20261222-15';
+import { ICONS } from './icons.js?v=20261222-15';
+import { STORAGE_KEYS } from './config.js?v=20261222-15';
+import { DubEngine } from './player.js?v=20261222-15';
 import {
   formatClock, progressPercent, matchesQuery, dayPhase, escapeHtml,
-} from './logic.js?v=20261222-14';
+} from './logic.js?v=20261222-15';
 
 const esc = escapeHtml;
 const store = {
@@ -587,7 +587,7 @@ export const Enhancements = {
   async surfChannel(dir) {
     let info = null;
     try {
-      const { Broadcast } = await import('./broadcast.js?v=20261222-14');
+      const { Broadcast } = await import('./broadcast.js?v=20261222-15');
       info = Broadcast.changeChannel(dir);
     } catch { /* broadcast module unavailable: fall through to marking */ }
     const items = [...document.querySelectorAll('#broadcastGuideList .guide-item')];
@@ -634,16 +634,16 @@ export const Enhancements = {
       ['1 / 2 / 3', 'scNav'], ['/', 'scSearch'], ['Ctrl/⌘ + K', 'scCommand'],
       ['?', 'scHelp'], ['D', 'scDub'], ['K', 'scPlayPause'], ['← →', 'scSeek'], ['[ ]', 'scSurf'], ['Esc', 'scClose'],
     ];
-    shortcuts.innerHTML = `<div class="enh-dialog-head"><h2 data-enh-i18n="shortcutsTitle"></h2>
-      <button type="button" class="tool-btn icon-only" data-close aria-label="Close">${ICONS.close}</button></div>
+    shortcuts.innerHTML = `<div class="enh-dialog-head"><h2><span class="dialog-mark" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-keyboard"></use></svg></span><span data-enh-i18n="shortcutsTitle"></span></h2>
+      <button type="button" class="dialog-close" data-close data-enh-aria="close" aria-label="Close">${ICONS.close}</button></div>
       <p class="enh-dialog-hint" data-enh-i18n="shortcutsHint"></p>
       <dl class="shortcut-list">${rows.map(([k, label]) =>
         `<div><dt><kbd dir="ltr">${esc(k)}</kbd></dt><dd data-enh-i18n="${label}"></dd></div>`).join('')}</dl>`;
     const palette = document.createElement('dialog');
     palette.id = 'commandDialog';
     palette.className = 'enh-dialog command-dialog';
-    palette.innerHTML = `<div class="enh-dialog-head"><h2 data-enh-i18n="commandTitle"></h2>
-      <button type="button" class="tool-btn icon-only" data-close aria-label="Close">${ICONS.close}</button></div>
+    palette.innerHTML = `<div class="enh-dialog-head"><h2><span class="dialog-mark" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-search"></use></svg></span><span data-enh-i18n="commandTitle"></span></h2>
+      <button type="button" class="dialog-close" data-close data-enh-aria="close" aria-label="Close">${ICONS.close}</button></div>
       <input id="commandInput" type="search" autocomplete="off">
       <ul id="commandList" class="command-list" role="listbox"></ul>`;
     document.body.append(shortcuts, palette);
