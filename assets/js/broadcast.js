@@ -7,16 +7,18 @@
 // channel: they time-shift the whole schedule (_offsetMs) to the start of
 // the next/previous program, under an old-TV static burst (canvas noise +
 // WebAudio hiss), and playback continues in schedule order from there.
-import { BROADCAST_BLOCKS, BROADCAST_EPOCH_MS } from './broadcast-data.js?v=20261222-8';
-import { positionAt, guideSlots } from './broadcast-schedule.js?v=20261222-8';
-import { I18n } from './i18n.js?v=20261222-8';
-import { Utils } from './utils.js?v=20261222-8';
-import { formatClock, houseFillPercent, isSlowConnection } from './logic.js?v=20261222-8';
+import { BROADCAST_BLOCKS, BROADCAST_EPOCH_MS } from './broadcast-data.js?v=20261222-9';
+import { positionAt, guideSlots } from './broadcast-schedule.js?v=20261222-9';
+import { I18n } from './i18n.js?v=20261222-9';
+import { Utils } from './utils.js?v=20261222-9';
+import { formatClock, houseFillPercent, isSlowConnection } from './logic.js?v=20261222-9';
 
 const esc = Utils.escapeHtml;
 const PRELOAD_BEFORE_END_SEC = 25;
 const DRIFT_TOLERANCE_SEC = 5;
 const DRIFT_CHECK_MS = 15_000;
+const GUIDE_FX_COUNT = 20; // red/white border effects on the highlighted row
+const GUIDE_FX_MS = 5_000; // each effect shows for 5s, then the next
 
 export const Broadcast = {
   active: false,
@@ -41,6 +43,8 @@ export const Broadcast = {
   _errorStreak: 0,
   _retryTimer: null,
   _bound: false,
+  _fxIndex: 0,
+  _fxTimer: null,
 
   _elements() {
     if (this._els) return this._els;
@@ -106,6 +110,7 @@ export const Broadcast = {
     els.nowCard.classList.toggle('hidden', empty);
     this._renderGuide();
     this._renderNow();
+    if (!empty) this._startGuideFx();
     if (!empty) {
       if (isSlowConnection(navigator.connection)) {
         // Data saver: no auto preview download; joining loads the stream.
@@ -140,6 +145,7 @@ export const Broadcast = {
     this._manual = null;
     this._offsetMs = 0;
     this._stopStatic();
+    this._stopGuideFx();
     this._setBuffering(false);
   },
 
@@ -688,6 +694,37 @@ export const Broadcast = {
     if (this._mediaIndex !== pos.index) { this._mediaIndex = pos.index; this._syncMediaSession(block); }
   },
 
+  // Highlighted-row border effects: 20 slow red/white animations,
+  // each shown 5s. Pauses while the tab is hidden; static under
+  // prefers-reduced-motion (CSS also disables the animation itself).
+  _applyGuideFx() {
+    const guide = this._elements().guide;
+    if (!guide) return;
+    for (const row of guide.querySelectorAll('.guide-item.is-live, .guide-item.is-surfed')) {
+      for (let i = 0; i < GUIDE_FX_COUNT; i += 1) row.classList.toggle(`fx-${i}`, i === this._fxIndex);
+    }
+  },
+
+  _advanceGuideFx() {
+    this._fxIndex = (this._fxIndex + 1) % GUIDE_FX_COUNT;
+    this._applyGuideFx();
+    return this._fxIndex;
+  },
+
+  _startGuideFx() {
+    this._stopGuideFx();
+    this._applyGuideFx();
+    if (globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    this._fxTimer = setInterval(() => {
+      if (this.active && !document.hidden) this._advanceGuideFx();
+    }, GUIDE_FX_MS);
+  },
+
+  _stopGuideFx() {
+    if (this._fxTimer) clearInterval(this._fxTimer);
+    this._fxTimer = null;
+  },
+
   _renderGuide() {
     const els = this._elements();
     if (!els.guide) return;
@@ -719,7 +756,8 @@ export const Broadcast = {
         ? `<span class="guide-progress" aria-hidden="true"><span style="width:${Math.min(100, Math.max(0, ((now.getTime() - slot.startMs) / (slot.endMs - slot.startMs)) * 100))}%"></span></span>`
         : '';
       const surfed = slot.state === 'live' && this._offsetMs !== 0 ? ' is-surfed' : '';
-      return `<li class="guide-item is-${slot.state}${surfed}" data-index="${slot.index}" data-start="${slot.startMs}"${slot.state === 'live' ? ' aria-current="true"' : ''}>
+      const fx = slot.state === 'live' ? ` fx-${this._fxIndex}` : '';
+      return `<li class="guide-item is-${slot.state}${surfed}${fx}" data-index="${slot.index}" data-start="${slot.startMs}"${slot.state === 'live' ? ' aria-current="true"' : ''}>
         <span class="guide-time">${esc(this._time(slot.startMs))}</span>
         <span class="guide-main"><span class="guide-title">${esc(this._title(block))}</span>${progress}</span>
         ${badge}

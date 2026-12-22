@@ -4,13 +4,13 @@
 // The watch view intentionally has no extra control buttons.
 // Everything here is progressive enhancement: failures degrade quietly
 // and never block navigation, dubbing or the broadcast.
-import { I18n } from './i18n.js?v=20261222-8';
-import { ICONS } from './icons.js?v=20261222-8';
-import { STORAGE_KEYS } from './config.js?v=20261222-8';
-import { DubEngine } from './player.js?v=20261222-8';
+import { I18n } from './i18n.js?v=20261222-9';
+import { ICONS } from './icons.js?v=20261222-9';
+import { STORAGE_KEYS } from './config.js?v=20261222-9';
+import { DubEngine } from './player.js?v=20261222-9';
 import {
   formatClock, progressPercent, matchesQuery, dayPhase, escapeHtml,
-} from './logic.js?v=20261222-8';
+} from './logic.js?v=20261222-9';
 
 const esc = escapeHtml;
 const store = {
@@ -519,7 +519,7 @@ export const Enhancements = {
   async surfChannel(dir) {
     let info = null;
     try {
-      const { Broadcast } = await import('./broadcast.js?v=20261222-8');
+      const { Broadcast } = await import('./broadcast.js?v=20261222-9');
       info = Broadcast.changeChannel(dir);
     } catch { /* broadcast module unavailable: fall through to marking */ }
     const items = [...document.querySelectorAll('#broadcastGuideList .guide-item')];

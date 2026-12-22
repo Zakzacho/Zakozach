@@ -1546,11 +1546,84 @@ body[data-view="home"] .breadcrumb { display:none; }
 .site-header.is-scrolled .brand-logo { height:44px !important; }
 .channel-osd { position:absolute; bottom:14px; inset-inline-start:14px; z-index:8; padding:8px 14px; border-radius:10px; background:rgba(0,0,0,.72); color:#7dff8a; font:700 .95rem/1.4 ui-monospace,monospace; letter-spacing:.04em; opacity:0; transform:translateY(-6px); transition:opacity .25s,transform .25s; pointer-events:none; max-width:82%; }
 .channel-osd.show { opacity:1; transform:none; }
-/* Surfed channel: animated red-and-white gradient rectangle (RGB-like flow) */
+/* Highlighted guide row (live / surfed): slow red-and-white RGB-style
+   border. Twenty effects (fx-0..fx-19) cycle every 5s from broadcast.js;
+   each runs a calm 3.5-6s loop inside its slot. Border width is constant
+   (masked 2px ring) so nothing shifts layout. */
+@property --fx-angle { syntax:"<angle>"; initial-value:0deg; inherits:false; }
+@property --fx-p { syntax:"<percentage>"; initial-value:0%; inherits:false; }
+.guide-item.is-live { position:relative; }
 .guide-item.is-surfed { position:relative; opacity:1; background:linear-gradient(90deg,rgba(217,35,35,.20),rgba(255,255,255,.05) 55%,rgba(217,35,35,.14)); }
-.guide-item.is-surfed::after { content:""; position:absolute; inset:3px 6px; border-radius:12px; padding:2px; pointer-events:none; background:linear-gradient(90deg,#f03a3a,#ffffff,#bd171f,#ffffff,#f03a3a); background-size:300% 100%; -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); -webkit-mask-composite:xor; mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); mask-composite:exclude; animation:surfBorderFlow 2.2s linear infinite; filter:drop-shadow(0 0 5px rgba(240,58,58,.55)); }
-@keyframes surfBorderFlow { from { background-position:0% 0; } to { background-position:300% 0; } }
-@media (prefers-reduced-motion: reduce) { .guide-item.is-surfed::after { animation:none; } }
+.guide-item.is-live::after,.guide-item.is-surfed::after { content:""; position:absolute; inset:3px 6px; border-radius:12px; padding:2px; pointer-events:none; background:linear-gradient(90deg,#f03a3a,#ffffff,#bd171f,#ffffff,#f03a3a); background-size:300% 100%; -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); -webkit-mask-composite:xor; mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); mask-composite:exclude; animation:fxFlowR 5s linear infinite; filter:drop-shadow(0 0 4px rgba(240,58,58,.45)); }
+.guide-item.is-live::before,.guide-item.is-surfed::before { content:""; position:absolute; inset:3px 6px; border-radius:12px; pointer-events:none; opacity:0; }
+/* fx-0 slow flow -> */
+.guide-item.fx-0::after { animation:fxFlowR 5s linear infinite; }
+@keyframes fxFlowR { from{background-position:0% 0} to{background-position:300% 0} }
+/* fx-1 slow flow <- */
+.guide-item.fx-1::after { animation:fxFlowL 5s linear infinite; }
+@keyframes fxFlowL { from{background-position:300% 0} to{background-position:0% 0} }
+/* fx-2 breathing glow */
+.guide-item.fx-2::after { background-size:100% 100%; animation:fxBreathe 4s ease-in-out infinite alternate; }
+@keyframes fxBreathe { from{opacity:.55;filter:drop-shadow(0 0 2px rgba(240,58,58,.25))} to{opacity:1;filter:drop-shadow(0 0 8px rgba(240,58,58,.75))} }
+/* fx-3 corner chase (conic comet pair) */
+.guide-item.fx-3::after { background:conic-gradient(from var(--fx-angle),#ffffff 0deg,#f03a3a 40deg,#bd171f 180deg,#ffffff 200deg,#f03a3a 240deg,#bd171f 360deg); animation:fxCornerChase 5s linear infinite; }
+@keyframes fxCornerChase { from{--fx-angle:0deg} to{--fx-angle:360deg} }
+/* fx-4 comet sweep with rest */
+.guide-item.fx-4::after { background:linear-gradient(90deg,#bd171f 0%,#f03a3a 38%,#ffffff 50%,#f03a3a 62%,#bd171f 100%); background-size:300% 100%; animation:fxComet 5s ease-in-out infinite; }
+@keyframes fxComet { 0%{background-position:110% 0} 70%{background-position:-10% 0} 100%{background-position:-10% 0} }
+/* fx-5 double pulse */
+.guide-item.fx-5::after { background-size:100% 100%; animation:fxDoublePulse 4s ease-in-out infinite; }
+@keyframes fxDoublePulse { 0%,100%{opacity:.7;transform:scale(1)} 12%{opacity:1;transform:scale(1.008)} 24%{opacity:.75;transform:scale(1)} 36%{opacity:1;transform:scale(1.008)} 55%{opacity:.7;transform:scale(1)} }
+/* fx-6 shimmer wave */
+.guide-item.fx-6::after { background:linear-gradient(105deg,#bd171f 20%,#ffffff 50%,#f03a3a 80%); background-size:220% 100%; animation:fxShimmer 4.5s ease-in-out infinite alternate; }
+@keyframes fxShimmer { from{background-position:120% 0} to{background-position:-20% 0} }
+/* fx-7 marching dashes */
+.guide-item.fx-7::after { background:repeating-linear-gradient(45deg,#f03a3a 0 10px,#ffffff 10px 14px,#bd171f 14px 24px); background-size:34px 34px; animation:fxMarch 4s linear infinite; }
+@keyframes fxMarch { from{background-position:0 0} to{background-position:48px 0} }
+/* fx-8 conic rotation, reverse, segmented */
+.guide-item.fx-8::after { background:repeating-conic-gradient(from var(--fx-angle),#f03a3a 0deg 50deg,#ffffff 50deg 62deg,#bd171f 62deg 120deg); animation:fxConicRev 5.5s linear infinite; }
+@keyframes fxConicRev { from{--fx-angle:360deg} to{--fx-angle:0deg} }
+/* fx-9 edge fill / wipe */
+.guide-item.fx-9::after { background:linear-gradient(90deg,#ffffff 0 var(--fx-p),#f03a3a var(--fx-p) calc(var(--fx-p) + 6%),#bd171f calc(var(--fx-p) + 6%)); background-size:100% 100%; animation:fxWipe 5s ease-in-out infinite alternate; }
+@keyframes fxWipe { from{--fx-p:0%} to{--fx-p:94%} }
+/* fx-10 sparkle points */
+.guide-item.fx-10::after { background:radial-gradient(circle 2.5px at 12px 50%,#ffffff 98%,transparent),radial-gradient(circle 2px at 46px 50%,#ffd7d7 98%,transparent),linear-gradient(90deg,#bd171f,#f03a3a,#bd171f); background-size:64px 100%,64px 100%,100% 100%; animation:fxSparkle 3.5s ease-in-out infinite alternate; }
+@keyframes fxSparkle { from{opacity:.65;background-position:0 0,32px 0,0 0} to{opacity:1;background-position:32px 0,64px 0,0 0} }
+/* fx-11 vertical wave undulation */
+.guide-item.fx-11::after { background:linear-gradient(180deg,#f03a3a,#ffffff,#bd171f,#ffffff,#f03a3a); background-size:100% 300%; animation:fxUndulate 5s linear infinite; }
+@keyframes fxUndulate { from{background-position:0 0} to{background-position:0 300%} }
+/* fx-12 heartbeat */
+.guide-item.fx-12::after { background-size:100% 100%; animation:fxHeartbeat 4s ease-in-out infinite; }
+@keyframes fxHeartbeat { 0%,100%{opacity:.75;filter:drop-shadow(0 0 3px rgba(240,58,58,.35))} 10%{opacity:1;filter:drop-shadow(0 0 9px rgba(240,58,58,.8))} 20%{opacity:.8} 30%{opacity:1;filter:drop-shadow(0 0 7px rgba(240,58,58,.65))} 45%{opacity:.75;filter:drop-shadow(0 0 3px rgba(240,58,58,.35))} }
+/* fx-13 alternating sides */
+.guide-item.fx-13::after { background:linear-gradient(90deg,#ffffff 0 18%,#f03a3a 38% 62%,#ffffff 82% 100%); background-size:200% 100%; animation:fxSides 4s ease-in-out infinite alternate; }
+@keyframes fxSides { from{background-position:0% 0} to{background-position:100% 0} }
+/* fx-14 top/bottom chase */
+.guide-item.fx-14::after { background:linear-gradient(180deg,#ffffff 0 15%,#f03a3a 40% 60%,#ffffff 85% 100%); background-size:100% 220%; animation:fxTopBottom 4.5s ease-in-out infinite alternate; }
+@keyframes fxTopBottom { from{background-position:0 0%} to{background-position:0 100%} }
+/* fx-15 diagonal stripes drift */
+.guide-item.fx-15::after { background:repeating-linear-gradient(135deg,#bd171f 0 16px,#f03a3a 16px 28px,#ffffff 28px 32px); background-size:45px 45px; animation:fxDiagonal 5.5s linear infinite; }
+@keyframes fxDiagonal { from{background-position:0 0} to{background-position:-64px 0} }
+/* fx-16 soft halo expand */
+.guide-item.fx-16::after { background-size:100% 100%; animation:fxHaloRing 4s ease-in-out infinite alternate; }
+.guide-item.fx-16::before { padding:2px; background:linear-gradient(90deg,#f03a3a,#ffffff,#f03a3a); -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); -webkit-mask-composite:xor; mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); mask-composite:exclude; animation:fxHaloExpand 4s ease-out infinite; }
+@keyframes fxHaloRing { from{opacity:.8} to{opacity:1} }
+@keyframes fxHaloExpand { 0%{opacity:.55;transform:scale(1)} 100%{opacity:0;transform:scale(1.035,1.14)} }
+/* fx-17 inner glow sweep */
+.guide-item.fx-17::after { background-size:100% 100%; animation:fxInnerRing 5s ease-in-out infinite alternate; }
+.guide-item.fx-17::before { background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.20) 50%,transparent 70%); background-size:240% 100%; box-shadow:inset 0 0 18px rgba(240,58,58,.35); animation:fxInnerSweep 5s ease-in-out infinite; }
+@keyframes fxInnerRing { from{opacity:.85} to{opacity:1} }
+@keyframes fxInnerSweep { 0%{opacity:0;background-position:130% 0} 25%{opacity:1} 75%{opacity:1} 100%{opacity:0;background-position:-30% 0} }
+/* fx-18 gentle segmented blink */
+.guide-item.fx-18::after { background:repeating-linear-gradient(90deg,#f03a3a 0 20px,#ffffff 20px 26px,#bd171f 26px 46px); background-size:46px 100%; animation:fxSegmented 4s ease-in-out infinite; }
+@keyframes fxSegmented { 0%,100%{opacity:.65;background-position:0 0} 50%{opacity:1;background-position:46px 0} }
+/* fx-19 red-white hue breathing */
+.guide-item.fx-19::after { animation:fxHueBreath 5s ease-in-out infinite alternate; }
+@keyframes fxHueBreath { from{background-position:0% 0;filter:hue-rotate(-14deg) brightness(.92) drop-shadow(0 0 3px rgba(240,58,58,.35))} to{background-position:150% 0;filter:hue-rotate(14deg) brightness(1.12) drop-shadow(0 0 7px rgba(240,58,58,.65))} }
+@media (prefers-reduced-motion: reduce) {
+  .guide-item.is-live::after,.guide-item.is-surfed::after { animation:none; background:linear-gradient(90deg,#f03a3a,#ffffff,#bd171f); background-size:100% 100%; }
+  .guide-item.is-live::before,.guide-item.is-surfed::before { animation:none; opacity:0; }
+}
 .broadcast-frame.crt-mode .channel-static-overlay { opacity:1; background:linear-gradient(180deg,transparent 0,rgba(255,255,255,.16) 48%,rgba(0,0,0,.28) 52%,transparent 100%); background-size:100% 220px; animation:crtTracking 7s linear infinite; }
 @keyframes crtTracking { from{background-position:0 -220px} to{background-position:0 120%} }
 @media (prefers-reduced-motion: reduce){ .broadcast-frame.crt-mode .channel-static-overlay{animation:none} .site-header .brand-logo{transition:none} }
