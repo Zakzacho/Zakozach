@@ -4,13 +4,13 @@
 // The watch view intentionally has no extra control buttons.
 // Everything here is progressive enhancement: failures degrade quietly
 // and never block navigation, dubbing or the broadcast.
-import { I18n } from './i18n.js?v=20261222-10';
-import { ICONS } from './icons.js?v=20261222-10';
-import { STORAGE_KEYS } from './config.js?v=20261222-10';
-import { DubEngine } from './player.js?v=20261222-10';
+import { I18n } from './i18n.js?v=20261222-11';
+import { ICONS } from './icons.js?v=20261222-11';
+import { STORAGE_KEYS } from './config.js?v=20261222-11';
+import { DubEngine } from './player.js?v=20261222-11';
 import {
   formatClock, progressPercent, matchesQuery, dayPhase, escapeHtml,
-} from './logic.js?v=20261222-10';
+} from './logic.js?v=20261222-11';
 
 const esc = escapeHtml;
 const store = {
@@ -107,22 +107,55 @@ export const Enhancements = {
   },
 
   // --- chrome: scroll progress, back-to-top, header state ---
+  // Passive listener + rAF throttle: at most one DOM update per frame,
+  // classes toggle only on state change, and the header shrink uses
+  // hysteresis (on > 24px, off < 8px) so it never flickers at the edge.
   _scrollChrome() {
     const bar = document.getElementById('scrollProgress');
     const top = document.getElementById('backToTop');
     const header = document.querySelector('.site-header');
-    const onScroll = () => {
+    let ticking = false;
+    let scrolled = false;
+    let topShown = false;
+    let lastPct = -1;
+    const update = () => {
+      ticking = false;
+      const y = scrollY;
       const max = document.documentElement.scrollHeight - innerHeight;
-      const ratio = max > 0 ? Math.min(1, scrollY / max) : 0;
-      if (bar) { bar.style.transform = `scaleX(${ratio})`; bar.setAttribute('aria-valuenow', String(Math.round(ratio * 100))); }
-      top?.classList.toggle('show', scrollY > 700);
-      header?.classList.toggle('is-scrolled', scrollY > 12);
+      const ratio = max > 0 ? Math.min(1, y / max) : 0;
+      if (bar) {
+        bar.style.transform = `scaleX(${ratio})`;
+        const pct = Math.round(ratio * 100);
+        if (pct !== lastPct) { lastPct = pct; bar.setAttribute('aria-valuenow', String(pct)); }
+      }
+      const showTop = y > 700;
+      if (showTop !== topShown) { topShown = showTop; top?.classList.toggle('show', showTop); }
+      const next = scrolled ? y >= 8 : y > 24;
+      if (next !== scrolled) { scrolled = next; header?.classList.toggle('is-scrolled', scrolled); }
+    };
+    const onScroll = () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
     };
     addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    update();
+    this._pauseOffscreenAnimations();
     top?.addEventListener('click', () => scrollTo({
       top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
     }));
+  },
+
+  // Decorative infinite animations (guide RGB border, CRT overlay,
+  // player sheen) pause while offscreen so they never steal frames
+  // from scrolling; look is unchanged when visible.
+  _pauseOffscreenAnimations() {
+    if (!('IntersectionObserver' in window)) return;
+    const targets = document.querySelectorAll(
+      '#broadcastGuideList, #broadcastFrame, #videoContainer');
+    if (!targets.length) return;
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) e.target.classList.toggle('anim-paused', !e.isIntersecting);
+    }, { rootMargin: '80px' });
+    targets.forEach((el) => io.observe(el));
   },
 
   _offline() {
@@ -546,7 +579,7 @@ export const Enhancements = {
   async surfChannel(dir) {
     let info = null;
     try {
-      const { Broadcast } = await import('./broadcast.js?v=20261222-10');
+      const { Broadcast } = await import('./broadcast.js?v=20261222-11');
       info = Broadcast.changeChannel(dir);
     } catch { /* broadcast module unavailable: fall through to marking */ }
     const items = [...document.querySelectorAll('#broadcastGuideList .guide-item')];

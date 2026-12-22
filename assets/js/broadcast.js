@@ -7,11 +7,11 @@
 // channel: they time-shift the whole schedule (_offsetMs) to the start of
 // the next/previous program, under an old-TV static burst (canvas noise +
 // WebAudio hiss), and playback continues in schedule order from there.
-import { BROADCAST_BLOCKS, BROADCAST_EPOCH_MS } from './broadcast-data.js?v=20261222-10';
-import { positionAt, guideSlots } from './broadcast-schedule.js?v=20261222-10';
-import { I18n } from './i18n.js?v=20261222-10';
-import { Utils } from './utils.js?v=20261222-10';
-import { formatClock, houseFillPercent, isSlowConnection } from './logic.js?v=20261222-10';
+import { BROADCAST_BLOCKS, BROADCAST_EPOCH_MS } from './broadcast-data.js?v=20261222-11';
+import { positionAt, guideSlots } from './broadcast-schedule.js?v=20261222-11';
+import { I18n } from './i18n.js?v=20261222-11';
+import { Utils } from './utils.js?v=20261222-11';
+import { formatClock, houseFillPercent, isSlowConnection } from './logic.js?v=20261222-11';
 
 const esc = Utils.escapeHtml;
 const PRELOAD_BEFORE_END_SEC = 25;
@@ -669,7 +669,7 @@ export const Broadcast = {
       els.nowTime.textContent = '';
       els.nextTitle.textContent = '';
       els.nextTime.textContent = '';
-      if (els.progress) els.progress.style.width = '0%';
+      if (els.progress) els.progress.style.transform = 'scaleX(0)';
       return;
     }
     const block = BROADCAST_BLOCKS[pos.index];
@@ -679,7 +679,7 @@ export const Broadcast = {
     els.nextTitle.textContent = this._title(next);
     els.nextTime.textContent = this._time(pos.endMs);
     if (els.progress) {
-      els.progress.style.width = `${houseFillPercent(pos.offsetSec, block.durationSeconds)}%`;
+      els.progress.style.transform = `scaleX(${houseFillPercent(pos.offsetSec, block.durationSeconds) / 100})`;
     }
     if (els.remaining) els.remaining.textContent = I18n.t('remainingIn', { time: formatClock(pos.remainingSec) });
     if (els.clock) {
@@ -688,7 +688,7 @@ export const Broadcast = {
     }
     if (els.house) {
       const fillPct = Math.round(houseFillPercent(pos.offsetSec, block.durationSeconds));
-      els.house.style.setProperty('--house-fill', `${fillPct}%`);
+      els.house.style.setProperty('--house-fill', String(fillPct / 100));
       els.house.setAttribute('aria-label', I18n.t('houseFill'));
     }
     if (this._mediaIndex !== pos.index) { this._mediaIndex = pos.index; this._syncMediaSession(block); }
