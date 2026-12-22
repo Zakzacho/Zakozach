@@ -1,0 +1,1 @@
+{"description":"Darnafull static site. Source in src/, built assets in assets/ (committed for GitHub Pages).","devDependencies":{"esbuild":"^0.28.2","lightningcss":"^1.30.0"},"name":"darnafull","private":true,"scripts":{"build":"node tools/build.mjs","test":"node tests/logic.test.mjs && node tests/check-assets.mjs"},"type":"module"}

@@ -1,9 +1,11 @@
-// Run with: node tests/check-assets.mjs
-// Verifies local references in index.html and the catalogue exist on disk.
-import { readFileSync, existsSync } from 'node:fs';
+// Run with: node tests/check-assets.mjs (after npm run build)
+// Verifies local references in index.html and the catalogue exist on
+// disk, the cache-bust version is consistent, and every built chunk
+// referenced by another chunk is present.
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LIBRARY } from '../assets/js/data.js';
+import { LIBRARY } from '../src/data/catalogue.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const html = readFileSync(join(root, 'index.html'), 'utf8');
@@ -22,9 +24,8 @@ if (/onclick=|ADMIN_CLIENT_ID|admin_vip/.test(html)) {
   console.error('index.html still contains inline handlers or an admin identifier');
   process.exit(1);
 }
-// Cache-busting: every local CSS/JS reference and every relative module
-// import must carry the same ?v= version, or phones can mix new HTML with
-// stale JS/CSS after a publish (dead nav buttons). Bump it on each publish.
+// Cache-busting: entry CSS/JS carry one ?v= version; lazy chunks carry
+// content hashes from the build, so mixed old/new code cannot occur.
 const versions = new Set(
   [...html.matchAll(/(?:src|href)="assets\/(?:css|js)\/[^"]+\?v=([^"]+)"/g)].map((m) => m[1]));
 if (versions.size !== 1) {
@@ -32,19 +33,20 @@ if (versions.size !== 1) {
   process.exit(1);
 }
 const [version] = versions;
-import { readdirSync } from 'node:fs';
-for (const file of readdirSync(join(root, 'assets/js'))) {
-  if (!file.endsWith('.js')) continue;
-  const src = readFileSync(join(root, 'assets/js', file), 'utf8');
-  for (const m of src.matchAll(/(?:from\s+|import\()['"](\.\/[^'"]+)['"]/g)) {
-    if (!m[1].endsWith(`?v=${version}`)) {
-      console.error(`${file}: import "${m[1]}" lacks cache-bust ?v=${version}`);
+const jsDir = join(root, 'assets/js');
+const jsFiles = new Set(readdirSync(jsDir).filter((f) => f.endsWith('.js')));
+if (!jsFiles.has('app.js')) { console.error('Built entry assets/js/app.js missing — run npm run build'); process.exit(1); }
+for (const file of jsFiles) {
+  const src = readFileSync(join(jsDir, file), 'utf8');
+  for (const m of src.matchAll(/["']\.\/(chunk-[\w-]+\.js)["']/g)) {
+    if (!jsFiles.has(m[1])) {
+      console.error(`${file}: references missing chunk ${m[1]}`);
       process.exit(1);
     }
   }
 }
-for (const extra of ['manifest.webmanifest', 'sw.js', 'offline.html', 'assets/js/enhancements.js']) {
-  if (!existsSync(join(root, extra))) { console.error('Missing PWA/enhancement file:', extra); process.exit(1); }
+for (const extra of ['manifest.webmanifest', 'sw.js', 'offline.html']) {
+  if (!existsSync(join(root, extra))) { console.error('Missing PWA file:', extra); process.exit(1); }
 }
 const sw = readFileSync(join(root, 'sw.js'), 'utf8');
 if (!sw.includes(`darnafull-${version}`)) {
@@ -52,4 +54,4 @@ if (!sw.includes(`darnafull-${version}`)) {
   process.exit(1);
 }
 JSON.parse(readFileSync(join(root, 'manifest.webmanifest'), 'utf8'));
-console.log(`asset check: ${new Set(refs).size} local references OK, cache-bust v=${version}`);
+console.log(`asset check: ${new Set(refs).size} local references OK, ${jsFiles.size} JS files, cache-bust v=${version}`);

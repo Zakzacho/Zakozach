@@ -4,10 +4,14 @@ import {
   escapeHtml, dubSyncDecision, validateComment, resolvePendingComment, commentFlags,
   parseRoute, buildRoute, formatClock, progressPercent, nameHue, sortComments,
   matchesQuery, dayPhase, houseFillPercent, isSlowConnection,
-} from '../assets/js/logic.js';
-import { i18nResources } from '../assets/js/translations.js';
-import { totalDuration, positionAt, guideSlots, upcoming } from '../assets/js/broadcast-schedule.js';
-import { BROADCAST_BLOCKS, BROADCAST_EPOCH_MS } from '../assets/js/broadcast-data.js';
+} from '../src/core/logic.js';
+import ar from '../src/data/i18n/ar.js';
+import en from '../src/data/i18n/en.js';
+import fr from '../src/data/i18n/fr.js';
+import ja from '../src/data/i18n/ja.js';
+const i18nResources = { ar: { translation: ar }, en: { translation: en }, fr: { translation: fr }, ja: { translation: ja } };
+import { totalDuration, positionAt, guideSlots, upcoming } from '../src/core/broadcast-schedule.js';
+import { BROADCAST_BLOCKS, BROADCAST_EPOCH_MS } from '../src/data/broadcast-data.js';
 
 // Escaping covers attributes too.
 assert.equal(escapeHtml(`<a href="x">'&`), '&lt;a href=&quot;x&quot;&gt;&#39;&amp;');

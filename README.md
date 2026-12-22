@@ -1,72 +1,83 @@
 # Darnafull
 
-Static, multi-language series-watching site with YouTube playback and
-synchronized dubbed-audio versions. No build step: it deploys as-is to
-GitHub Pages (`darnafull.online`).
+Static, multi-language series-watching site with YouTube playback,
+synchronized dubbed-audio versions and a simulated 24/7 broadcast.
+Deploys to GitHub Pages (`darnafull.online`) from committed build
+artifacts; source is layered ES modules in `src/`.
 
 ## Structure
 
 ```
 index.html                  Page shell only (markup + asset links)
-assets/
-  css/main.css              All styles (dark identity, red accent, line icons)
-  js/
+src/                        SOURCE — edit here, never assets/js|css
+  app.js                    Router, views, wiring (thin)
+  core/                     Pure, testable, no view knowledge
     config.js               Public runtime constants (no secrets, ever)
-    data.js                 Series / episode / dub catalogue
-    translations.js         UI strings for ar / en / fr / ja (same keys)
-    i18n.js                 Language switching (text-only refresh)
-    icons.js                Inline SVG line-icon sprite + icon snippets
-    logic.js                Pure helpers (sync, validation, escaping)
-    player.js               YouTube player + dub synchronization engine
-    broadcast-data.js       Broadcast archive: epoch + ordered blocks (edit me)
+    logic.js                Sync decisions, validation, escaping, routes
     broadcast-schedule.js   Pure schedule engine (position / guide / loop)
-    broadcast.js            Broadcast channel player (two-video crossfade)
-    comments.js             Comments API, moderation lock, auto-refresh
-    modal.js                Privacy / terms dialog (focus-trapped)
     utils.js                Shared browser helpers
-    app.js                  Views, navigation, wiring
+  data/                     Content + language data
+    catalogue.js            Series / episode / dub catalogue (edit me)
+    broadcast-data.js       Broadcast archive: epoch + blocks (edit me)
+    i18n.js                 Translator; loads one language at a time
+    i18n/ar|en|fr|ja.js     UI strings per language (same keys, parity-tested)
+  ui/                       Reusable DOM primitives
+    icons.js                Inline SVG line-icon sprite + icon snippets
+    modal.js                Privacy / terms dialog (focus-trapped, lazy)
+    dialogs.js              Shortcuts + command palette (lazy, first use)
+  features/                 Route/feature modules (lazy where noted)
+    enhancements.js         Eager core: toast, search, favorites, chrome
+    watch.js                Watch chunk entry (player + comments, lazy)
+    player.js               YouTube player + dub engine (free-running sync)
+    comments.js             Comments API, moderation lock, auto-refresh
+    broadcast.js            Broadcast player (two-video crossfade, lazy)
+    broadcast-ui.js         Broadcast control bar + channel OSD (lazy)
+  styles/main.css           All styles (dark identity, red accent, line icons)
+  sw.js                     Service-worker template (build stamps it)
+tools/build.mjs             Offline build: esbuild (JS) + Lightning CSS
+assets/                     BUILD OUTPUT (committed): js/app.js + hashed
+                            lazy chunks, css/main.css, logo, icons
 covers/                     Cover art (optimized/*.svg are WebP in SVG wrappers)
 tests/
-  logic.test.mjs            Node unit tests for logic.js + translation parity
-  check-assets.mjs          Local asset / reference check
+  logic.test.mjs            Node unit tests + translation parity
+  check-assets.mjs          Built-asset / reference / version check
 ```
 
-## Local preview
+Import direction: `app` composes `features`/`ui`; they use `data` and
+`core`; `core` is pure except `utils` (browser helpers, may read i18n).
+Route features (watch, broadcast, dialogs, modal) load via dynamic
+`import()` on first use and are prefetched on intent/idle, so the
+home route stays light. No runtime libraries: the only dependencies
+(esbuild, Lightning CSS) run offline at build time.
 
-ES modules require HTTP (not `file://`):
+## Build & local preview
 
 ```sh
-python3 -m http.server 8000
+npm install                 # once (build tools only)
+npm run build 20261222-17   # bundle+minify src/ into assets/, stamp version
+npm test
+python3 -m http.server 8000 # ES modules require HTTP, not file://
 # open http://localhost:8000
-```
-
-## Tests
-
-```sh
-node tests/logic.test.mjs
-node tests/check-assets.mjs
-for f in assets/js/*.js; do node --check "$f"; done
 ```
 
 ## Publishing (cache-busting — required every publish)
 
-Phones (Brave especially) may keep old JS/CSS while fetching new HTML,
-which mixes versions and can leave nav buttons dead. Every local CSS/JS
-reference in `index.html` and every relative module import therefore
-carries the same `?v=<version>` query. **On each publish, bump it**:
-search-and-replace the old version string (e.g. `20261221-2`) with a new
-one across `index.html` and `assets/js/*.js`, then run
-`node tests/check-assets.mjs` — it fails if any reference or import is
-missing the version or versions disagree.
+Phones (Brave especially) may keep old JS/CSS while fetching new HTML.
+The build stamps one `?v=<version>` on the entry CSS/JS in
+`index.html`, gives lazy chunks content hashes, and names the
+service-worker cache after the version — mixed old/new code cannot
+occur. **On each publish**: run `npm run build <new-version>`, run
+`npm test`, commit source **and** built `assets/` + `sw.js` +
+`index.html` together.
 
 ## Adding content
 
-Add a series or episode in `assets/js/data.js`, add its title/description
-keys to **all four** languages in `assets/js/translations.js`, and drop
+Add a series or episode in `src/data/catalogue.js`, add its title/description
+keys to **all four** languages in `src/data/i18n/*.js (all four files)`, and drop
 covers under `covers/` (800×450 and 1280×720, plus a JPG fallback).
 Each episode `versions` entry maps a version key (`original`, `arabic`,
 `japanese`, ...) to a YouTube video id; `original` is the visible video,
-the others are hidden audio players kept in sync by `player.js`.
+the others are hidden audio players kept in sync by `src/features/player.js`.
 
 ## Broadcast channel (simulated 24/7 live)
 
@@ -82,7 +93,7 @@ corrected when playback is more than 5 seconds from the live edge (one
 seek, no periodic seek loop).
 
 To replace the seeded sample blocks (public-domain vintage cartoons) with
-the real archive, edit only `assets/js/broadcast-data.js`:
+the real archive, edit only `src/data/broadcast-data.js`, then rebuild:
 
 1. Upload each day to Internet Archive as one item, e.g.
    `darnafull-day01` containing `day01-block1.mp4` … `day01-block8.mp4`
@@ -114,7 +125,7 @@ Until then, comments simply render without an admin badge unless the
 server sends `isAdmin: true`.
 
 
-## 49 improvements (2026-12-22, local — not yet published)
+## 49 improvements (2026-12-22)
 
 Hash deep-links (`#/live`, `#/series/<id>`, `#/watch/<series>/<episode>`),
 continue-watching with resume, favorites + library search, share links,
@@ -123,5 +134,4 @@ picture-in-picture + Media Session, theater/cinema modes, ambient glow and
 day-phase ambience, sleep timer + wake lock, installable PWA
 (`manifest.webmanifest` + `sw.js` + `offline.html`), retro CRT filter,
 channel-change static, and a living house that fills with the program.
-Asset version is `?v=20261222-16`; bump it (and the `sw.js` cache name)
-on every publish. Full list: `~/workspace/your_files/darnafull-49-improvements.md`.
+Asset version is `?v=20261222-17` (build-stamped; see Publishing). 
