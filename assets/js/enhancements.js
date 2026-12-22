@@ -4,13 +4,13 @@
 // The watch view intentionally has no extra control buttons.
 // Everything here is progressive enhancement: failures degrade quietly
 // and never block navigation, dubbing or the broadcast.
-import { I18n } from './i18n.js?v=20261222-5';
-import { ICONS } from './icons.js?v=20261222-5';
-import { STORAGE_KEYS } from './config.js?v=20261222-5';
-import { DubEngine } from './player.js?v=20261222-5';
+import { I18n } from './i18n.js?v=20261222-6';
+import { ICONS } from './icons.js?v=20261222-6';
+import { STORAGE_KEYS } from './config.js?v=20261222-6';
+import { DubEngine } from './player.js?v=20261222-6';
 import {
   formatClock, progressPercent, matchesQuery, dayPhase, escapeHtml,
-} from './logic.js?v=20261222-5';
+} from './logic.js?v=20261222-6';
 
 const esc = escapeHtml;
 const store = {
@@ -279,11 +279,13 @@ export const Enhancements = {
     }));
   },
 
-  // --- broadcast: one «التحكم» toggle, thin bottom bar with four buttons ---
+  // --- broadcast: one «التحكم» toggle, thin bar below the frame ---
   // Zakaria's choice: CRT filter, keep-screen-awake and CH+/CH- live in a
-  // thin bar across the bottom inside the player, shown/hidden by one small
-  // toggle in the corner; every other broadcast control button is removed,
-  // and the watch view has no extra controls at all.
+  // thin bar directly below the video frame, in the black space, so it never
+  // covers the picture; shown/hidden by one small toggle in the corner,
+  // plus one small square fullscreen button in the opposite bottom corner.
+  // Every other broadcast control button is removed, and the watch view has
+  // no extra controls at all.
   _barButton(icon, key, shortLabel, onClick) {
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -315,8 +317,15 @@ export const Enhancements = {
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-controls', 'broadcastControlBar');
     toggle.innerHTML = `${ICONS.sliders}<span data-enh-i18n="broadcastControls">${I18n.t('broadcastControls')}</span>`;
+    // Slot below the frame: animated height so opening the bar grows the
+    // black space smoothly instead of jumping the layout.
+    const slot = document.createElement('div');
+    slot.className = 'broadcast-bar-slot';
+    slot.append(wrap);
+
     toggle.addEventListener('click', () => {
       const open = wrap.classList.toggle('is-open');
+      slot.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', String(open));
       toggle.classList.toggle('is-on', open);
       wrap.setAttribute('aria-hidden', String(!open));
@@ -366,7 +375,48 @@ export const Enhancements = {
     downBtn.id = 'broadcastChannelDownBtn';
 
     wrap.append(crtBtn, wakeBtn, upBtn, downBtn);
-    frame.append(toggle, wrap);
+
+    // Small square fullscreen button in the frame's bottom corner.
+    // Fullscreen target is the whole stage (frame + bar below it + toggle),
+    // so CH/CRT stay usable while the video fills the phone screen.
+    const stage = document.getElementById('broadcastStage') || frame.parentElement;
+    const fsBtn = document.createElement('button');
+    fsBtn.type = 'button';
+    fsBtn.id = 'broadcastFullscreenBtn';
+    fsBtn.className = 'broadcast-fullscreen-btn';
+    const syncFs = () => {
+      const on = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      const key = on ? 'fullscreenExit' : 'fullscreenEnter';
+      fsBtn.dataset.enhAria = key;
+      fsBtn.setAttribute('aria-label', I18n.t(key));
+      fsBtn.title = I18n.t(key);
+      fsBtn.setAttribute('aria-pressed', String(on));
+      fsBtn.innerHTML = on ? ICONS.compress : ICONS.expand;
+    };
+    fsBtn.addEventListener('click', async () => {
+      try {
+        if (document.fullscreenElement || document.webkitFullscreenElement) {
+          await (document.exitFullscreen?.() ?? document.webkitExitFullscreen?.());
+        } else if (stage?.requestFullscreen) {
+          await stage.requestFullscreen();
+        } else if (stage?.webkitRequestFullscreen) {
+          stage.webkitRequestFullscreen();
+        } else {
+          // iPhone Safari: only the <video> itself can go fullscreen.
+          const video = frame.querySelector('.broadcast-video.is-active')
+            || frame.querySelector('.broadcast-video');
+          if (video?.webkitEnterFullscreen) video.webkitEnterFullscreen();
+          else this.toast(I18n.t('fullscreenUnsupported'), 'error');
+        }
+      } catch { this.toast(I18n.t('fullscreenUnsupported'), 'error'); }
+      syncFs();
+    });
+    document.addEventListener('fullscreenchange', syncFs);
+    document.addEventListener('webkitfullscreenchange', syncFs);
+    syncFs();
+
+    frame.append(toggle, fsBtn);
+    frame.after(slot);
     // Fill labels immediately (deep-link entry may not refresh first).
     try { this.refresh(); } catch {}
   },
@@ -465,7 +515,7 @@ export const Enhancements = {
   async surfChannel(dir) {
     let info = null;
     try {
-      const { Broadcast } = await import('./broadcast.js?v=20261222-5');
+      const { Broadcast } = await import('./broadcast.js?v=20261222-6');
       info = Broadcast.changeChannel(dir);
     } catch { /* broadcast module unavailable: fall through to marking */ }
     const items = [...document.querySelectorAll('#broadcastGuideList .guide-item')];
