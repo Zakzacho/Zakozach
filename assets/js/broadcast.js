@@ -7,11 +7,11 @@
 // channel: they time-shift the whole schedule (_offsetMs) to the start of
 // the next/previous program, under an old-TV static burst (canvas noise +
 // WebAudio hiss), and playback continues in schedule order from there.
-import { BROADCAST_BLOCKS, BROADCAST_EPOCH_MS } from './broadcast-data.js?v=20261222-15';
-import { positionAt, guideSlots } from './broadcast-schedule.js?v=20261222-15';
-import { I18n } from './i18n.js?v=20261222-15';
-import { Utils } from './utils.js?v=20261222-15';
-import { formatClock, houseFillPercent, isSlowConnection } from './logic.js?v=20261222-15';
+import { BROADCAST_BLOCKS, BROADCAST_EPOCH_MS } from './broadcast-data.js?v=20261222-16';
+import { positionAt, guideSlots } from './broadcast-schedule.js?v=20261222-16';
+import { I18n } from './i18n.js?v=20261222-16';
+import { Utils } from './utils.js?v=20261222-16';
+import { formatClock, houseFillPercent, isSlowConnection } from './logic.js?v=20261222-16';
 
 const esc = Utils.escapeHtml;
 const PRELOAD_BEFORE_END_SEC = 25;
@@ -87,6 +87,15 @@ export const Broadcast = {
   },
 
   _activeVideo() { return this._elements().videos.find((v) => v.classList.contains('is-active')); },
+
+  // Keep the screen rect (CRT/static/watermark) matched to the active
+  // video's real aspect ratio; defaults to 4:3 in CSS before metadata.
+  _syncScreenAr(video) {
+    if (!video?.videoWidth || !video?.videoHeight) return;
+    const frame = this._elements().frame;
+    frame.style.setProperty('--screen-ar', `${video.videoWidth}/${video.videoHeight}`);
+    frame.style.setProperty('--screen-ar-num', String(video.videoWidth / video.videoHeight));
+  },
   _standbyVideo() { return this._elements().videos.find((v) => !v.classList.contains('is-active')); },
 
   // Schedule position on the (possibly channel-shifted) clock.
@@ -186,6 +195,9 @@ export const Broadcast = {
           this._setBuffering(false);
           this._errorStreak = 0;
         }
+      });
+      video.addEventListener('loadedmetadata', () => {
+        if (video === this._activeVideo()) this._syncScreenAr(video);
       });
       video.addEventListener('canplay', () => {
         if (this.active && video === this._activeVideo()) this._setBuffering(false);
@@ -334,6 +346,7 @@ export const Broadcast = {
       this._channelStatic();
       standby.classList.add('is-active');
       active.classList.remove('is-active');
+      this._syncScreenAr(standby);
       const old = active;
       old.dataset.clearingUntil = String(Date.now() + 750);
       setTimeout(() => {
@@ -415,7 +428,8 @@ export const Broadcast = {
       canvas = document.createElement('canvas');
       canvas.className = 'channel-static-canvas';
       canvas.setAttribute('aria-hidden', 'true');
-      frame.append(canvas);
+      // Inside the screen rect: noise covers the picture, not the bars.
+      (frame.querySelector('.broadcast-screen') ?? frame).append(canvas);
     }
     return canvas;
   },

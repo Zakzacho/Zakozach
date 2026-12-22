@@ -1441,8 +1441,15 @@ body[data-view="home"] .breadcrumb { display:none; }
 .broadcast-next #broadcastNextTitle { color:var(--text); font-weight:700; }
 
 .broadcast-stage { padding:clamp(16px,3vw,28px); background:radial-gradient(720px 340px at 50% -60px,rgba(217,35,35,.14),transparent 65%),#0d1015; }
-.broadcast-frame { position:relative; aspect-ratio:16/9; max-height:min(72vh,720px); margin:0 auto; border-radius:20px; overflow:hidden; background:radial-gradient(circle at 50% 42%,#232a37,#05070a 74%); box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 24px 60px rgba(0,0,0,.5); }
+.broadcast-frame { position:relative; container-type:size; aspect-ratio:16/9; max-height:min(72vh,720px); margin:0 auto; border-radius:20px; overflow:hidden; background:radial-gradient(circle at 50% 42%,#232a37,#05070a 74%); box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 24px 60px rgba(0,0,0,.5); }
 .broadcast-frame:fullscreen { max-height:none; border-radius:0; }
+/* Exact video-content rectangle, centred in the frame: width is capped by
+   frame height x aspect (container units), so in portrait fullscreen the
+   4:3 picture letterboxes and CRT/static stay on the picture only, and in
+   the normal 16:9 frame they stay inside the pillarboxed picture too.
+   --screen-ar is synced from the active video's metadata in broadcast.js. */
+.broadcast-screen { position:absolute; inset:0; margin:auto; aspect-ratio:var(--screen-ar,4/3); width:min(100%,calc(100cqh * var(--screen-ar-num,1.3333))); max-height:100%; overflow:hidden; background:#000; }
+@supports not (width:1cqh) { .broadcast-screen { width:100%; height:100%; aspect-ratio:auto; } }
 .broadcast-video { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#000; opacity:0; transition:opacity .6s ease; pointer-events:none; }
 .broadcast-video.is-active { opacity:1; z-index:1; }
 .broadcast-watermark { position:absolute; top:14px; inset-inline-end:14px; width:44px; height:44px; z-index:3; opacity:.82; filter:drop-shadow(0 4px 14px rgba(0,0,0,.55)); pointer-events:none; }
@@ -1732,8 +1739,8 @@ body[data-dayphase="night"] .library-header, body[data-dayphase="night"] .broadc
 .living-house-fill { position:absolute; inset:0; transform:scaleY(var(--house-fill)); transform-origin:bottom; background:linear-gradient(180deg,rgba(240,58,58,.75),rgba(189,23,31,.9)); transition:transform 1s linear; }
 .living-house .broadcast-watermark { position:relative; top:auto; inset-inline-end:auto; width:38px; height:38px; opacity:1; }
 .broadcast-frame.crt-mode .broadcast-video { filter:contrast(1.12) saturate(1.25) brightness(1.04); }
-.broadcast-frame.crt-mode::before { content:""; position:absolute; inset:0; z-index:2; pointer-events:none; background:repeating-linear-gradient(0deg,rgba(0,0,0,.20) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.42) 100%); mix-blend-mode:multiply; }
-.broadcast-frame.crt-mode::after { content:""; position:absolute; inset:0; z-index:2; pointer-events:none; background:linear-gradient(90deg,rgba(255,0,60,.05),rgba(0,255,180,.04),rgba(0,90,255,.05)); animation:crtFlicker 4s steps(60) infinite; }
+.broadcast-frame.crt-mode .broadcast-screen::before { content:""; position:absolute; inset:0; z-index:2; pointer-events:none; background:repeating-linear-gradient(0deg,rgba(0,0,0,.20) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.42) 100%); mix-blend-mode:multiply; }
+.broadcast-frame.crt-mode .broadcast-screen::after { content:""; position:absolute; inset:0; z-index:2; pointer-events:none; background:linear-gradient(90deg,rgba(255,0,60,.05),rgba(0,255,180,.04),rgba(0,90,255,.05)); animation:crtFlicker 4s steps(60) infinite; }
 @keyframes crtFlicker { 0%,100%{opacity:.75} 48%{opacity:.9} 50%{opacity:.55} 52%{opacity:.9} }
 .channel-static-overlay { position:absolute; inset:0; z-index:7; pointer-events:none; opacity:0; transition:opacity .18s ease; }
 /* Old-TV static («خبشة»): canvas noise frames cover the whole player
@@ -1787,7 +1794,7 @@ kbd { display:inline-block; padding:4px 11px; border-radius:8px; background:#0d1
   .comments-sort { order:3; margin-inline-start:0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #libraryView,#videoView,#broadcastView,.skeleton-row,.broadcast-frame.crt-mode::after,
+  #libraryView,#videoView,#broadcastView,.skeleton-row,.broadcast-frame.crt-mode .broadcast-screen::after,
   .broadcast-frame.channel-static .channel-static-overlay,
   .broadcast-frame.channel-settle .broadcast-video.is-active { animation:none; }
   .library-item:hover .item-cover img { transform:none; }
