@@ -1,4 +1,4 @@
-import { dubSyncDecision } from './logic.js?v=20261222-7';
+import { dubSyncDecision } from './logic.js?v=20261222-8';
 
 const YT_STATE = { UNSTARTED: -1, ENDED: 0, PLAYING: 1, PAUSED: 2, BUFFERING: 3, CUED: 5 };
 
@@ -19,6 +19,7 @@ export const DubEngine = {
   },
   _setupTimer: null,
   _generation: 0,
+  _pendingOffsetSync: false,
   _versions: {},
 
   init(mainId, versions) {
@@ -95,9 +96,15 @@ export const DubEngine = {
   _onMainStateChange(state) {
     this.state.mainState = state;
     if (state === YT_STATE.PLAYING) {
-      // Resume without seeking: both players paused together, so the
-      // dub is still aligned and a seek would only cause stutter.
-      this._activeAudio()?.playVideo?.();
+      if (this._pendingOffsetSync && this._activeAudio()) {
+        // Offset was adjusted while paused: apply it with one seek now.
+        this._pendingOffsetSync = false;
+        this._syncNow(true);
+      } else {
+        // Resume without seeking: both players paused together, so the
+        // dub is still aligned and a seek would only cause stutter.
+        this._activeAudio()?.playVideo?.();
+      }
     } else {
       // Pause, buffering, ended, cued: dub audio must never run alone.
       this._pauseAllAudio();
@@ -142,9 +149,44 @@ export const DubEngine = {
 
   setMode(mode) {
     if (!(mode in this._versions) && mode !== 'original') return;
-    if (mode !== this.state.currentMode) this.state.manualOffset = 0;
+    if (mode !== this.state.currentMode) {
+      this.state.manualOffset = 0;
+      this._pendingOffsetSync = false;
+    }
     this.state.currentMode = mode;
     this._applyMode();
+  },
+
+  /**
+   * Manual dub timing nudge (the restored ±1s / ±1.5s buttons).
+   * Positive advances the dub audio, negative delays it. Re-aligns with
+   * exactly one seek when playing — never a periodic correction loop,
+   * which caused audible stutter. While paused the offset is stored and
+   * applied once on resume.
+   */
+  adjustOffset(delta) {
+    if (!Number.isFinite(delta)) return this.state.manualOffset;
+    const next = Math.max(-30, Math.min(30,
+      Math.round((this.state.manualOffset + delta) * 10) / 10));
+    this.state.manualOffset = next;
+    this._applyOffsetChange();
+    return next;
+  },
+
+  resetOffset() {
+    this.state.manualOffset = 0;
+    this._applyOffsetChange();
+    return 0;
+  },
+
+  _applyOffsetChange() {
+    if (!this._activeAudio()) return;
+    if (this.state.mainState === YT_STATE.PLAYING) {
+      this._pendingOffsetSync = false;
+      this._syncNow(true);
+    } else {
+      this._pendingOffsetSync = true;
+    }
   },
 
   _applyMode() {
@@ -211,5 +253,6 @@ export const DubEngine = {
       manualOffset: 0,
     };
     this._versions = {};
+    this._pendingOffsetSync = false;
   },
 };

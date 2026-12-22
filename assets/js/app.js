@@ -1,26 +1,26 @@
-import { CONFIG, STORAGE_KEYS } from './config.js?v=20261222-7';
-import { LIBRARY } from './data.js?v=20261222-7';
-import { I18n } from './i18n.js?v=20261222-7';
-import { ICONS, injectIconSprite } from './icons.js?v=20261222-7';
-import { Utils } from './utils.js?v=20261222-7';
-import { DubEngine } from './player.js?v=20261222-7';
-import { Comments } from './comments.js?v=20261222-7';
-import { Enhancements } from './enhancements.js?v=20261222-7';
-import { parseRoute, buildRoute, formatClock } from './logic.js?v=20261222-7';
+import { CONFIG, STORAGE_KEYS } from './config.js?v=20261222-8';
+import { LIBRARY } from './data.js?v=20261222-8';
+import { I18n } from './i18n.js?v=20261222-8';
+import { ICONS, injectIconSprite } from './icons.js?v=20261222-8';
+import { Utils } from './utils.js?v=20261222-8';
+import { DubEngine } from './player.js?v=20261222-8';
+import { Comments } from './comments.js?v=20261222-8';
+import { Enhancements } from './enhancements.js?v=20261222-8';
+import { parseRoute, buildRoute, formatClock } from './logic.js?v=20261222-8';
 // Broadcast and Modal are optional features: they are loaded lazily so a
 // stale-cache or network failure in either can never kill navigation
 // (a static import failure would prevent this whole module from running).
 let Broadcast = null;
 let broadcastLoad = null;
 function loadBroadcast() {
-  broadcastLoad ??= import('./broadcast.js?v=20261222-7')
+  broadcastLoad ??= import('./broadcast.js?v=20261222-8')
     .then((m) => { Broadcast = m.Broadcast; return Broadcast; })
     .catch((error) => { console.error('Broadcast module failed to load', error); return null; });
   return broadcastLoad;
 }
 async function showModal(kind) {
   try {
-    const { Modal } = await import('./modal.js?v=20261222-7');
+    const { Modal } = await import('./modal.js?v=20261222-8');
     if (kind === 'privacy') Modal.showPrivacy(); else Modal.showTerms();
   } catch (error) { console.error('Modal module failed to load', error); }
 }
@@ -80,6 +80,7 @@ export const App = {
     }, true);
     this._setupLanguageToggle();
     this._setupDubToggle();
+    this._setupDubOffset();
   },
 
   _applyRoute(route) {
@@ -172,6 +173,7 @@ export const App = {
       this._setWatchTexts();
       this._setupDubButtons(DubEngine.state.currentMode);
       this._updateDubToggleUi();
+      this._updateDubOffsetUi();
       Comments.refreshLanguage();
     }
     I18n.translatePage();
@@ -466,6 +468,7 @@ export const App = {
     this._setupDubButtons('original');
     this._updateDubToggleUi();
     DubEngine.init(episode.versions.original.id, episode.versions);
+    this._updateDubOffsetUi();
     this.currentView = 'video';
     this._setView('video');
     Comments.enterView();
@@ -582,6 +585,51 @@ export const App = {
     this._updateStatusIndicator(versionKey);
     this._updateDubToggleUi();
     DubEngine.setMode(versionKey);
+    this._updateDubOffsetUi();
+  },
+
+  /** Restored ±1s / ±1.5s dub-timing buttons beside the sound toggle. */
+  _setupDubOffset() {
+    const group = document.getElementById('dubOffset');
+    if (!group) return;
+    group.querySelectorAll('[data-offset]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        if (this.currentView !== 'video') return;
+        Utils.playHaptic();
+        DubEngine.adjustOffset(Number(btn.dataset.offset));
+        this._updateDubOffsetUi();
+      }));
+    document.getElementById('dubOffsetValue')?.addEventListener('click', () => {
+      if (this.currentView !== 'video') return;
+      Utils.playHaptic();
+      DubEngine.resetOffset();
+      this._updateDubOffsetUi();
+    });
+    this._updateDubOffsetUi();
+  },
+
+  _updateDubOffsetUi() {
+    const group = document.getElementById('dubOffset');
+    const value = document.getElementById('dubOffsetValue');
+    if (!group || !value) return;
+    const offset = DubEngine.state.manualOffset ?? 0;
+    const enabled = DubEngine.state.currentMode !== 'original';
+    const label = `${offset > 0 ? '+' : offset < 0 ? '−' : ''}${Math.abs(offset).toFixed(1)}s`;
+    value.textContent = label;
+    value.classList.toggle('is-nonzero', offset !== 0);
+    const resetLabel = I18n.t('dubOffsetReset', { offset: label });
+    value.setAttribute('aria-label', resetLabel);
+    value.title = resetLabel;
+    group.setAttribute('aria-label', I18n.t('dubOffsetLabel'));
+    group.classList.toggle('is-disabled', !enabled);
+    group.querySelectorAll('button').forEach((btn) => { btn.disabled = !enabled; });
+    group.querySelectorAll('[data-offset]').forEach((btn) => {
+      const delta = Number(btn.dataset.offset);
+      const text = I18n.t(delta > 0 ? 'dubAdvance' : 'dubDelay',
+        { seconds: Math.abs(delta) });
+      btn.setAttribute('aria-label', text);
+      btn.title = text;
+    });
   },
 };
 

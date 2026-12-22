@@ -1,6 +1,6 @@
-import { STORAGE_KEYS } from './config.js?v=20261222-7';
-import { escapeHtml } from './logic.js?v=20261222-7';
-import { I18n } from './i18n.js?v=20261222-7';
+import { STORAGE_KEYS } from './config.js?v=20261222-8';
+import { escapeHtml } from './logic.js?v=20261222-8';
+import { I18n } from './i18n.js?v=20261222-8';
 
 export const Utils = {
   escapeHtml,

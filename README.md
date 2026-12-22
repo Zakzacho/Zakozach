@@ -123,5 +123,5 @@ picture-in-picture + Media Session, theater/cinema modes, ambient glow and
 day-phase ambience, sleep timer + wake lock, installable PWA
 (`manifest.webmanifest` + `sw.js` + `offline.html`), retro CRT filter,
 channel-change static, and a living house that fills with the program.
-Asset version is `?v=20261222-7`; bump it (and the `sw.js` cache name)
+Asset version is `?v=20261222-8`; bump it (and the `sw.js` cache name)
 on every publish. Full list: `~/workspace/your_files/darnafull-49-improvements.md`.
