@@ -5,6 +5,8 @@ import {
   parseRoute, buildRoute, formatClock, progressPercent, nameHue, sortComments,
   matchesQuery, dayPhase, houseFillPercent, isSlowConnection,
 } from '../src/core/logic.js';
+import { PROGRAMMES, MAIN_PROGRAMME } from '../src/data/programmes.js';
+import { SPIES_BLOCKS, SPIES_EPOCH_MS } from '../src/data/spies-data.js';
 import ar from '../src/data/i18n/ar.js';
 import en from '../src/data/i18n/en.js';
 import fr from '../src/data/i18n/fr.js';
@@ -110,6 +112,20 @@ for (const block of BROADCAST_BLOCKS) {
   assert.ok(block.durationSeconds > 0);
   for (const lang of ['ar', 'en', 'fr', 'ja']) assert.ok(block.title[lang], `${lang} title`);
 }
+
+// Programmes: classic is main/default, spies S1 complete + ordered.
+assert.equal(MAIN_PROGRAMME.id, 'classic');
+assert.equal(MAIN_PROGRAMME.main, true);
+assert.deepEqual(PROGRAMMES.map((p) => p.id), ['classic', 'spies']);
+assert.equal(SPIES_BLOCKS.length, 26);
+assert.ok(Number.isFinite(SPIES_EPOCH_MS));
+assert.ok(Math.abs(SPIES_BLOCKS.reduce((n, b) => n + b.durationSeconds, 0) - 33292.38) < 0.01);
+SPIES_BLOCKS.forEach((block, i) => {
+  assert.match(block.url, /^https:\/\/archive\.org\/download\/1-05_20251029\//);
+  assert.ok(decodeURIComponent(block.url).endsWith(`الحلقة ${String(i + 1).padStart(2, '0')}.mp4`));
+  assert.ok(block.durationSeconds > 1200);
+  for (const lang of ['ar', 'en', 'fr', 'ja']) assert.ok(block.title[lang], `${lang} title`);
+});
 
 
 // 49-improvements pure logic.

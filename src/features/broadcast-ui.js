@@ -6,6 +6,7 @@
 import { I18n } from '../data/i18n.js';
 import { ICONS } from '../ui/icons.js';
 import { STORAGE_KEYS } from '../core/config.js';
+import { PROGRAMMES } from '../data/programmes.js';
 
 export const BroadcastUI = {
   ctx: null,
@@ -15,6 +16,7 @@ export const BroadcastUI = {
   init(ctx) {
     this.ctx = ctx;
     this._broadcastControlBar();
+    this._programmesCrumb();
   },
 
   // --- broadcast: one «التحكم» toggle, thin bar below the frame ---
@@ -234,5 +236,102 @@ export const BroadcastUI = {
       osd.classList.remove('show');
       osd.closest('.channel-osd-slot')?.classList.remove('is-open');
     }, 2600);
+  },
+
+  // --- programmes: mirrored twin of the back element, opposite side ---
+  // Exactly the same design as «الرجوع / البث», mirrored: «البرامج»
+  // where «البث» sits, «القائمة» pill where «الرجوع» sits, arrow flipped.
+  _programmeLogo(id) {
+    if (id === 'spies') {
+      // Recognisable mini badge drawn in site style (pink heart +
+      // spy shades), no downloaded artwork.
+      return `<svg class="programme-logo programme-logo-spies" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <path d="M24 42S6 30.5 6 17.8C6 10.9 11 6 17.2 6c3 0 5.4 1.4 6.8 3.6C25.4 7.4 27.8 6 30.8 6 37 6 42 10.9 42 17.8 42 30.5 24 42 24 42Z" fill="#ec2e7e"/>
+        <path d="M11 19h26l-2.2 7.2a4 4 0 0 1-3.8 2.8h-3.4a4 4 0 0 1-3.8-2.8L24 25l-.8 1.2a4 4 0 0 1-3.8 2.8H16a4 4 0 0 1-3.8-2.8L11 19Z" fill="#14161c"/>
+        <circle cx="17.5" cy="22.5" r="1.7" fill="#fff"/><circle cx="30.5" cy="22.5" r="1.7" fill="#fff"/>
+      </svg>`;
+    }
+    return `<svg class="programme-logo programme-logo-house" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      <path d="M8 22 24 8l16 14v16a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V22Z" fill="none" stroke="#f5f7fa" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M11 34c4-3 8 2 13-1s8 1 13-2v7a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2v-4Z" fill="#d92323"/>
+      <path d="m21 19 8 5-8 5v-10Z" fill="#f5f7fa"/>
+    </svg>`;
+  },
+
+  _programmesCrumb() {
+    const crumb = document.getElementById('breadcrumb');
+    if (!crumb || document.getElementById('programmesCrumb')) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'breadcrumb programmes-crumb';
+    wrap.id = 'programmesCrumb';
+    wrap.innerHTML = `
+      <span data-enh-i18n="programmes">${I18n.t('programmes')}</span>
+      <button type="button" class="back-btn programmes-btn" id="programmesBtn"
+        aria-haspopup="dialog" aria-expanded="false">
+        <span class="back-btn-label" data-enh-i18n="programmesMenu">${I18n.t('programmesMenu')}</span>
+        <span class="back-btn-chip" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>
+        </span>
+      </button>`;
+    // Row: back element at start, programmes twin at the opposite end.
+    const row = document.createElement('div');
+    row.className = 'breadcrumb-row';
+    crumb.replaceWith(row);
+    row.append(crumb, wrap);
+    wrap.querySelector('#programmesBtn')
+      .addEventListener('click', () => this._openProgrammesMenu());
+    try { this.ctx.refresh(); } catch {}
+  },
+
+  async _openProgrammesMenu() {
+    const btn = document.getElementById('programmesBtn');
+    let currentId = 'classic';
+    try {
+      const { Broadcast } = await import('./broadcast.js');
+      currentId = Broadcast.programme?.id ?? 'classic';
+    } catch {}
+    document.getElementById('programmesDialog')?.remove();
+    const dlg = document.createElement('dialog');
+    dlg.id = 'programmesDialog';
+    dlg.className = 'enh-dialog programmes-dialog';
+    dlg.setAttribute('aria-label', I18n.t('chooseProgramme'));
+    dlg.innerHTML = `
+      <div class="enh-dialog-head">
+        <span class="dialog-mark"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-broadcast"></use></svg></span>
+        <h2>${I18n.t('programmes')}</h2>
+        <button type="button" class="dialog-close" data-close aria-label="Close">${ICONS.close ?? '×'}</button>
+      </div>
+      <div class="programme-list" role="listbox" aria-label="${I18n.t('chooseProgramme')}">
+        ${PROGRAMMES.map((p) => `
+          <button type="button" class="programme-item${p.id === currentId ? ' is-active' : ''}"
+            role="option" aria-selected="${p.id === currentId}" data-programme="${p.id}">
+            ${this._programmeLogo(p.logo)}
+            <span class="programme-item-main">
+              <span class="programme-item-title">${I18n.t(p.titleKey)}</span>
+              <span class="programme-item-meta">${p.episodes} ${I18n.t('programmeEpisodes')}</span>
+            </span>
+            ${p.main ? `<span class="programme-main-badge">${I18n.t('mainProgramme')}</span>` : ''}
+            ${p.id === currentId ? `<span class="programme-live-dot" aria-hidden="true"></span>` : ''}
+          </button>`).join('')}
+      </div>`;
+    document.body.append(dlg);
+    const close = () => { dlg.close(); dlg.remove(); btn?.setAttribute('aria-expanded', 'false'); btn?.focus(); };
+    dlg.querySelector('[data-close]').addEventListener('click', close);
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+    dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+    dlg.querySelectorAll('[data-programme]').forEach((item) => {
+      item.addEventListener('click', async () => {
+        const id = item.dataset.programme;
+        close();
+        if (id === currentId) return;
+        try {
+          const { Broadcast } = await import('./broadcast.js');
+          await Broadcast.switchProgramme(id);
+        } catch {}
+      });
+    });
+    btn?.setAttribute('aria-expanded', 'true');
+    dlg.showModal();
+    dlg.querySelector('.programme-item.is-active')?.focus();
   },
 };

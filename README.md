@@ -18,7 +18,9 @@ src/                        SOURCE — edit here, never assets/js|css
     utils.js                Shared browser helpers
   data/                     Content + language data
     catalogue.js            Series / episode / dub catalogue (edit me)
-    broadcast-data.js       Broadcast archive: epoch + blocks (edit me)
+    broadcast-data.js       Classic programme archive: epoch + blocks (edit me)
+    programmes.js           Broadcast programmes registry (classic main + spies)
+    spies-data.js           «الجاسوسات» S1 Arabic dub, ordered (lazy)
     i18n.js                 Translator; loads one language at a time
     i18n/ar|en|fr|ja.js     UI strings per language (same keys, parity-tested)
   ui/                       Reusable DOM primitives

@@ -7,7 +7,7 @@
 // channel: they time-shift the whole schedule (_offsetMs) to the start of
 // the next/previous program, under an old-TV static burst (canvas noise +
 // WebAudio hiss), and playback continues in schedule order from there.
-import { BROADCAST_BLOCKS, BROADCAST_EPOCH_MS } from '../data/broadcast-data.js';
+import { PROGRAMMES, MAIN_PROGRAMME } from '../data/programmes.js';
 import { positionAt, guideSlots } from '../core/broadcast-schedule.js';
 import { I18n } from '../data/i18n.js';
 import { Utils } from '../core/utils.js';
@@ -28,6 +28,9 @@ export const Broadcast = {
   muted: false,
   volume: 1,
   currentIndex: -1,
+  programme: MAIN_PROGRAMME,
+  _blocks: MAIN_PROGRAMME.blocks,
+  _epochMs: MAIN_PROGRAMME.epochMs,
   _els: null,
   _tickTimer: null,
   _driftTimer: null,
@@ -103,23 +106,28 @@ export const Broadcast = {
 
   // Schedule position on the (possibly channel-shifted) clock.
   _position(nowMs = Date.now()) {
-    return positionAt(BROADCAST_BLOCKS, BROADCAST_EPOCH_MS, nowMs + this._offsetMs);
+    return positionAt(this._blocks, this._epochMs, nowMs + this._offsetMs);
   },
 
   enter() {
     const els = this._elements();
     if (!els.view) return;
     this.active = true;
+    // Always open on the main programme («رسوم كلاسيكية»).
+    this.programme = MAIN_PROGRAMME;
+    this._blocks = MAIN_PROGRAMME.blocks;
+    this._epochMs = MAIN_PROGRAMME.epochMs;
     this.joined = false;
     this.pausedByUser = false;
     this._manual = null;
     this._offsetMs = 0; // re-entering always starts at the true live edge
     this._bindControls();
-    const empty = !BROADCAST_BLOCKS.length;
+    const empty = !this._blocks.length;
     els.soon.classList.toggle('hidden', !empty);
     els.join.classList.toggle('hidden', empty);
     els.controls.classList.add('hidden');
     els.nowCard.classList.toggle('hidden', empty);
+    this._syncProgrammeChrome();
     this._renderGuide();
     this._renderNow();
     if (!empty) this._startGuideFx();
@@ -163,6 +171,7 @@ export const Broadcast = {
 
   refreshLanguage() {
     if (!this.active) return;
+    this._syncProgrammeChrome();
     this._renderNow();
     this._renderGuide();
     this._syncControlLabels();
@@ -270,7 +279,7 @@ export const Broadcast = {
 
   // Load a block into a video element at an exact offset and play it.
   _loadInto(video, index, offsetSec, { muted }) {
-    const block = BROADCAST_BLOCKS[index];
+    const block = this._blocks[index];
     const generation = ++this._generation;
     video.dataset.index = String(index);
     video.muted = muted;
@@ -311,7 +320,7 @@ export const Broadcast = {
     // The just-retired element is cleared shortly after a crossfade;
     // don't preload into it until that cleanup has run.
     if (Number(standby.dataset.clearingUntil || 0) > Date.now()) return;
-    const block = BROADCAST_BLOCKS[pos.nextIndex];
+    const block = this._blocks[pos.nextIndex];
     this._preloadedIndex = pos.nextIndex;
     standby.dataset.index = String(pos.nextIndex);
     standby.muted = true;
@@ -364,6 +373,48 @@ export const Broadcast = {
     }
   },
 
+
+  /**
+   * Switch programme (channel): load its ordered episodes lazily,
+   * then join its own live clock mid-episode like real TV, under the
+   * old-TV static burst. Guide/now-next/CH all follow the programme.
+   */
+  async switchProgramme(id) {
+    const next = PROGRAMMES.find((p) => p.id === id);
+    if (!next || !this.active) return null;
+    if (next.id === this.programme.id) return this.programme;
+    let data;
+    try {
+      data = next.blocks ? { blocks: next.blocks, epochMs: next.epochMs } : await next.load();
+    } catch { return null; }
+    if (!this.active) return null;
+    this.programme = next;
+    this._blocks = data.blocks;
+    this._epochMs = data.epochMs;
+    this._offsetMs = 0;
+    this._manual = null;
+    this.pausedByUser = false;
+    this._errorStreak = 0;
+    clearTimeout(this._retryTimer);
+    this._preloadedIndex = -1;
+    this._setStatus('');
+    this._playStatic({ durationMs: 850, volume: 0.16 });
+    this._syncProgrammeChrome();
+    this._joinLiveEdge({ mutedPreview: !this.joined });
+    this._renderGuide();
+    this._syncControlLabels();
+    return this.programme;
+  },
+
+  _syncProgrammeChrome() {
+    const name = document.getElementById('broadcastChannelName');
+    if (name) { delete name.dataset.i18n; name.textContent = I18n.t(this.programme.titleKey); }
+    const guideName = document.getElementById('broadcastGuideProgramme');
+    if (guideName) guideName.textContent = I18n.t(this.programme.titleKey);
+    const note = document.getElementById('broadcastSampleNote');
+    if (note) note.classList.toggle('hidden', this.programme.id !== 'classic');
+  },
+
   /**
    * REAL channel change (CH+/CH-): jump playback to the start of the
    * next/previous program and time-shift the whole schedule there, so
@@ -375,10 +426,10 @@ export const Broadcast = {
    * Returns { index, title, startMs, endMs } for the OSD, or null.
    */
   changeChannel(dir) {
-    if (!this.active || !BROADCAST_BLOCKS.length) return null;
+    if (!this.active || !this._blocks.length) return null;
     const pos = this._position();
     if (!pos) return null;
-    const n = BROADCAST_BLOCKS.length;
+    const n = this._blocks.length;
     let targetStartMs;
     let targetIndex;
     if (dir > 0) {
@@ -389,7 +440,7 @@ export const Broadcast = {
       targetIndex = pos.index;
     } else {
       targetIndex = (pos.index - 1 + n) % n;
-      targetStartMs = pos.startMs - BROADCAST_BLOCKS[targetIndex].durationSeconds * 1000;
+      targetStartMs = pos.startMs - this._blocks[targetIndex].durationSeconds * 1000;
     }
     this._offsetMs = targetStartMs - Date.now();
     this._manual = null;
@@ -408,7 +459,7 @@ export const Broadcast = {
     this._syncControlLabels();
     this._renderNow();
     this._renderGuide();
-    const block = BROADCAST_BLOCKS[targetIndex];
+    const block = this._blocks[targetIndex];
     return {
       index: targetIndex,
       title: this._title(block),
@@ -582,11 +633,11 @@ export const Broadcast = {
   },
 
   _handleActiveError() {
-    if (!this.active || !BROADCAST_BLOCKS.length) return;
+    if (!this.active || !this._blocks.length) return;
     this._setBuffering(false);
     this._setStatus(I18n.t('broadcastError'));
     this._errorStreak += 1;
-    if (this._errorStreak >= BROADCAST_BLOCKS.length) {
+    if (this._errorStreak >= this._blocks.length) {
       // Whole archive unreachable (e.g. offline): stop cycling through
       // blocks and retry the live edge after a pause.
       this._errorStreak = 0;
@@ -600,7 +651,7 @@ export const Broadcast = {
     // clock there (same mechanism as CH+), so now/next/guide stay true.
     // _manual only guards the tick during the short retry delay.
     const failed = this.currentIndex;
-    const next = (failed + 1) % BROADCAST_BLOCKS.length;
+    const next = (failed + 1) % this._blocks.length;
     if (next === failed) return;
     const pos = this._position();
     const targetStartMs = pos && pos.index === failed
@@ -674,9 +725,9 @@ export const Broadcast = {
       const startMs = this._manual.targetStartMs ?? (Date.now() + this._offsetMs);
       pos = {
         index: i, offsetSec: 0,
-        remainingSec: BROADCAST_BLOCKS[i].durationSeconds,
-        nextIndex: (i + 1) % BROADCAST_BLOCKS.length,
-        startMs, endMs: startMs + BROADCAST_BLOCKS[i].durationSeconds * 1000,
+        remainingSec: this._blocks[i].durationSeconds,
+        nextIndex: (i + 1) % this._blocks.length,
+        startMs, endMs: startMs + this._blocks[i].durationSeconds * 1000,
       };
     }
     if (!pos) {
@@ -687,8 +738,8 @@ export const Broadcast = {
       if (els.progress) els.progress.style.transform = 'scaleX(0)';
       return;
     }
-    const block = BROADCAST_BLOCKS[pos.index];
-    const next = BROADCAST_BLOCKS[pos.nextIndex];
+    const block = this._blocks[pos.index];
+    const next = this._blocks[pos.nextIndex];
     this._setText(els.nowTitle, this._title(block));
     this._setText(els.nowTime, `${this._time(pos.startMs)} – ${this._time(pos.endMs)}`);
     this._setText(els.nextTitle, this._title(next));
@@ -744,7 +795,7 @@ export const Broadcast = {
   _renderGuide() {
     const els = this._elements();
     if (!els.guide) return;
-    if (!BROADCAST_BLOCKS.length) {
+    if (!this._blocks.length) {
       els.guide.innerHTML = '';
       return;
     }
@@ -753,7 +804,7 @@ export const Broadcast = {
     const now = new Date(Date.now() + this._offsetMs);
     const dayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
     const dayEnd = dayStart + 24 * 3600 * 1000;
-    const allSlots = guideSlots(BROADCAST_BLOCKS, BROADCAST_EPOCH_MS, dayStart, dayEnd, now.getTime());
+    const allSlots = guideSlots(this._blocks, this._epochMs, dayStart, dayEnd, now.getTime());
     // A short archive repeats many times a day; show a window around now
     // (a few past blocks, the live one, and what follows) instead of
     // hundreds of rows. A day-sized archive shows in full.
@@ -762,7 +813,7 @@ export const Broadcast = {
       ? allSlots.slice(Math.max(0, liveIdx - 3), liveIdx + 14)
       : allSlots;
     els.guide.innerHTML = slots.map((slot) => {
-      const block = BROADCAST_BLOCKS[slot.index];
+      const block = this._blocks[slot.index];
       const badge = slot.state === 'live'
         ? `<span class="guide-badge guide-badge-live"><span class="live-dot" aria-hidden="true"></span>${esc(I18n.t('scheduleLive'))}</span>`
         : slot.state === 'past'
