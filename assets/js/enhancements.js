@@ -4,13 +4,13 @@
 // The watch view intentionally has no extra control buttons.
 // Everything here is progressive enhancement: failures degrade quietly
 // and never block navigation, dubbing or the broadcast.
-import { I18n } from './i18n.js?v=20261222-9';
-import { ICONS } from './icons.js?v=20261222-9';
-import { STORAGE_KEYS } from './config.js?v=20261222-9';
-import { DubEngine } from './player.js?v=20261222-9';
+import { I18n } from './i18n.js?v=20261222-10';
+import { ICONS } from './icons.js?v=20261222-10';
+import { STORAGE_KEYS } from './config.js?v=20261222-10';
+import { DubEngine } from './player.js?v=20261222-10';
 import {
   formatClock, progressPercent, matchesQuery, dayPhase, escapeHtml,
-} from './logic.js?v=20261222-9';
+} from './logic.js?v=20261222-10';
 
 const esc = escapeHtml;
 const store = {
@@ -421,6 +421,7 @@ export const Enhancements = {
 
     frame.append(toggle, fsBtn);
     frame.after(slot);
+    this._channelOsd(); // OSD slot sits below the bar, ready before first CH
     // Fill labels immediately (deep-link entry may not refresh first).
     try { this.refresh(); } catch {}
   },
@@ -511,6 +512,32 @@ export const Enhancements = {
   },
 
   /**
+   * Green channel OSD element, in its own animated slot directly
+   * below the button bar (below the frame when the bar is hidden),
+   * so it never overlaps the picture. Created once, reused.
+   */
+  _channelOsd() {
+    let osd = document.getElementById('channelOsd');
+    if (osd) return osd;
+    const frame = document.getElementById('broadcastFrame');
+    if (!frame) return null;
+    const slot = document.createElement('div');
+    slot.className = 'channel-osd-slot';
+    const wrap = document.createElement('div');
+    wrap.className = 'channel-osd-wrap';
+    osd = document.createElement('div');
+    osd.id = 'channelOsd';
+    osd.className = 'channel-osd';
+    osd.setAttribute('role', 'status');
+    osd.setAttribute('aria-live', 'polite');
+    wrap.append(osd);
+    slot.append(wrap);
+    const barSlot = frame.parentElement?.querySelector('.broadcast-bar-slot');
+    (barSlot ?? frame).after(slot);
+    return osd;
+  },
+
+  /**
    * CH+/CH- really change the channel now: Broadcast.changeChannel
    * jumps playback to the next/previous program under old-TV static.
    * This layer only adds the OSD + guide marking. The guide list
@@ -519,7 +546,7 @@ export const Enhancements = {
   async surfChannel(dir) {
     let info = null;
     try {
-      const { Broadcast } = await import('./broadcast.js?v=20261222-9');
+      const { Broadcast } = await import('./broadcast.js?v=20261222-10');
       info = Broadcast.changeChannel(dir);
     } catch { /* broadcast module unavailable: fall through to marking */ }
     const items = [...document.querySelectorAll('#broadcastGuideList .guide-item')];
@@ -541,16 +568,19 @@ export const Enhancements = {
         list.scrollTop = Math.max(0, Math.min(target, list.scrollHeight - list.clientHeight));
       }
     }
-    const frame = document.getElementById('broadcastFrame');
-    let osd = document.getElementById('channelOsd');
-    if (!osd) { osd = document.createElement('div'); osd.id = 'channelOsd'; osd.className = 'channel-osd'; frame?.append(osd); }
+    const osd = this._channelOsd();
+    if (!osd) return;
     const title = info?.title ?? item?.querySelector('.guide-title')?.textContent ?? '';
     const time = item?.querySelector('.guide-time')?.textContent ?? '';
     const channelNo = item ? items.indexOf(item) + 1 : (info ? info.index + 1 : 0);
     osd.textContent = `CH ${String(channelNo).padStart(2, '0')} · ${time} ${title}`;
+    osd.closest('.channel-osd-slot')?.classList.add('is-open');
     osd.classList.add('show');
     clearTimeout(this._osdTimer);
-    this._osdTimer = setTimeout(() => osd.classList.remove('show'), 2600);
+    this._osdTimer = setTimeout(() => {
+      osd.classList.remove('show');
+      osd.closest('.channel-osd-slot')?.classList.remove('is-open');
+    }, 2600);
   },
 
   // --- dialogs: shortcuts + command palette ---

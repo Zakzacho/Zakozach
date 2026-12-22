@@ -784,7 +784,7 @@ body {
 }
 
 .breadcrumb .back-btn:focus-visible {
-    outline: 3px solid var(--info);
+    outline: 2px solid #fff;
     outline-offset: 3px;
 }
 
@@ -1193,7 +1193,7 @@ a:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 .library-item:focus-visible {
-    outline: 3px solid var(--info);
+    outline: 2px solid #fff;
     outline-offset: 3px;
 }
 
@@ -1393,7 +1393,7 @@ body[data-view="home"] .breadcrumb { display:none; }
 .dub-btn:not(.active) .icon { color:#aeb9c8; }
 .dub-btn.active { box-shadow:0 10px 24px rgba(217,35,35,.26); }
 .retry-btn:hover { background: var(--surface-hover); }
-.retry-btn:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
+.retry-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
 /* Approved Darnafull logo (animated house + melting wordmark) */
 .brand-logo { display:block; height:64px; width:auto; max-width:46vw; object-fit:contain; }
@@ -1451,7 +1451,7 @@ body[data-view="home"] .breadcrumb { display:none; }
 .broadcast-join-logo { width:min(300px,62vw); height:auto; filter:drop-shadow(0 10px 30px rgba(0,0,0,.6)); }
 .broadcast-join-btn { display:inline-flex; align-items:center; gap:10px; min-height:56px; padding:13px 34px; border:1px solid rgba(255,255,255,.28); border-radius:999px; background:linear-gradient(145deg,#e52b2b,#bd171f); color:#fff; font:inherit; font-size:1.08rem; font-weight:800; cursor:pointer; box-shadow:0 16px 36px rgba(217,35,35,.38); transition:transform .18s,box-shadow .18s; }
 .broadcast-join-btn:hover { transform:translateY(-2px); box-shadow:0 20px 42px rgba(217,35,35,.45); }
-.broadcast-join-btn:focus-visible,.broadcast-ctl:focus-visible { outline:3px solid var(--info); outline-offset:3px; }
+.broadcast-join-btn:focus-visible,.broadcast-ctl:focus-visible { outline:2px solid #fff; outline-offset:3px; }
 .broadcast-join-btn .icon { width:22px; height:22px; }
 .broadcast-join-hint { color:#d5dbe6; font-size:.92rem; max-width:460px; line-height:1.8; }
 .broadcast-soon { position:absolute; inset:0; z-index:5; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:28px; text-align:center; background:radial-gradient(520px 260px at 50% 30%,rgba(217,35,35,.18),transparent 66%),rgba(7,9,13,.72); }
@@ -1537,15 +1537,24 @@ body[data-view="home"] .breadcrumb { display:none; }
 * { scrollbar-width:thin; scrollbar-color:#394150 transparent; }
 ::-webkit-scrollbar { width:10px; height:10px; }
 ::-webkit-scrollbar-thumb { background:#2b333f; border-radius:99px; border:2px solid var(--bg); }
-:focus-visible { outline:3px solid var(--info); outline-offset:2px; border-radius:6px; }
+:focus-visible { outline:2px solid #fff; outline-offset:2px; }
 .visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 #scrollProgress { position:fixed; inset-block-start:0; inset-inline:0; height:3px; z-index:1200; background:linear-gradient(90deg,#bd171f,#f03a3a,#ffb3b3); transform:scaleX(0); transform-origin:left; pointer-events:none; }
 [dir="rtl"] #scrollProgress { transform-origin:right; }
 .site-header.is-scrolled { box-shadow:0 16px 44px rgba(0,0,0,.45); background:rgba(11,13,16,.94); }
 .site-header .brand-logo { transition:height .3s ease; }
 .site-header.is-scrolled .brand-logo { height:44px !important; }
-.channel-osd { position:absolute; bottom:14px; inset-inline-start:14px; z-index:8; padding:8px 14px; border-radius:10px; background:rgba(0,0,0,.72); color:#7dff8a; font:700 .95rem/1.4 ui-monospace,monospace; letter-spacing:.04em; opacity:0; transform:translateY(-6px); transition:opacity .25s,transform .25s; pointer-events:none; max-width:82%; }
+/* Channel OSD lives BELOW the button bar (never over the picture):
+   an animated slot under the bar expands to reveal the green text. */
+.channel-osd-slot { display:grid; grid-template-rows:0fr; margin-top:0; transition:grid-template-rows .28s ease,margin-top .28s ease; }
+.channel-osd-slot.is-open { grid-template-rows:1fr; margin-top:10px; }
+.channel-osd-wrap { min-height:0; overflow:hidden; display:flex; justify-content:center; }
+.channel-osd { padding:8px 16px; border-radius:10px; border:1px solid rgba(125,255,138,.28); background:rgba(0,0,0,.78); box-shadow:0 10px 28px rgba(0,0,0,.45),inset 0 0 18px rgba(46,191,113,.08); color:#7dff8a; font:700 .95rem/1.4 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.04em; text-align:center; opacity:0; transform:translateY(-6px); transition:opacity .25s,transform .25s; pointer-events:none; max-width:min(100%,640px); }
 .channel-osd.show { opacity:1; transform:none; }
+.broadcast-stage:fullscreen .channel-osd-slot, .broadcast-stage:-webkit-full-screen .channel-osd-slot { flex:0 0 auto; padding-inline:10px; }
+.broadcast-stage:fullscreen .channel-osd-slot.is-open, .broadcast-stage:-webkit-full-screen .channel-osd-slot.is-open { margin-top:8px; margin-bottom:10px; }
+@media (max-width:680px) { .channel-osd-slot.is-open { margin-top:8px; } .channel-osd { font-size:.88rem; padding:7px 12px; } }
+@media (prefers-reduced-motion: reduce) { .channel-osd-slot,.channel-osd { transition:none; } }
 /* Highlighted guide row (live / surfed): slow red-and-white RGB-style
    border. Twenty effects (fx-0..fx-19) cycle every 5s from broadcast.js;
    each runs a calm 3.5-6s loop inside its slot. Border width is constant
@@ -1776,7 +1785,7 @@ kbd { display:inline-block; padding:4px 11px; border-radius:8px; background:#0d1
 .broadcast-controls-toggle { position:absolute; top:12px; inset-inline-start:12px; z-index:10; display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:6px 13px; border-radius:999px; border:1px solid rgba(255,255,255,.22); background:rgba(13,16,21,.62); color:#fff; font:inherit; font-size:.82rem; font-weight:800; cursor:pointer; backdrop-filter:blur(9px); box-shadow:0 8px 22px rgba(0,0,0,.35); transition:background .18s,border-color .18s; }
 .broadcast-controls-toggle:hover { background:rgba(217,35,35,.55); border-color:rgba(255,255,255,.42); }
 .broadcast-controls-toggle.is-on { background:linear-gradient(145deg,#e52b2b,#bd171f); border-color:rgba(255,255,255,.38); }
-.broadcast-controls-toggle:focus-visible { outline:3px solid var(--info); outline-offset:3px; }
+.broadcast-controls-toggle:focus-visible { outline:2px solid #fff; outline-offset:3px; }
 .broadcast-controls-toggle .icon { width:17px; height:17px; }
 .broadcast-bar-slot { display:grid; grid-template-rows:0fr; margin-top:0; transition:grid-template-rows .28s ease,margin-top .28s ease; }
 .broadcast-bar-slot.is-open { grid-template-rows:1fr; margin-top:10px; }
@@ -1785,14 +1794,14 @@ kbd { display:inline-block; padding:4px 11px; border-radius:8px; background:#0d1
 .broadcast-bar-btn { flex:1 1 0; min-width:0; min-height:40px; padding:4px 6px; display:inline-flex; align-items:center; justify-content:center; gap:6px; border-radius:10px; border:1px solid transparent; background:transparent; color:#fff; font:inherit; cursor:pointer; transition:background .18s,border-color .18s; }
 .broadcast-bar-btn:hover { background:rgba(217,35,35,.45); border-color:rgba(255,255,255,.30); }
 .broadcast-bar-btn:active { background:rgba(217,35,35,.65); }
-.broadcast-bar-btn:focus-visible { outline:3px solid var(--info); outline-offset:-3px; }
+.broadcast-bar-btn:focus-visible { outline:2px solid #fff; outline-offset:-3px; }
 .broadcast-bar-btn.is-on { background:linear-gradient(145deg,#e52b2b,#bd171f); border-color:rgba(255,255,255,.38); }
 .broadcast-bar-btn .icon, .broadcast-bar-btn svg { width:18px; height:18px; flex:0 0 auto; }
 .broadcast-bar-label { font-size:.74rem; font-weight:800; line-height:1; letter-spacing:.03em; color:#ffd0d0; white-space:nowrap; }
 .broadcast-bar-btn.is-on .broadcast-bar-label { color:#fff; }
 .broadcast-fullscreen-btn { position:absolute; bottom:12px; inset-inline-end:12px; z-index:10; width:42px; height:42px; display:grid; place-items:center; border-radius:12px; border:1px solid rgba(255,255,255,.22); background:rgba(13,16,21,.62); color:#fff; cursor:pointer; backdrop-filter:blur(9px); box-shadow:0 8px 22px rgba(0,0,0,.35); transition:background .18s,border-color .18s; }
 .broadcast-fullscreen-btn:hover { background:rgba(217,35,35,.55); border-color:rgba(255,255,255,.42); }
-.broadcast-fullscreen-btn:focus-visible { outline:3px solid var(--info); outline-offset:3px; }
+.broadcast-fullscreen-btn:focus-visible { outline:2px solid #fff; outline-offset:3px; }
 .broadcast-fullscreen-btn .icon { width:19px; height:19px; }
 /* Fullscreen: stage fills the screen, video takes all space above the bar */
 .broadcast-stage:fullscreen, .broadcast-stage:-webkit-full-screen { display:flex; flex-direction:column; padding:0; background:#000; }
@@ -1824,7 +1833,7 @@ kbd { display:inline-block; padding:4px 11px; border-radius:8px; background:#0d1
 .dub-offset-value.is-nonzero { background:linear-gradient(145deg,#e52b2b,#bd171f); color:#fff; box-shadow:0 6px 16px rgba(217,35,35,.30); }
 .dub-offset-btn:hover:not(:disabled),.dub-offset-value:hover:not(:disabled) { background:rgba(217,35,35,.42); color:#fff; }
 .dub-offset-btn:active:not(:disabled),.dub-offset-value:active:not(:disabled) { transform:scale(.94); background:rgba(217,35,35,.6); color:#fff; }
-.dub-offset-btn:focus-visible,.dub-offset-value:focus-visible { outline:3px solid var(--info); outline-offset:2px; }
+.dub-offset-btn:focus-visible,.dub-offset-value:focus-visible { outline:2px solid #fff; outline-offset:2px; }
 .dub-offset-btn:disabled,.dub-offset-value:disabled { cursor:not-allowed; }
 @media (max-width:680px) {
   .video-controls { gap:8px; }
@@ -1833,4 +1842,33 @@ kbd { display:inline-block; padding:4px 11px; border-radius:8px; background:#0d1
 }
 @media (prefers-reduced-motion: reduce) {
   .dub-offset,.dub-offset-btn,.dub-offset-value { transition:none; }
+}
+
+/* ============================================================
+   Press & focus feedback, Darnafull identity: no blue tap flash
+   or default outline anywhere. Touch/mouse press = soft red glow
+   + gentle scale; keyboard focus = clear white ring inside a red
+   halo (visible, on-brand). Reduced motion: glow only, no scale.
+   ============================================================ */
+button, a, input, textarea, select, [tabindex], [role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+button, a { transition:transform .12s ease,box-shadow .18s ease; }
+button:focus:not(:focus-visible), a:focus:not(:focus-visible),
+input:focus:not(:focus-visible), textarea:focus:not(:focus-visible),
+select:focus:not(:focus-visible), [tabindex]:focus:not(:focus-visible) {
+  outline:none;
+}
+:focus-visible {
+  outline:2px solid #fff;
+  outline-offset:2px;
+  box-shadow:0 0 0 5px rgba(240,58,58,.55),0 0 20px rgba(217,35,35,.45);
+}
+button:not(:disabled):active, a:active, [role="button"]:active {
+  transform:scale(.97);
+  box-shadow:0 0 0 4px rgba(240,58,58,.45),0 0 22px rgba(217,35,35,.5);
+}
+@media (prefers-reduced-motion: reduce) {
+  button, a { transition:none; }
+  button:not(:disabled):active, a:active, [role="button"]:active { transform:none; }
 }

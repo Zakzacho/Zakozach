@@ -1,4 +1,4 @@
-import { I18n } from './i18n.js?v=20261222-9';
+import { I18n } from './i18n.js?v=20261222-10';
 
 export const Modal = {
     _previouslyFocused: null,
