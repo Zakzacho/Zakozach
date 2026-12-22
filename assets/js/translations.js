@@ -294,3 +294,14 @@ const EXTRA_GUESTBOOK = {
 for (const [lang, extra] of Object.entries(EXTRA_GUESTBOOK)) {
   Object.assign(i18nResources[lang].translation, extra);
 }
+
+// --- Dub switch short labels (same set in every language) ---
+const EXTRA_DUB_SWITCH = {
+  ar: { dubOriginalShort:'الأصلية', dubArabicShort:'عربية', dubJapaneseShort:'يابانية' },
+  en: { dubOriginalShort:'Original', dubArabicShort:'Arabic', dubJapaneseShort:'Japanese' },
+  fr: { dubOriginalShort:'Originale', dubArabicShort:'Arabe', dubJapaneseShort:'Japonaise' },
+  ja: { dubOriginalShort:'オリジナル', dubArabicShort:'アラビア語', dubJapaneseShort:'日本語' },
+};
+for (const [lang, extra] of Object.entries(EXTRA_DUB_SWITCH)) {
+  Object.assign(i18nResources[lang].translation, extra);
+}

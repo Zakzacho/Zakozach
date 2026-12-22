@@ -1988,3 +1988,62 @@ button:not(:disabled):active, a:active, [role="button"]:active {
   .composer-body,.composer-chevron,.composer-pill,.comments-sort button,.submit-btn { transition:none; }
   .skeleton-dot,.skeleton-lines i { animation:none; }
 }
+
+/* ============================================================
+   Dub version selector re-engineered: «مفتاح صوت البيت» — one
+   slim segmented row under the player with a sliding red
+   indicator + equalizer bars on the active dub; offset capsule
+   integrated beside it. No heading, no status bar, no stack.
+   ============================================================ */
+.video-header { padding:12px 16px; }
+.sys-toggle { width:46px; height:46px; }
+.dub-selector { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:10px 14px; background:rgba(255,255,255,.02); border-bottom:1px solid var(--border); animation:none; }
+.dub-buttons { position:relative; flex:1 1 260px; display:flex; gap:2px; padding:3px; margin:0; border-radius:999px; border:1px solid var(--border); background:rgba(8,10,13,.55); }
+.dub-indicator { position:absolute; top:3px; bottom:3px; inset-inline-start:3px; width:calc((100% - 6px - (var(--segments,3) - 1) * 2px) / var(--segments,3)); border-radius:999px; background:linear-gradient(145deg,#e52b2b,#bd171f); box-shadow:0 6px 16px rgba(217,35,35,.38); transform:translateX(calc(var(--active-i,0) * (100% + 2px))); transition:transform .32s cubic-bezier(.3,1.25,.4,1); pointer-events:none; }
+[dir="rtl"] .dub-indicator { transform:translateX(calc(var(--active-i,0) * (-100% - 2px))); }
+.dub-btn { position:relative; z-index:1; flex:1 1 0; min-width:0; min-height:40px; display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:6px 8px; border:0; border-radius:999px; background:transparent; color:var(--text-muted); font:inherit; font-size:.9rem; font-weight:800; line-height:1; white-space:nowrap; cursor:pointer; transition:color .2s; -webkit-tap-highlight-color:transparent; }
+.dub-btn:hover { border-color:transparent; background:transparent; color:#fff; }
+.dub-btn.active { background:transparent; border-color:transparent; color:#fff; box-shadow:none; }
+.dub-btn:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+.dub-eq { display:inline-flex; align-items:flex-end; gap:2px; height:13px; opacity:0; transform:scale(.7); transition:opacity .2s,transform .2s; }
+.dub-eq i { width:3px; height:5px; border-radius:2px; background:#fff; }
+.dub-btn.active .dub-eq { opacity:1; transform:none; }
+.dub-buttons.is-dubbing .dub-btn.active .dub-eq i { animation:dubEq .9s ease-in-out infinite; }
+.dub-buttons.is-dubbing .dub-btn.active .dub-eq i:nth-child(2) { animation-delay:.18s; }
+.dub-buttons.is-dubbing .dub-btn.active .dub-eq i:nth-child(3) { animation-delay:.36s; }
+@keyframes dubEq { 0%,100% { height:5px; } 50% { height:13px; } }
+.dub-selector .dub-offset { flex:0 0 auto; margin-inline-start:auto; }
+@media (max-width:680px) {
+  .video-header { padding:10px 13px; }
+  .dub-selector { padding:9px 12px; gap:7px; }
+  .dub-buttons { flex-basis:100%; }
+  .dub-selector .dub-offset { margin-inline-start:auto; margin-inline-end:auto; }
+  .dub-btn { font-size:.86rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dub-indicator,.dub-eq { transition:none; }
+  .dub-buttons.is-dubbing .dub-btn.active .dub-eq i { animation:none; height:9px; }
+}
+/* Dub switch: defeat legacy mobile stacking */
+@media (max-width:680px) {
+  .dub-buttons { flex-direction:row; }
+  .dub-btn { width:auto; }
+  .video-header { flex-direction:row; align-items:center; }
+  .video-controls { width:auto; }
+}
+@media (max-width:680px) {
+  .dub-selector { flex-wrap:nowrap; padding:8px 10px; gap:6px; }
+  .dub-buttons { flex:1 1 auto; min-width:0; }
+  .dub-btn { min-height:38px; padding:5px 4px; gap:4px; font-size:.8rem; }
+  .dub-selector .dub-offset { margin:0; }
+  .dub-selector .dub-offset-btn { min-width:31px; height:36px; padding:0 3px; font-size:.72rem; }
+  .dub-selector .dub-offset-value { min-width:46px; height:36px; padding:0 4px; font-size:.72rem; }
+}
+@media (max-width:680px) {
+  .dub-btn { font-size:.78rem; overflow:hidden; }
+  .dub-eq { gap:1.5px; }
+  .dub-eq i { width:2.5px; }
+  .dub-selector .dub-offset { padding:2px; gap:1px; }
+  .dub-selector .dub-offset-btn { min-width:27px; height:34px; font-size:.68rem; }
+  .dub-selector .dub-offset-value { min-width:42px; height:34px; font-size:.68rem; }
+}

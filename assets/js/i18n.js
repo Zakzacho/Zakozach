@@ -1,5 +1,5 @@
-import { i18nResources } from './translations.js?v=20261222-13';
-import { STORAGE_KEYS } from './config.js?v=20261222-13';
+import { i18nResources } from './translations.js?v=20261222-14';
+import { STORAGE_KEYS } from './config.js?v=20261222-14';
 
 export const SUPPORTED_LANGUAGES = Object.freeze(['ar', 'en', 'fr', 'ja']);
 const RTL_LANGUAGES = new Set(['ar']);

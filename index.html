@@ -48,8 +48,8 @@
         });
     </script>
     
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261222-13">
-    <link rel="stylesheet" href="assets/css/main.css?v=20261222-13">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261222-14">
+    <link rel="stylesheet" href="assets/css/main.css?v=20261222-14">
     
 </head>
 <body data-view="home">
@@ -61,7 +61,7 @@
     <header class="site-header">
         <div class="header-inner">
             <button type="button" class="brand" data-action="home" aria-label="Darnafull">
-                <img class="brand-logo" src="assets/logo.svg?v=20261222-13" alt="" aria-hidden="true" width="640" height="282">
+                <img class="brand-logo" src="assets/logo.svg?v=20261222-14" alt="" aria-hidden="true" width="640" height="282">
             </button>
             <nav class="main-nav" aria-label="Primary">
                 <button type="button" class="nav-link is-active" data-nav="home" data-action="home"><svg class="icon icon-nav" aria-hidden="true" focusable="false"><use href="#i-home"></use></svg><span data-i18n="navHome">الرئيسية</span></button>
@@ -126,7 +126,6 @@
                 <div class="video-header">
                     <div class="video-heading">
                         <p class="section-eyebrow" data-i18n="nowWatching">تشاهد الآن</p>
-                        <p class="dub-hint" id="dubLongPressHint" data-i18n="dubLongPressHint"></p>
                     </div>
 
                     <div class="video-controls">
@@ -142,26 +141,22 @@
                             </button>
                         </div>
 
-                        <div class="dub-offset is-disabled" id="dubOffset" role="group" dir="ltr"
-                             aria-label="Dub audio timing">
-                            <button type="button" class="dub-offset-btn" data-offset="-1.5" disabled>&minus;1.5</button>
-                            <button type="button" class="dub-offset-btn" data-offset="-1" disabled>&minus;1</button>
-                            <button type="button" class="dub-offset-value" id="dubOffsetValue" disabled>0.0s</button>
-                            <button type="button" class="dub-offset-btn" data-offset="1" disabled>+1</button>
-                            <button type="button" class="dub-offset-btn" data-offset="1.5" disabled>+1.5</button>
-                        </div>
                     </div>
                 </div>
 
                 <div class="video-container" id="videoContainer"></div>
 
                 <div class="dub-selector" id="dubSelector">
-                    <h3 id="dubTitle" data-i18n="dubTitle"></h3>
-                    <div class="dub-buttons" id="dubButtons"></div>
-
-                    <div class="dub-status-indicator" id="dubStatusIndicator">
-                        <span id="statusText"></span>
+                    <div class="dub-buttons" id="dubButtons" role="radiogroup" data-i18n-aria="dubMenuLabel"></div>
+                    <div class="dub-offset is-disabled" id="dubOffset" role="group" dir="ltr"
+                         aria-label="Dub audio timing">
+                        <button type="button" class="dub-offset-btn" data-offset="-1.5" disabled>&minus;1.5</button>
+                        <button type="button" class="dub-offset-btn" data-offset="-1" disabled>&minus;1</button>
+                        <button type="button" class="dub-offset-value" id="dubOffsetValue" disabled>0.0s</button>
+                        <button type="button" class="dub-offset-btn" data-offset="1" disabled>+1</button>
+                        <button type="button" class="dub-offset-btn" data-offset="1.5" disabled>+1.5</button>
                     </div>
+                    <span class="visually-hidden" id="statusText" role="status"></span>
                 </div>
 
                 <div class="video-info">
@@ -243,7 +238,7 @@
                         <video class="broadcast-video" id="broadcastVideoB" playsinline preload="auto"></video>
                         <span class="living-house" id="livingHouse" role="img" aria-label="Darnafull">
                             <span class="living-house-fill" aria-hidden="true"></span>
-                            <img class="broadcast-watermark" src="assets/favicon.svg?v=20261222-13" alt="" aria-hidden="true" width="48" height="48">
+                            <img class="broadcast-watermark" src="assets/favicon.svg?v=20261222-14" alt="" aria-hidden="true" width="48" height="48">
                         </span>
                         <div class="channel-static-overlay" aria-hidden="true"></div>
                         <div class="broadcast-buffering hidden" id="broadcastBuffering" role="status">
@@ -251,7 +246,7 @@
                             <span data-i18n="broadcastBuffering">جارٍ الاتصال بالبث…</span>
                         </div>
                         <div class="broadcast-join" id="broadcastJoin">
-                            <img class="broadcast-join-logo" src="assets/logo.svg?v=20261222-13" alt="" aria-hidden="true" width="640" height="282">
+                            <img class="broadcast-join-logo" src="assets/logo.svg?v=20261222-14" alt="" aria-hidden="true" width="640" height="282">
                             <button type="button" class="broadcast-join-btn" id="broadcastJoinBtn">
                                 <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-play"></use></svg>
                                 <span data-i18n="joinBroadcast">انضم إلى البث</span>
@@ -286,7 +281,7 @@
     <footer class="site-footer">
         <div class="footer-content">
             <div class="footer-section footer-brand">
-                <div class="footer-logo"><img class="footer-brand-logo" src="assets/logo.svg?v=20261222-13" alt="Darnafull" width="640" height="282"></div>
+                <div class="footer-logo"><img class="footer-brand-logo" src="assets/logo.svg?v=20261222-14" alt="Darnafull" width="640" height="282"></div>
                 <p data-i18n="footerTagline">مسلسلات عائلية بدبلجة تجعل القصة أقرب إلى كل بيت.</p>
             </div>
             <div class="footer-section">
@@ -319,7 +314,7 @@
     <!-- Modal Container -->
     <div id="modalContainer"></div>
 
-    <script type="module" src="assets/js/app.js?v=20261222-13"></script>
+    <script type="module" src="assets/js/app.js?v=20261222-14"></script>
     <!-- Optional CDNs load after the app module and never block navigation:
          i18n has a built-in fallback translator and player.js polls for YT. -->
     <script defer src="https://www.youtube.com/iframe_api"></script>

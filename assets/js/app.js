@@ -1,26 +1,26 @@
-import { CONFIG, STORAGE_KEYS } from './config.js?v=20261222-13';
-import { LIBRARY } from './data.js?v=20261222-13';
-import { I18n } from './i18n.js?v=20261222-13';
-import { ICONS, injectIconSprite } from './icons.js?v=20261222-13';
-import { Utils } from './utils.js?v=20261222-13';
-import { DubEngine } from './player.js?v=20261222-13';
-import { Comments } from './comments.js?v=20261222-13';
-import { Enhancements } from './enhancements.js?v=20261222-13';
-import { parseRoute, buildRoute, formatClock } from './logic.js?v=20261222-13';
+import { CONFIG, STORAGE_KEYS } from './config.js?v=20261222-14';
+import { LIBRARY } from './data.js?v=20261222-14';
+import { I18n } from './i18n.js?v=20261222-14';
+import { ICONS, injectIconSprite } from './icons.js?v=20261222-14';
+import { Utils } from './utils.js?v=20261222-14';
+import { DubEngine } from './player.js?v=20261222-14';
+import { Comments } from './comments.js?v=20261222-14';
+import { Enhancements } from './enhancements.js?v=20261222-14';
+import { parseRoute, buildRoute, formatClock } from './logic.js?v=20261222-14';
 // Broadcast and Modal are optional features: they are loaded lazily so a
 // stale-cache or network failure in either can never kill navigation
 // (a static import failure would prevent this whole module from running).
 let Broadcast = null;
 let broadcastLoad = null;
 function loadBroadcast() {
-  broadcastLoad ??= import('./broadcast.js?v=20261222-13')
+  broadcastLoad ??= import('./broadcast.js?v=20261222-14')
     .then((m) => { Broadcast = m.Broadcast; return Broadcast; })
     .catch((error) => { console.error('Broadcast module failed to load', error); return null; });
   return broadcastLoad;
 }
 async function showModal(kind) {
   try {
-    const { Modal } = await import('./modal.js?v=20261222-13');
+    const { Modal } = await import('./modal.js?v=20261222-14');
     if (kind === 'privacy') Modal.showPrivacy(); else Modal.showTerms();
   } catch (error) { console.error('Modal module failed to load', error); }
 }
@@ -237,7 +237,7 @@ export const App = {
     const selector = document.getElementById('dubSelector');
     if (!selector) return;
     this.dubSelectorVisible = !this.dubSelectorVisible;
-    selector.style.display = this.dubSelectorVisible ? 'block' : 'none';
+    selector.style.display = this.dubSelectorVisible ? '' : 'none';
     document.getElementById('dubToggle')
       ?.setAttribute('aria-expanded', String(this.dubSelectorVisible));
     if (this.dubSelectorVisible) selector.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -536,12 +536,17 @@ export const App = {
     const selector = document.getElementById('dubSelector');
     if (!wrap || !selector) return;
     if (Object.keys(versions).length <= 1) { selector.style.display = 'none'; return; }
-    selector.style.display = this.dubSelectorVisible ? 'block' : 'none';
-    wrap.innerHTML = Object.entries(versions).map(([key, version]) => `
+    selector.style.display = this.dubSelectorVisible ? '' : 'none';
+    const shortKeys = { original: 'dubOriginalShort', arabic: 'dubArabicShort', japanese: 'dubJapaneseShort' };
+    const entries = Object.entries(versions);
+    wrap.style.setProperty('--segments', String(entries.length));
+    wrap.style.setProperty('--active-i', String(Math.max(0, entries.findIndex(([k]) => k === activeMode))));
+    wrap.classList.toggle('is-dubbing', activeMode !== 'original');
+    wrap.innerHTML = '<span class="dub-indicator" aria-hidden="true"></span>' + entries.map(([key, version]) => `
       <button type="button" class="dub-btn${key === activeMode ? ' active' : ''}"
-        data-dub="${esc(key)}" aria-pressed="${key === activeMode}">
-        <span class="dub-icon">${ICONS[version.icon] ?? ICONS.play}</span>
-        <span>${esc(I18n.t(version.nameKey))}</span>
+        data-dub="${esc(key)}" aria-pressed="${key === activeMode}" aria-label="${esc(I18n.t(version.nameKey))}">
+        <span class="dub-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>${esc(I18n.t(shortKeys[key] ?? version.nameKey))}</span>
       </button>`).join('');
     wrap.querySelectorAll('[data-dub]').forEach((btn) =>
       btn.addEventListener('click', () => this.selectDubVersion(btn.dataset.dub)));
@@ -577,11 +582,17 @@ export const App = {
       this.lastDubMode = versionKey;
       localStorage.setItem(STORAGE_KEYS.lastDub, versionKey);
     }
-    document.querySelectorAll('.dub-btn').forEach((btn) => {
+    const btns = [...document.querySelectorAll('.dub-btn')];
+    btns.forEach((btn) => {
       const active = btn.dataset.dub === versionKey;
       btn.classList.toggle('active', active);
       btn.setAttribute('aria-pressed', String(active));
     });
+    const wrap = document.getElementById('dubButtons');
+    if (wrap) {
+      wrap.style.setProperty('--active-i', String(Math.max(0, btns.findIndex((b) => b.dataset.dub === versionKey))));
+      wrap.classList.toggle('is-dubbing', versionKey !== 'original');
+    }
     this._updateStatusIndicator(versionKey);
     this._updateDubToggleUi();
     DubEngine.setMode(versionKey);
