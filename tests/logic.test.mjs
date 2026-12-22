@@ -113,18 +113,31 @@ for (const block of BROADCAST_BLOCKS) {
   for (const lang of ['ar', 'en', 'fr', 'ja']) assert.ok(block.title[lang], `${lang} title`);
 }
 
-// Programmes: classic is main/default, spies S1 complete + ordered.
+// Programmes: classic is main/default; spies = S1 + S4 (24) + S5 + S6.
 assert.equal(MAIN_PROGRAMME.id, 'classic');
 assert.equal(MAIN_PROGRAMME.main, true);
 assert.deepEqual(PROGRAMMES.map((p) => p.id), ['classic', 'spies']);
-assert.equal(SPIES_BLOCKS.length, 26);
+assert.equal(PROGRAMMES[1].episodes, 102);
+assert.equal(SPIES_BLOCKS.length, 102);
 assert.ok(Number.isFinite(SPIES_EPOCH_MS));
-assert.ok(Math.abs(SPIES_BLOCKS.reduce((n, b) => n + b.durationSeconds, 0) - 33292.38) < 0.01);
-SPIES_BLOCKS.forEach((block, i) => {
-  assert.match(block.url, /^https:\/\/archive\.org\/download\/1-05_20251029\//);
-  assert.ok(decodeURIComponent(block.url).endsWith(`الحلقة ${String(i + 1).padStart(2, '0')}.mp4`));
-  assert.ok(block.durationSeconds > 1200);
+assert.ok(Math.abs(SPIES_BLOCKS.reduce((n, b) => n + b.durationSeconds, 0) - 123621.11) < 0.01);
+// Per-season counts/totals and order (S4 eps 12/14 absent in Arabic).
+const seasonOf = (b) => Number(b.title.en.match(/S(\d+)E(\d+)/)[1]);
+const episodeOf = (b) => Number(b.title.en.match(/S(\d+)E(\d+)/)[2]);
+for (const [season, count, total] of [[1, 26, 33292.38], [4, 24, 28927.82], [5, 26, 31485.79], [6, 26, 29915.12]]) {
+  const eps = SPIES_BLOCKS.filter((b) => seasonOf(b) === season);
+  assert.equal(eps.length, count, `S${season} count`);
+  assert.ok(Math.abs(eps.reduce((n, b) => n + b.durationSeconds, 0) - total) < 0.01, `S${season} total`);
+  const nums = eps.map(episodeOf);
+  assert.deepEqual(nums, [...nums].sort((a, b) => a - b), `S${season} ordered`);
+}
+assert.ok(!SPIES_BLOCKS.some((b) => seasonOf(b) === 4 && [12, 14].includes(episodeOf(b))));
+assert.equal(new Set(SPIES_BLOCKS.map((b) => b.url)).size, 102, 'no duplicate URLs');
+SPIES_BLOCKS.forEach((block) => {
+  assert.match(block.url, /^https:\/\/archive\.org\/download\//);
+  assert.ok(block.durationSeconds > 600);
   for (const lang of ['ar', 'en', 'fr', 'ja']) assert.ok(block.title[lang], `${lang} title`);
+  assert.match(block.title.ar, /الموسم \d+ – الحلقة \d{2}/);
 });
 
 
