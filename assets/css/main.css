@@ -1666,3 +1666,15 @@ body[data-view="home"] .breadcrumb { display:none; }
     .broadcast-join-btn { min-height:48px; padding:10px 24px; }
     .broadcast-join-hint { font-size:.8rem; line-height:1.6; }
 }
+
+/* Audit fixes (2026-12-21): nav clarity + mobile join overlay fit */
+#libraryView,#videoView,#broadcastView,#libraryGrid { scroll-margin-top:96px; }
+.nav-link { justify-content:center; white-space:nowrap; min-width:0; }
+@media (max-width:680px) {
+    #libraryView,#videoView,#broadcastView,#libraryGrid { scroll-margin-top:164px; }
+    /* 16:9 frame is ~188px tall at 390px: logo+button+hint must fit inside */
+    .broadcast-join { gap:8px; padding:10px 14px; }
+    .broadcast-join-logo { width:min(122px,40vw); }
+    .broadcast-join-btn { min-height:46px; padding:9px 24px; }
+    .broadcast-join-hint { font-size:.78rem; line-height:1.45; }
+}

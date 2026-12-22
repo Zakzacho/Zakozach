@@ -4,10 +4,10 @@
 // <video> element and crossfades on transition, so block changes feel like
 // a TV channel rather than a playlist. No seek bar: it is live TV. Pausing
 // is allowed, but resuming returns to the live edge.
-import { BROADCAST_BLOCKS, BROADCAST_EPOCH_MS } from './broadcast-data.js';
-import { positionAt, guideSlots } from './broadcast-schedule.js';
-import { I18n } from './i18n.js';
-import { Utils } from './utils.js';
+import { BROADCAST_BLOCKS, BROADCAST_EPOCH_MS } from './broadcast-data.js?v=20261221-2';
+import { positionAt, guideSlots } from './broadcast-schedule.js?v=20261221-2';
+import { I18n } from './i18n.js?v=20261221-2';
+import { Utils } from './utils.js?v=20261221-2';
 
 const esc = Utils.escapeHtml;
 const PRELOAD_BEFORE_END_SEC = 25;

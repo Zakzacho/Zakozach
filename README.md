@@ -48,6 +48,17 @@ node tests/check-assets.mjs
 for f in assets/js/*.js; do node --check "$f"; done
 ```
 
+## Publishing (cache-busting — required every publish)
+
+Phones (Brave especially) may keep old JS/CSS while fetching new HTML,
+which mixes versions and can leave nav buttons dead. Every local CSS/JS
+reference in `index.html` and every relative module import therefore
+carries the same `?v=<version>` query. **On each publish, bump it**:
+search-and-replace the old version string (e.g. `20261221-2`) with a new
+one across `index.html` and `assets/js/*.js`, then run
+`node tests/check-assets.mjs` — it fails if any reference or import is
+missing the version or versions disagree.
+
 ## Adding content
 
 Add a series or episode in `assets/js/data.js`, add its title/description

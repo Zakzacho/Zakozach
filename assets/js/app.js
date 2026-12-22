@@ -1,12 +1,27 @@
-import { CONFIG, STORAGE_KEYS } from './config.js';
-import { LIBRARY } from './data.js';
-import { I18n } from './i18n.js';
-import { ICONS, injectIconSprite } from './icons.js';
-import { Utils } from './utils.js';
-import { DubEngine } from './player.js';
-import { Comments } from './comments.js';
-import { Modal } from './modal.js';
-import { Broadcast } from './broadcast.js';
+import { CONFIG, STORAGE_KEYS } from './config.js?v=20261221-2';
+import { LIBRARY } from './data.js?v=20261221-2';
+import { I18n } from './i18n.js?v=20261221-2';
+import { ICONS, injectIconSprite } from './icons.js?v=20261221-2';
+import { Utils } from './utils.js?v=20261221-2';
+import { DubEngine } from './player.js?v=20261221-2';
+import { Comments } from './comments.js?v=20261221-2';
+// Broadcast and Modal are optional features: they are loaded lazily so a
+// stale-cache or network failure in either can never kill navigation
+// (a static import failure would prevent this whole module from running).
+let Broadcast = null;
+let broadcastLoad = null;
+function loadBroadcast() {
+  broadcastLoad ??= import('./broadcast.js?v=20261221-2')
+    .then((m) => { Broadcast = m.Broadcast; return Broadcast; })
+    .catch((error) => { console.error('Broadcast module failed to load', error); return null; });
+  return broadcastLoad;
+}
+async function showModal(kind) {
+  try {
+    const { Modal } = await import('./modal.js?v=20261221-2');
+    if (kind === 'privacy') showModal('privacy'); else showModal('terms');
+  } catch (error) { console.error('Modal module failed to load', error); }
+}
 
 const esc = Utils.escapeHtml;
 
@@ -19,12 +34,16 @@ export const App = {
   dubSelectorVisible: false,
 
   async init() {
-    injectIconSprite();
-    Comments.init(() => this.currentView === 'video');
+    // Navigation first, and every optional step guarded: one failing
+    // feature must never leave the nav buttons dead.
     this._bindStaticControls();
-    await I18n.init();
-    this._syncLanguageMenu();
-    this._restoreState();
+    try { injectIconSprite(); } catch (e) { console.error('Icon sprite failed', e); }
+    try { Comments.init(() => this.currentView === 'video'); }
+    catch (e) { console.error('Comments init failed', e); }
+    try { await I18n.init(); } catch (e) { console.error('I18n init failed', e); }
+    try { this._syncLanguageMenu(); } catch (e) { console.error('Language menu sync failed', e); }
+    try { this._restoreState(); }
+    catch (e) { console.error('State restore failed', e); this.renderHome(); }
   },
 
   _bindStaticControls() {
@@ -113,10 +132,11 @@ export const App = {
   _refreshTexts() {
     if (this.currentView === 'home') this.renderHome(false);
     else if (this.currentView === 'series' && this.currentSeries) this.viewSeries(this.currentSeries.id, false);
+    else if (this.currentView === 'series') { this.renderHome(false); this.currentView = 'series'; this._setView('series'); }
     else if (this.currentView === 'broadcast') {
       const breadcrumb = document.getElementById('breadcrumbText');
       if (breadcrumb) { breadcrumb.dataset.i18n = 'navBroadcast'; }
-      Broadcast.refreshLanguage();
+      Broadcast?.refreshLanguage();
     }
     else if (this.currentView === 'video' && this.currentEpisode) {
       this._setWatchTexts();
@@ -200,25 +220,43 @@ export const App = {
   },
 
   _leaveWatch() {
-    Comments.leaveView();
-    DubEngine.cleanup();
-    Broadcast.leave();
+    // Cleanup must never block navigation away from a view.
+    for (const step of [
+      () => Comments.leaveView(),
+      () => DubEngine.cleanup(),
+      () => Broadcast?.leave(),
+    ]) {
+      try { step(); } catch (e) { console.error('View cleanup failed', e); }
+    }
     this.dubEnabled = false;
     this.dubSelectorVisible = false;
   },
 
+  _scrollTop() {
+    const reduced = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    globalThis.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  },
+
   goLibrary() {
-    if (this.currentView === 'video' && this.currentSeries) this.viewSeries(this.currentSeries.id);
-    else if (this.currentView !== 'series') this.renderHome();
-    document.getElementById('libraryView')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // «المسلسلات» must visibly navigate from every view. With a single
+    // series it opens that series' episodes; with several it shows the
+    // library grid. (Previously it re-rendered home and scrolled the hero
+    // under the sticky header, so the click looked dead.)
+    if (this.currentView === 'series' && this.currentSeries) { this._scrollTop(); return; }
+    if (LIBRARY.series.length === 1) { this.viewSeries(LIBRARY.series[0].id); return; }
+    this.renderHome();
+    this.currentView = 'series';
+    this._setView('series');
+    document.getElementById('libraryGrid')
+      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   },
 
   goHome() {
     if (this.currentView === 'video' && this.currentSeries) this.viewSeries(this.currentSeries.id);
-    else if (this.currentView === 'series' || this.currentView === 'broadcast') this.renderHome();
+    else this.renderHome();
   },
 
-  goBroadcast() {
+  async goBroadcast() {
     this._leaveWatch();
     document.getElementById('libraryView')?.classList.add('hidden');
     document.getElementById('videoView')?.classList.add('hidden');
@@ -230,9 +268,19 @@ export const App = {
     this.currentView = 'broadcast';
     this._setView('broadcast');
     sessionStorage.setItem(STORAGE_KEYS.lastView, JSON.stringify({ view: 'broadcast' }));
-    Broadcast.enter();
     I18n.translatePage();
-    document.getElementById('broadcastView')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    this._scrollTop();
+    // View is already switched; a broadcast-module failure only degrades
+    // the player, never navigation.
+    const broadcast = await loadBroadcast();
+    if (this.currentView !== 'broadcast') return;
+    if (broadcast) {
+      try { broadcast.enter(); }
+      catch (e) { console.error('Broadcast enter failed', e); }
+    } else {
+      const status = document.getElementById('broadcastStatus');
+      if (status) status.textContent = I18n.t('broadcastError');
+    }
   },
 
   _showLibraryChrome({ back, titleKey, subtitleKey, breadcrumbKey, titleText, subtitleText }) {
@@ -264,7 +312,7 @@ export const App = {
         const title = esc(I18n.t(series.titleKey));
         return `
         <button type="button" class="library-item" data-series="${esc(series.id)}" aria-label="${title}">
-          <span class="item-cover" style="--cover:url('${esc(series.cover)}')">
+          <span class="item-cover" style="--cover:url('${esc(`../../${series.cover}`)}')">
             <img src="${esc(series.cover)}" srcset="${esc(series.cover)} 800w, ${esc(series.coverLarge)} 1280w"
               sizes="(max-width: 768px) calc(100vw - 64px), 760px" width="800" height="450"
               alt="${title}" fetchpriority="high" data-fallback="${esc(series.coverFallback)}">
@@ -286,7 +334,7 @@ export const App = {
     }
     this.currentView = 'home';
     this._setView('home');
-    if (persist) sessionStorage.removeItem(STORAGE_KEYS.lastView);
+    if (persist) { sessionStorage.removeItem(STORAGE_KEYS.lastView); this._scrollTop(); }
     I18n.translatePage();
   },
 
@@ -306,7 +354,7 @@ export const App = {
         const title = esc(I18n.t(ep.titleKey));
         return `
         <button type="button" class="library-item" data-episode="${esc(ep.id)}" aria-label="${title}">
-          <span class="item-cover episode" style="--cover:url('${esc(ep.cover)}')">
+          <span class="item-cover episode" style="--cover:url('${esc(`../../${ep.cover}`)}')">
             <img src="${esc(ep.cover)}" srcset="${esc(ep.cover)} 800w, ${esc(ep.coverLarge)} 1280w"
               sizes="(max-width: 768px) calc(100vw - 64px), 760px" width="800" height="450"
               alt="${title}" loading="lazy" data-fallback="${esc(ep.coverFallback)}">
@@ -330,6 +378,7 @@ export const App = {
     this._setView('series');
     if (persist) {
       sessionStorage.setItem(STORAGE_KEYS.lastView, JSON.stringify({ view: 'series', seriesId }));
+      this._scrollTop();
     }
     I18n.translatePage();
   },
@@ -367,6 +416,7 @@ export const App = {
       view: 'video', seriesId: this.currentSeries.id, episodeId,
     }));
     I18n.translatePage();
+    this._scrollTop();
   },
 
   _setupDubButtons(activeMode) {
