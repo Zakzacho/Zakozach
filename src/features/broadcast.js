@@ -82,6 +82,34 @@ export const Broadcast = {
     return block.title?.[I18n.language] ?? block.title?.en ?? block.title?.ar ?? '';
   },
 
+  // Subtitled episodes (block.subtitle {src, lang, label}) render an
+  // Arabic <track> inside the video element itself, so cues stay in
+  // the picture rectangle in normal and fullscreen views alike and
+  // follow seeks/joins exactly. Dubbed blocks have no subtitle field
+  // and are untouched. The track swaps with the block on every load
+  // path (join, CH+/CH-, preload, crossfade, programme switch).
+  _applySubtitle(video, block) {
+    if (!video) return;
+    for (const track of [...video.querySelectorAll('track')]) track.remove();
+    const sub = block?.subtitle;
+    if (!sub?.src) return;
+    const track = document.createElement('track');
+    track.kind = 'subtitles';
+    track.srclang = sub.lang ?? 'ar';
+    track.label = sub.label ?? 'العربية';
+    track.src = sub.src;
+    track.default = true;
+    video.append(track);
+    const show = () => { try { track.track.mode = 'showing'; } catch { /* not ready */ } };
+    show();
+    track.addEventListener('load', show, { once: true });
+  },
+
+  _subtitleBadge(block) {
+    return block?.subtitle
+      ? ` <span class="subtitle-badge">${esc(I18n.t('subtitledBadge'))}</span>` : '';
+  },
+
   _time(ms) {
     this._timeFormats ??= {};
     this._timeFormats[I18n.language] ??= new Intl.DateTimeFormat(I18n.language, {
@@ -155,6 +183,7 @@ export const Broadcast = {
     this._errorStreak = 0;
     for (const video of this._elements().videos) {
       video.pause();
+      this._applySubtitle(video, null);
       video.removeAttribute('src');
       video.load();
       video.classList.remove('is-active');
@@ -281,6 +310,7 @@ export const Broadcast = {
   _loadInto(video, index, offsetSec, { muted }) {
     const block = this._blocks[index];
     const generation = ++this._generation;
+    this._applySubtitle(video, block);
     video.dataset.index = String(index);
     video.muted = muted;
     video.volume = this.volume;
@@ -322,6 +352,7 @@ export const Broadcast = {
     if (Number(standby.dataset.clearingUntil || 0) > Date.now()) return;
     const block = this._blocks[pos.nextIndex];
     this._preloadedIndex = pos.nextIndex;
+    this._applySubtitle(standby, block);
     standby.dataset.index = String(pos.nextIndex);
     standby.muted = true;
     if (standby.getAttribute('src') !== block.url) {
@@ -354,6 +385,7 @@ export const Broadcast = {
       if (Math.abs(standby.currentTime - pos.offsetSec) > 1) {
         try { standby.currentTime = pos.offsetSec; } catch { /* ignore */ }
       }
+      this._applySubtitle(standby, this._blocks[pos.index]);
       standby.play().catch(() => {});
       this._channelStatic();
       standby.classList.add('is-active');
@@ -362,7 +394,7 @@ export const Broadcast = {
       const old = active;
       old.dataset.clearingUntil = String(Date.now() + 750);
       setTimeout(() => {
-        if (old !== this._activeVideo()) { old.pause(); old.removeAttribute('src'); old.load(); }
+        if (old !== this._activeVideo()) { old.pause(); this._applySubtitle(old, null); old.removeAttribute('src'); old.load(); }
       }, 700);
       this._renderNow();
       this._renderGuide();
@@ -740,9 +772,11 @@ export const Broadcast = {
     }
     const block = this._blocks[pos.index];
     const next = this._blocks[pos.nextIndex];
-    this._setText(els.nowTitle, this._title(block));
+    const nowHtml = esc(this._title(block)) + this._subtitleBadge(block);
+    if (els.nowTitle.innerHTML !== nowHtml) els.nowTitle.innerHTML = nowHtml;
     this._setText(els.nowTime, `${this._time(pos.startMs)} – ${this._time(pos.endMs)}`);
-    this._setText(els.nextTitle, this._title(next));
+    const nextHtml = esc(this._title(next)) + this._subtitleBadge(next);
+    if (els.nextTitle.innerHTML !== nextHtml) els.nextTitle.innerHTML = nextHtml;
     this._setText(els.nextTime, this._time(pos.endMs));
     if (els.progress) {
       els.progress.style.transform = `scaleX(${houseFillPercent(pos.offsetSec, block.durationSeconds) / 100})`;
@@ -826,7 +860,7 @@ export const Broadcast = {
       const fx = slot.state === 'live' ? ` fx-${this._fxIndex}` : '';
       return `<li class="guide-item is-${slot.state}${surfed}${fx}" data-index="${slot.index}" data-start="${slot.startMs}"${slot.state === 'live' ? ' aria-current="true"' : ''}>
         <span class="guide-time">${esc(this._time(slot.startMs))}</span>
-        <span class="guide-main"><span class="guide-title">${esc(this._title(block))}</span>${progress}</span>
+        <span class="guide-main"><span class="guide-title">${esc(this._title(block))}${this._subtitleBadge(block)}</span>${progress}</span>
         ${badge}
       </li>`;
     }).join('');

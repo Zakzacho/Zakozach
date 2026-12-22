@@ -112,6 +112,27 @@ the real archive, edit only `src/data/broadcast-data.js`, then rebuild:
 4. Adding a new day later = appending its blocks. An empty
    `BROADCAST_BLOCKS` shows the «قريبًا / Coming soon» state.
 
+## Subtitled episodes (Arabic subtitle system)
+
+Episodes that exist on Archive only in English («الجاسوسات» season 3
++ S4E12/E14) are data-ready as pending subtitled entries in
+`src/data/spies-data.js`, gated inactive until an Arabic subtitle
+file is supplied. The broadcast player renders a per-episode
+`subtitle: { src, lang: 'ar', label }` as a native `<track>` inside
+the video rectangle (fullscreen-safe, swaps on CH+/CH−, preload and
+programme switch), and subtitled episodes carry a «مترجم» badge in
+the guide and now/next card. Dubbed episodes have no subtitle field
+and are unaffected.
+
+Sync tooling lives in `tools/subtitles.mjs` (SRT→WebVTT conversion,
+constant-offset and drift-scale alignment, validation, and
+timing-template extraction from the Archive MKVs' embedded subtitle
+track — cue timings only). Full workflow, file naming
+(`subtitles/spies/s03e01.ar.vtt` …) and the one-flag activation
+(`ACTIVE_SUBTITLES`) are documented in `subtitles/spies/README.md`.
+Season 3 timings are native to the streamed file (measured within
+±0.1s, no drift); S4E12/E14 use a calibrated −7.6s offset.
+
 ## Comments backend — required server-side work
 
 The frontend no longer contains any admin identifier and never decides

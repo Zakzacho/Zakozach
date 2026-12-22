@@ -102,6 +102,7 @@ export default {
  "mainProgramme": "メイン",
  "chooseProgramme": "番組を選ぶ",
  "programmeEpisodes": "話",
+ "subtitledBadge": "字幕付き",
  "schedulePast": "放送済み",
  "scheduleLive": "現在",
  "broadcastSoon": "放送は近日開始",

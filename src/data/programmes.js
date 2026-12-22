@@ -12,7 +12,7 @@ export const PROGRAMMES = [
     main: true,
     logo: 'house',
     titleKey: 'programmeClassic',
-    episodes: 36,
+    episodes: BROADCAST_BLOCKS.length,
     blocks: BROADCAST_BLOCKS,
     epochMs: BROADCAST_EPOCH_MS,
     load: async () => ({ blocks: BROADCAST_BLOCKS, epochMs: BROADCAST_EPOCH_MS }),
@@ -22,9 +22,13 @@ export const PROGRAMMES = [
     main: false,
     logo: 'spies',
     titleKey: 'programmeSpies',
+    // 128 dubbed today; grows automatically as subtitled episodes
+    // activate (spies-data.js ACTIVE_SUBTITLES) — load() re-syncs
+    // this count from the real block list for the menu.
     episodes: 128,
     load: async () => {
       const m = await import('./spies-data.js');
+      PROGRAMMES[1].episodes = m.SPIES_BLOCKS.length;
       return { blocks: m.SPIES_BLOCKS, epochMs: m.SPIES_EPOCH_MS };
     },
   },

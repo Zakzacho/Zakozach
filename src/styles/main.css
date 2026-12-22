@@ -1334,6 +1334,12 @@ body[data-view="home"] .breadcrumb { display:none; }
 .guide-progress span { display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#bd171f,#f03a3a); }
 .guide-badge { flex:0 0 auto; display:inline-flex; align-items:center; gap:7px; min-height:28px; padding:3px 12px; border-radius:999px; background:rgba(255,255,255,.07); border:1px solid var(--border); color:var(--text-muted); font-size:.8rem; font-weight:700; }
 .guide-badge-live { background:var(--primary-soft); border-color:rgba(240,58,58,.4); color:#ffd0d0; }
+/* Subtitled-episode badge («مترجم»): small red-outline pill, same
+   identity as the live badge, never on dubbed episodes. */
+.subtitle-badge { display:inline-flex; align-items:center; vertical-align:middle; margin-inline-start:8px; padding:1px 9px; border-radius:999px; border:1px solid rgba(240,58,58,.55); background:rgba(217,35,35,.14); color:#ffd0d0; font-size:.72rem; font-weight:800; line-height:1.7; white-space:nowrap; }
+/* Arabic subtitle cues: native <track> rendering lives inside the
+   video rectangle (fullscreen included); styled compact/readable. */
+.broadcast-video::cue { background:rgba(5,7,10,.80); color:#fff; font-family:Cairo,Inter,system-ui,sans-serif; font-size:1.02rem; font-weight:700; line-height:1.55; text-shadow:0 1px 3px rgba(0,0,0,.9); }
 
 @media (max-width:680px) {
     .broadcast-section { border-radius:20px; }

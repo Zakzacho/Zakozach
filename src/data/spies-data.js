@@ -11,6 +11,10 @@
 // audit on 2026-12-22 (season 3 does not exist in Arabic there;
 // files so named were duplicates/renames of other seasons). Total
 // 128 episodes. Durations are exact from the Archive metadata API.
+// The 28 missing episodes (season 3 + S4E12/E14) exist on Archive in
+// English only; they are data-ready below as PENDING subtitled
+// entries and stay OUT of the programme until an Arabic subtitle
+// file is supplied and activated (see subtitles/spies/README.md).
 // Loaded lazily only when the programmes menu/switch needs it, so the
 // home and classic routes never download this data.
 export const SPIES_EPOCH_MS = Date.UTC(2026, 11, 21, 23, 0, 0); // 2026-12-22 00:00 Africa/Algiers
@@ -167,15 +171,112 @@ const megaFile = (name) => `https://archive.org/download/totally-spies-s5/${name
 const jasosFile = (path) => 'https://archive.org/download/jasos1/'
   + path.split('/').map(encodeURIComponent).join('/');
 
-export const SPIES_BLOCKS = SEASONS.flatMap(([season, episodes]) =>
-  episodes.map(([episode, en, file, durationSeconds]) => ({
+// --- Pending subtitled episodes (English Archive video, no Arabic
+// subtitle file yet) -------------------------------------------------
+// Season 3: item totally-spies-s3-english, MP4 640x480 derivatives of
+// MKVs that carry an embedded English subtitle track with native cue
+// timings (sync measured 2026-12-22: median speech-onset offset
+// +23/+77/-99ms across the episode — no systematic shift or drift),
+// so an Arabic file built on those timings (tools/subtitles.mjs
+// template) is frame-true. Episode numbers follow the item's DVD
+// order; titles/durations are exact from the Archive metadata API.
+// S4E12/E14: item totally-spies-season-4, MP4 480x360, no embedded
+// track; external English timings align at a calibrated -7.6s offset
+// (drift <=100ms; re-confirm on activation — see README workflow).
+// [season, episode, englishTitle, archiveFile, durationSeconds]
+const PENDING_SUBTITLED = [
+  [3, 1, 'Physics 101 Much', 'S03x01 Totally Spies - Physics 101 Much.mp4', 1303.76],
+  [3, 2, 'Freaky Circus Much', 'S03x02 Totally Spies - Freaky Circus Much.mp4', 1303.76],
+  [3, 3, 'Computer Creep Much', 'S03x03 Totally Spies - Computer Creep Much.mp4', 1303.76],
+  [3, 4, 'Space Much', 'S03x04 Totally Spies - Space Much.mp4', 1303.76],
+  [3, 5, 'Morphing Is Sooo 1987', 'S03x05 Totally Spies - Morphing Is Sooo 1987.mp4', 1303.76],
+  [3, 6, 'Evil Coffee Shop Much', 'S03x06 Totally Spies - Evil Coffee Shop Much.mp4', 1303.76],
+  [3, 7, 'Forward to the Past', 'S03x07 Totally Spies - Forward to the Past.mp4', 1294.96],
+  [3, 8, 'Planet of the Hunks', 'S03x08 Totally Spies - Planet of the Hunks.mp4', 1303.76],
+  [3, 9, 'Super Nerd Much', 'S03x09 Totally Spies - Super Nerd Much.mp4', 1303.76],
+  [3, 10, 'The Incredible Bulk', 'S03x10 Totally Spies - The Incredible Bulk.mp4', 1303.76],
+  [3, 11, 'Dental More Like Mental', 'S03x11 Totally Spies - Dental More Like Mental.mp4', 1303.76],
+  [3, 12, 'Escape From WOOHP Island', 'S03x12 Totally Spies - Escape From WOOHP Island.mp4', 1303.76],
+  [3, 13, 'Scam Camp Much', 'S03x13 Totally Spies - Scam Camp Much.mp4', 1303.76],
+  [3, 14, 'Evil G.L.A.D.I.S. Much', 'S03x14 Totally Spies - Evil G.L.A.D.I.S. Much.mp4', 1303.76],
+  [3, 15, 'Super Agent Much', 'S03x15 Totally Spies - Super Agent Much.mp4', 1303.76],
+  [3, 16, 'Evil Airlines Much', 'S03x16 Totally Spies - Evil Airlines Much.mp4', 1303.76],
+  [3, 17, 'Creepy Crawly Much', 'S03x17 Totally Spies - Creepy Crawly Much.mp4', 1303.76],
+  [3, 18, 'Truth or Scare', 'S03x18 Totally Spies - Truth or Scare.mp4', 1303.76],
+  [3, 19, 'Feng Shui Is Like Sooo Passe', 'S03x19 Totally Spies - Feng Shui Is Like Sooo Passe.mp4', 1303.76],
+  [3, 20, 'Evil Valentine\'s Day', 'S03x20 Totally Spies - Evil Valentine\'s Day.mp4', 1304.24],
+  [3, 21, 'Halloween', 'S03x21 Totally Spies - Halloween.mp4', 1304.24],
+  [3, 22, 'Power Yoga Much', 'S03x22 Totally Spies - Power Yoga Much.mp4', 1304.24],
+  [3, 23, 'Head Shrinker Much', 'S03x23 Totally Spies - Head Shrinker Much.mp4', 1304.24],
+  [3, 24, 'Evil Promotion Much I', 'S03x24 Totally Spies - Evil Promotion Much I.mp4', 1304.04],
+  [3, 25, 'Evil Promotion Much II', 'S03x25 Totally Spies - Evil Promotion Much II.mp4', 1304.24],
+  [3, 26, 'Evil Promotion Much III', 'S03x26 Totally Spies - Evil Promotion Much III.mp4', 1304.24],
+  [4, 12, 'Déjà Cruise', 'Totally Spies S04 E12 Deja Cruise.mp4', 1311.25],
+  [4, 14, 'Evil Heiress Much?', 'Totally Spies S04 E14 Evil Heiress Much.mp4', 1310.49],
+];
+
+// Activation switch: an episode joins the programme only when its
+// Arabic subtitle file exists at subtitles/spies/<id>.ar.vtt AND its
+// id (e.g. 's03e01') is listed here. One flag per episode; the merge
+// below inserts it in season order and count/loop recompute alone.
+export const ACTIVE_SUBTITLES = new Set([
+]);
+
+const subtitleId = (season, episode) =>
+  `s${String(season).padStart(2, '0')}e${String(episode).padStart(2, '0')}`;
+
+function makeBlock(season, episode, en, url, durationSeconds, subtitle = null) {
+  return {
+    season,
+    episode,
     title: {
       ar: `الموسم ${season} – الحلقة ${String(episode).padStart(2, '0')}`,
       en: `Totally Spies! S${season}E${episode} – ${en}`,
       fr: `Totally Spies! S${season}E${episode} – ${en}`,
       ja: `トータリー・スパイズ！ S${season}E${episode} – ${en}`,
     },
-    url: !file ? s1File(episode)
-      : file.startsWith('jasos1:') ? jasosFile(file.slice(7)) : megaFile(file),
+    url,
     durationSeconds,
-  })));
+    ...(subtitle ? { subtitle } : {}),
+  };
+}
+
+const pendingUrl = (season, file) => 'https://archive.org/download/'
+  + `${season === 3 ? 'totally-spies-s3-english' : 'totally-spies-season-4'}/`
+  + encodeURIComponent(file);
+
+// All 28 data-ready entries with their activation state (for tooling
+// and tests; inactive ones never reach the player or guide).
+export const SPIES_PENDING_SUBTITLED = PENDING_SUBTITLED.map(
+  ([season, episode, en, file, durationSeconds]) => {
+    const id = subtitleId(season, episode);
+    return {
+      ...makeBlock(season, episode, en, pendingUrl(season, file), durationSeconds, {
+        src: `subtitles/spies/${id}.ar.vtt`,
+        lang: 'ar',
+        label: 'العربية',
+      }),
+      id,
+      active: ACTIVE_SUBTITLES.has(id),
+    };
+  });
+
+// Programme blocks: dubbed seasons + any activated subtitled
+// episodes, merged in (season, episode) order — S3 lands between
+// S2 and S4, S4E12/E14 in their places. With no activations this is
+// exactly the current 128-episode programme, unchanged.
+export function buildSpiesBlocks(activeSubtitles = ACTIVE_SUBTITLES) {
+  const dubbed = SEASONS.flatMap(([season, episodes]) =>
+    episodes.map(([episode, en, file, durationSeconds]) => makeBlock(
+      season, episode, en,
+      !file ? s1File(episode)
+        : file.startsWith('jasos1:') ? jasosFile(file.slice(7)) : megaFile(file),
+      durationSeconds)));
+  const subtitled = SPIES_PENDING_SUBTITLED
+    .filter((b) => activeSubtitles.has(b.id))
+    .map(({ id, active, ...block }) => block);
+  return [...dubbed, ...subtitled]
+    .sort((a, b) => a.season - b.season || a.episode - b.episode);
+}
+
+export const SPIES_BLOCKS = buildSpiesBlocks();

@@ -102,6 +102,7 @@ export default {
  "mainProgramme": "Principal",
  "chooseProgramme": "Choisir un programme",
  "programmeEpisodes": "épisodes",
+ "subtitledBadge": "Sous-titré",
  "schedulePast": "Diffusé",
  "scheduleLive": "Maintenant",
  "broadcastSoon": "Diffusion bientôt",
