@@ -48,8 +48,8 @@
         });
     </script>
     
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261222-12">
-    <link rel="stylesheet" href="assets/css/main.css?v=20261222-12">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261222-13">
+    <link rel="stylesheet" href="assets/css/main.css?v=20261222-13">
     
 </head>
 <body data-view="home">
@@ -61,7 +61,7 @@
     <header class="site-header">
         <div class="header-inner">
             <button type="button" class="brand" data-action="home" aria-label="Darnafull">
-                <img class="brand-logo" src="assets/logo.svg?v=20261222-12" alt="" aria-hidden="true" width="640" height="282">
+                <img class="brand-logo" src="assets/logo.svg?v=20261222-13" alt="" aria-hidden="true" width="640" height="282">
             </button>
             <nav class="main-nav" aria-label="Primary">
                 <button type="button" class="nav-link is-active" data-nav="home" data-action="home"><svg class="icon icon-nav" aria-hidden="true" focusable="false"><use href="#i-home"></use></svg><span data-i18n="navHome">الرئيسية</span></button>
@@ -170,55 +170,48 @@
                 </div>
             </div>
 
-            <!-- Comments -->
+            <!-- Comments: guestbook of the house (compact) -->
             <div class="comments-section">
                 <div class="comments-header">
                     <h2>
-                        <span class="comments-update-indicator paused" id="updateIndicator"></span>
-                        <svg class="icon icon-section" aria-hidden="true" focusable="false"><use href="#i-comment"></use></svg><span id="commentsTitle" data-i18n="comments"></span>
+                        <span class="guestbook-mark" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-home"></use></svg><span class="comments-update-indicator paused" id="updateIndicator"></span></span><span id="commentsTitle" data-i18n="comments"></span>
+                        <span class="comments-count" id="commentsCount" data-i18n="commentCount" data-i18n-count="0"></span>
                     </h2>
-                    <button type="button" id="commentsSort" class="tool-chip comments-sort"></button>
-                    <span
-                        class="comments-count"
-                        id="commentsCount"
-                        data-i18n="commentCount"
-                        data-i18n-count="0">
-                    </span>
+                    <div class="comments-sort" id="commentsSort" role="group" data-i18n-aria="sortLabel">
+                        <button type="button" data-sort="newest" aria-pressed="true"><span data-i18n="sortNewestShort"></span></button>
+                        <button type="button" data-sort="oldest" aria-pressed="false"><span data-i18n="sortOldestShort"></span></button>
+                    </div>
                 </div>
 
-                <p class="comments-subtitle" data-i18n="commentsSubtitle">شارك رأيك باحترام، وستظهر التعليقات بعد مراجعتها.</p>
                 <div class="status-message" id="statusMessage" role="status" aria-live="polite"></div>
 
-                <div class="comment-form">
+                <div class="comment-form" id="commentComposer">
+                    <button type="button" class="composer-pill" id="composerToggle" aria-expanded="false" aria-controls="commentForm">
+                        <span class="composer-avatar" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-home"></use></svg></span>
+                        <span class="composer-prompt" data-i18n="guestbookPrompt"></span>
+                        <svg class="icon composer-chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"></use></svg>
+                    </button>
+                    <div class="composer-body">
                     <form id="commentForm">
-                        <div class="form-group">
-                            <label for="commentName" id="labelName" data-i18n="labelName"></label>
-                            <input
-                                type="text"
-                                id="commentName"
-                                maxlength="50"
-                                data-i18n-placeholder="placeholderName">
-                            <div class="form-hint" id="hintName" data-i18n="hintName"></div>
+                        <label class="visually-hidden" for="commentName" id="labelName" data-i18n="labelName"></label>
+                        <input type="text" id="commentName" maxlength="50" data-i18n-placeholder="placeholderName">
+                        <label class="visually-hidden" for="commentText" id="labelComment" data-i18n="labelComment"></label>
+                        <textarea id="commentText" required maxlength="500" rows="1" data-i18n-placeholder="placeholderComment"></textarea>
+                        <div class="comment-form-meta" id="commentMeta">
+                            <span class="composer-hint" data-i18n="guestbookHint"></span>
+                            <span class="ctrl-hint" data-enh-i18n="ctrlEnterHint"></span>
+                            <span id="draftState" role="status"></span>
+                            <output id="commentCounter" dir="ltr" aria-label=""></output>
+                            <button type="submit" class="submit-btn" id="submitBtn"><svg class="icon icon-btn" aria-hidden="true" focusable="false"><use href="#i-send"></use></svg><span data-i18n="submit"></span></button>
                         </div>
+                    </form>
+                    </div>
+                </div>
 
-                        <div class="form-group">
-                            <label for="commentText" id="labelComment" data-i18n="labelComment"></label>
-                            <textarea
-                                id="commentText"
-                                required
-                                maxlength="500"
-                                data-i18n-placeholder="placeholderComment">
-                            </textarea>
-                        </div>
-
-                        <button type="submit" class="submit-btn" id="submitBtn"><svg class="icon icon-btn" aria-hidden="true" focusable="false"><use href="#i-send"></use></svg><span data-i18n="submit"></span></button>
-</form>
-</div>
-
-<div id="commentsListContainer" aria-live="polite">
-    <div class="loading" id="loadingText" data-i18n="loading"></div>
-</div>
-</div> <!-- comments-section -->
+                <div id="commentsListContainer" aria-live="polite">
+                    <div class="loading" id="loadingText" data-i18n="loading"></div>
+                </div>
+            </div> <!-- comments-section -->
 </div> <!-- videoView -->
 
         <!-- Broadcast View -->
@@ -250,7 +243,7 @@
                         <video class="broadcast-video" id="broadcastVideoB" playsinline preload="auto"></video>
                         <span class="living-house" id="livingHouse" role="img" aria-label="Darnafull">
                             <span class="living-house-fill" aria-hidden="true"></span>
-                            <img class="broadcast-watermark" src="assets/favicon.svg?v=20261222-12" alt="" aria-hidden="true" width="48" height="48">
+                            <img class="broadcast-watermark" src="assets/favicon.svg?v=20261222-13" alt="" aria-hidden="true" width="48" height="48">
                         </span>
                         <div class="channel-static-overlay" aria-hidden="true"></div>
                         <div class="broadcast-buffering hidden" id="broadcastBuffering" role="status">
@@ -258,7 +251,7 @@
                             <span data-i18n="broadcastBuffering">جارٍ الاتصال بالبث…</span>
                         </div>
                         <div class="broadcast-join" id="broadcastJoin">
-                            <img class="broadcast-join-logo" src="assets/logo.svg?v=20261222-12" alt="" aria-hidden="true" width="640" height="282">
+                            <img class="broadcast-join-logo" src="assets/logo.svg?v=20261222-13" alt="" aria-hidden="true" width="640" height="282">
                             <button type="button" class="broadcast-join-btn" id="broadcastJoinBtn">
                                 <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-play"></use></svg>
                                 <span data-i18n="joinBroadcast">انضم إلى البث</span>
@@ -293,7 +286,7 @@
     <footer class="site-footer">
         <div class="footer-content">
             <div class="footer-section footer-brand">
-                <div class="footer-logo"><img class="footer-brand-logo" src="assets/logo.svg?v=20261222-12" alt="Darnafull" width="640" height="282"></div>
+                <div class="footer-logo"><img class="footer-brand-logo" src="assets/logo.svg?v=20261222-13" alt="Darnafull" width="640" height="282"></div>
                 <p data-i18n="footerTagline">مسلسلات عائلية بدبلجة تجعل القصة أقرب إلى كل بيت.</p>
             </div>
             <div class="footer-section">
@@ -326,7 +319,7 @@
     <!-- Modal Container -->
     <div id="modalContainer"></div>
 
-    <script type="module" src="assets/js/app.js?v=20261222-12"></script>
+    <script type="module" src="assets/js/app.js?v=20261222-13"></script>
     <!-- Optional CDNs load after the app module and never block navigation:
          i18n has a built-in fallback translator and player.js polls for YT. -->
     <script defer src="https://www.youtube.com/iframe_api"></script>

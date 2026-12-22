@@ -1,26 +1,26 @@
-import { CONFIG, STORAGE_KEYS } from './config.js?v=20261222-12';
-import { LIBRARY } from './data.js?v=20261222-12';
-import { I18n } from './i18n.js?v=20261222-12';
-import { ICONS, injectIconSprite } from './icons.js?v=20261222-12';
-import { Utils } from './utils.js?v=20261222-12';
-import { DubEngine } from './player.js?v=20261222-12';
-import { Comments } from './comments.js?v=20261222-12';
-import { Enhancements } from './enhancements.js?v=20261222-12';
-import { parseRoute, buildRoute, formatClock } from './logic.js?v=20261222-12';
+import { CONFIG, STORAGE_KEYS } from './config.js?v=20261222-13';
+import { LIBRARY } from './data.js?v=20261222-13';
+import { I18n } from './i18n.js?v=20261222-13';
+import { ICONS, injectIconSprite } from './icons.js?v=20261222-13';
+import { Utils } from './utils.js?v=20261222-13';
+import { DubEngine } from './player.js?v=20261222-13';
+import { Comments } from './comments.js?v=20261222-13';
+import { Enhancements } from './enhancements.js?v=20261222-13';
+import { parseRoute, buildRoute, formatClock } from './logic.js?v=20261222-13';
 // Broadcast and Modal are optional features: they are loaded lazily so a
 // stale-cache or network failure in either can never kill navigation
 // (a static import failure would prevent this whole module from running).
 let Broadcast = null;
 let broadcastLoad = null;
 function loadBroadcast() {
-  broadcastLoad ??= import('./broadcast.js?v=20261222-12')
+  broadcastLoad ??= import('./broadcast.js?v=20261222-13')
     .then((m) => { Broadcast = m.Broadcast; return Broadcast; })
     .catch((error) => { console.error('Broadcast module failed to load', error); return null; });
   return broadcastLoad;
 }
 async function showModal(kind) {
   try {
-    const { Modal } = await import('./modal.js?v=20261222-12');
+    const { Modal } = await import('./modal.js?v=20261222-13');
     if (kind === 'privacy') Modal.showPrivacy(); else Modal.showTerms();
   } catch (error) { console.error('Modal module failed to load', error); }
 }

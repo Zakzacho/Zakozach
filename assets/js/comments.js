@@ -1,8 +1,8 @@
-import { CONFIG, STORAGE_KEYS } from './config.js?v=20261222-12';
-import { I18n } from './i18n.js?v=20261222-12';
-import { Utils } from './utils.js?v=20261222-12';
-import { ICONS } from './icons.js?v=20261222-12';
-import { validateComment, resolvePendingComment, commentFlags, sortComments, nameHue } from './logic.js?v=20261222-12';
+import { CONFIG, STORAGE_KEYS } from './config.js?v=20261222-13';
+import { I18n } from './i18n.js?v=20261222-13';
+import { Utils } from './utils.js?v=20261222-13';
+import { ICONS } from './icons.js?v=20261222-13';
+import { validateComment, resolvePendingComment, commentFlags, sortComments, nameHue } from './logic.js?v=20261222-13';
 
 async function fetchJson(path, options = {}) {
   const controller = new AbortController();
@@ -62,13 +62,16 @@ export const Comments = {
         expand.setAttribute('aria-expanded', String(Boolean(open)));
       }
     });
-    document.getElementById('commentsSort')?.addEventListener('click', () => {
-      this.sortMode = this.sortMode === 'newest' ? 'oldest' : 'newest';
+    document.getElementById('commentsSort')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-sort]');
+      if (!btn || btn.dataset.sort === this.sortMode) return;
+      this.sortMode = btn.dataset.sort;
       localStorage.setItem(STORAGE_KEYS.commentSort, this.sortMode);
       this._syncSortButton();
       if (this._cache) this._render(this._cache);
     });
     this._syncSortButton();
+    this._initComposer();
   },
 
   /** Called on every entry to the watch view; safe to call repeatedly. */
@@ -130,7 +133,9 @@ export const Comments = {
       Utils.status(I18n.t('success'), 'success');
       Utils.playHaptic();
       textEl.value = '';
+      textEl.dispatchEvent(new Event('input', { bubbles: true }));
       localStorage.removeItem(STORAGE_KEYS.commentDraft);
+      this._setComposerOpen?.(false);
       localStorage.setItem(STORAGE_KEYS.commentName, result.name ?? '');
       await this.load(true);
     } catch (error) {
@@ -144,16 +149,35 @@ export const Comments = {
   },
 
   _syncSortButton() {
-    const btn = document.getElementById('commentsSort');
-    if (btn) btn.textContent = I18n.t(this.sortMode === 'newest' ? 'sortNewest' : 'sortOldest');
+    document.querySelectorAll('#commentsSort [data-sort]').forEach((btn) => {
+      const on = btn.dataset.sort === this.sortMode;
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+  },
+
+  /** Guestbook composer: one slim pill, expands on tap/focus/draft. */
+  _initComposer() {
+    const wrap = document.getElementById('commentComposer');
+    const toggle = document.getElementById('composerToggle');
+    if (!wrap || !toggle) return;
+    const setOpen = (open, focus = false) => {
+      wrap.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      if (open && focus) document.getElementById('commentText')?.focus({ preventScroll: true });
+    };
+    this._setComposerOpen = setOpen;
+    toggle.addEventListener('click', () => setOpen(!wrap.classList.contains('is-open'), true));
+    wrap.addEventListener('focusin', () => setOpen(true));
+    if (localStorage.getItem(STORAGE_KEYS.commentDraft)?.trim()) setOpen(true);
   },
 
   _renderSkeleton() {
     const box = document.getElementById('commentsListContainer');
     if (!box) return;
+    const row = '<div class="skeleton-row"><span class="skeleton-dot"></span><span class="skeleton-lines"><i></i><i></i></span></div>';
     box.innerHTML = '<div class="comments-skeleton" role="status" aria-label="'
-      + Utils.escapeHtml(I18n.t('loading')) + '">'
-      + '<div class="skeleton-row"></div><div class="skeleton-row"></div><div class="skeleton-row"></div></div>';
+      + Utils.escapeHtml(I18n.t('loading')) + '">' + row + row + '</div>';
   },
 
   async load(force = false) {
@@ -192,6 +216,7 @@ export const Comments = {
     box.replaceChildren();
     const wrap = document.createElement('div');
     wrap.className = 'no-comments comments-error';
+    wrap.innerHTML = '<span class="guestbook-state-icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-mail"></use></svg></span>';
     const text = document.createElement('p');
     text.textContent = I18n.t('commentsLoadError');
     const retry = document.createElement('button');
@@ -216,7 +241,10 @@ export const Comments = {
     if (!list.length) {
       const empty = document.createElement('div');
       empty.className = 'no-comments';
-      empty.textContent = I18n.t('noComments');
+      empty.innerHTML = '<span class="guestbook-state-icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-home"></use></svg></span>';
+      const label = document.createElement('p');
+      label.textContent = I18n.t('noComments');
+      empty.append(label);
       box.append(empty);
       return;
     }
@@ -306,5 +334,6 @@ export const Comments = {
   refreshLanguage() {
     this._syncSortButton();
     if (this._cache) this._render(this._cache);
+    else if (document.querySelector('#commentsListContainer .comments-error')) this._renderError();
   },
 };

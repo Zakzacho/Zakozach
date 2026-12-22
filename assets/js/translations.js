@@ -283,3 +283,14 @@ const EXTRA_49 = {
 for (const [lang, extra] of Object.entries(EXTRA_49)) {
   Object.assign(i18nResources[lang].translation, extra);
 }
+
+// --- Guestbook comments keys (same set in every language) ---
+const EXTRA_GUESTBOOK = {
+  ar: { guestbookPrompt:'اترك كلمة في دفتر الضيوف…', guestbookHint:'تظهر بعد المراجعة', sortNewestShort:'الأحدث', sortOldestShort:'الأقدم', sortLabel:'ترتيب التعليقات', placeholderName:'اسمك (اختياري)', placeholderComment:'اكتب كلمتك…', submit:'إرسال', noComments:'المنزل ينتظر أول ضيف — كن أول من يترك كلمة', commentsLoadError:'صندوق بريد المنزل مغلق مؤقتًا، عد بعد قليل' },
+  en: { guestbookPrompt:'Sign the house guestbook…', guestbookHint:'Shown after review', sortNewestShort:'Newest', sortOldestShort:'Oldest', sortLabel:'Sort comments', placeholderName:'Your name (optional)', placeholderComment:'Write your word…', submit:'Send', noComments:'The house awaits its first guest — be the first to leave a word', commentsLoadError:'The house mailbox is closed for now, check back soon' },
+  fr: { guestbookPrompt:"Signez le livre d'or…", guestbookHint:'Publié après modération', sortNewestShort:'Récents', sortOldestShort:'Anciens', sortLabel:'Trier les commentaires', placeholderName:'Votre nom (optionnel)', placeholderComment:'Écrivez votre mot…', submit:'Envoyer', noComments:"La maison attend son premier invité — laissez le premier mot", commentsLoadError:'La boîte aux lettres de la maison est fermée pour le moment' },
+  ja: { guestbookPrompt:'家のゲストブックに一言残そう…', guestbookHint:'確認後に表示されます', sortNewestShort:'新しい順', sortOldestShort:'古い順', sortLabel:'コメントの並び順', placeholderName:'名前（任意）', placeholderComment:'一言どうぞ…', submit:'送信', noComments:'家は最初のゲストを待っています — 最初の一言をどうぞ', commentsLoadError:'家のポストは一時的に閉まっています。少し待ってお試しください' },
+};
+for (const [lang, extra] of Object.entries(EXTRA_GUESTBOOK)) {
+  Object.assign(i18nResources[lang].translation, extra);
+}

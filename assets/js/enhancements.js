@@ -4,13 +4,13 @@
 // The watch view intentionally has no extra control buttons.
 // Everything here is progressive enhancement: failures degrade quietly
 // and never block navigation, dubbing or the broadcast.
-import { I18n } from './i18n.js?v=20261222-12';
-import { ICONS } from './icons.js?v=20261222-12';
-import { STORAGE_KEYS } from './config.js?v=20261222-12';
-import { DubEngine } from './player.js?v=20261222-12';
+import { I18n } from './i18n.js?v=20261222-13';
+import { ICONS } from './icons.js?v=20261222-13';
+import { STORAGE_KEYS } from './config.js?v=20261222-13';
+import { DubEngine } from './player.js?v=20261222-13';
 import {
   formatClock, progressPercent, matchesQuery, dayPhase, escapeHtml,
-} from './logic.js?v=20261222-12';
+} from './logic.js?v=20261222-13';
 
 const esc = escapeHtml;
 const store = {
@@ -471,14 +471,22 @@ export const Enhancements = {
     if (savedName && !name.value.trim()) name.value = savedName;
     const draft = localStorage.getItem(STORAGE_KEYS.commentDraft);
     if (draft && !text.value.trim()) text.value = draft;
-    const meta = document.createElement('div');
-    meta.className = 'comment-form-meta';
-    meta.innerHTML = `<span data-enh-i18n="ctrlEnterHint"></span>
-      <span id="draftState" role="status"></span>
-      <output id="commentCounter" dir="ltr" aria-label=""></output>`;
-    text.after(meta);
+    let meta = document.getElementById('commentMeta');
+    if (!meta) {
+      meta = document.createElement('div');
+      meta.className = 'comment-form-meta';
+      meta.innerHTML = `<span data-enh-i18n="ctrlEnterHint"></span>
+        <span id="draftState" role="status"></span>
+        <output id="commentCounter" dir="ltr" aria-label=""></output>`;
+      text.after(meta);
+    }
     const counter = meta.querySelector('#commentCounter');
+    const grow = () => {
+      text.style.height = 'auto';
+      text.style.height = `${Math.min(text.scrollHeight, 96)}px`;
+    };
     const sync = () => {
+      grow();
       counter.textContent = `${text.value.length}/500`;
       counter.classList.toggle('is-near-limit', text.value.length > 450);
       counter.setAttribute('aria-label', `${I18n.t('commentLength')}: ${text.value.length}/500`);
@@ -579,7 +587,7 @@ export const Enhancements = {
   async surfChannel(dir) {
     let info = null;
     try {
-      const { Broadcast } = await import('./broadcast.js?v=20261222-12');
+      const { Broadcast } = await import('./broadcast.js?v=20261222-13');
       info = Broadcast.changeChannel(dir);
     } catch { /* broadcast module unavailable: fall through to marking */ }
     const items = [...document.querySelectorAll('#broadcastGuideList .guide-item')];

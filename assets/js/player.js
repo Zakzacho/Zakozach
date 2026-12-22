@@ -1,4 +1,4 @@
-import { dubSyncDecision } from './logic.js?v=20261222-12';
+import { dubSyncDecision } from './logic.js?v=20261222-13';
 
 const YT_STATE = { UNSTARTED: -1, ENDED: 0, PLAYING: 1, PAUSED: 2, BUFFERING: 3, CUED: 5 };
 

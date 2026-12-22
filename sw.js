@@ -1,14 +1,14 @@
 // Darnafull service worker: app-shell cache + offline fallback.
 // Bump CACHE on every publish together with the ?v= asset version.
-const CACHE = 'darnafull-20261222-12';
+const CACHE = 'darnafull-20261222-13';
 const SHELL = [
   './', './index.html', './offline.html', './manifest.webmanifest',
-  './assets/css/main.css?v=20261222-12',
-  './assets/js/app.js?v=20261222-12',
-  './assets/logo.svg?v=20261222-12', './assets/favicon.svg?v=20261222-12',
+  './assets/css/main.css?v=20261222-13',
+  './assets/js/app.js?v=20261222-13',
+  './assets/logo.svg?v=20261222-13', './assets/favicon.svg?v=20261222-13',
   './assets/icon-192.svg', './assets/icon-512.svg',
   ...['app','broadcast','broadcast-data','broadcast-schedule','comments','config','data','enhancements','i18n','icons','logic','modal','player','translations','utils']
-    .map((n) => `./assets/js/${n}.js?v=20261222-12`),
+    .map((n) => `./assets/js/${n}.js?v=20261222-13`),
 ];
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
