@@ -4,6 +4,6 @@
   "asset": "Darnafull.apk",
   "download": "assembled in-browser from android/apk/ base64 parts (permanent, same repo)",
   "manifest": "android/apk/manifest.json",
-  "sha256": "7ef7da0dacae29d177488b78087dd9834a3c4d8decd08af4d99e82ad146e4a24",
+  "sha256": "06925b0bbc8131fb2bbaccf0e02223773a1bd7a5c4a4516afd0e9872ef8f9895",
   "size": 4055230
 }

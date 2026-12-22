@@ -22,7 +22,7 @@ export const PROGRAMMES = [
     main: false,
     logo: 'spies',
     titleKey: 'programmeSpies',
-    episodes: 102,
+    episodes: 128,
     load: async () => {
       const m = await import('./spies-data.js');
       return { blocks: m.SPIES_BLOCKS, epochMs: m.SPIES_EPOCH_MS };
