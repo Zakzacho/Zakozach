@@ -1,8 +1,8 @@
-import { CONFIG, STORAGE_KEYS } from './config.js?v=20261222-3';
-import { I18n } from './i18n.js?v=20261222-3';
-import { Utils } from './utils.js?v=20261222-3';
-import { ICONS } from './icons.js?v=20261222-3';
-import { validateComment, resolvePendingComment, commentFlags, sortComments, nameHue } from './logic.js?v=20261222-3';
+import { CONFIG, STORAGE_KEYS } from './config.js?v=20261222-4';
+import { I18n } from './i18n.js?v=20261222-4';
+import { Utils } from './utils.js?v=20261222-4';
+import { ICONS } from './icons.js?v=20261222-4';
+import { validateComment, resolvePendingComment, commentFlags, sortComments, nameHue } from './logic.js?v=20261222-4';
 
 async function fetchJson(path, options = {}) {
   const controller = new AbortController();

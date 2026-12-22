@@ -4,11 +4,11 @@
 // <video> element and crossfades on transition, so block changes feel like
 // a TV channel rather than a playlist. No seek bar: it is live TV. Pausing
 // is allowed, but resuming returns to the live edge.
-import { BROADCAST_BLOCKS, BROADCAST_EPOCH_MS } from './broadcast-data.js?v=20261222-3';
-import { positionAt, guideSlots } from './broadcast-schedule.js?v=20261222-3';
-import { I18n } from './i18n.js?v=20261222-3';
-import { Utils } from './utils.js?v=20261222-3';
-import { formatClock, houseFillPercent, isSlowConnection } from './logic.js?v=20261222-3';
+import { BROADCAST_BLOCKS, BROADCAST_EPOCH_MS } from './broadcast-data.js?v=20261222-4';
+import { positionAt, guideSlots } from './broadcast-schedule.js?v=20261222-4';
+import { I18n } from './i18n.js?v=20261222-4';
+import { Utils } from './utils.js?v=20261222-4';
+import { formatClock, houseFillPercent, isSlowConnection } from './logic.js?v=20261222-4';
 
 const esc = Utils.escapeHtml;
 const PRELOAD_BEFORE_END_SEC = 25;
@@ -451,7 +451,6 @@ export const Broadcast = {
     if (els.house) {
       const fillPct = Math.round(houseFillPercent(pos.offsetSec, block.durationSeconds));
       els.house.style.setProperty('--house-fill', `${fillPct}%`);
-      els.house.dataset.fillLabel = `${fillPct}%`;
       els.house.setAttribute('aria-label', I18n.t('houseFill'));
     }
     if (this._mediaIndex !== pos.index) { this._mediaIndex = pos.index; this._syncMediaSession(block); }

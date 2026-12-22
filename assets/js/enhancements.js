@@ -1,16 +1,16 @@
 // Darnafull enhancements: toasts, search/favorites, continue-watching,
 // shortcuts + command palette, PWA, offline awareness, ambient day-phase,
-// and the four floating broadcast buttons (CRT, keep-awake, CH+/CH-).
+// and the broadcast control bar (CRT, keep-awake, CH+/CH- behind one toggle).
 // The watch view intentionally has no extra control buttons.
 // Everything here is progressive enhancement: failures degrade quietly
 // and never block navigation, dubbing or the broadcast.
-import { I18n } from './i18n.js?v=20261222-3';
-import { ICONS } from './icons.js?v=20261222-3';
-import { STORAGE_KEYS } from './config.js?v=20261222-3';
-import { DubEngine } from './player.js?v=20261222-3';
+import { I18n } from './i18n.js?v=20261222-4';
+import { ICONS } from './icons.js?v=20261222-4';
+import { STORAGE_KEYS } from './config.js?v=20261222-4';
+import { DubEngine } from './player.js?v=20261222-4';
 import {
   formatClock, progressPercent, matchesQuery, dayPhase, escapeHtml,
-} from './logic.js?v=20261222-3';
+} from './logic.js?v=20261222-4';
 
 const esc = escapeHtml;
 const store = {
@@ -85,7 +85,7 @@ export const Enhancements = {
     this.app = app;
     const steps = [
       () => this._scrollChrome(), () => this._offline(), () => this._dayPhase(),
-      () => this._libraryTools(), () => this._broadcastFloating(),
+      () => this._libraryTools(), () => this._broadcastControlBar(),
       () => this._commentForm(), () => this._langMenuKeys(), () => this._dubKeys(),
       () => this._dialogs(), () => this._keyboard(), () => this._pwa(),
       () => this._breadcrumb(),
@@ -279,33 +279,51 @@ export const Enhancements = {
     }));
   },
 
-  // --- broadcast: the only four floating buttons ---
-  // Zakaria's choice: CRT filter, keep-screen-awake and CH+/CH- float over
-  // the player; every other broadcast control button is removed, and the
-  // watch view has no extra controls at all.
-  _floatButton(icon, key, shortLabel, onClick) {
+  // --- broadcast: one «التحكم» toggle, thin bottom bar with four buttons ---
+  // Zakaria's choice: CRT filter, keep-screen-awake and CH+/CH- live in a
+  // thin bar across the bottom inside the player, shown/hidden by one small
+  // toggle in the corner; every other broadcast control button is removed,
+  // and the watch view has no extra controls at all.
+  _barButton(icon, key, shortLabel, onClick) {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'broadcast-float-btn';
+    btn.className = 'broadcast-bar-btn';
     btn.dataset.enhAria = key;
     btn.setAttribute('aria-label', I18n.t(key));
     btn.title = I18n.t(key);
-    btn.innerHTML = `${icon}<span class="broadcast-float-label" dir="ltr" aria-hidden="true">${shortLabel}</span>`;
+    btn.innerHTML = `${icon}<span class="broadcast-bar-label" dir="ltr" aria-hidden="true">${shortLabel}</span>`;
     btn.addEventListener('click', onClick);
     return btn;
   },
 
-  _broadcastFloating() {
+  _broadcastControlBar() {
     const frame = document.getElementById('broadcastFrame');
-    if (!frame || document.getElementById('broadcastFloating')) return;
+    if (!frame || document.getElementById('broadcastControlBar')) return;
     const wrap = document.createElement('div');
-    wrap.id = 'broadcastFloating';
-    wrap.className = 'broadcast-floating';
+    wrap.id = 'broadcastControlBar';
+    wrap.className = 'broadcast-control-bar';
     wrap.setAttribute('role', 'group');
-    wrap.dataset.enhAria = 'broadcastFloatingLabel';
-    wrap.setAttribute('aria-label', I18n.t('broadcastFloatingLabel'));
+    wrap.dataset.enhAria = 'broadcastControlsLabel';
+    wrap.setAttribute('aria-label', I18n.t('broadcastControlsLabel'));
+    wrap.setAttribute('aria-hidden', 'true');
+    wrap.inert = true;
 
-    const crtBtn = this._floatButton(ICONS.tvRetro, 'crtLabel', 'CRT', (e) => {
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.id = 'broadcastControlsToggle';
+    toggle.className = 'broadcast-controls-toggle';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-controls', 'broadcastControlBar');
+    toggle.innerHTML = `${ICONS.sliders}<span data-enh-i18n="broadcastControls">${I18n.t('broadcastControls')}</span>`;
+    toggle.addEventListener('click', () => {
+      const open = wrap.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.classList.toggle('is-on', open);
+      wrap.setAttribute('aria-hidden', String(!open));
+      wrap.inert = !open;
+    });
+
+    const crtBtn = this._barButton(ICONS.tvRetro, 'crtLabel', 'CRT', (e) => {
       const on = frame.classList.toggle('crt-mode');
       localStorage.setItem(STORAGE_KEYS.crt, on ? '1' : '0');
       e.currentTarget.classList.toggle('is-on', on);
@@ -317,7 +335,7 @@ export const Enhancements = {
     crtBtn.classList.toggle('is-on', crtOn);
     crtBtn.setAttribute('aria-pressed', String(crtOn));
 
-    const wakeBtn = this._floatButton(ICONS.spark, 'wakeLock', I18n.t('wakeShort'), async (e) => {
+    const wakeBtn = this._barButton(ICONS.spark, 'wakeLock', I18n.t('wakeShort'), async (e) => {
       const btn = e.currentTarget;
       try {
         if (this._wakeLock) {
@@ -339,16 +357,16 @@ export const Enhancements = {
       } catch { this.toast(I18n.t('wakeLockOff'), 'error'); }
     });
     wakeBtn.id = 'broadcastWakeBtn';
-    wakeBtn.querySelector('.broadcast-float-label').dataset.enhI18n = 'wakeShort';
+    wakeBtn.querySelector('.broadcast-bar-label').dataset.enhI18n = 'wakeShort';
     wakeBtn.setAttribute('aria-pressed', 'false');
 
-    const upBtn = this._floatButton(ICONS.chevronForward, 'channelUp', 'CH+', () => this.surfChannel(1));
+    const upBtn = this._barButton(ICONS.chevronForward, 'channelUp', 'CH+', () => this.surfChannel(1));
     upBtn.id = 'broadcastChannelUpBtn';
-    const downBtn = this._floatButton(ICONS.chevronBackward, 'channelDown', 'CH−', () => this.surfChannel(-1));
+    const downBtn = this._barButton(ICONS.chevronBackward, 'channelDown', 'CH−', () => this.surfChannel(-1));
     downBtn.id = 'broadcastChannelDownBtn';
 
     wrap.append(crtBtn, wakeBtn, upBtn, downBtn);
-    frame.append(wrap);
+    frame.append(toggle, wrap);
     // Fill labels immediately (deep-link entry may not refresh first).
     try { this.refresh(); } catch {}
   },
@@ -446,7 +464,15 @@ export const Enhancements = {
     this._surfIndex = ((this._surfIndex ?? (current >= 0 ? current : 0)) + dir + items.length) % items.length;
     const item = items[this._surfIndex];
     items.forEach((li) => li.classList.toggle('is-surfed', li === item));
-    item.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    // Scroll ONLY inside the guide list container: adjusting its scrollTop
+    // can never move the page (scrollIntoView dragged the whole page down
+    // to the guide on every CH press).
+    const list = document.getElementById('broadcastGuideList');
+    if (list) {
+      const delta = item.getBoundingClientRect().top - list.getBoundingClientRect().top;
+      const target = list.scrollTop + delta - (list.clientHeight - item.offsetHeight) / 2;
+      list.scrollTop = Math.max(0, Math.min(target, list.scrollHeight - list.clientHeight));
+    }
     const frame = document.getElementById('broadcastFrame');
     if (frame && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       frame.classList.remove('channel-static'); void frame.offsetWidth;

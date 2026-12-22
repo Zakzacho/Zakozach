@@ -28,6 +28,7 @@ export const ICON_SPRITE = `<svg width="0" height="0" style="position:absolute" 
 <symbol id="i-timer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9.5 2.5h5"/></g></symbol>
 <symbol id="i-spark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 14 10l6.5 2-6.5 2-2 6.5L10 14 3.5 12 10 10z"/></g></symbol>
 <symbol id="i-tvretro" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="m8 3 4 5 4-5M7 16h6"/></g></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></g></symbol>
 </svg>
 `;
 
@@ -53,6 +54,7 @@ export const ICONS = {
     timer: '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-timer"></use></svg>',
     spark: '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-spark"></use></svg>',
     tvRetro: '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tvretro"></use></svg>',
+    sliders: '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sliders"></use></svg>',
     chevronBackward: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>',
     chevronForward: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg>'
 };
