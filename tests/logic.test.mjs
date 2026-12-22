@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   escapeHtml, dubSyncDecision, validateComment, resolvePendingComment, commentFlags,
   parseRoute, buildRoute, formatClock, progressPercent, nameHue, sortComments,
-  matchesQuery, dayPhase, houseFillPercent, reminderDelayMs, isSlowConnection,
+  matchesQuery, dayPhase, houseFillPercent, isSlowConnection,
 } from '../assets/js/logic.js';
 import { i18nResources } from '../assets/js/translations.js';
 import { totalDuration, positionAt, guideSlots, upcoming } from '../assets/js/broadcast-schedule.js';
@@ -135,8 +135,6 @@ assert.equal(matchesQuery('anything', ''), true);
 assert.equal(dayPhase(6), 'dawn'); assert.equal(dayPhase(12), 'day');
 assert.equal(dayPhase(18), 'dusk'); assert.equal(dayPhase(23), 'night');
 assert.equal(houseFillPercent(30, 60), 50);
-assert.equal(reminderDelayMs(1_000_000, 400_000, 60_000), 540_000);
-assert.equal(reminderDelayMs(100, 999_999), 0);
 assert.equal(isSlowConnection({ saveData: true }), true);
 assert.equal(isSlowConnection({ effectiveType: '2g' }), true);
 assert.equal(isSlowConnection({ effectiveType: '4g' }), false);

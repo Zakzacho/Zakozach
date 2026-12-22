@@ -22,11 +22,5 @@ export const STORAGE_KEYS = Object.freeze({
   commentName: 'commenter_name',
   commentDraft: 'comment_draft',
   commentSort: 'comment_sort',
-  broadcastVolume: 'broadcast_volume',
-  broadcastMuted: 'broadcast_muted',
   crt: 'broadcast_crt',
-  staticFx: 'broadcast_static',
-  reminders: 'broadcast_reminders',
-  watchControls: 'controls_watch_open',
-  broadcastControls: 'controls_broadcast_open',
 });

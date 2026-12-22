@@ -1,15 +1,16 @@
 // Darnafull enhancements: toasts, search/favorites, continue-watching,
-// share, theater/cinema, shortcuts + command palette, reminders, sleep
-// timer, wake lock, PWA, offline awareness and ambient day-phase.
+// shortcuts + command palette, PWA, offline awareness, ambient day-phase,
+// and the four floating broadcast buttons (CRT, keep-awake, CH+/CH-).
+// The watch view intentionally has no extra control buttons.
 // Everything here is progressive enhancement: failures degrade quietly
 // and never block navigation, dubbing or the broadcast.
-import { I18n } from './i18n.js?v=20261222-2';
-import { ICONS } from './icons.js?v=20261222-2';
-import { STORAGE_KEYS } from './config.js?v=20261222-2';
-import { DubEngine } from './player.js?v=20261222-2';
+import { I18n } from './i18n.js?v=20261222-3';
+import { ICONS } from './icons.js?v=20261222-3';
+import { STORAGE_KEYS } from './config.js?v=20261222-3';
+import { DubEngine } from './player.js?v=20261222-3';
 import {
-  formatClock, progressPercent, matchesQuery, dayPhase, reminderDelayMs, escapeHtml,
-} from './logic.js?v=20261222-2';
+  formatClock, progressPercent, matchesQuery, dayPhase, escapeHtml,
+} from './logic.js?v=20261222-3';
 
 const esc = escapeHtml;
 const store = {
@@ -23,9 +24,7 @@ const store = {
 export const Enhancements = {
   app: null,
   _installPrompt: null,
-  _sleepTimer: null,
   _wakeLock: null,
-  _reminderTimers: new Map(),
 
   toast(message, type = 'info') {
     const region = document.getElementById('toastRegion');
@@ -59,24 +58,6 @@ export const Enhancements = {
     document.querySelector('meta[property="og:url"]')?.setAttribute('content', location.href);
   },
 
-  async shareCurrent(title) {
-    let url = location.href;
-    // Share the moment: in the watch view, deep-link to the current second.
-    if (this.app?.currentView === 'video') {
-      const snap = DubEngine.snapshot();
-      if (snap && snap.time > 5) url = `${location.origin}${location.pathname}${location.hash.split('?')[0]}?t=${Math.floor(snap.time)}`;
-    }
-    try {
-      if (navigator.share) { await navigator.share({ title: title || document.title, url }); return; }
-      throw new Error('no web share');
-    } catch (error) {
-      if (error?.name === 'AbortError') return;
-      try {
-        await navigator.clipboard.writeText(url);
-        this.toast(I18n.t('linkCopied'), 'success');
-      } catch { this.toast(I18n.t('shareFailed'), 'error'); }
-    }
-  },
 
   favorites() { return new Set(store.get(STORAGE_KEYS.favorites, [])); },
   toggleFavorite(id) {
@@ -104,11 +85,10 @@ export const Enhancements = {
     this.app = app;
     const steps = [
       () => this._scrollChrome(), () => this._offline(), () => this._dayPhase(),
-      () => this._libraryTools(), () => this._watchTools(), () => this._broadcastTools(),
-      () => this._controlsToggles(),
+      () => this._libraryTools(), () => this._broadcastFloating(),
       () => this._commentForm(), () => this._langMenuKeys(), () => this._dubKeys(),
       () => this._dialogs(), () => this._keyboard(), () => this._pwa(),
-      () => this._breadcrumb(), () => this._restoreReminders(),
+      () => this._breadcrumb(),
     ];
     for (const step of steps) { try { step(); } catch (e) { console.error('Enhancement failed', e); } }
   },
@@ -124,8 +104,6 @@ export const Enhancements = {
     });
     const search = document.getElementById('librarySearch');
     if (search) { search.placeholder = I18n.t('searchPlaceholder'); search.setAttribute('aria-label', I18n.t('searchLabel')); }
-    this._syncSleepLabels();
-    this._syncControlsToggles();
   },
 
   // --- chrome: scroll progress, back-to-top, header state ---
@@ -301,304 +279,78 @@ export const Enhancements = {
     }));
   },
 
-  // --- watch tools ---
-  _toolButton(icon, key, onClick) {
+  // --- broadcast: the only four floating buttons ---
+  // Zakaria's choice: CRT filter, keep-screen-awake and CH+/CH- float over
+  // the player; every other broadcast control button is removed, and the
+  // watch view has no extra controls at all.
+  _floatButton(icon, key, shortLabel, onClick) {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'tool-btn';
-    btn.innerHTML = `${icon}<span data-enh-i18n="${key}"></span>`;
+    btn.className = 'broadcast-float-btn';
     btn.dataset.enhAria = key;
+    btn.setAttribute('aria-label', I18n.t(key));
+    btn.title = I18n.t(key);
+    btn.innerHTML = `${icon}<span class="broadcast-float-label" dir="ltr" aria-hidden="true">${shortLabel}</span>`;
     btn.addEventListener('click', onClick);
     return btn;
   },
 
-  _sleepSelect(scope) {
-    const wrap = document.createElement('label');
-    wrap.className = 'tool-select';
-    wrap.innerHTML = `${ICONS.moon}<span data-enh-i18n="sleepTimer"></span>
-      <select data-sleep="${scope}" aria-label="Sleep timer">
-        <option value="0"></option><option value="15">15</option>
-        <option value="30">30</option><option value="60">60</option>
-      </select>`;
-    wrap.querySelector('select').addEventListener('change', (e) => {
-      this.setSleepTimer(Number(e.target.value), scope);
-    });
-    return wrap;
-  },
-  _syncSleepLabels() {
-    document.querySelectorAll('[data-sleep]').forEach((sel) => {
-      sel.options[0].textContent = I18n.t('sleepOff');
-      for (let i = 1; i < sel.options.length; i++) {
-        sel.options[i].textContent = `${sel.options[i].value} ${I18n.t('minutesUnit')}`;
-      }
-      sel.setAttribute('aria-label', I18n.t('sleepTimer'));
-    });
-  },
-  setSleepTimer(minutes, scope) {
-    clearTimeout(this._sleepTimer);
-    this._sleepTimer = null;
-    if (!minutes) return;
-    this.toast(I18n.t('sleepSet', { count: minutes }), 'success');
-    clearTimeout(this._sleepWarn);
-    if (minutes > 1) this._sleepWarn = setTimeout(
-      () => this.toast(I18n.t('sleepWarn')), (minutes - 1) * 60_000);
-    this._sleepTimer = setTimeout(async () => {
-      this.toast(I18n.t('sleepDone'));
-      if (scope === 'broadcast') {
-        const { Broadcast } = await import('./broadcast.js?v=20261222-2');
-        if (Broadcast.active && !Broadcast.pausedByUser) Broadcast._togglePause();
-      } else DubEngine.pauseMain();
-      document.querySelectorAll('[data-sleep]').forEach((s) => { s.value = '0'; });
-    }, minutes * 60_000);
-  },
+  _broadcastFloating() {
+    const frame = document.getElementById('broadcastFrame');
+    if (!frame || document.getElementById('broadcastFloating')) return;
+    const wrap = document.createElement('div');
+    wrap.id = 'broadcastFloating';
+    wrap.className = 'broadcast-floating';
+    wrap.setAttribute('role', 'group');
+    wrap.dataset.enhAria = 'broadcastFloatingLabel';
+    wrap.setAttribute('aria-label', I18n.t('broadcastFloatingLabel'));
 
-  _wakeButton() {
-    return this._toolButton(ICONS.spark, 'wakeLock', async (e) => {
+    const crtBtn = this._floatButton(ICONS.tvRetro, 'crtLabel', 'CRT', (e) => {
+      const on = frame.classList.toggle('crt-mode');
+      localStorage.setItem(STORAGE_KEYS.crt, on ? '1' : '0');
+      e.currentTarget.classList.toggle('is-on', on);
+      e.currentTarget.setAttribute('aria-pressed', String(on));
+    });
+    crtBtn.id = 'broadcastCrtBtn';
+    const crtOn = localStorage.getItem(STORAGE_KEYS.crt) === '1';
+    if (crtOn) frame.classList.add('crt-mode');
+    crtBtn.classList.toggle('is-on', crtOn);
+    crtBtn.setAttribute('aria-pressed', String(crtOn));
+
+    const wakeBtn = this._floatButton(ICONS.spark, 'wakeLock', I18n.t('wakeShort'), async (e) => {
+      const btn = e.currentTarget;
       try {
         if (this._wakeLock) {
           await this._wakeLock.release(); this._wakeLock = null;
-          e.currentTarget.classList.remove('is-on');
+          btn.classList.remove('is-on');
+          btn.setAttribute('aria-pressed', 'false');
           this.toast(I18n.t('wakeLockOff'));
         } else if ('wakeLock' in navigator) {
           this._wakeLock = await navigator.wakeLock.request('screen');
-          e.currentTarget.classList.add('is-on');
+          btn.classList.add('is-on');
+          btn.setAttribute('aria-pressed', 'true');
           this.toast(I18n.t('wakeLockOn'), 'success');
-          this._wakeLock.addEventListener('release', () => { this._wakeLock = null; });
-        }
+          this._wakeLock.addEventListener('release', () => {
+            this._wakeLock = null;
+            btn.classList.remove('is-on');
+            btn.setAttribute('aria-pressed', 'false');
+          });
+        } else this.toast(I18n.t('wakeLockOff'), 'error');
       } catch { this.toast(I18n.t('wakeLockOff'), 'error'); }
     });
-  },
+    wakeBtn.id = 'broadcastWakeBtn';
+    wakeBtn.querySelector('.broadcast-float-label').dataset.enhI18n = 'wakeShort';
+    wakeBtn.setAttribute('aria-pressed', 'false');
 
-  _watchTools() {
-    const info = document.querySelector('.video-info');
-    if (!info || document.getElementById('watchTools')) return;
-    const bar = document.createElement('div');
-    bar.id = 'watchTools';
-    bar.className = 'view-tools';
-    bar.append(
-      this._toolButton(ICONS.share, 'share', () => this.shareCurrent(document.title)),
-      this._toolButton(ICONS.heart, 'favorite', (e) => {
-        if (!this.app.currentSeries || !this.app.currentEpisode) return;
-        const added = this.toggleFavorite(`${this.app.currentSeries.id}/${this.app.currentEpisode.id}`);
-        e.currentTarget.classList.toggle('is-on', added);
-        this.toast(I18n.t(added ? 'favoriteAdd' : 'favoriteRemove'), 'success');
-      }),
-      this._toolButton(ICONS.theater, 'theaterMode', (e) => {
-        const on = document.body.classList.toggle('theater-mode');
-        e.currentTarget.classList.toggle('is-on', on);
-        e.currentTarget.querySelector('[data-enh-i18n]').textContent =
-          I18n.t(on ? 'exitTheater' : 'theaterMode');
-      }),
-      this._toolButton(ICONS.moon, 'cinemaMode', (e) => {
-        const on = document.body.classList.toggle('cinema-mode');
-        e.currentTarget.classList.toggle('is-on', on);
-      }),
-      this._toolButton(ICONS.play, 'skipIntro', () => {
-        const snap = DubEngine.snapshot();
-        if (snap) DubEngine.seekMain(snap.time + 85);
-      }),
-      this._wakeButton(),
-      this._sleepSelect('watch'),
-    );
-    const speed = document.createElement('label');
-    speed.className = 'tool-select';
-    speed.innerHTML = `${ICONS.gauge}<span data-enh-i18n="playbackSpeed"></span>
-      <select id="speedSelect"><option>0.75</option><option selected>1</option>
-      <option>1.25</option><option>1.5</option></select>`;
-    speed.querySelector('select').addEventListener('change', (e) => DubEngine.setRate(Number(e.target.value)));
-    bar.append(speed);
-    info.after(bar);
-    // Dub offset readout + reset, inside the control panel.
-    const panel = document.getElementById('controlPanel');
-    if (panel && !document.getElementById('dubOffsetBox')) {
-      const box = document.createElement('div');
-      box.id = 'dubOffsetBox';
-      box.className = 'dub-offset-box hidden';
-      box.innerHTML = `<span data-enh-i18n="dubOffset"></span>
-        <output id="dubOffsetValue" dir="ltr">0.0s</output>
-        <button type="button" id="dubOffsetReset" class="tool-chip" data-enh-i18n="resetOffset"></button>`;
-      panel.append(box);
-      box.querySelector('#dubOffsetReset').addEventListener('click', () => {
-        DubEngine.resetOffset(); this.syncDubOffset();
-      });
-    }
-  },
+    const upBtn = this._floatButton(ICONS.chevronForward, 'channelUp', 'CH+', () => this.surfChannel(1));
+    upBtn.id = 'broadcastChannelUpBtn';
+    const downBtn = this._floatButton(ICONS.chevronBackward, 'channelDown', 'CH−', () => this.surfChannel(-1));
+    downBtn.id = 'broadcastChannelDownBtn';
 
-  syncDubOffset() {
-    const box = document.getElementById('dubOffsetBox');
-    const out = document.getElementById('dubOffsetValue');
-    if (!box || !out) return;
-    const offset = DubEngine.state.manualOffset;
-    out.textContent = `${offset > 0 ? '+' : ''}${offset.toFixed(1)}s`;
-    box.classList.toggle('hidden', !this.app?.dubEnabled);
-  },
-
-  // --- broadcast tools ---
-  _broadcastTools() {
-    const stage = document.querySelector('.broadcast-stage');
-    if (!stage || document.getElementById('broadcastTools')) return;
-    const bar = document.createElement('div');
-    bar.id = 'broadcastTools';
-    bar.className = 'view-tools';
-    const crtBtn = this._toolButton(ICONS.tvRetro, 'crtLabel', (e) => {
-      const frame = document.getElementById('broadcastFrame');
-      const on = frame?.classList.toggle('crt-mode');
-      localStorage.setItem(STORAGE_KEYS.crt, on ? '1' : '0');
-      e.currentTarget.classList.toggle('is-on', Boolean(on));
-      e.currentTarget.setAttribute('aria-pressed', String(Boolean(on)));
-    });
-    if (localStorage.getItem(STORAGE_KEYS.crt) === '1') {
-      document.getElementById('broadcastFrame')?.classList.add('crt-mode');
-      crtBtn.classList.add('is-on'); crtBtn.setAttribute('aria-pressed', 'true');
-    }
-    const staticBtn = this._toolButton(ICONS.spark, 'staticLabel', (e) => {
-      const on = localStorage.getItem(STORAGE_KEYS.staticFx) !== '0';
-      localStorage.setItem(STORAGE_KEYS.staticFx, on ? '0' : '1');
-      e.currentTarget.classList.toggle('is-on', !on);
-      e.currentTarget.setAttribute('aria-pressed', String(!on));
-    });
-    const staticOn = localStorage.getItem(STORAGE_KEYS.staticFx) !== '0';
-    staticBtn.classList.toggle('is-on', staticOn);
-    staticBtn.setAttribute('aria-pressed', String(staticOn));
-    bar.append(
-      this._toolButton(ICONS.share, 'share', () => this.shareCurrent(document.title)),
-      this._toolButton(ICONS.pip, 'pipLabel', async () => {
-        const { Broadcast } = await import('./broadcast.js?v=20261222-2');
-        Broadcast.togglePip();
-      }),
-      crtBtn, staticBtn,
-      this._toolButton(ICONS.play, 'channelUp', () => this.surfChannel(1)),
-      this._toolButton(ICONS.play, 'channelDown', () => this.surfChannel(-1)),
-      this._toolButton(ICONS.copy, 'copySchedule', () => this._copySchedule()),
-      this._wakeButton(),
-      this._sleepSelect('broadcast'),
-    );
-    stage.after(bar);
-    // Reminder requests come from guide buttons.
-    import('./broadcast.js?v=20261222-2').then(({ Broadcast }) => {
-      Broadcast.onRemindRequest = (startMs, title) => this.setReminder(startMs, title);
-    }).catch(() => {});
-  },
-
-
-  // --- hidden secondary controls behind one toggle per view ---
-  // Essential controls stay visible (join overlay, broadcast play/pause +
-  // live badge, dub toggle + dub version selection). Everything secondary
-  // (toolbars, mute/volume/fullscreen, dub fine-tuning, guide reminders)
-  // is hidden by default and revealed by a single «التحكم» button whose
-  // open/closed state is remembered per view.
-  _controlsToggles() {
-    // Group the broadcast player's secondary controls so CSS can fold them.
-    const bar = document.getElementById('broadcastControls');
-    if (bar && !bar.querySelector('.broadcast-ctl-secondary')) {
-      const sec = document.createElement('span');
-      sec.className = 'broadcast-ctl-secondary';
-      for (const id of ['broadcastMuteBtn', 'broadcastVolume', 'broadcastFsBtn']) {
-        const el = document.getElementById(id);
-        if (el) sec.append(el);
-      }
-      bar.append(sec);
-    }
-    const setup = (viewId, toolsId, storageKey, toggleId, extraControls) => {
-      const view = document.getElementById(viewId);
-      const tools = document.getElementById(toolsId);
-      if (!view || !tools || document.getElementById(toggleId)) return;
-      const wrap = document.createElement('div');
-      wrap.className = 'controls-reveal';
-      wrap.id = `${toolsId}Wrap`;
-      tools.before(wrap);
-      wrap.append(tools);
-      const row = document.createElement('div');
-      row.className = 'controls-toggle-row';
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.id = toggleId;
-      btn.className = 'controls-toggle';
-      btn.setAttribute('aria-controls', [wrap.id, ...extraControls].join(' '));
-      btn.innerHTML = `${ICONS.sliders}<span data-enh-i18n="controlsToggle">${esc(I18n.t('controlsToggle'))}</span>`
-        + '<svg class="icon controls-chevron" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
-      row.append(btn);
-      wrap.before(row);
-      const apply = (open) => {
-        view.classList.toggle('controls-open', open);
-        view.classList.toggle('controls-collapsed', !open);
-        btn.setAttribute('aria-expanded', String(open));
-        const label = I18n.t(open ? 'hideControls' : 'showControls');
-        btn.setAttribute('aria-label', label);
-        btn.title = label;
-        wrap.setAttribute('aria-hidden', String(!open));
-        if ('inert' in wrap) wrap.inert = !open;
-        try { localStorage.setItem(storageKey, open ? '1' : '0'); } catch {}
-        if (!open && wrap.contains(document.activeElement)) btn.focus();
-      };
-      let saved = null;
-      try { saved = localStorage.getItem(storageKey); } catch {}
-      apply(saved === '1'); // default: hidden
-      btn.addEventListener('click', () => apply(!view.classList.contains('controls-open')));
-      view.addEventListener('keydown', (e) => {
-        if (e.key !== 'Escape' || !view.classList.contains('controls-open')) return;
-        const t = e.target;
-        const inside = t === btn || wrap.contains(t)
-          || t.closest?.('.broadcast-ctl-secondary, .guide-remind, #dubControls, #dubOffsetBox');
-        if (inside) { apply(false); btn.focus(); }
-      });
-    };
-    setup('videoView', 'watchTools', STORAGE_KEYS.watchControls,
-      'watchControlsToggle', ['dubControls', 'dubOffsetBox']);
-    setup('broadcastView', 'broadcastTools', STORAGE_KEYS.broadcastControls,
-      'broadcastControlsToggle', ['broadcastControls', 'broadcastGuideList']);
-    // Fill tool labels immediately (deep-link entry may not refresh first).
+    wrap.append(crtBtn, wakeBtn, upBtn, downBtn);
+    frame.append(wrap);
+    // Fill labels immediately (deep-link entry may not refresh first).
     try { this.refresh(); } catch {}
-  },
-  _syncControlsToggles() {
-    document.querySelectorAll('.controls-toggle').forEach((btn) => {
-      const open = btn.getAttribute('aria-expanded') === 'true';
-      const label = I18n.t(open ? 'hideControls' : 'showControls');
-      btn.setAttribute('aria-label', label);
-      btn.title = label;
-    });
-  },
-
-  async _copySchedule() {
-    const rows = [...document.querySelectorAll('#broadcastGuideList .guide-item')]
-      .map((li) => `${li.querySelector('.guide-time')?.textContent ?? ''} — ${li.querySelector('.guide-title')?.textContent ?? ''}`);
-    try {
-      await navigator.clipboard.writeText(`${I18n.t('scheduleToday')} · Darnafull\n${rows.join('\n')}`);
-      this.toast(I18n.t('scheduleCopied'), 'success');
-    } catch { this.toast(I18n.t('shareFailed'), 'error'); }
-  },
-
-  async setReminder(startMs, title) {
-    const reminders = store.get(STORAGE_KEYS.reminders, [])
-      .filter((r) => r.startMs > Date.now());
-    if (!reminders.some((r) => r.startMs === startMs)) reminders.push({ startMs, title });
-    store.set(STORAGE_KEYS.reminders, reminders);
-    this._armReminder(startMs, title);
-    if ('Notification' in window && Notification.permission === 'default') {
-      const permission = await Notification.requestPermission().catch(() => 'denied');
-      this.toast(I18n.t(permission === 'granted' ? 'reminderSet' : 'notificationsBlocked'),
-        permission === 'granted' ? 'success' : 'info');
-    } else if ('Notification' in window && Notification.permission === 'denied') {
-      this.toast(I18n.t('notificationsBlocked'));
-    } else this.toast(I18n.t('reminderSet'), 'success');
-  },
-  _armReminder(startMs, title) {
-    clearTimeout(this._reminderTimers.get(startMs));
-    const delay = reminderDelayMs(startMs);
-    if (delay > 2_147_000_000) return;
-    this._reminderTimers.set(startMs, setTimeout(() => {
-      this.toast(`${I18n.t('reminderTitle')}: ${title}`, 'success');
-      if ('Notification' in window && Notification.permission === 'granted') {
-        try { new Notification(I18n.t('reminderTitle'), { body: title, icon: 'assets/favicon.svg' }); } catch {}
-      }
-      store.set(STORAGE_KEYS.reminders,
-        store.get(STORAGE_KEYS.reminders, []).filter((r) => r.startMs !== startMs));
-    }, delay));
-  },
-  _restoreReminders() {
-    for (const r of store.get(STORAGE_KEYS.reminders, [])) {
-      if (r.startMs > Date.now()) this._armReminder(r.startMs, r.title);
-    }
   },
 
   // --- comment form ergonomics ---
@@ -696,8 +448,7 @@ export const Enhancements = {
     items.forEach((li) => li.classList.toggle('is-surfed', li === item));
     item.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     const frame = document.getElementById('broadcastFrame');
-    if (frame && localStorage.getItem(STORAGE_KEYS.staticFx) !== '0'
-      && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (frame && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       frame.classList.remove('channel-static'); void frame.offsetWidth;
       frame.classList.add('channel-static');
       setTimeout(() => frame.classList.remove('channel-static'), 480);
@@ -720,7 +471,7 @@ export const Enhancements = {
     shortcuts.className = 'enh-dialog';
     const rows = [
       ['1 / 2 / 3', 'scNav'], ['/', 'scSearch'], ['Ctrl/⌘ + K', 'scCommand'],
-      ['?', 'scHelp'], ['D', 'scDub'], ['K', 'scPlayPause'], ['← →', 'scSeek'], ['T / C', 'scTheaterCinema'], ['[ ]', 'scSurf'], ['M', 'scMute'], ['F', 'scFullscreen'], ['Esc', 'scClose'],
+      ['?', 'scHelp'], ['D', 'scDub'], ['K', 'scPlayPause'], ['← →', 'scSeek'], ['[ ]', 'scSurf'], ['Esc', 'scClose'],
     ];
     shortcuts.innerHTML = `<div class="enh-dialog-head"><h2 data-enh-i18n="shortcutsTitle"></h2>
       <button type="button" class="tool-btn icon-only" data-close aria-label="Close">${ICONS.close}</button></div>
@@ -760,15 +511,13 @@ export const Enhancements = {
       { label: I18n.t('navHome'), run: () => app.renderHome() },
       { label: I18n.t('navSeries'), run: () => app.goLibrary() },
       { label: I18n.t('navBroadcast'), run: () => app.goBroadcast() },
-      { label: I18n.t('share'), run: () => this.shareCurrent(document.title) },
       { label: I18n.t('shortcutsTitle'), run: () => this.openShortcuts() },
       { label: I18n.t('favoritesOnly'), run: () => { app.renderHome(); setTimeout(() => document.getElementById('favoritesOnly')?.click(), 80); } },
       { label: I18n.t('continueWatching'), run: () => app.renderHome() },
-      { label: I18n.t('crtLabel'), run: () => { app.goBroadcast(); setTimeout(() => document.querySelector('#broadcastTools .tool-btn.is-on, #broadcastTools .tool-btn') && [...document.querySelectorAll('#broadcastTools .tool-btn')].find((b) => b.textContent.includes(I18n.t('crtLabel')))?.click(), 120); } },
-      { label: I18n.t('copySchedule'), run: () => { app.goBroadcast(); setTimeout(() => this._copySchedule(), 150); } },
-      { label: I18n.t('pipLabel'), run: () => { app.goBroadcast(); setTimeout(async () => { const { Broadcast } = await import('./broadcast.js?v=20261222-2'); Broadcast.togglePip(); }, 150); } },
-      { label: I18n.t('theaterMode'), run: () => document.body.classList.toggle('theater-mode') },
-      { label: I18n.t('cinemaMode'), run: () => document.body.classList.toggle('cinema-mode') },
+      { label: I18n.t('crtLabel'), run: () => { app.goBroadcast(); setTimeout(() => document.getElementById('broadcastCrtBtn')?.click(), 120); } },
+      { label: I18n.t('wakeLock'), run: () => { app.goBroadcast(); setTimeout(() => document.getElementById('broadcastWakeBtn')?.click(), 120); } },
+      { label: I18n.t('channelUp'), run: () => { app.goBroadcast(); setTimeout(() => this.surfChannel(1), 150); } },
+      { label: I18n.t('channelDown'), run: () => { app.goBroadcast(); setTimeout(() => this.surfChannel(-1), 150); } },
     ];
     for (const series of app.library.series) {
       cmds.push({ label: `${I18n.t(series.titleKey)} — ${I18n.t('viewEpisodes')}`,
@@ -832,15 +581,6 @@ export const Enhancements = {
         const snap = DubEngine.snapshot(); if (snap) DubEngine.seekMain(snap.time + (document.dir === 'rtl' ? -10 : 10));
       } else if (e.key === 'ArrowLeft' && view === 'video') {
         const snap = DubEngine.snapshot(); if (snap) DubEngine.seekMain(snap.time + (document.dir === 'rtl' ? 10 : -10));
-      } else if ((e.key === 't' || e.key === 'T') && view === 'video') document.body.classList.toggle('theater-mode');
-      else if ((e.key === 'c' || e.key === 'C') && view === 'video') document.body.classList.toggle('cinema-mode');
-      else if ((e.key === ']' || e.key === '[') && view === 'broadcast') this.surfChannel(e.key === ']' ? 1 : -1);
-      else if ((e.key === 'm' || e.key === 'M') && view === 'broadcast') {
-        document.getElementById('broadcastMuteBtn')?.click();
-      } else if ((e.key === 'f' || e.key === 'F') && view === 'broadcast') {
-        document.getElementById('broadcastFsBtn')?.click();
-      } else if (e.key === 'Escape') {
-        document.body.classList.remove('cinema-mode');
       }
     });
   },

@@ -1,26 +1,26 @@
-import { CONFIG, STORAGE_KEYS } from './config.js?v=20261222-2';
-import { LIBRARY } from './data.js?v=20261222-2';
-import { I18n } from './i18n.js?v=20261222-2';
-import { ICONS, injectIconSprite } from './icons.js?v=20261222-2';
-import { Utils } from './utils.js?v=20261222-2';
-import { DubEngine } from './player.js?v=20261222-2';
-import { Comments } from './comments.js?v=20261222-2';
-import { Enhancements } from './enhancements.js?v=20261222-2';
-import { parseRoute, buildRoute, formatClock } from './logic.js?v=20261222-2';
+import { CONFIG, STORAGE_KEYS } from './config.js?v=20261222-3';
+import { LIBRARY } from './data.js?v=20261222-3';
+import { I18n } from './i18n.js?v=20261222-3';
+import { ICONS, injectIconSprite } from './icons.js?v=20261222-3';
+import { Utils } from './utils.js?v=20261222-3';
+import { DubEngine } from './player.js?v=20261222-3';
+import { Comments } from './comments.js?v=20261222-3';
+import { Enhancements } from './enhancements.js?v=20261222-3';
+import { parseRoute, buildRoute, formatClock } from './logic.js?v=20261222-3';
 // Broadcast and Modal are optional features: they are loaded lazily so a
 // stale-cache or network failure in either can never kill navigation
 // (a static import failure would prevent this whole module from running).
 let Broadcast = null;
 let broadcastLoad = null;
 function loadBroadcast() {
-  broadcastLoad ??= import('./broadcast.js?v=20261222-2')
+  broadcastLoad ??= import('./broadcast.js?v=20261222-3')
     .then((m) => { Broadcast = m.Broadcast; return Broadcast; })
     .catch((error) => { console.error('Broadcast module failed to load', error); return null; });
   return broadcastLoad;
 }
 async function showModal(kind) {
   try {
-    const { Modal } = await import('./modal.js?v=20261222-2');
+    const { Modal } = await import('./modal.js?v=20261222-3');
     if (kind === 'privacy') Modal.showPrivacy(); else Modal.showTerms();
   } catch (error) { console.error('Modal module failed to load', error); }
 }
@@ -68,9 +68,6 @@ export const App = {
       ?.addEventListener('click', (e) => { e.preventDefault(); showModal('privacy'); });
     document.querySelector('[data-action="terms"]')
       ?.addEventListener('click', (e) => { e.preventDefault(); showModal('terms'); });
-    document.querySelectorAll('[data-adjust]').forEach((btn) => {
-      btn.addEventListener('click', () => { DubEngine.adjustTime(Number(btn.dataset.adjust)); Enhancements.syncDubOffset(); });
-    });
     // Cover fallback: dropping srcset lets the fallback src actually load.
     document.addEventListener('error', (e) => {
       const img = e.target;
@@ -273,7 +270,6 @@ export const App = {
       try { Enhancements.saveProgress(this.currentSeries.id, this.currentEpisode.id); } catch {}
     }
     clearInterval(this._progressTimer); this._progressTimer = null;
-    document.body.classList.remove('cinema-mode');
     // Cleanup must never block navigation away from a view.
     for (const step of [
       () => Comments.leaveView(),
@@ -483,7 +479,6 @@ export const App = {
     this._progressTimer = setInterval(() => {
       if (this.currentView === 'video') {
         Enhancements.saveProgress(this.currentSeries.id, episodeId);
-        Enhancements.syncDubOffset();
       }
     }, 5000);
     this._maybeResumeBanner(episodeId);
@@ -570,8 +565,6 @@ export const App = {
       btn.title = I18n.t('dubMenuLabel');
     }
     if (iconEl) iconEl.innerHTML = this.dubEnabled ? ICONS.volume : ICONS.volumeOff;
-    document.getElementById('preDubNotice')?.classList.toggle('hidden', this.dubEnabled);
-    document.getElementById('dubControls')?.classList.toggle('hidden', !this.dubEnabled);
   },
 
   selectDubVersion(versionKey) {
@@ -589,7 +582,6 @@ export const App = {
     this._updateStatusIndicator(versionKey);
     this._updateDubToggleUi();
     DubEngine.setMode(versionKey);
-    Enhancements.syncDubOffset();
   },
 };
 

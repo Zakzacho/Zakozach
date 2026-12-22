@@ -1,4 +1,4 @@
-import { dubSyncDecision } from './logic.js?v=20261222-2';
+import { dubSyncDecision } from './logic.js?v=20261222-3';
 
 const YT_STATE = { UNSTARTED: -1, ENDED: 0, PLAYING: 1, PAUSED: 2, BUFFERING: 3, CUED: 5 };
 
@@ -69,7 +69,6 @@ export const DubEngine = {
           onReady: guard(() => {
             this.state.isReady = true;
             this._applyMode();
-            this.updateControlButtons();
           }),
           onStateChange: guard((e) => this._onMainStateChange(e.data)),
           onError: guard((e) => console.error('Main player error', e.data)),
@@ -83,7 +82,7 @@ export const DubEngine = {
       try {
         this.state.audioPlayers[key] = new YT.Player(`dub-${key}`, {
           events: {
-            onReady: guard(() => { this._applyMode(); this.updateControlButtons(); }),
+            onReady: guard(() => { this._applyMode(); }),
             onError: guard((e) => console.error(`Dub player ${key} error`, e.data)),
           },
         });
@@ -146,7 +145,6 @@ export const DubEngine = {
     if (mode !== this.state.currentMode) this.state.manualOffset = 0;
     this.state.currentMode = mode;
     this._applyMode();
-    this.updateControlButtons();
   },
 
   _applyMode() {
@@ -171,19 +169,6 @@ export const DubEngine = {
     }
   },
 
-  adjustTime(offset) {
-    const audio = this._activeAudio();
-    if (!audio?.getCurrentTime) return;
-    this.state.manualOffset += offset;
-    try {
-      const mainTime = this.state.mainPlayer?.getCurrentTime?.() ?? audio.getCurrentTime();
-      audio.seekTo?.(Math.max(0, mainTime + this.state.manualOffset), true);
-      if (this.state.mainState === YT_STATE.PLAYING) audio.playVideo?.();
-      navigator.vibrate?.(30);
-    } catch (error) {
-      console.error('Dub time adjustment failed', error);
-    }
-  },
 
   /** Current position snapshot for continue-watching (poll, never seek). */
   snapshot() {
@@ -195,33 +180,16 @@ export const DubEngine = {
                offset: this.state.manualOffset };
     } catch { return null; }
   },
-  /** One deliberate seek (resume / skip intro); dub re-aligns once. */
+  /** One deliberate seek (resume / keyboard); dub re-aligns once. */
   seekMain(seconds) {
     try {
       this.state.mainPlayer?.seekTo?.(Math.max(0, seconds), true);
       if (this._activeAudio() && this.state.mainState === YT_STATE.PLAYING) this._syncNow(true);
     } catch (e) { console.error('Seek failed', e); }
   },
-  setRate(rate) {
-    try {
-      this.state.mainPlayer?.setPlaybackRate?.(rate);
-      for (const p of Object.values(this.state.audioPlayers)) p?.setPlaybackRate?.(rate);
-    } catch (e) { console.error('Rate change failed', e); }
-  },
   pauseMain() { try { this.state.mainPlayer?.pauseVideo?.(); } catch {} },
   playMain() { try { this.state.mainPlayer?.playVideo?.(); } catch {} },
-  resetOffset() {
-    this.state.manualOffset = 0;
-    if (this._activeAudio() && this.state.mainState === YT_STATE.PLAYING) this._syncNow(true);
-  },
 
-  updateControlButtons() {
-    const ready = this.state.isReady && Boolean(this._activeAudio());
-    document.querySelectorAll('#dubControls .control-btn').forEach((btn) => {
-      btn.disabled = !ready;
-      btn.style.opacity = ready ? '1' : '0.3';
-    });
-  },
 
   cleanup() {
     this._generation += 1;

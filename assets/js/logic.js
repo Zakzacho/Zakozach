@@ -136,9 +136,6 @@ export function dayPhase(hour) {
 }
 /** How full the house is: broadcast block progress, 0..100. */
 export const houseFillPercent = (offsetSec, durationSec) => progressPercent(offsetSec, durationSec);
-export function reminderDelayMs(startMs, nowMs = Date.now(), leadMs = 60_000) {
-  return Math.max(0, Number(startMs) - leadMs - nowMs);
-}
 export function isSlowConnection(connection) {
   if (!connection) return false;
   return connection.saveData === true || ['slow-2g', '2g'].includes(connection.effectiveType);
