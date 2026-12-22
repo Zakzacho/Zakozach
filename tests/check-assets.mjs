@@ -43,4 +43,13 @@ for (const file of readdirSync(join(root, 'assets/js'))) {
     }
   }
 }
+for (const extra of ['manifest.webmanifest', 'sw.js', 'offline.html', 'assets/js/enhancements.js']) {
+  if (!existsSync(join(root, extra))) { console.error('Missing PWA/enhancement file:', extra); process.exit(1); }
+}
+const sw = readFileSync(join(root, 'sw.js'), 'utf8');
+if (!sw.includes(`darnafull-${version}`)) {
+  console.error(`sw.js cache name must carry version ${version}`);
+  process.exit(1);
+}
+JSON.parse(readFileSync(join(root, 'manifest.webmanifest'), 'utf8'));
 console.log(`asset check: ${new Set(refs).size} local references OK, cache-bust v=${version}`);

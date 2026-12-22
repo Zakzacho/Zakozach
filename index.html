@@ -10,6 +10,24 @@
     <meta property="og:title" content="Darnafull — مشاهدة المسلسلات مع دبلجة متعددة اللغات">
     <meta property="og:description" content="منصة Darnafull لمشاهدة المسلسلات العائلية مع دبلجة متعددة اللغات">
     <meta property="og:image" content="https://darnafull.online/covers/doraemon.jpg">
+    <meta property="og:url" content="https://darnafull.online/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Darnafull">
+    <meta name="twitter:description" content="منصة Darnafull لمشاهدة المسلسلات العائلية مع دبلجة متعددة اللغات">
+    <meta name="twitter:image" content="https://darnafull.online/covers/doraemon.jpg">
+    <meta name="robots" content="index,follow">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="canonical" href="https://darnafull.online/">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://www.youtube.com">
+    <link rel="preconnect" href="https://archive.org">
+    <link rel="dns-prefetch" href="https://i.ytimg.com">
+    <link rel="preload" fetchpriority="high" as="image" href="covers/optimized/doraemon-800.svg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Darnafull","url":"https://darnafull.online/","inLanguage":["ar","en","fr","ja"],"description":"Family series with multi-language dubbing and a 24/7 broadcast"}</script>
     <title data-i18n="appTitle">Darnafull</title>
     
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet">
@@ -30,16 +48,20 @@
         });
     </script>
     
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261221-2">
-    <link rel="stylesheet" href="assets/css/main.css?v=20261221-2">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261222-2">
+    <link rel="stylesheet" href="assets/css/main.css?v=20261222-2">
     
 </head>
 <body data-view="home">
+    <div id="scrollProgress" role="progressbar" aria-label="Scroll progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+    <div id="routeAnnouncer" class="visually-hidden" role="status" aria-live="polite"></div>
+    <div id="offlineBanner" class="offline-banner hidden" role="alert" data-i18n="offlineNow">أنت غير متصل بالإنترنت الآن</div>
+    <noscript><div class="noscript-box"><strong>Darnafull</strong> — مسلسلات عائلية بدبلجة عربية ويابانية وبث متواصل على مدار الساعة. فعّل JavaScript للمشاهدة والبث. · Family series with Arabic &amp; Japanese dubbing and a 24/7 broadcast. Enable JavaScript to watch.</div></noscript>
     <a class="skip-link" href="#mainContent" data-i18n="skipToContent">تخطي إلى المحتوى</a>
     <header class="site-header">
         <div class="header-inner">
             <button type="button" class="brand" data-action="home" aria-label="Darnafull">
-                <img class="brand-logo" src="assets/logo.svg?v=20261221-2" alt="" aria-hidden="true" width="640" height="282">
+                <img class="brand-logo" src="assets/logo.svg?v=20261222-2" alt="" aria-hidden="true" width="640" height="282">
             </button>
             <nav class="main-nav" aria-label="Primary">
                 <button type="button" class="nav-link is-active" data-nav="home" data-action="home"><svg class="icon icon-nav" aria-hidden="true" focusable="false"><use href="#i-home"></use></svg><span data-i18n="navHome">الرئيسية</span></button>
@@ -57,7 +79,7 @@
             </div>
         </div>
     </header>
-    <main class="container" id="mainContent">
+    <main class="container" id="mainContent" tabindex="-1">
 
         <!-- Breadcrumb -->
         <div class="breadcrumb" id="breadcrumb">
@@ -182,6 +204,7 @@
                         <span class="comments-update-indicator paused" id="updateIndicator"></span>
                         <svg class="icon icon-section" aria-hidden="true" focusable="false"><use href="#i-comment"></use></svg><span id="commentsTitle" data-i18n="comments"></span>
                     </h2>
+                    <button type="button" id="commentsSort" class="tool-chip comments-sort"></button>
                     <span
                         class="comments-count"
                         id="commentsCount"
@@ -243,20 +266,26 @@
                         <p class="broadcast-now-time" id="broadcastNowTime"></p>
                         <div class="broadcast-progress" aria-hidden="true"><span id="broadcastProgressBar"></span></div>
                         <p class="broadcast-next"><span data-i18n="nextUp">التالي</span>: <span id="broadcastNextTitle"></span> · <span id="broadcastNextTime"></span></p>
+                        <p class="broadcast-remaining" id="broadcastRemaining"></p>
+                        <p class="broadcast-clock" id="broadcastClock"></p>
                     </div>
                 </div>
 
                 <div class="broadcast-stage" id="broadcastStage">
                     <div class="broadcast-frame" id="broadcastFrame">
-                        <video class="broadcast-video is-active" id="broadcastVideoA" playsinline preload="auto" disablepictureinpicture></video>
-                        <video class="broadcast-video" id="broadcastVideoB" playsinline preload="auto" disablepictureinpicture></video>
-                        <img class="broadcast-watermark" src="assets/favicon.svg?v=20261221-2" alt="" aria-hidden="true" width="48" height="48">
+                        <video class="broadcast-video is-active" id="broadcastVideoA" playsinline preload="auto"></video>
+                        <video class="broadcast-video" id="broadcastVideoB" playsinline preload="auto"></video>
+                        <span class="living-house" id="livingHouse" role="img" aria-label="Darnafull">
+                            <span class="living-house-fill" aria-hidden="true"></span>
+                            <img class="broadcast-watermark" src="assets/favicon.svg?v=20261222-2" alt="" aria-hidden="true" width="48" height="48">
+                        </span>
+                        <div class="channel-static-overlay" aria-hidden="true"></div>
                         <div class="broadcast-buffering hidden" id="broadcastBuffering" role="status">
                             <span class="broadcast-spinner" aria-hidden="true"></span>
                             <span data-i18n="broadcastBuffering">جارٍ الاتصال بالبث…</span>
                         </div>
                         <div class="broadcast-join" id="broadcastJoin">
-                            <img class="broadcast-join-logo" src="assets/logo.svg?v=20261221-2" alt="" aria-hidden="true" width="640" height="282">
+                            <img class="broadcast-join-logo" src="assets/logo.svg?v=20261222-2" alt="" aria-hidden="true" width="640" height="282">
                             <button type="button" class="broadcast-join-btn" id="broadcastJoinBtn">
                                 <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-play"></use></svg>
                                 <span data-i18n="joinBroadcast">انضم إلى البث</span>
@@ -299,7 +328,7 @@
     <footer class="site-footer">
         <div class="footer-content">
             <div class="footer-section footer-brand">
-                <div class="footer-logo"><img class="footer-brand-logo" src="assets/logo.svg?v=20261221-2" alt="Darnafull" width="640" height="282"></div>
+                <div class="footer-logo"><img class="footer-brand-logo" src="assets/logo.svg?v=20261222-2" alt="Darnafull" width="640" height="282"></div>
                 <p data-i18n="footerTagline">مسلسلات عائلية بدبلجة تجعل القصة أقرب إلى كل بيت.</p>
             </div>
             <div class="footer-section">
@@ -309,6 +338,8 @@
             <div class="footer-section">
                 <h3 class="footer-h"><span data-i18n="footerLinks"></span></h3>
                 <a href="#" data-action="privacy"><svg class="icon icon-link" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg><span data-i18n="privacyPolicy"></span></a>
+                <button type="button" id="installAppBtn" class="footer-action hidden"><svg class="icon icon-link" aria-hidden="true" focusable="false"><use href="#i-install"></use></svg><span data-i18n="installApp"></span></button>
+                <button type="button" id="shortcutsBtn" class="footer-action"><svg class="icon icon-link" aria-hidden="true" focusable="false"><use href="#i-keyboard"></use></svg><span data-i18n="shortcutsTitle"></span></button>
                 <a href="#" data-action="terms"><svg class="icon icon-link" aria-hidden="true" focusable="false"><use href="#i-doc"></use></svg><span data-i18n="termsOfService"></span></a>
             </div>
             <div class="footer-section">
@@ -322,10 +353,15 @@
     </footer>
 
 
+    <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+    <button type="button" id="backToTop" class="back-to-top" data-i18n-aria="backToTop" aria-label="Back to top">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up"></use></svg>
+    </button>
+
     <!-- Modal Container -->
     <div id="modalContainer"></div>
 
-    <script type="module" src="assets/js/app.js?v=20261221-2"></script>
+    <script type="module" src="assets/js/app.js?v=20261222-2"></script>
     <!-- Optional CDNs load after the app module and never block navigation:
          i18n has a built-in fallback translator and player.js polls for YT. -->
     <script defer src="https://www.youtube.com/iframe_api"></script>

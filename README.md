@@ -112,3 +112,16 @@ backend must:
 
 Until then, comments simply render without an admin badge unless the
 server sends `isAdmin: true`.
+
+
+## 49 improvements (2026-12-22, local — not yet published)
+
+Hash deep-links (`#/live`, `#/series/<id>`, `#/watch/<series>/<episode>`),
+continue-watching with resume, favorites + library search, share links,
+keyboard shortcuts (`?`) and command palette (Ctrl/⌘+K), broadcast reminders,
+picture-in-picture + Media Session, theater/cinema modes, ambient glow and
+day-phase ambience, sleep timer + wake lock, installable PWA
+(`manifest.webmanifest` + `sw.js` + `offline.html`), retro CRT filter,
+channel-change static, and a living house that fills with the program.
+Asset version is `?v=20261222-2`; bump it (and the `sw.js` cache name)
+on every publish. Full list: `~/workspace/your_files/darnafull-49-improvements.md`.

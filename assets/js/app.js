@@ -1,32 +1,37 @@
-import { CONFIG, STORAGE_KEYS } from './config.js?v=20261221-2';
-import { LIBRARY } from './data.js?v=20261221-2';
-import { I18n } from './i18n.js?v=20261221-2';
-import { ICONS, injectIconSprite } from './icons.js?v=20261221-2';
-import { Utils } from './utils.js?v=20261221-2';
-import { DubEngine } from './player.js?v=20261221-2';
-import { Comments } from './comments.js?v=20261221-2';
+import { CONFIG, STORAGE_KEYS } from './config.js?v=20261222-2';
+import { LIBRARY } from './data.js?v=20261222-2';
+import { I18n } from './i18n.js?v=20261222-2';
+import { ICONS, injectIconSprite } from './icons.js?v=20261222-2';
+import { Utils } from './utils.js?v=20261222-2';
+import { DubEngine } from './player.js?v=20261222-2';
+import { Comments } from './comments.js?v=20261222-2';
+import { Enhancements } from './enhancements.js?v=20261222-2';
+import { parseRoute, buildRoute, formatClock } from './logic.js?v=20261222-2';
 // Broadcast and Modal are optional features: they are loaded lazily so a
 // stale-cache or network failure in either can never kill navigation
 // (a static import failure would prevent this whole module from running).
 let Broadcast = null;
 let broadcastLoad = null;
 function loadBroadcast() {
-  broadcastLoad ??= import('./broadcast.js?v=20261221-2')
+  broadcastLoad ??= import('./broadcast.js?v=20261222-2')
     .then((m) => { Broadcast = m.Broadcast; return Broadcast; })
     .catch((error) => { console.error('Broadcast module failed to load', error); return null; });
   return broadcastLoad;
 }
 async function showModal(kind) {
   try {
-    const { Modal } = await import('./modal.js?v=20261221-2');
-    if (kind === 'privacy') showModal('privacy'); else showModal('terms');
+    const { Modal } = await import('./modal.js?v=20261222-2');
+    if (kind === 'privacy') Modal.showPrivacy(); else Modal.showTerms();
   } catch (error) { console.error('Modal module failed to load', error); }
 }
 
 const esc = Utils.escapeHtml;
 
 export const App = {
+  library: LIBRARY,
   currentView: 'home',
+  _routing: false,
+  _progressTimer: null,
   currentSeries: null,
   currentEpisode: null,
   dubEnabled: false,
@@ -42,6 +47,10 @@ export const App = {
     catch (e) { console.error('Comments init failed', e); }
     try { await I18n.init(); } catch (e) { console.error('I18n init failed', e); }
     try { this._syncLanguageMenu(); } catch (e) { console.error('Language menu sync failed', e); }
+    try { Enhancements.init(this); } catch (e) { console.error('Enhancements init failed', e); }
+    addEventListener('hashchange', () => {
+      if (!this._routing) this._applyRoute(parseRoute(location.hash));
+    });
     try { this._restoreState(); }
     catch (e) { console.error('State restore failed', e); this.renderHome(); }
   },
@@ -56,11 +65,11 @@ export const App = {
     document.querySelector('[data-action="back"]')
       ?.addEventListener('click', () => this.goHome());
     document.querySelector('[data-action="privacy"]')
-      ?.addEventListener('click', (e) => { e.preventDefault(); Modal.showPrivacy(); });
+      ?.addEventListener('click', (e) => { e.preventDefault(); showModal('privacy'); });
     document.querySelector('[data-action="terms"]')
-      ?.addEventListener('click', (e) => { e.preventDefault(); Modal.showTerms(); });
+      ?.addEventListener('click', (e) => { e.preventDefault(); showModal('terms'); });
     document.querySelectorAll('[data-adjust]').forEach((btn) => {
-      btn.addEventListener('click', () => DubEngine.adjustTime(Number(btn.dataset.adjust)));
+      btn.addEventListener('click', () => { DubEngine.adjustTime(Number(btn.dataset.adjust)); Enhancements.syncDubOffset(); });
     });
     // Cover fallback: dropping srcset lets the fallback src actually load.
     document.addEventListener('error', (e) => {
@@ -76,7 +85,31 @@ export const App = {
     this._setupDubToggle();
   },
 
+  _applyRoute(route) {
+    if (route.view === 'broadcast') { this.goBroadcast(); return true; }
+    if (route.view === 'series') {
+      const series = LIBRARY.series.find((x) => x.id === route.seriesId);
+      if (series) { this.viewSeries(series.id); return true; }
+    }
+    if (route.view === 'video') {
+      const series = LIBRARY.series.find((x) => x.id === route.seriesId);
+      const ep = series?.episodes.find((x) => x.id === route.episodeId);
+      if (series && ep) { if (route.time > 0) sessionStorage.setItem('darnafull_seek', String(route.time)); this.currentSeries = series; this.playEpisode(ep.id); return true; }
+    }
+    this.renderHome();
+    return true;
+  },
+
+  _setRoute(route) {
+    const hash = buildRoute(route);
+    if (location.hash === hash) return;
+    this._routing = true;
+    location.hash = hash;
+    setTimeout(() => { this._routing = false; }, 0);
+  },
+
   _restoreState() {
+    if (location.hash && location.hash !== '#/') { this._applyRoute(parseRoute(location.hash)); return; }
     try {
       const state = JSON.parse(sessionStorage.getItem(STORAGE_KEYS.lastView) || 'null');
       if (state?.view === 'video') {
@@ -145,6 +178,8 @@ export const App = {
       Comments.refreshLanguage();
     }
     I18n.translatePage();
+    Enhancements.refresh();
+    this._syncMeta();
   },
 
   _setupDubToggle() {
@@ -219,7 +254,26 @@ export const App = {
     });
   },
 
+  _syncMeta() {
+    const titles = {
+      home: `Darnafull — ${I18n.t('library')}`,
+      series: this.currentSeries ? `${I18n.t(this.currentSeries.titleKey)} — Darnafull` : 'Darnafull',
+      video: this.currentEpisode ? `${I18n.t(this.currentEpisode.titleKey)} — Darnafull` : 'Darnafull',
+      broadcast: `${I18n.t('broadcastChannel')} — ${I18n.t('liveBadge')}`,
+    };
+    Enhancements.setMeta({ title: titles[this.currentView] ?? 'Darnafull',
+      description: I18n.t('metaDescription') });
+    const announceKeys = { home: 'announceHome', series: 'announceSeries',
+      broadcast: 'announceBroadcast', video: 'announceWatch' };
+    Enhancements.announce(I18n.t(announceKeys[this.currentView] ?? 'announceHome'));
+  },
+
   _leaveWatch() {
+    if (this.currentView === 'video' && this.currentSeries && this.currentEpisode) {
+      try { Enhancements.saveProgress(this.currentSeries.id, this.currentEpisode.id); } catch {}
+    }
+    clearInterval(this._progressTimer); this._progressTimer = null;
+    document.body.classList.remove('cinema-mode');
     // Cleanup must never block navigation away from a view.
     for (const step of [
       () => Comments.leaveView(),
@@ -267,6 +321,8 @@ export const App = {
     if (breadcrumb) breadcrumb.dataset.i18n = 'navBroadcast';
     this.currentView = 'broadcast';
     this._setView('broadcast');
+    this._setRoute({ view: 'broadcast' });
+    this._syncMeta();
     sessionStorage.setItem(STORAGE_KEYS.lastView, JSON.stringify({ view: 'broadcast' }));
     I18n.translatePage();
     this._scrollTop();
@@ -311,11 +367,11 @@ export const App = {
         const dubCount = Math.max(0, ...series.episodes.map((ep) => Object.keys(ep.versions ?? {}).length));
         const title = esc(I18n.t(series.titleKey));
         return `
-        <button type="button" class="library-item" data-series="${esc(series.id)}" aria-label="${title}">
+        <button type="button" class="library-item" data-series="${esc(series.id)}" data-search="${title} ${esc(I18n.t(series.descriptionKey))}" aria-label="${title}">
           <span class="item-cover" style="--cover:url('${esc(`../../${series.cover}`)}')">
             <img src="${esc(series.cover)}" srcset="${esc(series.cover)} 800w, ${esc(series.coverLarge)} 1280w"
               sizes="(max-width: 768px) calc(100vw - 64px), 760px" width="800" height="450"
-              alt="${title}" fetchpriority="high" data-fallback="${esc(series.coverFallback)}">
+              alt="${title}" fetchpriority="high" decoding="async" draggable="false" data-fallback="${esc(series.coverFallback)}">
           </span>
           <span class="item-info">
             <span class="item-title">${title}</span>
@@ -334,8 +390,10 @@ export const App = {
     }
     this.currentView = 'home';
     this._setView('home');
-    if (persist) { sessionStorage.removeItem(STORAGE_KEYS.lastView); this._scrollTop(); }
+    if (persist) { sessionStorage.removeItem(STORAGE_KEYS.lastView); this._scrollTop(); this._setRoute({ view: 'home' }); }
     I18n.translatePage();
+    Enhancements.refresh();
+    this._syncMeta();
   },
 
   viewSeries(seriesId, persist = true) {
@@ -353,11 +411,11 @@ export const App = {
       grid.innerHTML = series.episodes.map((ep) => {
         const title = esc(I18n.t(ep.titleKey));
         return `
-        <button type="button" class="library-item" data-episode="${esc(ep.id)}" aria-label="${title}">
+        <button type="button" class="library-item" data-episode="${esc(ep.id)}" data-search="${title} ${esc(I18n.t(ep.descriptionKey))}" aria-label="${title}">
           <span class="item-cover episode" style="--cover:url('${esc(`../../${ep.cover}`)}')">
             <img src="${esc(ep.cover)}" srcset="${esc(ep.cover)} 800w, ${esc(ep.coverLarge)} 1280w"
               sizes="(max-width: 768px) calc(100vw - 64px), 760px" width="800" height="450"
-              alt="${title}" loading="lazy" data-fallback="${esc(ep.coverFallback)}">
+              alt="${title}" loading="lazy" decoding="async" draggable="false" data-fallback="${esc(ep.coverFallback)}">
             <span class="play-icon" aria-hidden="true">${ICONS.play}</span>
           </span>
           <span class="item-info">
@@ -379,8 +437,11 @@ export const App = {
     if (persist) {
       sessionStorage.setItem(STORAGE_KEYS.lastView, JSON.stringify({ view: 'series', seriesId }));
       this._scrollTop();
+      this._setRoute({ view: 'series', seriesId });
     }
     I18n.translatePage();
+    Enhancements.refresh();
+    this._syncMeta();
   },
 
   _setWatchTexts() {
@@ -415,8 +476,60 @@ export const App = {
     sessionStorage.setItem(STORAGE_KEYS.lastView, JSON.stringify({
       view: 'video', seriesId: this.currentSeries.id, episodeId,
     }));
+    this._setRoute({ view: 'video', seriesId: this.currentSeries.id, episodeId });
+    document.getElementById('videoContainer')
+      ?.style.setProperty('--ambient-cover', `url('../../${episode.cover}')`);
+    clearInterval(this._progressTimer);
+    this._progressTimer = setInterval(() => {
+      if (this.currentView === 'video') {
+        Enhancements.saveProgress(this.currentSeries.id, episodeId);
+        Enhancements.syncDubOffset();
+      }
+    }, 5000);
+    this._maybeResumeBanner(episodeId);
     I18n.translatePage();
+    Enhancements.refresh();
+    this._syncMeta();
     this._scrollTop();
+  },
+
+  _maybeResumeBanner(episodeId) {
+    document.getElementById('resumeBanner')?.remove();
+    const sharedAt = Number(sessionStorage.getItem('darnafull_seek')) || 0;
+    if (sharedAt > 0) {
+      sessionStorage.removeItem('darnafull_seek');
+      let tries = 0;
+      const timer = setInterval(() => {
+        tries += 1;
+        if (DubEngine.state.isReady || tries > 20) { clearInterval(timer); DubEngine.seekMain(sharedAt); }
+      }, 400);
+      return;
+    }
+    const saved = Enhancements.progressMap()[`${this.currentSeries.id}/${episodeId}`];
+    if (!saved || saved.time < 10 || (saved.duration && saved.time > saved.duration - 15)) return;
+    const banner = document.createElement('div');
+    banner.id = 'resumeBanner';
+    banner.className = 'resume-banner';
+    banner.innerHTML = `<span>${esc(I18n.t('continueWatching'))}</span>
+      <button type="button" class="tool-chip is-on" data-resume>${esc(I18n.t('resumeFrom', { time: formatClock(saved.time) }))}</button>
+      <button type="button" class="tool-chip" data-restart>${esc(I18n.t('restartWatch'))}</button>`;
+    document.getElementById('videoContainer')?.after(banner);
+    const seekWhenReady = (target) => {
+      let tries = 0;
+      const timer = setInterval(() => {
+        tries += 1;
+        if (DubEngine.state.isReady || tries > 20) {
+          clearInterval(timer);
+          DubEngine.seekMain(target);
+        }
+      }, 400);
+    };
+    banner.querySelector('[data-resume]').addEventListener('click', () => { banner.remove(); seekWhenReady(saved.time); });
+    banner.querySelector('[data-restart]').addEventListener('click', () => { banner.remove(); seekWhenReady(0); });
+    if (sessionStorage.getItem('darnafull_resume') === '1') {
+      sessionStorage.removeItem('darnafull_resume');
+      banner.querySelector('[data-resume]').click();
+    }
   },
 
   _setupDubButtons(activeMode) {
@@ -476,6 +589,7 @@ export const App = {
     this._updateStatusIndicator(versionKey);
     this._updateDubToggleUi();
     DubEngine.setMode(versionKey);
+    Enhancements.syncDubOffset();
   },
 };
 

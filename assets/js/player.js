@@ -1,4 +1,4 @@
-import { dubSyncDecision } from './logic.js?v=20261221-2';
+import { dubSyncDecision } from './logic.js?v=20261222-2';
 
 const YT_STATE = { UNSTARTED: -1, ENDED: 0, PLAYING: 1, PAUSED: 2, BUFFERING: 3, CUED: 5 };
 
@@ -183,6 +183,36 @@ export const DubEngine = {
     } catch (error) {
       console.error('Dub time adjustment failed', error);
     }
+  },
+
+  /** Current position snapshot for continue-watching (poll, never seek). */
+  snapshot() {
+    try {
+      const main = this.state.mainPlayer;
+      if (!main?.getCurrentTime) return null;
+      return { time: main.getCurrentTime() ?? 0, duration: main.getDuration?.() ?? 0,
+               state: this.state.mainState, mode: this.state.currentMode,
+               offset: this.state.manualOffset };
+    } catch { return null; }
+  },
+  /** One deliberate seek (resume / skip intro); dub re-aligns once. */
+  seekMain(seconds) {
+    try {
+      this.state.mainPlayer?.seekTo?.(Math.max(0, seconds), true);
+      if (this._activeAudio() && this.state.mainState === YT_STATE.PLAYING) this._syncNow(true);
+    } catch (e) { console.error('Seek failed', e); }
+  },
+  setRate(rate) {
+    try {
+      this.state.mainPlayer?.setPlaybackRate?.(rate);
+      for (const p of Object.values(this.state.audioPlayers)) p?.setPlaybackRate?.(rate);
+    } catch (e) { console.error('Rate change failed', e); }
+  },
+  pauseMain() { try { this.state.mainPlayer?.pauseVideo?.(); } catch {} },
+  playMain() { try { this.state.mainPlayer?.playVideo?.(); } catch {} },
+  resetOffset() {
+    this.state.manualOffset = 0;
+    if (this._activeAudio() && this.state.mainState === YT_STATE.PLAYING) this._syncNow(true);
   },
 
   updateControlButtons() {

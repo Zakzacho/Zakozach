@@ -4,10 +4,12 @@
 // <video> element and crossfades on transition, so block changes feel like
 // a TV channel rather than a playlist. No seek bar: it is live TV. Pausing
 // is allowed, but resuming returns to the live edge.
-import { BROADCAST_BLOCKS, BROADCAST_EPOCH_MS } from './broadcast-data.js?v=20261221-2';
-import { positionAt, guideSlots } from './broadcast-schedule.js?v=20261221-2';
-import { I18n } from './i18n.js?v=20261221-2';
-import { Utils } from './utils.js?v=20261221-2';
+import { BROADCAST_BLOCKS, BROADCAST_EPOCH_MS } from './broadcast-data.js?v=20261222-2';
+import { positionAt, guideSlots } from './broadcast-schedule.js?v=20261222-2';
+import { I18n } from './i18n.js?v=20261222-2';
+import { Utils } from './utils.js?v=20261222-2';
+import { STORAGE_KEYS } from './config.js?v=20261222-2';
+import { formatClock, houseFillPercent, isSlowConnection } from './logic.js?v=20261222-2';
 
 const esc = Utils.escapeHtml;
 const PRELOAD_BEFORE_END_SEC = 25;
@@ -18,8 +20,8 @@ export const Broadcast = {
   active: false,
   joined: false,
   pausedByUser: false,
-  muted: false,
-  volume: 1,
+  muted: localStorage.getItem(STORAGE_KEYS.broadcastMuted) === '1',
+  volume: Math.min(1, Math.max(0, Number(localStorage.getItem(STORAGE_KEYS.broadcastVolume)) || 1)),
   currentIndex: -1,
   _els: null,
   _tickTimer: null,
@@ -55,6 +57,9 @@ export const Broadcast = {
       progress: byId('broadcastProgressBar'),
       guide: byId('broadcastGuideList'),
       nowCard: byId('broadcastNowCard'),
+      remaining: byId('broadcastRemaining'),
+      clock: byId('broadcastClock'),
+      house: byId('livingHouse'),
     };
     return this._els;
   },
@@ -90,9 +95,15 @@ export const Broadcast = {
     this._renderGuide();
     this._renderNow();
     if (!empty) {
-      // Muted living preview behind the join overlay (autoplay-safe);
-      // joining simply unmutes the same element, no restart.
-      this._joinLiveEdge({ mutedPreview: true });
+      if (isSlowConnection(navigator.connection)) {
+        // Data saver: no auto preview download; joining loads the stream.
+        this._setStatus(I18n.t('dataSaverNote'));
+        for (const v of els.videos) v.preload = 'none';
+      } else {
+        // Muted living preview behind the join overlay (autoplay-safe);
+        // joining simply unmutes the same element, no restart.
+        this._joinLiveEdge({ mutedPreview: true });
+      }
       this._startTimers();
     }
   },
@@ -133,18 +144,25 @@ export const Broadcast = {
     els.playBtn.addEventListener('click', () => this._togglePause());
     els.muteBtn.addEventListener('click', () => {
       this.muted = !this.muted;
+      localStorage.setItem(STORAGE_KEYS.broadcastMuted, this.muted ? '1' : '0');
       this._applyAudio();
       this._syncControlLabels();
     });
     els.volume.addEventListener('input', () => {
       this.volume = Number(els.volume.value);
       this.muted = this.volume === 0;
+      localStorage.setItem(STORAGE_KEYS.broadcastVolume, String(this.volume));
+      localStorage.setItem(STORAGE_KEYS.broadcastMuted, this.muted ? '1' : '0');
       this._applyAudio();
       this._syncControlLabels();
     });
     els.fsBtn.addEventListener('click', () => {
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-      else els.frame.requestFullscreen?.().catch(() => {});
+      else els.frame.requestFullscreen?.().then(() => screen.orientation?.lock?.('landscape').catch(() => {})).catch(() => {});
+    });
+    els.guide?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-remind]');
+      if (btn) this.onRemindRequest?.(Number(btn.dataset.remind), btn.dataset.title || '');
     });
     document.addEventListener('visibilitychange', () => {
       if (this.active && this.joined && !this.pausedByUser && !document.hidden) {
@@ -183,8 +201,8 @@ export const Broadcast = {
     const els = this._elements();
     els.join.classList.add('hidden');
     els.controls.classList.remove('hidden');
-    this.muted = false;
-    if (this.volume === 0) { this.volume = 1; els.volume.value = '1'; }
+    els.volume.value = String(this.volume);
+    if (this.volume === 0) { this.volume = 1; els.volume.value = '1'; this.muted = false; }
     this._applyAudio();
     this._syncControlLabels();
     const video = this._activeVideo();
@@ -278,7 +296,9 @@ export const Broadcast = {
   },
 
   _maybePreloadNext(pos = positionAt(BROADCAST_BLOCKS, BROADCAST_EPOCH_MS)) {
-    if (!pos || pos.remainingSec > PRELOAD_BEFORE_END_SEC) return;
+    const preloadWindow = isSlowConnection(navigator.connection) ? 8
+      : (navigator.connection?.effectiveType === '4g' ? 45 : PRELOAD_BEFORE_END_SEC);
+    if (!pos || pos.remainingSec > preloadWindow) return;
     if (this._preloadedIndex === pos.nextIndex) return;
     const standby = this._standbyVideo();
     // The just-retired element is cleared shortly after a crossfade;
@@ -319,6 +339,7 @@ export const Broadcast = {
         try { standby.currentTime = pos.offsetSec; } catch { /* ignore */ }
       }
       standby.play().catch(() => {});
+      this._channelStatic();
       standby.classList.add('is-active');
       active.classList.remove('is-active');
       const old = active;
@@ -333,6 +354,42 @@ export const Broadcast = {
       this._joinLiveEdge();
       this._renderGuide();
     }
+  },
+
+  /** Brief channel-surfing static between blocks (toggleable, motion-safe). */
+  _channelStatic() {
+    if (localStorage.getItem(STORAGE_KEYS.staticFx) === '0') return;
+    if (globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const frame = this._elements().frame;
+    if (!frame || !this.joined) return;
+    frame.classList.remove('channel-static');
+    void frame.offsetWidth;
+    frame.classList.add('channel-static');
+    setTimeout(() => frame.classList.remove('channel-static'), 480);
+  },
+
+  /** Picture-in-picture for the live block. */
+  async togglePip() {
+    const video = this._activeVideo();
+    try {
+      if (document.pictureInPictureElement) await document.exitPictureInPicture();
+      else if (video?.requestPictureInPicture) await video.requestPictureInPicture();
+    } catch (e) { console.error('PiP failed', e); }
+  },
+
+  _syncMediaSession(block) {
+    if (!('mediaSession' in navigator) || !block) return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: this._title(block), artist: 'Darnafull',
+        album: I18n.t('broadcastChannel'),
+        artwork: [{ src: 'assets/favicon.svg', sizes: 'any', type: 'image/svg+xml' }],
+      });
+      navigator.mediaSession.setActionHandler('pause', () => { if (!this.pausedByUser) this._togglePause(); });
+      navigator.mediaSession.setActionHandler('play', () => { if (this.pausedByUser) this._togglePause(); });
+      try { navigator.mediaSession.setActionHandler('enterpictureinpicture', () => this.togglePip()); } catch {}
+      document.querySelectorAll('.broadcast-video').forEach((v) => { v.autoPictureInPicture = true; });
+    } catch { /* media session is progressive enhancement */ }
   },
 
   _handleActiveError() {
@@ -428,9 +485,20 @@ export const Broadcast = {
     els.nextTitle.textContent = this._title(next);
     els.nextTime.textContent = this._time(pos.endMs);
     if (els.progress) {
-      const pct = Math.min(100, Math.max(0, (pos.offsetSec / block.durationSeconds) * 100));
-      els.progress.style.width = `${pct}%`;
+      els.progress.style.width = `${houseFillPercent(pos.offsetSec, block.durationSeconds)}%`;
     }
+    if (els.remaining) els.remaining.textContent = I18n.t('remainingIn', { time: formatClock(pos.remainingSec) });
+    if (els.clock) {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      els.clock.textContent = `${I18n.t('localTime')}: ${this._time(Date.now())}${tz ? ` (${tz})` : ''}`;
+    }
+    if (els.house) {
+      const fillPct = Math.round(houseFillPercent(pos.offsetSec, block.durationSeconds));
+      els.house.style.setProperty('--house-fill', `${fillPct}%`);
+      els.house.dataset.fillLabel = `${fillPct}%`;
+      els.house.setAttribute('aria-label', I18n.t('houseFill'));
+    }
+    if (this._mediaIndex !== pos.index) { this._mediaIndex = pos.index; this._syncMediaSession(block); }
   },
 
   _renderGuide() {
@@ -461,10 +529,13 @@ export const Broadcast = {
       const progress = slot.state === 'live'
         ? `<span class="guide-progress" aria-hidden="true"><span style="width:${Math.min(100, Math.max(0, ((now.getTime() - slot.startMs) / (slot.endMs - slot.startMs)) * 100))}%"></span></span>`
         : '';
+      const remind = slot.state === 'upcoming'
+        ? `<button type="button" class="guide-remind" data-remind="${slot.startMs}" data-title="${esc(this._title(block))}" aria-label="${esc(I18n.t('remindMe'))}" title="${esc(I18n.t('remindMe'))}"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell"></use></svg></button>`
+        : '';
       return `<li class="guide-item is-${slot.state}"${slot.state === 'live' ? ' aria-current="true"' : ''}>
         <span class="guide-time">${esc(this._time(slot.startMs))}</span>
         <span class="guide-main"><span class="guide-title">${esc(this._title(block))}</span>${progress}</span>
-        ${badge}
+        ${badge}${remind}
       </li>`;
     }).join('');
     const liveItem = els.guide.querySelector('.guide-item.is-live');

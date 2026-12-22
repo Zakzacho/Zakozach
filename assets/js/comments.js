@@ -1,8 +1,8 @@
-import { CONFIG, STORAGE_KEYS } from './config.js?v=20261221-2';
-import { I18n } from './i18n.js?v=20261221-2';
-import { Utils } from './utils.js?v=20261221-2';
-import { ICONS } from './icons.js?v=20261221-2';
-import { validateComment, resolvePendingComment, commentFlags } from './logic.js?v=20261221-2';
+import { CONFIG, STORAGE_KEYS } from './config.js?v=20261222-2';
+import { I18n } from './i18n.js?v=20261222-2';
+import { Utils } from './utils.js?v=20261222-2';
+import { ICONS } from './icons.js?v=20261222-2';
+import { validateComment, resolvePendingComment, commentFlags, sortComments, nameHue } from './logic.js?v=20261222-2';
 
 async function fetchJson(path, options = {}) {
   const controller = new AbortController();
@@ -44,6 +44,7 @@ export const Comments = {
   _lastSubmitAt: 0,
   _cache: null,
   _isVideoView: () => false,
+  sortMode: localStorage.getItem(STORAGE_KEYS.commentSort) || 'newest',
 
   init(isVideoView) {
     this._isVideoView = isVideoView;
@@ -53,7 +54,21 @@ export const Comments = {
     });
     document.getElementById('commentsListContainer')?.addEventListener('click', (e) => {
       if (e.target.closest('[data-action="retry-comments"]')) this.load(true);
+      const expand = e.target.closest('[data-action="expand-comment"]');
+      if (expand) {
+        const text = expand.closest('.comment-item')?.querySelector('.comment-text');
+        const open = text?.classList.toggle('is-expanded');
+        expand.textContent = I18n.t(open ? 'readLess' : 'readMore');
+        expand.setAttribute('aria-expanded', String(Boolean(open)));
+      }
     });
+    document.getElementById('commentsSort')?.addEventListener('click', () => {
+      this.sortMode = this.sortMode === 'newest' ? 'oldest' : 'newest';
+      localStorage.setItem(STORAGE_KEYS.commentSort, this.sortMode);
+      this._syncSortButton();
+      if (this._cache) this._render(this._cache);
+    });
+    this._syncSortButton();
   },
 
   /** Called on every entry to the watch view; safe to call repeatedly. */
@@ -115,7 +130,8 @@ export const Comments = {
       Utils.status(I18n.t('success'), 'success');
       Utils.playHaptic();
       textEl.value = '';
-      nameEl.value = '';
+      localStorage.removeItem(STORAGE_KEYS.commentDraft);
+      localStorage.setItem(STORAGE_KEYS.commentName, result.name ?? '');
       await this.load(true);
     } catch (error) {
       console.error('Comment submit failed', error);
@@ -127,9 +143,23 @@ export const Comments = {
     }
   },
 
+  _syncSortButton() {
+    const btn = document.getElementById('commentsSort');
+    if (btn) btn.textContent = I18n.t(this.sortMode === 'newest' ? 'sortNewest' : 'sortOldest');
+  },
+
+  _renderSkeleton() {
+    const box = document.getElementById('commentsListContainer');
+    if (!box) return;
+    box.innerHTML = '<div class="comments-skeleton" role="status" aria-label="'
+      + Utils.escapeHtml(I18n.t('loading')) + '">'
+      + '<div class="skeleton-row"></div><div class="skeleton-row"></div><div class="skeleton-row"></div></div>';
+  },
+
   async load(force = false) {
     if (this._loading || (!force && !this._isVideoView())) return;
     this._loading = true;
+    if (!this._cache) this._renderSkeleton();
     try {
       const list = await API.comments();
       if (!Array.isArray(list)) throw new Error('Unexpected comments payload');
@@ -190,12 +220,7 @@ export const Comments = {
       box.append(empty);
       return;
     }
-    const sorted = [...list].sort((a, b) => {
-      const aMine = String(a.commentId) === String(this.ownCommentId);
-      const bMine = String(b.commentId) === String(this.ownCommentId);
-      if (aMine !== bMine) return aMine ? -1 : 1;
-      return Number(b.timestamp) - Number(a.timestamp);
-    });
+    const sorted = sortComments(list, this.sortMode, this.ownCommentId);
     const listEl = document.createElement('div');
     listEl.className = 'comments-list';
     for (const comment of sorted) listEl.append(this._commentElement(comment));
@@ -216,6 +241,7 @@ export const Comments = {
     avatar.className = 'comment-avatar';
     avatar.setAttribute('aria-hidden', 'true');
     avatar.textContent = (String(comment.displayName ?? '?').trim().charAt(0) || '?').toUpperCase();
+    avatar.style.setProperty('--avatar-hue', String(nameHue(comment.displayName)));
     const name = document.createElement('span');
     name.textContent = String(comment.displayName ?? '');
     author.append(avatar, name);
@@ -238,12 +264,26 @@ export const Comments = {
     const time = document.createElement('span');
     time.className = 'comment-time';
     time.textContent = Utils.timeAgo(comment.timestamp);
+    const ts = Number(comment.timestamp);
+    if (Number.isFinite(ts)) {
+      time.title = new Intl.DateTimeFormat(I18n.language, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(ts));
+    }
     header.append(author, time);
 
     const text = document.createElement('div');
     text.className = 'comment-text';
     text.textContent = String(comment.text ?? '');
     item.append(header, text);
+    if (String(comment.text ?? '').length > 280) {
+      text.classList.add('is-clamped');
+      const more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'comment-expand';
+      more.dataset.action = 'expand-comment';
+      more.setAttribute('aria-expanded', 'false');
+      more.textContent = I18n.t('readMore');
+      item.append(more);
+    }
 
     if (isMine) {
       let lastClick = 0;
@@ -264,6 +304,7 @@ export const Comments = {
 
   /** Re-render cached comments in the new language without refetching. */
   refreshLanguage() {
+    this._syncSortButton();
     if (this._cache) this._render(this._cache);
   },
 };

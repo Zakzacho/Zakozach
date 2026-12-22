@@ -2,6 +2,8 @@
 import assert from 'node:assert/strict';
 import {
   escapeHtml, dubSyncDecision, validateComment, resolvePendingComment, commentFlags,
+  parseRoute, buildRoute, formatClock, progressPercent, nameHue, sortComments,
+  matchesQuery, dayPhase, houseFillPercent, reminderDelayMs, isSlowConnection,
 } from '../assets/js/logic.js';
 import { i18nResources } from '../assets/js/translations.js';
 import { totalDuration, positionAt, guideSlots, upcoming } from '../assets/js/broadcast-schedule.js';
@@ -104,5 +106,50 @@ for (const block of BROADCAST_BLOCKS) {
   assert.ok(block.durationSeconds > 0);
   for (const lang of ['ar', 'en', 'fr', 'ja']) assert.ok(block.title[lang], `${lang} title`);
 }
+
+
+// 49-improvements pure logic.
+assert.deepEqual(parseRoute('#/'), { view: 'home' });
+assert.deepEqual(parseRoute('#/live'), { view: 'broadcast' });
+assert.deepEqual(parseRoute('#/series/doraemon'), { view: 'series', seriesId: 'doraemon' });
+assert.deepEqual(parseRoute('#/watch/doraemon/ep01'),
+  { view: 'video', seriesId: 'doraemon', episodeId: 'ep01', time: 0 });
+assert.deepEqual(parseRoute('#/nonsense'), { view: 'home' });
+assert.equal(buildRoute({ view: 'broadcast' }), '#/live');
+assert.equal(buildRoute(parseRoute('#/watch/doraemon/ep01')), '#/watch/doraemon/ep01');
+assert.equal(formatClock(0), '0:00');
+assert.equal(formatClock(754), '12:34');
+assert.equal(formatClock(3725), '1:02:05');
+assert.equal(progressPercent(50, 200), 25);
+assert.equal(progressPercent(999, 200), 100);
+assert.equal(progressPercent(10, 0), 0);
+assert.equal(nameHue('Zakaria'), nameHue('Zakaria'));
+assert.ok(nameHue('أحمد') >= 0 && nameHue('أحمد') < 360);
+const sample = [{ commentId: 1, timestamp: 100 }, { commentId: 2, timestamp: 300 }, { commentId: 3, timestamp: 200 }];
+assert.deepEqual(sortComments(sample, 'newest').map((c) => c.commentId), [2, 3, 1]);
+assert.deepEqual(sortComments(sample, 'oldest').map((c) => c.commentId), [1, 3, 2]);
+assert.deepEqual(sortComments(sample, 'newest', 1).map((c) => c.commentId), [1, 2, 3]);
+assert.equal(matchesQuery('دورايمون الحلقة', 'دورا'), true);
+assert.equal(matchesQuery('Doraemon', 'xyz'), false);
+assert.equal(matchesQuery('anything', ''), true);
+assert.equal(dayPhase(6), 'dawn'); assert.equal(dayPhase(12), 'day');
+assert.equal(dayPhase(18), 'dusk'); assert.equal(dayPhase(23), 'night');
+assert.equal(houseFillPercent(30, 60), 50);
+assert.equal(reminderDelayMs(1_000_000, 400_000, 60_000), 540_000);
+assert.equal(reminderDelayMs(100, 999_999), 0);
+assert.equal(isSlowConnection({ saveData: true }), true);
+assert.equal(isSlowConnection({ effectiveType: '2g' }), true);
+assert.equal(isSlowConnection({ effectiveType: '4g' }), false);
+assert.equal(isSlowConnection(null), false);
+
+// Audit upgrades: Arabic-tolerant search + share-moment route
+assert.equal(matchesQuery('الحلقة الأولى دورايمون', 'الحلقه'), true);
+assert.equal(matchesQuery('دورايمون', 'دورايم'), true);
+assert.equal(matchesQuery('Doraemon episode', 'drmn'), true);
+assert.equal(matchesQuery('دورايمون', 'باباي'), false);
+assert.deepEqual(parseRoute('#/watch/doraemon/ep01?t=754'),
+  { view: 'video', seriesId: 'doraemon', episodeId: 'ep01', time: 754 });
+assert.equal(buildRoute({ view: 'video', seriesId: 'doraemon', episodeId: 'ep01', time: 754 }),
+  '#/watch/doraemon/ep01?t=754');
 
 console.log('logic tests: all passed');
