@@ -4,13 +4,13 @@
 // The watch view intentionally has no extra control buttons.
 // Everything here is progressive enhancement: failures degrade quietly
 // and never block navigation, dubbing or the broadcast.
-import { I18n } from './i18n.js?v=20261222-4';
-import { ICONS } from './icons.js?v=20261222-4';
-import { STORAGE_KEYS } from './config.js?v=20261222-4';
-import { DubEngine } from './player.js?v=20261222-4';
+import { I18n } from './i18n.js?v=20261222-5';
+import { ICONS } from './icons.js?v=20261222-5';
+import { STORAGE_KEYS } from './config.js?v=20261222-5';
+import { DubEngine } from './player.js?v=20261222-5';
 import {
   formatClock, progressPercent, matchesQuery, dayPhase, escapeHtml,
-} from './logic.js?v=20261222-4';
+} from './logic.js?v=20261222-5';
 
 const esc = escapeHtml;
 const store = {
@@ -456,34 +456,44 @@ export const Enhancements = {
     }).observe(wrap, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
   },
 
-  /** Out-of-box: surf the guide like an old TV remote (CH+/CH- + OSD). */
-  surfChannel(dir) {
+  /**
+   * CH+/CH- really change the channel now: Broadcast.changeChannel
+   * jumps playback to the next/previous program under old-TV static.
+   * This layer only adds the OSD + guide marking. The guide list
+   * scrolls internally only — the page itself never moves.
+   */
+  async surfChannel(dir) {
+    let info = null;
+    try {
+      const { Broadcast } = await import('./broadcast.js?v=20261222-5');
+      info = Broadcast.changeChannel(dir);
+    } catch { /* broadcast module unavailable: fall through to marking */ }
     const items = [...document.querySelectorAll('#broadcastGuideList .guide-item')];
-    if (!items.length) return;
-    const current = items.findIndex((li) => li.classList.contains('is-live'));
-    this._surfIndex = ((this._surfIndex ?? (current >= 0 ? current : 0)) + dir + items.length) % items.length;
-    const item = items[this._surfIndex];
-    items.forEach((li) => li.classList.toggle('is-surfed', li === item));
-    // Scroll ONLY inside the guide list container: adjusting its scrollTop
-    // can never move the page (scrollIntoView dragged the whole page down
-    // to the guide on every CH press).
-    const list = document.getElementById('broadcastGuideList');
-    if (list) {
-      const delta = item.getBoundingClientRect().top - list.getBoundingClientRect().top;
-      const target = list.scrollTop + delta - (list.clientHeight - item.offsetHeight) / 2;
-      list.scrollTop = Math.max(0, Math.min(target, list.scrollHeight - list.clientHeight));
+    if (!items.length && !info) return;
+    let item = items.find((li) => li.classList.contains('is-surfed'))
+      ?? items.find((li) => li.classList.contains('is-live'));
+    if (!info && items.length) {
+      // Fallback (module failed): old guide-marking behaviour only.
+      const current = items.findIndex((li) => li.classList.contains('is-live'));
+      this._surfIndex = ((this._surfIndex ?? (current >= 0 ? current : 0)) + dir + items.length) % items.length;
+      item = items[this._surfIndex];
+    }
+    if (item) {
+      items.forEach((li) => li.classList.toggle('is-surfed', li === item));
+      const list = document.getElementById('broadcastGuideList');
+      if (list) {
+        const delta = item.getBoundingClientRect().top - list.getBoundingClientRect().top;
+        const target = list.scrollTop + delta - (list.clientHeight - item.offsetHeight) / 2;
+        list.scrollTop = Math.max(0, Math.min(target, list.scrollHeight - list.clientHeight));
+      }
     }
     const frame = document.getElementById('broadcastFrame');
-    if (frame && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      frame.classList.remove('channel-static'); void frame.offsetWidth;
-      frame.classList.add('channel-static');
-      setTimeout(() => frame.classList.remove('channel-static'), 480);
-    }
     let osd = document.getElementById('channelOsd');
     if (!osd) { osd = document.createElement('div'); osd.id = 'channelOsd'; osd.className = 'channel-osd'; frame?.append(osd); }
-    const title = item.querySelector('.guide-title')?.textContent ?? '';
-    const time = item.querySelector('.guide-time')?.textContent ?? '';
-    osd.textContent = `CH ${String(this._surfIndex + 1).padStart(2, '0')} · ${time} ${title}`;
+    const title = info?.title ?? item?.querySelector('.guide-title')?.textContent ?? '';
+    const time = item?.querySelector('.guide-time')?.textContent ?? '';
+    const channelNo = item ? items.indexOf(item) + 1 : (info ? info.index + 1 : 0);
+    osd.textContent = `CH ${String(channelNo).padStart(2, '0')} · ${time} ${title}`;
     osd.classList.add('show');
     clearTimeout(this._osdTimer);
     this._osdTimer = setTimeout(() => osd.classList.remove('show'), 2600);
@@ -599,7 +609,9 @@ export const Enhancements = {
         e.preventDefault();
         if (view !== 'home' && view !== 'series') this.app.renderHome();
         setTimeout(() => document.getElementById('librarySearch')?.focus(), 60);
-      } else if ((e.key === 'd' || e.key === 'D') && view === 'video') this.app.toggleDub();
+      } else if (e.key === '[' && view === 'broadcast') this.surfChannel(-1);
+      else if (e.key === ']' && view === 'broadcast') this.surfChannel(1);
+      else if ((e.key === 'd' || e.key === 'D') && view === 'video') this.app.toggleDub();
       else if ((e.key === 'k' || e.key === 'K') && view === 'video') {
         const snap = DubEngine.snapshot();
         if (snap?.state === 1) DubEngine.pauseMain(); else DubEngine.playMain?.();

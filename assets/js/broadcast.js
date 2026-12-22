@@ -3,12 +3,15 @@
 // joins it at the exact second, preloads the next block into a second
 // <video> element and crossfades on transition, so block changes feel like
 // a TV channel rather than a playlist. No seek bar: it is live TV. Pausing
-// is allowed, but resuming returns to the live edge.
-import { BROADCAST_BLOCKS, BROADCAST_EPOCH_MS } from './broadcast-data.js?v=20261222-4';
-import { positionAt, guideSlots } from './broadcast-schedule.js?v=20261222-4';
-import { I18n } from './i18n.js?v=20261222-4';
-import { Utils } from './utils.js?v=20261222-4';
-import { formatClock, houseFillPercent, isSlowConnection } from './logic.js?v=20261222-4';
+// is allowed, but resuming returns to the live edge. CH+/CH- really change
+// channel: they time-shift the whole schedule (_offsetMs) to the start of
+// the next/previous program, under an old-TV static burst (canvas noise +
+// WebAudio hiss), and playback continues in schedule order from there.
+import { BROADCAST_BLOCKS, BROADCAST_EPOCH_MS } from './broadcast-data.js?v=20261222-5';
+import { positionAt, guideSlots } from './broadcast-schedule.js?v=20261222-5';
+import { I18n } from './i18n.js?v=20261222-5';
+import { Utils } from './utils.js?v=20261222-5';
+import { formatClock, houseFillPercent, isSlowConnection } from './logic.js?v=20261222-5';
 
 const esc = Utils.escapeHtml;
 const PRELOAD_BEFORE_END_SEC = 25;
@@ -28,7 +31,13 @@ export const Broadcast = {
   _driftTimer: null,
   _generation: 0,
   _preloadedIndex: -1,
-  _manual: null, // { index, startedAtMs } after an error skip, until it ends
+  _manual: null, // { index, startedAtMs } during an error-skip delay only
+  _offsetMs: 0, // channel-surf time shift; 0 = true live edge
+  _staticRaf: null,
+  _staticTimer: null,
+  _audioCtx: null,
+  _noiseBuffer: null,
+  _staticStats: { plays: 0, audioStarts: 0, lastDurationMs: 0 },
   _errorStreak: 0,
   _retryTimer: null,
   _bound: false,
@@ -76,6 +85,11 @@ export const Broadcast = {
   _activeVideo() { return this._elements().videos.find((v) => v.classList.contains('is-active')); },
   _standbyVideo() { return this._elements().videos.find((v) => !v.classList.contains('is-active')); },
 
+  // Schedule position on the (possibly channel-shifted) clock.
+  _position(nowMs = Date.now()) {
+    return positionAt(BROADCAST_BLOCKS, BROADCAST_EPOCH_MS, nowMs + this._offsetMs);
+  },
+
   enter() {
     const els = this._elements();
     if (!els.view) return;
@@ -83,6 +97,7 @@ export const Broadcast = {
     this.joined = false;
     this.pausedByUser = false;
     this._manual = null;
+    this._offsetMs = 0; // re-entering always starts at the true live edge
     this._bindControls();
     const empty = !BROADCAST_BLOCKS.length;
     els.soon.classList.toggle('hidden', !empty);
@@ -123,6 +138,8 @@ export const Broadcast = {
     this.currentIndex = -1;
     this._preloadedIndex = -1;
     this._manual = null;
+    this._offsetMs = 0;
+    this._stopStatic();
     this._setBuffering(false);
   },
 
@@ -181,7 +198,7 @@ export const Broadcast = {
     const video = this._activeVideo();
     // Preview may have drifted while the overlay was up; rejoin live edge
     // only if it is meaningfully behind, otherwise just unmute in place.
-    const pos = positionAt(BROADCAST_BLOCKS, BROADCAST_EPOCH_MS);
+    const pos = this._position();
     if (!pos || pos.index !== this.currentIndex
         || Math.abs(video.currentTime - pos.offsetSec) > DRIFT_TOLERANCE_SEC) {
       this._joinLiveEdge();
@@ -196,7 +213,9 @@ export const Broadcast = {
       // Resume = return to the live edge, like real TV.
       this.pausedByUser = false;
       this._manual = null;
+      this._offsetMs = 0; // resume = back to the true live edge
       this._joinLiveEdge();
+      this._renderGuide();
     } else {
       this.pausedByUser = true;
       video.pause();
@@ -241,7 +260,7 @@ export const Broadcast = {
     }
     const start = () => {
       if (generation !== this._generation || !this.active) return;
-      if (offsetSec > 1 && Math.abs(video.currentTime - offsetSec) > 1) {
+      if (Math.abs(video.currentTime - offsetSec) > 1) {
         try { video.currentTime = offsetSec; } catch { /* metadata race */ }
       }
       video.play().catch(() => {});
@@ -251,7 +270,7 @@ export const Broadcast = {
   },
 
   _joinLiveEdge({ mutedPreview = false } = {}) {
-    const pos = positionAt(BROADCAST_BLOCKS, BROADCAST_EPOCH_MS);
+    const pos = this._position();
     if (!pos) return;
     this.currentIndex = pos.index;
     this._preloadedIndex = -1;
@@ -262,7 +281,7 @@ export const Broadcast = {
     this._maybePreloadNext(pos);
   },
 
-  _maybePreloadNext(pos = positionAt(BROADCAST_BLOCKS, BROADCAST_EPOCH_MS)) {
+  _maybePreloadNext(pos = this._position()) {
     const preloadWindow = isSlowConnection(navigator.connection) ? 8
       : (navigator.connection?.effectiveType === '4g' ? 45 : PRELOAD_BEFORE_END_SEC);
     if (!pos || pos.remainingSec > preloadWindow) return;
@@ -292,7 +311,7 @@ export const Broadcast = {
   // element if it holds the next block, otherwise join the live edge.
   _advance() {
     if (!this.active || this.pausedByUser) return;
-    const pos = positionAt(BROADCAST_BLOCKS, BROADCAST_EPOCH_MS);
+    const pos = this._position();
     if (!pos) return;
     this._manual = null;
     const standby = this._standbyVideo();
@@ -323,15 +342,209 @@ export const Broadcast = {
     }
   },
 
-  /** Brief channel-surfing static between blocks (motion-safe). */
+  /**
+   * REAL channel change (CH+/CH-): jump playback to the start of the
+   * next/previous program and time-shift the whole schedule there, so
+   * playback, now/next, progress, house fill and the guide all follow
+   * the program actually playing. CH- semantics (like a real TV):
+   * more than ~5s into a program it restarts that program; within the
+   * first ~5s it goes to the previous program's start. Repeated presses
+   * keep walking. Pause->resume or leaving returns to the live edge.
+   * Returns { index, title, startMs, endMs } for the OSD, or null.
+   */
+  changeChannel(dir) {
+    if (!this.active || !BROADCAST_BLOCKS.length) return null;
+    const pos = this._position();
+    if (!pos) return null;
+    const n = BROADCAST_BLOCKS.length;
+    let targetStartMs;
+    let targetIndex;
+    if (dir > 0) {
+      targetStartMs = pos.endMs;
+      targetIndex = pos.nextIndex;
+    } else if (pos.offsetSec > 5) {
+      targetStartMs = pos.startMs;
+      targetIndex = pos.index;
+    } else {
+      targetIndex = (pos.index - 1 + n) % n;
+      targetStartMs = pos.startMs - BROADCAST_BLOCKS[targetIndex].durationSeconds * 1000;
+    }
+    this._offsetMs = targetStartMs - Date.now();
+    this._manual = null;
+    this.pausedByUser = false;
+    this._errorStreak = 0;
+    clearTimeout(this._retryTimer);
+    this.currentIndex = targetIndex;
+    this._preloadedIndex = -1;
+    this._setStatus('');
+    // Static first (it also unlocks/uses the audio gesture), new block
+    // loads underneath it so the picture is there as the noise clears.
+    this._playStatic({ durationMs: 850, volume: 0.16 });
+    this._setBuffering(true);
+    this._loadInto(this._activeVideo(), targetIndex, 0,
+      { muted: !this.joined || this.muted });
+    this._syncControlLabels();
+    this._renderNow();
+    this._renderGuide();
+    const block = BROADCAST_BLOCKS[targetIndex];
+    return {
+      index: targetIndex,
+      title: this._title(block),
+      startMs: targetStartMs,
+      endMs: targetStartMs + block.durationSeconds * 1000,
+    };
+  },
+
+  /** Brief old-TV static on a natural block change. */
   _channelStatic() {
-    if (globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    if (!this.joined) return;
+    this._playStatic({ durationMs: 450, volume: 0.07 });
+  },
+
+  _staticCanvas() {
     const frame = this._elements().frame;
-    if (!frame || !this.joined) return;
-    frame.classList.remove('channel-static');
-    void frame.offsetWidth;
+    if (!frame) return null;
+    let canvas = frame.querySelector('.channel-static-canvas');
+    if (!canvas) {
+      canvas = document.createElement('canvas');
+      canvas.className = 'channel-static-canvas';
+      canvas.setAttribute('aria-hidden', 'true');
+      frame.append(canvas);
+    }
+    return canvas;
+  },
+
+  /**
+   * Faithful old-TV «خبشة»: full-frame animated black/white noise
+   * (~24fps canvas frames, scanlines, a rolling brightness bar and a
+   * horizontal tear/jitter), then a brief vertical-roll settle of the
+   * picture. Sound is a WebAudio white-noise hiss with crackle,
+   * band-passed, fast attack/decay — only when joined (never in the
+   * muted preview). Reduced motion: no flashing, no burst, short fade.
+   */
+  _playStatic({ durationMs = 850, volume = 0.16 } = {}) {
+    const frame = this._elements().frame;
+    if (!frame) return;
+    this._staticStats.plays += 1;
+    this._staticStats.lastDurationMs = durationMs;
+    const reduced = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      frame.classList.remove('channel-static-fade');
+      void frame.offsetWidth;
+      frame.classList.add('channel-static-fade');
+      clearTimeout(this._staticTimer);
+      this._staticTimer = setTimeout(() => frame.classList.remove('channel-static-fade'), 180);
+      return;
+    }
+    const canvas = this._staticCanvas();
+    if (!canvas) return;
+    this._stopStatic();
+    this._staticSound(durationMs, volume);
+    // Low-res noise buffer scaled up = coarse analog grain, cheap to draw.
+    const W = 256; const H = 144;
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    const img = ctx.createImageData(W, H);
+    const data = img.data;
+    canvas.classList.add('is-on');
     frame.classList.add('channel-static');
-    setTimeout(() => frame.classList.remove('channel-static'), 480);
+    const startedAt = performance.now();
+    let lastFrame = 0;
+    const draw = (now) => {
+      if (now - lastFrame >= 40) { // ~24fps, like a struggling tuner
+        lastFrame = now;
+        for (let i = 0; i < data.length; i += 4) {
+          // Moderate luminance range: grain, not a full-screen strobe.
+          const v = 36 + (Math.random() * 184) | 0;
+          data[i] = v; data[i + 1] = v; data[i + 2] = v; data[i + 3] = 255;
+        }
+        ctx.putImageData(img, 0, 0);
+        // Horizontal tear: one band shifted sideways, re-rolled per frame.
+        const tearY = (Math.random() * H) | 0;
+        const tearH = 3 + (Math.random() * 9) | 0;
+        const shift = ((Math.random() * 17) | 0) - 8;
+        if (shift) ctx.drawImage(canvas, 0, tearY, W, tearH, shift, tearY, W, tearH);
+        // Rolling brightness bar sweeping down the tube.
+        const barY = (((now - startedAt) / durationMs) * (H + 40) - 20) | 0;
+        const grad = ctx.createLinearGradient(0, barY - 14, 0, barY + 14);
+        grad.addColorStop(0, 'rgba(255,255,255,0)');
+        grad.addColorStop(0.5, 'rgba(255,255,255,0.20)');
+        grad.addColorStop(1, 'rgba(0,0,0,0.16)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, barY - 14, W, 28);
+        // Scanlines.
+        ctx.fillStyle = 'rgba(0,0,0,0.22)';
+        for (let y = 0; y < H; y += 3) ctx.fillRect(0, y, W, 1);
+      }
+      if (now - startedAt < durationMs) {
+        this._staticRaf = requestAnimationFrame(draw);
+      } else {
+        this._staticRaf = null;
+        canvas.classList.remove('is-on');
+        frame.classList.remove('channel-static');
+        // Picture settles with a short vertical roll, like sync locking.
+        frame.classList.remove('channel-settle');
+        void frame.offsetWidth;
+        frame.classList.add('channel-settle');
+        clearTimeout(this._staticTimer);
+        this._staticTimer = setTimeout(() => frame.classList.remove('channel-settle'), 340);
+      }
+    };
+    this._staticRaf = requestAnimationFrame(draw);
+  },
+
+  _stopStatic() {
+    if (this._staticRaf) cancelAnimationFrame(this._staticRaf);
+    this._staticRaf = null;
+    clearTimeout(this._staticTimer);
+    const frame = this._els?.frame;
+    frame?.classList.remove('channel-static', 'channel-settle', 'channel-static-fade');
+    frame?.querySelector('.channel-static-canvas')?.classList.remove('is-on');
+  },
+
+  // The sound of static: band-passed white-noise hiss with crackle
+  // spikes, fast attack and decay. Joined/unmuted only — the muted
+  // preview behind the join overlay stays silent.
+  _staticSound(durationMs, volume) {
+    if (!this.joined || this.muted) return;
+    try {
+      const AC = globalThis.AudioContext || globalThis.webkitAudioContext;
+      if (!AC) return;
+      this._audioCtx ??= new AC();
+      const ctx = this._audioCtx;
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      if (!this._noiseBuffer) {
+        const len = ctx.sampleRate; // 1s of noise, reused every burst
+        this._noiseBuffer = ctx.createBuffer(1, len, ctx.sampleRate);
+        const ch = this._noiseBuffer.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          let v = Math.random() * 2 - 1;
+          if (Math.random() < 0.002) v *= 2.4; // crackle pops
+          ch[i] = Math.max(-1, Math.min(1, v));
+        }
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = this._noiseBuffer;
+      src.loop = true;
+      const band = ctx.createBiquadFilter();
+      band.type = 'bandpass';
+      band.frequency.value = 1900;
+      band.Q.value = 0.55;
+      const high = ctx.createBiquadFilter();
+      high.type = 'highpass';
+      high.frequency.value = 420;
+      const gain = ctx.createGain();
+      const t = ctx.currentTime;
+      const dur = durationMs / 1000;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(Math.max(volume, 0.001), t + 0.025);
+      gain.gain.setValueAtTime(Math.max(volume, 0.001), t + Math.max(0.03, dur - 0.16));
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      src.connect(band).connect(high).connect(gain).connect(ctx.destination);
+      src.start(t, Math.random() * 0.5);
+      src.stop(t + dur + 0.05);
+      this._staticStats.audioStarts += 1;
+    } catch { /* audio is enhancement; never break the channel change */ }
   },
 
 
@@ -363,19 +576,28 @@ export const Broadcast = {
       }, 30_000);
       return;
     }
-    // Skip to the next block from its start; when it ends, _advance()
-    // rejoins the shared schedule. Guard against an all-broken archive.
+    // Skip to the next block from its start by shifting the schedule
+    // clock there (same mechanism as CH+), so now/next/guide stay true.
+    // _manual only guards the tick during the short retry delay.
     const failed = this.currentIndex;
     const next = (failed + 1) % BROADCAST_BLOCKS.length;
     if (next === failed) return;
-    this._manual = { index: next, startedAtMs: Date.now() };
+    const pos = this._position();
+    const targetStartMs = pos && pos.index === failed
+      ? pos.endMs
+      : Date.now() + this._offsetMs;
+    this._manual = { index: next, startedAtMs: Date.now(), targetStartMs };
     this.currentIndex = next;
     this._preloadedIndex = -1;
     const generation = this._generation;
     clearTimeout(this._retryTimer);
     this._retryTimer = setTimeout(() => {
       if (this.active && generation === this._generation) {
+        this._offsetMs = targetStartMs - Date.now();
+        this._manual = null;
         this._loadInto(this._activeVideo(), next, 0, { muted: !this.joined || this.muted });
+        this._renderNow();
+        this._renderGuide();
       }
     }, Math.min(1000 * this._errorStreak, 5000));
     this._renderNow();
@@ -387,7 +609,7 @@ export const Broadcast = {
   // seek loop (that caused audible stutter in the dub engine).
   _correctDrift() {
     if (!this.active || this.pausedByUser || this._manual) return;
-    const pos = positionAt(BROADCAST_BLOCKS, BROADCAST_EPOCH_MS);
+    const pos = this._position();
     const video = this._activeVideo();
     if (!pos || !video || video.readyState < 1) return;
     if (pos.index !== this.currentIndex) { this._advance(); return; }
@@ -401,7 +623,7 @@ export const Broadcast = {
     let lastGuideMinute = -1;
     this._tickTimer = setInterval(() => {
       if (!this.active) return;
-      const pos = positionAt(BROADCAST_BLOCKS, BROADCAST_EPOCH_MS);
+      const pos = this._position();
       if (!pos) return;
       if (!this.pausedByUser && !this._manual) {
         if (pos.index !== this.currentIndex) this._advance();
@@ -424,8 +646,18 @@ export const Broadcast = {
     this._driftTimer = null;
   },
 
-  _renderNow(pos = positionAt(BROADCAST_BLOCKS, BROADCAST_EPOCH_MS)) {
+  _renderNow(pos = this._position()) {
     const els = this._elements();
+    if (this._manual && pos) {
+      const i = this._manual.index;
+      const startMs = this._manual.targetStartMs ?? (Date.now() + this._offsetMs);
+      pos = {
+        index: i, offsetSec: 0,
+        remainingSec: BROADCAST_BLOCKS[i].durationSeconds,
+        nextIndex: (i + 1) % BROADCAST_BLOCKS.length,
+        startMs, endMs: startMs + BROADCAST_BLOCKS[i].durationSeconds * 1000,
+      };
+    }
     if (!pos) {
       els.nowTitle.textContent = I18n.t('broadcastSoon');
       els.nowTime.textContent = '';
@@ -463,7 +695,9 @@ export const Broadcast = {
       els.guide.innerHTML = '';
       return;
     }
-    const now = new Date();
+    // Guide follows the (possibly channel-shifted) clock, so the row
+    // marked live/surfed is the program actually playing after CH+/CH-.
+    const now = new Date(Date.now() + this._offsetMs);
     const dayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
     const dayEnd = dayStart + 24 * 3600 * 1000;
     const allSlots = guideSlots(BROADCAST_BLOCKS, BROADCAST_EPOCH_MS, dayStart, dayEnd, now.getTime());
@@ -484,7 +718,8 @@ export const Broadcast = {
       const progress = slot.state === 'live'
         ? `<span class="guide-progress" aria-hidden="true"><span style="width:${Math.min(100, Math.max(0, ((now.getTime() - slot.startMs) / (slot.endMs - slot.startMs)) * 100))}%"></span></span>`
         : '';
-      return `<li class="guide-item is-${slot.state}"${slot.state === 'live' ? ' aria-current="true"' : ''}>
+      const surfed = slot.state === 'live' && this._offsetMs !== 0 ? ' is-surfed' : '';
+      return `<li class="guide-item is-${slot.state}${surfed}" data-index="${slot.index}" data-start="${slot.startMs}"${slot.state === 'live' ? ' aria-current="true"' : ''}>
         <span class="guide-time">${esc(this._time(slot.startMs))}</span>
         <span class="guide-main"><span class="guide-title">${esc(this._title(block))}</span>${progress}</span>
         ${badge}
