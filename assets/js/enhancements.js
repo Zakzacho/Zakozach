@@ -4,13 +4,13 @@
 // The watch view intentionally has no extra control buttons.
 // Everything here is progressive enhancement: failures degrade quietly
 // and never block navigation, dubbing or the broadcast.
-import { I18n } from './i18n.js?v=20261222-6';
-import { ICONS } from './icons.js?v=20261222-6';
-import { STORAGE_KEYS } from './config.js?v=20261222-6';
-import { DubEngine } from './player.js?v=20261222-6';
+import { I18n } from './i18n.js?v=20261222-7';
+import { ICONS } from './icons.js?v=20261222-7';
+import { STORAGE_KEYS } from './config.js?v=20261222-7';
+import { DubEngine } from './player.js?v=20261222-7';
 import {
   formatClock, progressPercent, matchesQuery, dayPhase, escapeHtml,
-} from './logic.js?v=20261222-6';
+} from './logic.js?v=20261222-7';
 
 const esc = escapeHtml;
 const store = {
@@ -397,16 +397,20 @@ export const Enhancements = {
       try {
         if (document.fullscreenElement || document.webkitFullscreenElement) {
           await (document.exitFullscreen?.() ?? document.webkitExitFullscreen?.());
-        } else if (stage?.requestFullscreen) {
-          await stage.requestFullscreen();
-        } else if (stage?.webkitRequestFullscreen) {
-          stage.webkitRequestFullscreen();
         } else {
-          // iPhone Safari: only the <video> itself can go fullscreen.
-          const video = frame.querySelector('.broadcast-video.is-active')
-            || frame.querySelector('.broadcast-video');
-          if (video?.webkitEnterFullscreen) video.webkitEnterFullscreen();
-          else this.toast(I18n.t('fullscreenUnsupported'), 'error');
+          // Prefer the whole stage (keeps CH/CRT usable); if the browser
+          // refuses element fullscreen, fall back to the video itself.
+          try {
+            if (stage?.requestFullscreen) await stage.requestFullscreen();
+            else if (stage?.webkitRequestFullscreen) stage.webkitRequestFullscreen();
+            else throw new Error('no element fullscreen');
+          } catch {
+            const video = frame.querySelector('.broadcast-video.is-active')
+              || frame.querySelector('.broadcast-video');
+            if (video?.requestFullscreen) await video.requestFullscreen();
+            else if (video?.webkitEnterFullscreen) video.webkitEnterFullscreen();
+            else this.toast(I18n.t('fullscreenUnsupported'), 'error');
+          }
         }
       } catch { this.toast(I18n.t('fullscreenUnsupported'), 'error'); }
       syncFs();
@@ -515,7 +519,7 @@ export const Enhancements = {
   async surfChannel(dir) {
     let info = null;
     try {
-      const { Broadcast } = await import('./broadcast.js?v=20261222-6');
+      const { Broadcast } = await import('./broadcast.js?v=20261222-7');
       info = Broadcast.changeChannel(dir);
     } catch { /* broadcast module unavailable: fall through to marking */ }
     const items = [...document.querySelectorAll('#broadcastGuideList .guide-item')];
