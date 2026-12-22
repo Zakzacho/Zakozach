@@ -2,7 +2,8 @@
   "tag": "app-v1.0.0",
   "version": "1.0.0",
   "asset": "Darnafull.apk",
-  "source_url": "https://muse.ai/files/1508755178994971/1888246099178144/0zskgc02448e7pqen859lltb/darnafull.apk",
+  "download": "assembled in-browser from android/apk/ base64 parts (permanent, same repo)",
+  "manifest": "android/apk/manifest.json",
   "sha256": "7ef7da0dacae29d177488b78087dd9834a3c4d8decd08af4d99e82ad146e4a24",
   "size": 4055230
 }

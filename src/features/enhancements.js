@@ -24,7 +24,6 @@ const store = {
 
 export const Enhancements = {
   app: null,
-  _installPrompt: null,
 
   toast(message, type = 'info') {
     const region = document.getElementById('toastRegion');
@@ -387,19 +386,54 @@ export const Enhancements = {
     });
   },
 
-  // --- PWA: service worker + install prompt ---
+  // The APK ships in this same repository as base64 parts under
+  // android/apk/ (permanent, no external host). The button fetches the
+  // parts, reassembles the exact bytes, verifies SHA-256, then saves
+  // Darnafull.apk. Progress shows on the button itself.
+  async _downloadApp() {
+    const btn = document.getElementById('downloadAppBtn');
+    const label = btn?.querySelector('span');
+    if (!btn || btn.disabled) return;
+    btn.disabled = true;
+    try {
+      const man = await (await fetch('android/apk/manifest.json', { cache: 'no-cache' })).json();
+      let done = 0;
+      const texts = await Promise.all(man.parts.map(async (p) => {
+        const t = await (await fetch(`android/apk/${p}`)).text();
+        done += 1;
+        if (label) label.textContent = I18n.t('downloadAppPreparing', { percent: Math.round((done / man.parts.length) * 100) });
+        return t;
+      }));
+      const bytes = new Uint8Array(man.size);
+      let off = 0;
+      for (const t of texts) {
+        const bin = atob(t.trim());
+        for (let i = 0; i < bin.length; i += 1) bytes[off + i] = bin.charCodeAt(i);
+        off += bin.length;
+      }
+      if (off !== man.size) throw new Error('size mismatch');
+      const digest = await crypto.subtle.digest('SHA-256', bytes);
+      const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
+      if (hex !== man.sha256) throw new Error('sha256 mismatch');
+      const url = URL.createObjectURL(new Blob([bytes], { type: 'application/vnd.android.package-archive' }));
+      const a = document.createElement('a');
+      a.href = url; a.download = man.file || 'Darnafull.apk';
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+    } catch (e) {
+      console.error('App download failed', e);
+      this.toast(I18n.t('downloadAppError'), 'error');
+    } finally {
+      btn.disabled = false;
+      if (label) { label.dataset.i18n = 'downloadApp'; label.textContent = I18n.t('downloadApp'); }
+    }
+  },
+
+  // --- App download replaces PWA install: never show the browser
+  // install prompt; the footer button downloads the Android APK. ---
   _pwa() {
-    addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      this._installPrompt = e;
-      document.getElementById('installAppBtn')?.classList.remove('hidden');
-    });
-    document.getElementById('installAppBtn')?.addEventListener('click', async () => {
-      if (!this._installPrompt) return;
-      await this._installPrompt.prompt();
-      this._installPrompt = null;
-      document.getElementById('installAppBtn')?.classList.add('hidden');
-    });
+    addEventListener('beforeinstallprompt', (e) => e.preventDefault());
+    document.getElementById('downloadAppBtn')?.addEventListener('click', () => this._downloadApp());
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('sw.js').then((reg) => {
         reg.addEventListener('updatefound', () => {
