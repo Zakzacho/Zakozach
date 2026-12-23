@@ -28,7 +28,12 @@ export const DubEngine = {
 
     const video = document.createElement('video');
     video.className = 'watch-video';
-    video.controls = true;
+    // Playlist episodes span several files: native controls would
+    // show only the current part's duration, so they get a custom
+    // bar over one virtual timeline (see _buildPlaylistControls).
+    const isPlaylist = Object.values(this._versions)
+      .some((v) => v?.playlist?.length > 1);
+    video.controls = !isPlaylist;
     video.playsInline = true;
     video.preload = 'metadata';
     if (poster) video.poster = poster;
@@ -54,6 +59,86 @@ export const DubEngine = {
       if (generation === this._generation) this.state.isReady = true;
     });
     container.replaceChildren(video);
+    if (isPlaylist) this._buildPlaylistControls(container, video);
+  },
+
+  _totalDuration() {
+    const version = this._versions[this.state.currentMode];
+    if (version?.playlist?.length) {
+      return version.playlist.reduce((s, p) => s + (p.duration || 0), 0);
+    }
+    return version?.duration || this._video?.duration || 0;
+  },
+
+  _fmt(seconds) {
+    const s = Math.max(0, Math.floor(seconds || 0));
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  },
+
+  /** One seek bar + clock across all parts of a playlist episode,
+   *  so time/progress read as a single episode (e.g. 0:00 / 13:03)
+   *  instead of restarting at each part. */
+  _buildPlaylistControls(container, video) {
+    const bar = document.createElement('div');
+    bar.className = 'playlist-controls';
+    bar.dir = 'ltr';
+    const playBtn = document.createElement('button');
+    playBtn.type = 'button';
+    playBtn.className = 'playlist-btn';
+    playBtn.setAttribute('aria-label', 'Play / pause');
+    const seek = document.createElement('input');
+    seek.type = 'range';
+    seek.className = 'playlist-seek';
+    seek.min = '0';
+    seek.step = '0.1';
+    seek.setAttribute('aria-label', 'Seek');
+    const clock = document.createElement('span');
+    clock.className = 'playlist-clock';
+    const fsBtn = document.createElement('button');
+    fsBtn.type = 'button';
+    fsBtn.className = 'playlist-btn';
+    fsBtn.setAttribute('aria-label', 'Fullscreen');
+    fsBtn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+    bar.append(playBtn, seek, clock, fsBtn);
+    container.append(bar);
+
+    const icon = (playing) => {
+      playBtn.innerHTML = playing
+        ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'
+        : '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>';
+    };
+    let scrubbing = false;
+    const sync = () => {
+      const total = this._totalDuration();
+      seek.max = String(total || 0);
+      if (!scrubbing) seek.value = String(this._globalTime());
+      clock.textContent = `${this._fmt(scrubbing ? Number(seek.value) : this._globalTime())} / ${this._fmt(Math.round(total))}`;
+      icon(!video.paused && !video.ended);
+    };
+    this._syncPlaylistControls = sync;
+    for (const ev of ['timeupdate', 'play', 'pause', 'loadedmetadata', 'ended', 'seeked']) {
+      video.addEventListener(ev, sync);
+    }
+    playBtn.addEventListener('click', () => {
+      if (video.paused || video.ended) video.play().catch(() => {});
+      else video.pause();
+    });
+    video.addEventListener('click', () => {
+      if (video.paused || video.ended) video.play().catch(() => {});
+      else video.pause();
+    });
+    seek.addEventListener('input', () => { scrubbing = true; sync(); });
+    seek.addEventListener('change', () => {
+      const wasPlaying = !video.paused && !video.ended;
+      scrubbing = false;
+      this._seekGlobal(Number(seek.value), wasPlaying);
+      sync();
+    });
+    fsBtn.addEventListener('click', () => {
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      else container.requestFullscreen?.().catch(() => {});
+    });
+    sync();
   },
 
   _partSrc(version, index) {
@@ -79,6 +164,7 @@ export const DubEngine = {
     if (!video || !src) return;
     this._partIndex = index;
     this.state.isReady = false;
+    this._syncPlaylistControls?.();
     const generation = this._generation;
     video.src = src;
     video.load();
@@ -122,6 +208,18 @@ export const DubEngine = {
     track.label = version.subtitle.label ?? 'English';
     track.default = true;
     video.append(track);
+    // Playlist subtitle files carry combined timings across parts;
+    // shift cues by the current part's offset so they line up with
+    // the part file's own clock.
+    const offset = this._partOffset(version, this._partIndex);
+    if (offset > 0) {
+      track.addEventListener('load', () => {
+        for (const cue of track.track.cues ?? []) {
+          cue.startTime = Math.max(0, cue.startTime - offset);
+          cue.endTime = Math.max(cue.startTime, cue.endTime - offset);
+        }
+      });
+    }
     const show = () => {
       for (const t of video.textTracks) t.mode = t === track.track ? 'showing' : 'disabled';
     };
