@@ -308,7 +308,7 @@ body {
     object-fit: contain;
 }
 .video-container .watch-video.is-43 { width:75%; left:12.5%; object-fit:fill; background:#000; }
-.video-container .watch-video::cue { background:rgba(5,7,10,.80); color:#fff; font-family:Cairo,Inter,system-ui,sans-serif; font-size:1.02rem; font-weight:700; line-height:1.55; text-shadow:0 1px 3px rgba(0,0,0,.9); }
+.video-container .watch-video::cue { background:transparent; color:rgba(255,255,255,.92); font-family:Cairo,Inter,system-ui,sans-serif; font-size:.87rem; font-weight:700; line-height:1.45; text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 6px rgba(0,0,0,.75),1px 0 2px rgba(0,0,0,.8),-1px 0 2px rgba(0,0,0,.8); }
 
 .quick-toggle {
     display: flex;
@@ -1342,7 +1342,7 @@ body[data-view="home"] .breadcrumb { display:none; }
 .subtitle-badge { display:inline-flex; align-items:center; vertical-align:middle; margin-inline-start:8px; padding:1px 9px; border-radius:999px; border:1px solid rgba(240,58,58,.55); background:rgba(217,35,35,.14); color:#ffd0d0; font-size:.72rem; font-weight:800; line-height:1.7; white-space:nowrap; }
 /* Arabic subtitle cues: native <track> rendering lives inside the
    video rectangle (fullscreen included); styled compact/readable. */
-.broadcast-video::cue { background:rgba(5,7,10,.80); color:#fff; font-family:Cairo,Inter,system-ui,sans-serif; font-size:1.02rem; font-weight:700; line-height:1.55; text-shadow:0 1px 3px rgba(0,0,0,.9); }
+.broadcast-video::cue { background:transparent; color:rgba(255,255,255,.92); font-family:Cairo,Inter,system-ui,sans-serif; font-size:.87rem; font-weight:700; line-height:1.45; text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 6px rgba(0,0,0,.75),1px 0 2px rgba(0,0,0,.8),-1px 0 2px rgba(0,0,0,.8); }
 
 @media (max-width:680px) {
     .broadcast-section { border-radius:20px; }
@@ -1956,3 +1956,29 @@ body[data-view="broadcast"] .programmes-crumb { display:flex; }
 @media (prefers-reduced-motion: reduce) {
   .programme-item { transition:none; }
 }
+
+/* Compact episode list (many episodes): one slim numbered row each,
+   same dark surface / controlled red identity as the cards. */
+.library-grid:has(> .episode-list) { grid-template-columns: minmax(0, 860px); justify-content: center; }
+.episode-list { display: grid; gap: 8px; }
+.episode-row {
+    display: flex; align-items: center; gap: 12px; width: 100%;
+    padding: 10px 14px; border-radius: 14px; text-align: start;
+    background: linear-gradient(180deg, #20252f, #171b22);
+    border: 1px solid var(--border); color: inherit; font: inherit;
+    cursor: pointer; transition: border-color .2s ease, background-color .2s ease;
+}
+.episode-row:hover { border-color: rgba(240,58,58,.48); }
+.episode-row:focus-visible { outline: 2px solid rgba(240,58,58,.7); outline-offset: 2px; }
+.episode-num {
+    flex: 0 0 auto; min-width: 42px; text-align: center; padding: 4px 0;
+    border-radius: 10px; font-weight: 700; font-variant-numeric: tabular-nums;
+    background: rgba(217,35,35,.14); color: #ff6b6b;
+}
+.episode-row-title { flex: 1 1 auto; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.episode-row-meta { flex: 0 0 auto; color: var(--text-muted, #9aa3af); font-size: .85rem; }
+.episode-row-play { flex: 0 0 auto; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(217,35,35,.16); color: #ff6b6b; }
+.episode-row-play svg { width: 15px; height: 15px; margin-inline-start: 2px; }
+.episode-row.is-missing { opacity: .45; cursor: default; }
+.episode-row.is-missing .episode-num { background: rgba(255,255,255,.06); color: inherit; }
+@media (max-width: 560px) { .episode-row-meta { display: none; } .episode-row.is-missing .episode-row-meta { display: block; } }
