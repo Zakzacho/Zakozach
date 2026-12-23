@@ -307,6 +307,7 @@ body {
     border: none;
     object-fit: contain;
 }
+.video-container .watch-video.is-43 { width:75%; left:12.5%; object-fit:fill; background:#000; }
 .video-container .watch-video::cue { background:rgba(5,7,10,.80); color:#fff; font-family:Cairo,Inter,system-ui,sans-serif; font-size:1.02rem; font-weight:700; line-height:1.55; text-shadow:0 1px 3px rgba(0,0,0,.9); }
 
 .quick-toggle {

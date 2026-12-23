@@ -35,11 +35,27 @@ export const DubEngine = {
     const first = this._versions[this._defaultMode];
     if (first?.src) video.src = first.src;
     this._video = video;
+    this._applyAspect(first);
     this._applySubtitle(first);
     video.addEventListener('loadedmetadata', () => {
       if (generation === this._generation) this.state.isReady = true;
     });
     container.replaceChildren(video);
+  },
+
+  /** Some Archive derivatives carry an anamorphic stretch; pin the
+   *  picture to its true aspect inside the 16:9 frame. */
+  _applyAspect(version) {
+    const video = this._video;
+    if (!video) return;
+    video.dataset.aspect = version?.aspect ?? '';
+    // The 16:9 poster stays undistorted until playback starts.
+    video.classList.toggle('is-43', version?.aspect === '4/3' && !video.paused);
+    if (!video.dataset.aspectBound) {
+      video.dataset.aspectBound = '1';
+      video.addEventListener('playing', () =>
+        video.classList.toggle('is-43', video.dataset.aspect === '4/3'));
+    }
   },
 
   /** Attach the version's subtitle track (e.g. English), if any. */
@@ -77,6 +93,7 @@ export const DubEngine = {
     const generation = this._generation;
     video.src = version.src;
     video.load();
+    this._applyAspect(version);
     this._applySubtitle(version);
     video.addEventListener('loadedmetadata', () => {
       if (generation !== this._generation) return;

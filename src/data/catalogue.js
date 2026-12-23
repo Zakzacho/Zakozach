@@ -25,11 +25,13 @@ export const LIBRARY = {
                         japanese: {
                             nameKey: 'japaneseOriginal',
                             duration: 1309.9,
+                            aspect: '4/3',
                             src: 'https://archive.org/download/doraemon-1979-0001-1786-ex-cs-2-1440x-1080-x-265-aac/Doraemon%20%281979%29%20-%200001%2B0002%2B0003%20%28EX-CS2%201440x1080%20x265%20AAC%29%20-%20ZR0.ia.mp4'
                         },
                         english: {
                             nameKey: 'englishSubtitled',
                             duration: 1309.9,
+                            aspect: '4/3',
                             src: 'https://archive.org/download/doraemon-1979-0001-1786-ex-cs-2-1440x-1080-x-265-aac/Doraemon%20%281979%29%20-%200001%2B0002%2B0003%20%28EX-CS2%201440x1080%20x265%20AAC%29%20-%20ZR0.ia.mp4',
                             subtitle: { src: 'subtitles/doraemon/ep01.en.vtt', lang: 'en', label: 'English' }
                         },
