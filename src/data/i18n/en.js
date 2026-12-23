@@ -54,6 +54,7 @@ export default {
  "episodeTitle": "Episode {{n}}",
  "episodeSegments": "Segments {{range}}",
  "episodeUnavailable": "Not in the archive",
+ "episodeIncomplete": "Incomplete — two of three segments",
  "footerAbout": "About",
  "footerAboutText": "Darnafull provides the best series watching experience with multi-language subtitles.",
  "footerLinks": "Important Links",

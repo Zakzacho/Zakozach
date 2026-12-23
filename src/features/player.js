@@ -14,6 +14,7 @@ export const DubEngine = {
   _versions: {},
   _defaultMode: 'japanese',
   _generation: 0,
+  _partIndex: 0,
 
   init(versions, poster) {
     this.cleanup();
@@ -33,7 +34,19 @@ export const DubEngine = {
     if (poster) video.poster = poster;
     video.setAttribute('aria-label', 'Darnafull video player');
     const first = this._versions[this._defaultMode];
-    if (first?.src) video.src = first.src;
+    this._partIndex = 0;
+    const firstSrc = this._partSrc(first, 0);
+    if (firstSrc) video.src = firstSrc;
+    // Playlist versions (e.g. an episode surviving as separate
+    // segment files) advance to the next part automatically.
+    video.addEventListener('ended', () => {
+      if (generation !== this._generation) return;
+      const version = this._versions[this.state.currentMode];
+      const parts = version?.playlist ?? [];
+      if (this._partIndex + 1 < parts.length) {
+        this._loadPart(this._partIndex + 1, 0, true);
+      }
+    });
     this._video = video;
     this._applyAspect(first);
     this._applySubtitle(first);
@@ -41,6 +54,44 @@ export const DubEngine = {
       if (generation === this._generation) this.state.isReady = true;
     });
     container.replaceChildren(video);
+  },
+
+  _partSrc(version, index) {
+    return version?.playlist?.[index]?.src ?? (index === 0 ? version?.src : undefined);
+  },
+
+  _partOffset(version, index) {
+    return (version?.playlist ?? [])
+      .slice(0, index)
+      .reduce((sum, part) => sum + (part.duration || 0), 0);
+  },
+
+  _globalTime() {
+    const version = this._versions[this.state.currentMode];
+    return this._partOffset(version, this._partIndex)
+      + (this._video?.currentTime || 0);
+  },
+
+  _loadPart(index, localTime, autoplay) {
+    const video = this._video;
+    const version = this._versions[this.state.currentMode];
+    const src = this._partSrc(version, index);
+    if (!video || !src) return;
+    this._partIndex = index;
+    this.state.isReady = false;
+    const generation = this._generation;
+    video.src = src;
+    video.load();
+    this._applyAspect(version);
+    this._applySubtitle(version);
+    video.addEventListener('loadedmetadata', () => {
+      if (generation !== this._generation) return;
+      this.state.isReady = true;
+      if (localTime > 0) {
+        try { video.currentTime = localTime; } catch { /* not ready */ }
+      }
+      if (autoplay) video.play().catch(() => { /* autoplay policy */ });
+    }, { once: true });
   },
 
   /** Some Archive derivatives carry an anamorphic stretch; pin the
@@ -81,43 +132,31 @@ export const DubEngine = {
   setMode(mode) {
     const version = this._versions[mode];
     const video = this._video;
-    if (!version?.src || !video || mode === this.state.currentMode) {
-      if (version?.src) this.state.currentMode = mode;
+    if ((!version?.src && !version?.playlist) || !video || mode === this.state.currentMode) {
+      if (version?.src || version?.playlist) this.state.currentMode = mode;
       return;
     }
     // Same file (subtitle-only versions): swap the track in place,
     // playback continues without reloading or losing position.
-    if (video.getAttribute('src') === version.src) {
+    if (video.getAttribute('src') === this._partSrc(version, this._partIndex)) {
       this.state.currentMode = mode;
       this._applyAspect(version);
       this._applySubtitle(version);
       return;
     }
     const wasPlaying = !video.paused && !video.ended;
-    const time = video.currentTime || 0;
-    const duration = video.duration || this._versions[this.state.currentMode]?.duration || 0;
+    const time = this._globalTime();
+    const duration = this._versions[this.state.currentMode]?.duration
+      || video.duration || 0;
     this.state.currentMode = mode;
-    this.state.isReady = false;
-    const generation = this._generation;
-    video.src = version.src;
-    video.load();
-    this._applyAspect(version);
-    this._applySubtitle(version);
-    video.addEventListener('loadedmetadata', () => {
-      if (generation !== this._generation) return;
-      this.state.isReady = true;
-      const newDuration = video.duration || version.duration || 0;
-      if (time > 0 && newDuration) {
-        // Same moment when the files run the same length; otherwise
-        // the same proportion through the episode.
-        const target = duration && Math.abs(newDuration - duration) / duration > 0.02
-          ? (time / duration) * newDuration
-          : time;
-        try { video.currentTime = Math.min(target, Math.max(0, newDuration - 0.25)); }
-        catch { /* seek not ready yet; position stays at start */ }
-      }
-      if (wasPlaying) video.play().catch(() => { /* autoplay policy */ });
-    }, { once: true });
+    const newDuration = version.duration || 0;
+    // Same moment when the files run the same length; otherwise
+    // the same proportion through the episode.
+    const target = duration && newDuration
+      && Math.abs(newDuration - duration) / duration > 0.02
+      ? (time / duration) * newDuration
+      : time;
+    this._seekGlobal(target, wasPlaying);
   },
 
   /** Current position snapshot for continue-watching. */
@@ -125,17 +164,46 @@ export const DubEngine = {
     const video = this._video;
     if (!video) return null;
     return {
-      time: video.currentTime || 0,
-      duration: video.duration || 0,
+      time: this._globalTime(),
+      duration: this._versions[this.state.currentMode]?.duration
+        || video.duration || 0,
       state: video.paused ? 2 : 1,
       mode: this.state.currentMode,
     };
   },
-  seekMain(seconds) {
-    if (this._video) {
-      try { this._video.currentTime = Math.max(0, seconds); } catch { /* ignore */ }
+  _seekGlobal(seconds, autoplay = false) {
+    const version = this._versions[this.state.currentMode];
+    const parts = version?.playlist ?? [];
+    const target = Math.max(0, seconds);
+    if (!parts.length) {
+      this._partIndex = 0;
+      const video = this._video;
+      if (!video) return;
+      if (video.getAttribute('src') !== version?.src && version?.src) {
+        this._loadPart(0, target, autoplay);
+      } else {
+        try { video.currentTime = target; } catch { /* ignore */ }
+        if (autoplay) video.play().catch(() => { /* autoplay policy */ });
+      }
+      return;
+    }
+    let index = parts.length - 1;
+    let offset = this._partOffset(version, index);
+    for (let i = 0; i < parts.length; i++) {
+      const start = this._partOffset(version, i);
+      if (target < start + (parts[i].duration || 0)) { index = i; offset = start; break; }
+    }
+    const local = Math.min(target - offset,
+      Math.max(0, (parts[index].duration || 0) - 0.25));
+    if (index === this._partIndex
+      && this._video?.getAttribute('src') === parts[index].src) {
+      try { this._video.currentTime = local; } catch { /* ignore */ }
+      if (autoplay) this._video.play().catch(() => { /* autoplay policy */ });
+    } else {
+      this._loadPart(index, local, autoplay);
     }
   },
+  seekMain(seconds) { this._seekGlobal(seconds); },
   pauseMain() { this._video?.pause(); },
   playMain() { this._video?.play().catch(() => { /* autoplay policy */ }); },
 
@@ -150,5 +218,6 @@ export const DubEngine = {
     document.getElementById('videoContainer')?.replaceChildren();
     this.state = { isReady: false, currentMode: this._defaultMode };
     this._versions = {};
+    this._partIndex = 0;
   },
 };

@@ -1,7 +1,9 @@
 // عبقور range: 52 Arabic episodes = first 156 Japanese segments,
 // grouped 3 per episode as grouped in the Archive item itself.
 // Audit 2026-12-23: 51/52 groups present (episode 4 = segments
-// 10-12 absent; segment 135 skipped, episode 45 = 133+134+136;
+// 10-12 absent from this item; segments 10+11 added separately
+// below as an explicitly incomplete episode, segment 12 missing
+// everywhere; segment 135 skipped, episode 45 = 133+134+136;
 // episode 52 = 155+156+157). English subtitles exist for every
 // present group (SUB.zip); Arabic subtitles are machine-generated
 // from the English timings and labelled as such.
@@ -93,3 +95,40 @@ export const DORAEMON_EPISODES = GROUPS.map(([ep, group, duration]) => {
         },
     };
 });
+
+// Episode 4 is incomplete: only segments 10 (Lucky Gun) and 11
+// (The Cursing Camera) survive in Japanese with English subtitles
+// (image-based DVD subtitles, OCR-extracted); segment 12
+// (The Wolf Family) is absent from every Archive source. The two
+// segment files play sequentially as one episode; subtitle files
+// carry combined timings across both parts.
+const EP04_ITEM = 'https://archive.org/download/doraemon-1979-tv-001-192-seasonal-specials-x-264-aac';
+const ep04Base = {
+    duration: 782.79,
+    aspect: '4/3',
+    playlist: [
+        { src: `${EP04_ITEM}/${encodeURIComponent('Doraemon - 010 [AVC].mp4')}`, duration: 391.58 },
+        { src: `${EP04_ITEM}/${encodeURIComponent('Doraemon - 011 [AVC].mp4')}`, duration: 391.21 },
+    ],
+};
+DORAEMON_EPISODES.push({
+    id: 'ep04',
+    n: 4,
+    segments: [10, 11],
+    incomplete: true,
+    cover: 'covers/optimized/ep01-800.svg',
+    coverLarge: 'covers/optimized/ep01-1280.svg',
+    coverFallback: 'covers/ep01.jpg',
+    versions: {
+        japanese: { nameKey: 'japaneseOriginal', ...ep04Base },
+        english: {
+            nameKey: 'englishSubtitled', ...ep04Base,
+            subtitle: { src: 'subtitles/doraemon/ep04.en.vtt', lang: 'en', label: 'English' },
+        },
+        arabic: {
+            nameKey: 'arabicMachineSubtitled', ...ep04Base,
+            subtitle: { src: 'subtitles/doraemon/ep04.ar.vtt', lang: 'ar', label: 'العربية (آلية)' },
+        },
+    },
+});
+DORAEMON_EPISODES.sort((a, b) => a.n - b.n);

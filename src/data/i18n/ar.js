@@ -54,6 +54,7 @@ export default {
  "episodeTitle": "الحلقة {{n}}",
  "episodeSegments": "المقاطع {{range}}",
  "episodeUnavailable": "غير متاحة في الأرشيف",
+ "episodeIncomplete": "ناقصة — مقطعان من ثلاثة",
  "footerAbout": "عن الموقع",
  "footerAboutText": "منصة Darnafull توفر لك أفضل تجربة مشاهدة للمسلسلات مع إمكانية الترجمة المتعددة.",
  "footerLinks": "روابط مهمة",

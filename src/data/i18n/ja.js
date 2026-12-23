@@ -54,6 +54,7 @@ export default {
  "episodeTitle": "第{{n}}話",
  "episodeSegments": "セグメント {{range}}",
  "episodeUnavailable": "アーカイブにありません",
+ "episodeIncomplete": "不完全 — 3つ中2つのセグメント",
  "footerAbout": "概要",
  "footerAboutText": "Darnafull は多言語字幕で最高のシリーズ視聴体験を提供します。",
  "footerLinks": "重要なリンク",

@@ -460,7 +460,7 @@ export const App = {
               data-search="${title} ${esc(epDesc(ep))}" aria-label="${title}">
             <span class="episode-num">${num}</span>
             <span class="episode-row-title">${title}</span>
-            <span class="episode-row-meta">${esc(epDesc(ep))}</span>
+            <span class="episode-row-meta">${esc(ep.incomplete ? I18n.t('episodeIncomplete') : epDesc(ep))}</span>
             <span class="episode-row-play" aria-hidden="true">${ICONS.play}</span>
           </button>`);
         }
@@ -505,7 +505,9 @@ export const App = {
     const title = document.getElementById('videoTitle');
     if (title) title.textContent = epTitle(ep);
     const desc = document.getElementById('videoDescription');
-    if (desc) desc.textContent = epDesc(ep);
+    if (desc) desc.textContent = ep.incomplete
+      ? `${epDesc(ep)} — ${I18n.t('episodeIncomplete')}`
+      : epDesc(ep);
   },
 
   async playEpisode(episodeId) {
