@@ -87,3 +87,28 @@ assert.equal(withAr[at('S3E1')].subtitle.src, 'subtitles/spies/s03e01.ar.vtt');
 assert.ok(!withAr[at('S3E2')].subtitle);
 
 console.log('subtitle tests OK');
+
+// Doraemon Arabic cues: no MT repetition loops / runaway length.
+// (Ep04 once shipped a cue repeating one word 15x filling the screen.)
+import { readFileSync, readdirSync } from 'node:fs';
+const doraDir = new URL('../subtitles/doraemon/', import.meta.url);
+for (const name of readdirSync(doraDir).filter((n) => n.endsWith('.ar.vtt'))) {
+  const ar = parseCues(readFileSync(new URL(name, doraDir), 'utf8'));
+  const en = parseCues(readFileSync(new URL(name.replace('.ar.', '.en.'), doraDir), 'utf8'));
+  assert.equal(ar.length, en.length, `${name} cue count matches English`);
+  ar.forEach((cue, i) => {
+    const text = cue.text.replace(/\s+/g, ' ').trim();
+    assert.ok(text.length <= 170, `${name}#${i} cue too long (${text.length})`);
+    assert.ok(text.length <= 2.2 * en[i].text.length + 40,
+      `${name}#${i} cue >> English (${text.length} vs ${en[i].text.length})`);
+    const words = text.split(' ');
+    const counts = {};
+    for (const w of words) counts[w] = (counts[w] || 0) + 1;
+    const [topWord, topCount] = Object.entries(counts).sort((a, b) => b[1] - a[1])[0] || ['', 0];
+    const enWords = en[i].text.split(/\s+/);
+    const enTop = Math.max(0, ...Object.values(enWords.reduce((m, w) => ((m[w] = (m[w] || 0) + 1), m), {})));
+    assert.ok(!(topCount >= 6 && topCount / words.length > 0.3 && enTop < topCount - 2),
+      `${name}#${i} repetition loop: ${topWord} x${topCount}`);
+  });
+}
+console.log('doraemon subtitle stability OK');
