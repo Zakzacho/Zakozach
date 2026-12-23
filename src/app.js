@@ -59,7 +59,7 @@ export const App = {
     // feature must never leave the nav buttons dead.
     this._bindStaticControls();
     try { injectIconSprite(); } catch (e) { console.error('Icon sprite failed', e); }
-    try { await I18n.init(); this._updateDubOffsetUi(); } catch (e) { console.error('I18n init failed', e); }
+    try { await I18n.init(); } catch (e) { console.error('I18n init failed', e); }
     try { this._syncLanguageMenu(); } catch (e) { console.error('Language menu sync failed', e); }
     try { Enhancements.init(this); } catch (e) { console.error('Enhancements init failed', e); }
     addEventListener('hashchange', () => {
@@ -102,7 +102,6 @@ export const App = {
     }, true);
     this._setupLanguageToggle();
     this._setupDubToggle();
-    this._setupDubOffset();
   },
 
   _applyRoute(route) {
@@ -193,10 +192,9 @@ export const App = {
     }
     else if (this.currentView === 'video' && this.currentEpisode) {
       this._setWatchTexts();
-      this._setupDubButtons(this.dubEngine?.state.currentMode ?? 'original');
+      this._setupDubButtons(this.dubEngine?.state.currentMode ?? 'japanese');
       this._updateDubToggleUi();
-      this._updateDubOffsetUi();
-      this.comments?.refreshLanguage();
+        this.comments?.refreshLanguage();
     }
     I18n.translatePage();
     Enhancements.refresh();
@@ -252,7 +250,7 @@ export const App = {
 
   toggleDub() {
     Utils.playHaptic();
-    this.selectDubVersion(this.dubEnabled ? 'original' : this.lastDubMode);
+    this.selectDubVersion(this.dubEnabled ? 'japanese' : (this.lastDubMode === 'japanese' ? 'arabic' : this.lastDubMode));
   },
 
   toggleDubSelector() {
@@ -504,10 +502,9 @@ export const App = {
     this._setWatchTexts();
     this.dubEnabled = false;
     this.dubSelectorVisible = true;
-    this._setupDubButtons('original');
+    this._setupDubButtons('japanese');
     this._updateDubToggleUi();
-    this.dubEngine?.init(episode.versions.original.id, episode.versions);
-    this._updateDubOffsetUi();
+    this.dubEngine?.init(episode.versions, episode.cover);
     this.currentView = 'video';
     this._setView('video');
     this.comments?.enterView();
@@ -576,11 +573,11 @@ export const App = {
     if (!wrap || !selector) return;
     if (Object.keys(versions).length <= 1) { selector.style.display = 'none'; return; }
     selector.style.display = this.dubSelectorVisible ? '' : 'none';
-    const shortKeys = { original: 'dubOriginalShort', arabic: 'dubArabicShort', japanese: 'dubJapaneseShort' };
+    const shortKeys = { japanese: 'dubJapaneseShort', english: 'dubEnglishShort', arabic: 'dubArabicShort' };
     const entries = Object.entries(versions);
     wrap.style.setProperty('--segments', String(entries.length));
     wrap.style.setProperty('--active-i', String(Math.max(0, entries.findIndex(([k]) => k === activeMode))));
-    wrap.classList.toggle('is-dubbing', activeMode !== 'original');
+    wrap.classList.toggle('is-dubbing', activeMode !== 'japanese');
     wrap.innerHTML = '<span class="dub-indicator" aria-hidden="true"></span>' + entries.map(([key, version]) => `
       <button type="button" class="dub-btn${key === activeMode ? ' active' : ''}"
         data-dub="${esc(key)}" aria-pressed="${key === activeMode}" aria-label="${esc(I18n.t(version.nameKey))}">
@@ -595,10 +592,10 @@ export const App = {
   _updateStatusIndicator(mode) {
     const el = document.getElementById('statusText');
     if (!el) return;
-    const keys = { original: 'statusOriginal', arabic: 'statusArabic', japanese: 'statusJapanese' };
-    const icons = { original: ICONS.play, arabic: ICONS.volume, japanese: ICONS.language };
-    el.innerHTML = `<span class="status-icon" aria-hidden="true">${icons[mode] ?? icons.original}</span> `
-      + esc(I18n.t(keys[mode] ?? keys.original));
+    const keys = { japanese: 'statusJapanese', english: 'statusEnglish', arabic: 'statusArabic' };
+    const icons = { japanese: ICONS.play, english: ICONS.language, arabic: ICONS.volume };
+    el.innerHTML = `<span class="status-icon" aria-hidden="true">${icons[mode] ?? icons.japanese}</span> `
+      + esc(I18n.t(keys[mode] ?? keys.japanese));
   },
 
   _updateDubToggleUi() {
@@ -616,7 +613,7 @@ export const App = {
 
   selectDubVersion(versionKey) {
     Utils.playHaptic();
-    this.dubEnabled = versionKey !== 'original';
+    this.dubEnabled = versionKey !== 'japanese';
     if (this.dubEnabled) {
       this.lastDubMode = versionKey;
       localStorage.setItem(STORAGE_KEYS.lastDub, versionKey);
@@ -630,57 +627,13 @@ export const App = {
     const wrap = document.getElementById('dubButtons');
     if (wrap) {
       wrap.style.setProperty('--active-i', String(Math.max(0, btns.findIndex((b) => b.dataset.dub === versionKey))));
-      wrap.classList.toggle('is-dubbing', versionKey !== 'original');
+      wrap.classList.toggle('is-dubbing', versionKey !== 'japanese');
     }
     this._updateStatusIndicator(versionKey);
     this._updateDubToggleUi();
     this.dubEngine?.setMode(versionKey);
-    this._updateDubOffsetUi();
   },
 
-  /** Restored ±1s / ±1.5s dub-timing buttons beside the sound toggle. */
-  _setupDubOffset() {
-    const group = document.getElementById('dubOffset');
-    if (!group) return;
-    group.querySelectorAll('[data-offset]').forEach((btn) =>
-      btn.addEventListener('click', () => {
-        if (this.currentView !== 'video') return;
-        Utils.playHaptic();
-        this.dubEngine?.adjustOffset(Number(btn.dataset.offset));
-        this._updateDubOffsetUi();
-      }));
-    document.getElementById('dubOffsetValue')?.addEventListener('click', () => {
-      if (this.currentView !== 'video') return;
-      Utils.playHaptic();
-      this.dubEngine?.resetOffset();
-      this._updateDubOffsetUi();
-    });
-    this._updateDubOffsetUi();
-  },
-
-  _updateDubOffsetUi() {
-    const group = document.getElementById('dubOffset');
-    const value = document.getElementById('dubOffsetValue');
-    if (!group || !value) return;
-    const offset = this.dubEngine?.state.manualOffset ?? 0;
-    const enabled = (this.dubEngine?.state.currentMode ?? 'original') !== 'original';
-    const label = `${offset > 0 ? '+' : offset < 0 ? '−' : ''}${Math.abs(offset).toFixed(1)}s`;
-    value.textContent = label;
-    value.classList.toggle('is-nonzero', offset !== 0);
-    const resetLabel = I18n.t('dubOffsetReset', { offset: label });
-    value.setAttribute('aria-label', resetLabel);
-    value.title = resetLabel;
-    group.setAttribute('aria-label', I18n.t('dubOffsetLabel'));
-    group.classList.toggle('is-disabled', !enabled);
-    group.querySelectorAll('button').forEach((btn) => { btn.disabled = !enabled; });
-    group.querySelectorAll('[data-offset]').forEach((btn) => {
-      const delta = Number(btn.dataset.offset);
-      const text = I18n.t(delta > 0 ? 'dubAdvance' : 'dubDelay',
-        { seconds: Math.abs(delta) });
-      btn.setAttribute('aria-label', text);
-      btn.title = text;
-    });
-  },
 };
 
 document.addEventListener('DOMContentLoaded', () => {

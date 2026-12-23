@@ -298,14 +298,16 @@ body {
     background: #000;
 }
 
-.video-container iframe { background:#000; color-scheme:dark;
+.video-container .watch-video { background:#000; color-scheme:dark;
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
     border: none;
+    object-fit: contain;
 }
+.video-container .watch-video::cue { background:rgba(5,7,10,.80); color:#fff; font-family:Cairo,Inter,system-ui,sans-serif; font-size:1.02rem; font-weight:700; line-height:1.55; text-shadow:0 1px 3px rgba(0,0,0,.9); }
 
 .quick-toggle {
     display: flex;
@@ -1680,23 +1682,8 @@ kbd { display:inline-block; padding:4px 11px; border-radius:8px; background:#0d1
 /* Dub timing nudge (±1s / ±1.5s): small segmented glass pill beside the
    sound toggle, on its left in RTL. Numbers stay LTR inside the group. */
 .video-controls { flex-wrap:nowrap; }
-.dub-offset { display:inline-flex; align-items:stretch; gap:2px; padding:3px; border-radius:999px; background:rgba(255,255,255,.055); border:1px solid var(--border-strong,rgba(255,255,255,.16)); box-shadow:inset 0 1px 0 rgba(255,255,255,.06); transition:opacity .2s; }
-.dub-offset.is-disabled { opacity:.42; }
-.dub-offset-btn,.dub-offset-value { height:40px; padding:0 6px; border:0; border-radius:999px; background:transparent; color:#dbe2ec; font:inherit; font-size:.8rem; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:.01em; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; transition:background .16s,color .16s,transform .12s; -webkit-tap-highlight-color:transparent; }
-.dub-offset-btn { min-width:42px; }
-.dub-offset-value { min-width:56px; padding:0 8px; background:rgba(217,35,35,.14); color:#ffb3b3; box-shadow:inset 0 0 0 1px rgba(240,58,58,.22); }
-.dub-offset-value.is-nonzero { background:linear-gradient(145deg,#e52b2b,#bd171f); color:#fff; box-shadow:0 6px 16px rgba(217,35,35,.30); }
-.dub-offset-btn:hover:not(:disabled),.dub-offset-value:hover:not(:disabled) { background:rgba(217,35,35,.42); color:#fff; }
-.dub-offset-btn:active:not(:disabled),.dub-offset-value:active:not(:disabled) { transform:scale(.94); background:rgba(217,35,35,.6); color:#fff; }
-.dub-offset-btn:focus-visible,.dub-offset-value:focus-visible { outline:2px solid #fff; outline-offset:2px; }
-.dub-offset-btn:disabled,.dub-offset-value:disabled { cursor:not-allowed; }
 @media (max-width:680px) {
   .video-controls { gap:8px; }
-  .dub-offset-btn { min-width:37px; height:40px; padding:0 4px; font-size:.76rem; }
-  .dub-offset-value { min-width:52px; height:40px; padding:0 6px; font-size:.76rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .dub-offset,.dub-offset-btn,.dub-offset-value { transition:none; }
 }
 
 /* ============================================================
@@ -1852,12 +1839,10 @@ button:not(:disabled):active, a:active, [role="button"]:active {
 .dub-buttons.is-dubbing .dub-btn.active .dub-eq i:nth-child(2) { animation-delay:.18s; }
 .dub-buttons.is-dubbing .dub-btn.active .dub-eq i:nth-child(3) { animation-delay:.36s; }
 @keyframes dubEq { 0%,100% { height:5px; } 50% { height:13px; } }
-.dub-selector .dub-offset { flex:0 0 auto; margin-inline-start:auto; }
 @media (max-width:680px) {
   .video-header { padding:10px 13px; }
   .dub-selector { padding:9px 12px; gap:7px; }
   .dub-buttons { flex-basis:100%; }
-  .dub-selector .dub-offset { margin-inline-start:auto; margin-inline-end:auto; }
   .dub-btn { font-size:.86rem; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1875,17 +1860,11 @@ button:not(:disabled):active, a:active, [role="button"]:active {
   .dub-selector { flex-wrap:nowrap; padding:8px 10px; gap:6px; }
   .dub-buttons { flex:1 1 auto; min-width:0; }
   .dub-btn { min-height:38px; padding:5px 4px; gap:4px; font-size:.8rem; }
-  .dub-selector .dub-offset { margin:0; }
-  .dub-selector .dub-offset-btn { min-width:31px; height:36px; padding:0 3px; font-size:.72rem; }
-  .dub-selector .dub-offset-value { min-width:46px; height:36px; padding:0 4px; font-size:.72rem; }
 }
 @media (max-width:680px) {
   .dub-btn { font-size:.78rem; overflow:hidden; }
   .dub-eq { gap:1.5px; }
   .dub-eq i { width:2.5px; }
-  .dub-selector .dub-offset { padding:2px; gap:1px; }
-  .dub-selector .dub-offset-btn { min-width:27px; height:34px; font-size:.68rem; }
-  .dub-selector .dub-offset-value { min-width:42px; height:34px; font-size:.68rem; }
 }
 
 /* ============================================================

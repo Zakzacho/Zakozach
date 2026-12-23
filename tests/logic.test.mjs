@@ -1,11 +1,12 @@
 // Run with: node tests/logic.test.mjs
 import assert from 'node:assert/strict';
 import {
-  escapeHtml, dubSyncDecision, validateComment, resolvePendingComment, commentFlags,
+  escapeHtml, validateComment, resolvePendingComment, commentFlags,
   parseRoute, buildRoute, formatClock, progressPercent, nameHue, sortComments,
   matchesQuery, dayPhase, houseFillPercent, isSlowConnection,
 } from '../src/core/logic.js';
 import { PROGRAMMES, MAIN_PROGRAMME } from '../src/data/programmes.js';
+import { LIBRARY } from '../src/data/catalogue.js';
 import { SPIES_BLOCKS, SPIES_EPOCH_MS } from '../src/data/spies-data.js';
 import ar from '../src/data/i18n/ar.js';
 import en from '../src/data/i18n/en.js';
@@ -17,23 +18,6 @@ import { BROADCAST_BLOCKS, BROADCAST_EPOCH_MS } from '../src/data/broadcast-data
 
 // Escaping covers attributes too.
 assert.equal(escapeHtml(`<a href="x">'&`), '&lt;a href=&quot;x&quot;&gt;&#39;&amp;');
-
-// Dub sync: pause when main is not playing, seek only beyond threshold.
-assert.deepEqual(
-  dubSyncDecision({ mainState: 2, mainTime: 10, audioTime: 10, audioState: 1 }),
-  { action: 'pause' });
-assert.deepEqual(
-  dubSyncDecision({ mainState: 3, mainTime: 10, audioTime: 10, audioState: 1 }),
-  { action: 'pause' });
-assert.deepEqual(
-  dubSyncDecision({ mainState: 1, mainTime: 10, audioTime: 10.2, audioState: 1 }),
-  { action: 'none' });
-assert.deepEqual(
-  dubSyncDecision({ mainState: 1, mainTime: 10, audioTime: 12, audioState: 1 }),
-  { action: 'seek', time: 10 });
-assert.deepEqual(
-  dubSyncDecision({ mainState: 1, mainTime: 10, audioTime: 11.5, audioState: 2, manualOffset: 1.5 }),
-  { action: 'play' });
 
 // Comment validation.
 assert.equal(validateComment({ text: '  ' }).ok, false);
@@ -199,3 +183,14 @@ assert.equal(buildRoute({ view: 'video', seriesId: 'doraemon', episodeId: 'ep01'
   '#/watch/doraemon/ep01?t=754');
 
 console.log('logic tests: all passed');
+
+// Doraemon ep01: three complete direct-file versions.
+{
+  const ep = LIBRARY.series[0].episodes[0];
+  assert.deepEqual(Object.keys(ep.versions), ['japanese', 'english', 'arabic']);
+  for (const v of Object.values(ep.versions)) {
+    assert.match(v.src, /^https:\/\/archive\.org\/download\//);
+    assert.equal(v.id, undefined);
+  }
+  assert.equal(ep.versions.english.subtitle.lang, 'en');
+}

@@ -87,8 +87,8 @@ export const Modal = {
                     <li><strong>Google AdSense:</strong> قد نعرض إعلانات من Google AdSense. قد تستخدم Google ملفات تعريف الارتباط لعرض إعلانات مخصصة بناءً على زياراتك السابقة.</li>
                 </ul>
 
-                <h3>3. YouTube وسياسة الخصوصية</h3>
-                <p>نستخدم YouTube API Services لعرض مقاطع الفيديو. جميع المحتويات المعروضة مناسبة للجميع ومتوافقة مع معايير المحتوى الآمن.</p>
+                <h3>3. استضافة الفيديو والخصوصية</h3>
+                <p>تُعرض مقاطع الفيديو كملفات مباشرة من Internet Archive داخل مشغّل Darnafull. جميع المحتويات المعروضة مناسبة للجميع ومتوافقة مع معايير المحتوى الآمن.</p>
                 <ul>
                     <li>لا نجمع عمداً معلومات شخصية من المستخدمين دون موافقتهم.</li>
                     <li>المحتوى المعروض آمن وخالٍ من المحتوى غير اللائق.</li>
@@ -110,7 +110,7 @@ export const Modal = {
                 </ul>
 
                 <div class="highlight-box">
-                    <p><strong><svg class="icon modal-inline-icon is-alert" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg> ملاحظة مهمة:</strong> نحن لا نبيع أو نشارك بياناتك الشخصية مع أطراف ثالثة باستثناء الخدمات الضرورية مثل Google Analytics و YouTube.</p>
+                    <p><strong><svg class="icon modal-inline-icon is-alert" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg> ملاحظة مهمة:</strong> نحن لا نبيع أو نشارك بياناتك الشخصية مع أطراف ثالثة باستثناء الخدمات الضرورية مثل Google Analytics وInternet Archive.</p>
                 </div>
 
                 <h3>6. الاتصال</h3>
@@ -135,8 +135,8 @@ export const Modal = {
                     <li><strong>Google AdSense:</strong> We may display ads from Google AdSense. Google may use cookies to show personalized ads based on your previous visits.</li>
                 </ul>
 
-                <h3>3. YouTube & Privacy Policy</h3>
-                <p>We use YouTube API Services to display videos. All content displayed is suitable for everyone and complies with safe content standards.</p>
+                <h3>3. Video Hosting & Privacy</h3>
+                <p>Videos play as direct files from the Internet Archive in Darnafull’s own player. All content displayed is suitable for everyone and complies with safe content standards.</p>
                 <ul>
                     <li>We do not knowingly collect personal information from users without their consent.</li>
                     <li>Content displayed is safe and free from inappropriate material.</li>
@@ -158,7 +158,7 @@ export const Modal = {
                 </ul>
 
                 <div class="highlight-box">
-                    <p><strong><svg class="icon modal-inline-icon is-alert" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg> Important Note:</strong> We do not sell or share your personal data with third parties except for necessary services like Google Analytics and YouTube.</p>
+                    <p><strong><svg class="icon modal-inline-icon is-alert" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg> Important Note:</strong> We do not sell or share your personal data with third parties except for necessary services like Google Analytics and the Internet Archive.</p>
                 </div>
 
                 <h3>6. Contact</h3>
@@ -183,8 +183,8 @@ export const Modal = {
                     <li><strong>Google AdSense:</strong> Nous pouvons afficher des publicités de Google AdSense. Google peut utiliser des cookies pour afficher des publicités personnalisées en fonction de vos visites précédentes.</li>
                 </ul>
 
-                <h3>3. YouTube et politique de confidentialité</h3>
-                <p>Nous utilisons les services API YouTube pour afficher des vidéos. Tout le contenu affiché est adapté à tous et conforme aux normes de contenu sécurisé.</p>
+                <h3>3. Hébergement vidéo et confidentialité</h3>
+                <p>Les vidéos sont lues en fichiers directs depuis Internet Archive dans le lecteur Darnafull. Tout le contenu affiché est adapté à tous et conforme aux normes de contenu sécurisé.</p>
                 <ul>
                     <li>Nous ne collectons pas sciemment d'informations personnelles des utilisateurs sans leur consentement.</li>
                     <li>Le contenu affiché est sûr et exempt de matériel inapproprié.</li>
@@ -206,7 +206,7 @@ export const Modal = {
                 </ul>
 
                 <div class="highlight-box">
-                    <p><strong><svg class="icon modal-inline-icon is-alert" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg> Note importante:</strong> Nous ne vendons ni ne partageons vos données personnelles avec des tiers, sauf pour les services nécessaires comme Google Analytics et YouTube.</p>
+                    <p><strong><svg class="icon modal-inline-icon is-alert" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg> Note importante:</strong> Nous ne vendons ni ne partageons vos données personnelles avec des tiers, sauf pour les services nécessaires comme Google Analytics et Internet Archive.</p>
                 </div>
 
                 <h3>6. Contact</h3>
@@ -231,8 +231,8 @@ export const Modal = {
                     <li><strong>Google AdSense:</strong> Google AdSenseからの広告を表示する場合があります。Googleは、以前の訪問に基づいてパーソナライズされた広告を表示するためにCookieを使用する場合があります。</li>
                 </ul>
 
-                <h3>3. YouTubeとプライバシーポリシー</h3>
-                <p>動画を表示するためにYouTube APIサービスを使用しています。表示されるすべてのコンテンツは誰にでも適しており、安全なコンテンツ基準に準拠しています。</p>
+                <h3>3. 動画ホスティングとプライバシー</h3>
+                <p>動画はInternet Archiveの直接ファイルをDarnafullのプレーヤーで再生します。表示されるすべてのコンテンツは誰にでも適しており、安全なコンテンツ基準に準拠しています。</p>
                 <ul>
                     <li>ユーザーの同意なしに故意に個人情報を収集することはありません。</li>
                     <li>表示されるコンテンツは安全で、不適切な素材を含みません。</li>
@@ -254,7 +254,7 @@ export const Modal = {
                 </ul>
 
                 <div class="highlight-box">
-                    <p><strong><svg class="icon modal-inline-icon is-alert" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg> 重要な注意:</strong> Google AnalyticsやYouTubeなどの必要なサービスを除き、お客様の個人データを第三者に販売または共有することはありません。</p>
+                    <p><strong><svg class="icon modal-inline-icon is-alert" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg> 重要な注意:</strong> Google AnalyticsやInternet Archiveなどの必要なサービスを除き、お客様の個人データを第三者に販売または共有することはありません。</p>
                 </div>
 
                 <h3>6. お問い合わせ</h3>
@@ -286,7 +286,7 @@ export const Modal = {
 
                 <h3>3. المحتوى والملكية الفكرية</h3>
                 <ul>
-                    <li>جميع مقاطع الفيديو المعروضة مملوكة لأصحابها الأصليين ويتم عرضها عبر YouTube API.</li>
+                    <li>جميع مقاطع الفيديو المعروضة مملوكة لأصحابها الأصليين وتُعرض كملفات مباشرة من Internet Archive.</li>
                     <li>نحن لا نستضيف أي محتوى فيديو على خوادمنا.</li>
                     <li>إذا كنت تعتقد أن محتوى ما ينتهك حقوق الطبع والنشر، يرجى التواصل معنا فوراً.</li>
                 </ul>
@@ -298,8 +298,8 @@ export const Modal = {
                     <li>يُمنع الرسائل غير المرغوب فيها (Spam) والترويج التجاري.</li>
                 </ul>
 
-                <h3>5. YouTube API Services</h3>
-                <p>استخدامك لهذا الموقع يعني موافقتك على <a href="https://www.youtube.com/t/terms" target="_blank">شروط خدمة YouTube</a> وسياسة الخصوصية الخاصة بها.</p>
+                <h3>5. Internet Archive</h3>
+                <p>تُستضاف ملفات الفيديو على <a href="https://archive.org/about/terms.php" target="_blank">Internet Archive</a> وتخضع لشروطه.</p>
 
                 <h3>6. إخلاء المسؤولية</h3>
                 <ul>
@@ -335,7 +335,7 @@ export const Modal = {
 
                 <h3>3. Content & Intellectual Property</h3>
                 <ul>
-                    <li>All videos displayed are owned by their original owners and are shown via YouTube API.</li>
+                    <li>All videos displayed are owned by their original owners and play as direct files from the Internet Archive.</li>
                     <li>We do not host any video content on our servers.</li>
                     <li>If you believe content infringes copyright, please contact us immediately.</li>
                 </ul>
@@ -347,8 +347,8 @@ export const Modal = {
                     <li>Spam and commercial promotion are prohibited.</li>
                 </ul>
 
-                <h3>5. YouTube API Services</h3>
-                <p>Your use of this site means you agree to <a href="https://www.youtube.com/t/terms" target="_blank">YouTube's Terms of Service</a> and its privacy policy.</p>
+                <h3>5. Internet Archive</h3>
+                <p>Video files are hosted on the <a href="https://archive.org/about/terms.php" target="_blank">Internet Archive</a> under its terms.</p>
 
                 <h3>6. Disclaimer</h3>
                 <ul>
@@ -384,7 +384,7 @@ export const Modal = {
 
                 <h3>3. Contenu et Propriété Intellectuelle</h3>
                 <ul>
-                    <li>Toutes les vidéos affichées appartiennent à leurs propriétaires d'origine et sont affichées via l'API YouTube.</li>
+                    <li>Toutes les vidéos affichées appartiennent à leurs propriétaires d'origine et sont lues en fichiers directs depuis Internet Archive.</li>
                     <li>Nous n'hébergeons aucun contenu vidéo sur nos serveurs.</li>
                     <li>Si vous pensez qu'un contenu enfreint les droits d'auteur, veuillez nous contacter immédiatement.</li>
                 </ul>
@@ -396,8 +396,8 @@ export const Modal = {
                     <li>Le spam et la promotion commerciale sont interdits.</li>
                 </ul>
 
-                <h3>5. Services API YouTube</h3>
-                <p>Votre utilisation de ce site signifie que vous acceptez les <a href="https://www.youtube.com/t/terms" target="_blank">Conditions d'utilisation de YouTube</a> et sa politique de confidentialité.</p>
+                <h3>5. Internet Archive</h3>
+                <p>Les fichiers vidéo sont hébergés sur <a href="https://archive.org/about/terms.php" target="_blank">Internet Archive</a> selon ses conditions.</p>
 
                 <h3>6. Clause de Non-Responsabilité</h3>
                 <ul>
@@ -433,7 +433,7 @@ export const Modal = {
 
                 <h3>3. コンテンツと知的財産</h3>
                 <ul>
-                    <li>表示されるすべての動画は元の所有者に帰属し、YouTube APIを通じて表示されます。</li>
+                    <li>表示されるすべての動画は元の所有者に帰属し、Internet Archiveの直接ファイルとして再生されます。</li>
                     <li>当社のサーバーに動画コンテンツをホストしていません。</li>
                     <li>コンテンツが著作権を侵害していると思われる場合は、直ちにご連絡ください。</li>
                 </ul>
@@ -445,8 +445,8 @@ export const Modal = {
                     <li>スパムおよび商業的宣伝は禁止されています。</li>
                 </ul>
 
-                <h3>5. YouTube APIサービス</h3>
-                <p>このサイトの使用は、<a href="https://www.youtube.com/t/terms" target="_blank">YouTubeの利用規約</a>およびそのプライバシーポリシーに同意することを意味します。</p>
+                <h3>5. Internet Archive</h3>
+                <p>動画ファイルは<a href="https://archive.org/about/terms.php" target="_blank">Internet Archive</a>にホストされ、その規約が適用されます。</p>
 
                 <h3>6. 免責事項</h3>
                 <ul>

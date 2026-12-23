@@ -16,7 +16,7 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
-  // Never cache the comments backend, YouTube or broadcast media.
+  // Never cache the comments backend or broadcast media.
   if (url.origin !== location.origin) return;
   if (request.mode === 'navigate') {
     event.respondWith(fetch(request)

@@ -1,7 +1,8 @@
 # Darnafull
 
-Static, multi-language series-watching site with YouTube playback,
-synchronized dubbed-audio versions and a simulated 24/7 broadcast.
+Static, multi-language series-watching site with direct-file playback
+(Internet Archive) in Darnafull’s own player, language versions per
+episode and a simulated 24/7 broadcast.
 Deploys to GitHub Pages (`darnafull.online`) from committed build
 artifacts; source is layered ES modules in `src/`.
 
@@ -13,7 +14,7 @@ src/                        SOURCE — edit here, never assets/js|css
   app.js                    Router, views, wiring (thin)
   core/                     Pure, testable, no view knowledge
     config.js               Public runtime constants (no secrets, ever)
-    logic.js                Sync decisions, validation, escaping, routes
+    logic.js                Validation, escaping, routes
     broadcast-schedule.js   Pure schedule engine (position / guide / loop)
     utils.js                Shared browser helpers
   data/                     Content + language data
@@ -30,7 +31,7 @@ src/                        SOURCE — edit here, never assets/js|css
   features/                 Route/feature modules (lazy where noted)
     enhancements.js         Eager core: toast, search, favorites, chrome
     watch.js                Watch chunk entry (player + comments, lazy)
-    player.js               YouTube player + dub engine (free-running sync)
+    player.js               Own <video> player; version switch keeps place
     comments.js             Comments API, moderation lock, auto-refresh
     broadcast.js            Broadcast player (two-video crossfade, lazy)
     broadcast-ui.js         Broadcast control bar + channel OSD (lazy)
@@ -77,9 +78,10 @@ occur. **On each publish**: run `npm run build <new-version>`, run
 Add a series or episode in `src/data/catalogue.js`, add its title/description
 keys to **all four** languages in `src/data/i18n/*.js (all four files)`, and drop
 covers under `covers/` (800×450 and 1280×720, plus a JPG fallback).
-Each episode `versions` entry maps a version key (`original`, `arabic`,
-`japanese`, ...) to a YouTube video id; `original` is the visible video,
-the others are hidden audio players kept in sync by `src/features/player.js`.
+Each episode `versions` entry maps a version key (`japanese`, `english`,
+`arabic`, ...) to a complete direct video file (`src`, Internet Archive),
+optionally with a subtitle track (`subtitle: {src, lang, label}`); the
+first entry is the default and switching keeps the viewer's place.
 
 ## Broadcast channel (simulated 24/7 live)
 
