@@ -184,13 +184,19 @@ assert.equal(buildRoute({ view: 'video', seriesId: 'doraemon', episodeId: 'ep01'
 
 console.log('logic tests: all passed');
 
-// Doraemon ep01: three complete direct-file versions.
+// Doraemon ep01: one JP file; pure / EN subs / AR machine subs.
 {
   const ep = LIBRARY.series[0].episodes[0];
   assert.deepEqual(Object.keys(ep.versions), ['japanese', 'english', 'arabic']);
   for (const v of Object.values(ep.versions)) {
-    assert.match(v.src, /^https:\/\/archive\.org\/download\//);
+    assert.match(v.src, /^https:\/\//);
     assert.equal(v.id, undefined);
   }
-  assert.equal(ep.versions.english.subtitle.lang, 'en');
+  assert.equal(ep.versions.english.nameKey, 'englishSubtitled');
+  assert.equal(ep.versions.arabic.nameKey, 'arabicMachineSubtitled');
+  assert.equal(ep.versions.japanese.subtitle, undefined);
+  assert.equal(ep.versions.english.src, ep.versions.japanese.src);
+  assert.equal(ep.versions.arabic.src, ep.versions.japanese.src);
+  assert.match(ep.versions.english.subtitle.src, /ep01\.en\.vtt$/);
+  assert.match(ep.versions.arabic.subtitle.src, /ep01\.ar\.vtt$/);
 }

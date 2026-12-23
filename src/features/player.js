@@ -85,6 +85,14 @@ export const DubEngine = {
       if (version?.src) this.state.currentMode = mode;
       return;
     }
+    // Same file (subtitle-only versions): swap the track in place,
+    // playback continues without reloading or losing position.
+    if (video.getAttribute('src') === version.src) {
+      this.state.currentMode = mode;
+      this._applyAspect(version);
+      this._applySubtitle(version);
+      return;
+    }
     const wasPlaying = !video.paused && !video.ended;
     const time = video.currentTime || 0;
     const duration = video.duration || this._versions[this.state.currentMode]?.duration || 0;
