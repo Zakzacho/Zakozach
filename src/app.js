@@ -577,7 +577,6 @@ export const App = {
     const entries = Object.entries(versions);
     wrap.style.setProperty('--segments', String(entries.length));
     wrap.style.setProperty('--active-i', String(Math.max(0, entries.findIndex(([k]) => k === activeMode))));
-    wrap.classList.toggle('is-dubbing', activeMode !== 'japanese');
     wrap.innerHTML = '<span class="dub-indicator" aria-hidden="true"></span>' + entries.map(([key, version]) => `
       <button type="button" class="dub-btn${key === activeMode ? ' active' : ''}"
         data-dub="${esc(key)}" aria-pressed="${key === activeMode}" aria-label="${esc(I18n.t(version.nameKey))}">
@@ -627,7 +626,6 @@ export const App = {
     const wrap = document.getElementById('dubButtons');
     if (wrap) {
       wrap.style.setProperty('--active-i', String(Math.max(0, btns.findIndex((b) => b.dataset.dub === versionKey))));
-      wrap.classList.toggle('is-dubbing', versionKey !== 'japanese');
     }
     this._updateStatusIndicator(versionKey);
     this._updateDubToggleUi();

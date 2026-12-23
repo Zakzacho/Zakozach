@@ -1836,9 +1836,9 @@ button:not(:disabled):active, a:active, [role="button"]:active {
 .dub-eq { display:inline-flex; align-items:flex-end; gap:2px; height:13px; opacity:0; transform:scale(.7); transition:opacity .2s,transform .2s; }
 .dub-eq i { width:3px; height:5px; border-radius:2px; background:#fff; }
 .dub-btn.active .dub-eq { opacity:1; transform:none; }
-.dub-buttons.is-dubbing .dub-btn.active .dub-eq i { animation:dubEq .9s ease-in-out infinite; }
-.dub-buttons.is-dubbing .dub-btn.active .dub-eq i:nth-child(2) { animation-delay:.18s; }
-.dub-buttons.is-dubbing .dub-btn.active .dub-eq i:nth-child(3) { animation-delay:.36s; }
+.dub-btn.active .dub-eq i { animation:dubEq .9s ease-in-out infinite; }
+.dub-btn.active .dub-eq i:nth-child(2) { animation-delay:.18s; }
+.dub-btn.active .dub-eq i:nth-child(3) { animation-delay:.36s; }
 @keyframes dubEq { 0%,100% { height:5px; } 50% { height:13px; } }
 @media (max-width:680px) {
   .video-header { padding:10px 13px; }
@@ -1848,7 +1848,7 @@ button:not(:disabled):active, a:active, [role="button"]:active {
 }
 @media (prefers-reduced-motion: reduce) {
   .dub-indicator,.dub-eq { transition:none; }
-  .dub-buttons.is-dubbing .dub-btn.active .dub-eq i { animation:none; height:9px; }
+  .dub-btn.active .dub-eq i { animation:none; height:9px; }
 }
 /* Dub switch: defeat legacy mobile stacking */
 @media (max-width:680px) {
