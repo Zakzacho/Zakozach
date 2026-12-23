@@ -28,12 +28,10 @@ export const DubEngine = {
 
     const video = document.createElement('video');
     video.className = 'watch-video';
-    // Playlist episodes span several files: native controls would
-    // show only the current part's duration, so they get a custom
-    // bar over one virtual timeline (see _buildPlaylistControls).
-    const isPlaylist = Object.values(this._versions)
-      .some((v) => v?.playlist?.length > 1);
-    video.controls = !isPlaylist;
+    // One unified custom player for every episode (single file or
+    // playlist): native controls differ per browser and would show
+    // only the current part's duration for playlist episodes.
+    video.controls = false;
     video.playsInline = true;
     video.preload = 'metadata';
     if (poster) video.poster = poster;
@@ -59,7 +57,7 @@ export const DubEngine = {
       if (generation === this._generation) this.state.isReady = true;
     });
     container.replaceChildren(video);
-    if (isPlaylist) this._buildPlaylistControls(container, video);
+    this._buildControls(container, video, generation);
   },
 
   _totalDuration() {
@@ -75,70 +73,256 @@ export const DubEngine = {
     return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
   },
 
-  /** One seek bar + clock across all parts of a playlist episode,
-   *  so time/progress read as a single episode (e.g. 0:00 / 13:03)
-   *  instead of restarting at each part. */
-  _buildPlaylistControls(container, video) {
-    const bar = document.createElement('div');
-    bar.className = 'playlist-controls';
-    bar.dir = 'ltr';
-    const playBtn = document.createElement('button');
-    playBtn.type = 'button';
-    playBtn.className = 'playlist-btn';
-    playBtn.setAttribute('aria-label', 'Play / pause');
-    const seek = document.createElement('input');
-    seek.type = 'range';
-    seek.className = 'playlist-seek';
-    seek.min = '0';
-    seek.step = '0.1';
-    seek.setAttribute('aria-label', 'Seek');
-    const clock = document.createElement('span');
-    clock.className = 'playlist-clock';
-    const fsBtn = document.createElement('button');
-    fsBtn.type = 'button';
-    fsBtn.className = 'playlist-btn';
-    fsBtn.setAttribute('aria-label', 'Fullscreen');
-    fsBtn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
-    bar.append(playBtn, seek, clock, fsBtn);
-    container.append(bar);
+  /** Unified smart controls for ALL episodes: one virtual timeline
+   *  (playlist parts included), auto-hiding bar, tap / double-tap,
+   *  buffering + error-retry states, mute, PiP and fullscreen. */
+  _buildControls(container, video, generation) {
+    container.classList.add('watch-player');
+    container.tabIndex = 0;
+    container.setAttribute('aria-label', 'Darnafull video player');
+    const icon = (paths, fill = false) =>
+      `<svg viewBox="0 0 24 24" width="20" height="20" ${fill ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'} aria-hidden="true">${paths}</svg>`;
+    const ICONS = {
+      play: icon('<path d="M8 5.5v13l11-6.5z"/>', true),
+      pause: icon('<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>', true),
+      replay: icon('<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>'),
+      volume: icon('<path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>'),
+      muted: icon('<path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 5 6M21 9l-5 6"/>'),
+      pip: icon('<rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="12" width="6" height="4" rx="1" fill="currentColor" stroke="none"/>'),
+      expand: icon('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),
+      shrink: icon('<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>'),
+    };
+    const ui = document.createElement('div');
+    ui.className = 'player-ui';
+    ui.dir = 'ltr';
+    ui.innerHTML = `
+      <button type="button" class="player-center" aria-label="Play"></button>
+      <div class="player-spinner" aria-hidden="true"><span></span></div>
+      <div class="player-flash" aria-hidden="true"></div>
+      <div class="player-error hidden" role="alert">
+        <p>تعذّر تشغيل الفيديو</p>
+        <button type="button" class="player-retry">إعادة المحاولة</button>
+      </div>
+      <div class="player-bar player-dock">
+        <div class="player-seekrow">
+          <input type="range" class="player-seek" min="0" step="0.1" value="0" aria-label="Seek">
+          <div class="player-ticks" aria-hidden="true"></div>
+        </div>
+        <div class="player-btnrow">
+          <button type="button" class="player-btn" data-act="play" aria-label="Play / pause"></button>
+          <button type="button" class="player-btn" data-act="mute" aria-label="Mute / unmute"></button>
+          <span class="player-clock">0:00 / 0:00</span>
+          <span class="player-spacer"></span>
+          <button type="button" class="player-btn" data-act="pip" aria-label="Picture in picture">${ICONS.pip}</button>
+          <button type="button" class="player-btn" data-act="fs" aria-label="Fullscreen"></button>
+        </div>
+      </div>`;
+    container.append(ui);
+    const center = ui.querySelector('.player-center');
+    const spinner = ui.querySelector('.player-spinner');
+    const flash = ui.querySelector('.player-flash');
+    const errorBox = ui.querySelector('.player-error');
+    const seek = ui.querySelector('.player-seek');
+    const clock = ui.querySelector('.player-clock');
+    const btn = (act) => ui.querySelector(`[data-act="${act}"]`);
+    const playBtn = btn('play'); const muteBtn = btn('mute');
+    const pipBtn = btn('pip'); const fsBtn = btn('fs');
+    if (!document.pictureInPictureEnabled && !video.webkitSetPresentationMode) pipBtn.remove();
+    video.muted = !!this._muted;
+    if (this._volume != null) video.volume = this._volume;
 
-    const icon = (playing) => {
-      playBtn.innerHTML = playing
-        ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'
-        : '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>';
-    };
     let scrubbing = false;
-    const sync = () => {
-      const total = this._totalDuration();
-      seek.max = String(total || 0);
-      if (!scrubbing) seek.value = String(this._globalTime());
-      clock.textContent = `${this._fmt(scrubbing ? Number(seek.value) : this._globalTime())} / ${this._fmt(Math.round(total))}`;
-      icon(!video.paused && !video.ended);
+    let hideTimer = null;
+    let flashTimer = null;
+    let buffering = false;
+    const alive = () => generation === this._generation && this._video === video;
+    const showControls = () => {
+      container.classList.remove('controls-hidden');
+      clearTimeout(hideTimer);
+      if (!video.paused && !video.ended && !scrubbing) {
+        hideTimer = setTimeout(() => {
+          if (alive() && !video.paused && !container.matches(':hover,:focus-within')) {
+            container.classList.add('controls-hidden');
+          }
+        }, 2600);
+      }
     };
-    this._syncPlaylistControls = sync;
-    for (const ev of ['timeupdate', 'play', 'pause', 'loadedmetadata', 'ended', 'seeked']) {
+    this._showControls = showControls;
+    const setBuffering = (on) => {
+      buffering = on;
+      spinner.classList.toggle('is-on', on && !video.paused && !video.ended);
+    };
+    const sync = () => {
+      if (!alive()) return;
+      const total = this._totalDuration();
+      const now = scrubbing ? Number(seek.value) : this._globalTime();
+      seek.max = String(total || 0);
+      if (!scrubbing) seek.value = String(now);
+      const pct = total ? Math.min(100, (now / total) * 100) : 0;
+      let bufferedPct = pct;
+      try {
+        const version = this._versions[this.state.currentMode];
+        const offset = this._partOffset(version, this._partIndex);
+        for (let i = 0; i < video.buffered.length; i++) {
+          if (video.buffered.start(i) <= video.currentTime + 0.5) {
+            bufferedPct = Math.max(bufferedPct,
+              total ? ((offset + video.buffered.end(i)) / total) * 100 : 0);
+          }
+        }
+      } catch { /* buffered unavailable */ }
+      seek.style.setProperty('--played', `${pct}%`);
+      const ticks = ui.querySelector('.player-ticks');
+      const parts = this._versions[this.state.currentMode]?.playlist ?? [];
+      const tickKey = parts.length > 1 ? `${this.state.currentMode}:${parts.length}` : '';
+      if (ticks.dataset.key !== tickKey) {
+        ticks.dataset.key = tickKey;
+        ticks.innerHTML = parts.slice(0, -1).map((_, i) => {
+          const at = total ? (this._partOffset(this._versions[this.state.currentMode], i + 1) / total) * 100 : 0;
+          return `<i style="left:${at}%"></i>`;
+        }).join('');
+      }
+      seek.style.setProperty('--buffered', `${Math.min(100, bufferedPct)}%`);
+      clock.textContent = `${this._fmt(now)} / ${this._fmt(Math.round(total))}`;
+      const playing = !video.paused && !video.ended;
+      playBtn.innerHTML = playing ? ICONS.pause : ICONS.play;
+      center.innerHTML = video.ended ? ICONS.replay
+        : '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6.5 9.5V20h11V9.5"/><path d="M10.2 16.8v-4.6l4 2.3z" fill="currentColor" stroke="none"/></svg>';
+      center.classList.toggle('is-visible', !playing && !buffering);
+      center.setAttribute('aria-label', video.ended ? 'Replay' : 'Play');
+      muteBtn.innerHTML = (video.muted || video.volume === 0) ? ICONS.muted : ICONS.volume;
+      fsBtn.innerHTML = document.fullscreenElement ? ICONS.shrink : ICONS.expand;
+      container.classList.toggle('is-playing', playing);
+      // Only (re)arm auto-hide on the play transition: sync runs on
+      // every timeupdate and would otherwise postpone hiding forever.
+      if (playing && !sync._wasPlaying) showControls();
+      if (!playing) { clearTimeout(hideTimer); container.classList.remove('controls-hidden'); }
+      sync._wasPlaying = playing;
+      this._maybePreloadNext();
+    };
+    this._syncControls = sync;
+    for (const ev of ['timeupdate', 'play', 'pause', 'loadedmetadata',
+      'durationchange', 'ended', 'seeked', 'volumechange', 'progress']) {
       video.addEventListener(ev, sync);
     }
-    playBtn.addEventListener('click', () => {
-      if (video.paused || video.ended) video.play().catch(() => {});
-      else video.pause();
+    for (const ev of ['waiting', 'stalled', 'seeking']) {
+      video.addEventListener(ev, () => { if (alive()) { setBuffering(true); sync(); } });
+    }
+    video.addEventListener('seeked', () => { if (alive() && video.paused) { setBuffering(false); sync(); } });
+    for (const ev of ['playing', 'canplay']) {
+      video.addEventListener(ev, () => { if (alive()) { setBuffering(false); errorBox.classList.add('hidden'); sync(); } });
+    }
+    video.addEventListener('error', () => {
+      if (!alive() || !video.getAttribute('src')) return;
+      setBuffering(false);
+      errorBox.classList.remove('hidden');
+      container.classList.remove('controls-hidden');
+      sync();
     });
-    video.addEventListener('click', () => {
-      if (video.paused || video.ended) video.play().catch(() => {});
-      else video.pause();
+    ui.querySelector('.player-retry').addEventListener('click', () => {
+      errorBox.classList.add('hidden');
+      const at = this._globalTime();
+      this._loadPart(this._partIndex, Math.max(0, at - this._partOffset(
+        this._versions[this.state.currentMode], this._partIndex)), true);
+      // _loadPart needs a src even for single-file versions.
+      if (!video.getAttribute('src')) this._seekGlobal(at, true);
     });
-    seek.addEventListener('input', () => { scrubbing = true; sync(); });
+    const togglePlay = () => {
+      if (video.ended) { this._seekGlobal(0, true); return; }
+      if (video.paused) video.play().catch(() => sync());
+      else video.pause();
+      showControls();
+    };
+    playBtn.addEventListener('click', togglePlay);
+    center.addEventListener('click', togglePlay);
+    muteBtn.addEventListener('click', () => {
+      video.muted = !video.muted;
+      if (!video.muted && video.volume === 0) video.volume = 1;
+      this._muted = video.muted; this._volume = video.volume;
+      sync(); showControls();
+    });
+    pipBtn.addEventListener('click', async () => {
+      try {
+        if (document.pictureInPictureElement) await document.exitPictureInPicture();
+        else if (video.requestPictureInPicture) await video.requestPictureInPicture();
+        else video.webkitSetPresentationMode?.('picture-in-picture');
+      } catch { /* PiP unavailable */ }
+    });
+    fsBtn.addEventListener('click', () => this._toggleFullscreen(container, video));
+    const onFsChange = () => { if (alive()) { sync(); showControls(); } };
+    document.addEventListener('fullscreenchange', onFsChange);
+    this._fsListener = onFsChange;
+    seek.addEventListener('input', () => { scrubbing = true; sync(); showControls(); });
     seek.addEventListener('change', () => {
       const wasPlaying = !video.paused && !video.ended;
       scrubbing = false;
       this._seekGlobal(Number(seek.value), wasPlaying);
-      sync();
+      sync(); showControls();
     });
-    fsBtn.addEventListener('click', () => {
-      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-      else container.requestFullscreen?.().catch(() => {});
+    // Tap: show controls if hidden, else play/pause. Double-tap on a
+    // side seeks -/+10s (physical side, RTL-safe) with a flash hint.
+    let tapTimer = null;
+    video.addEventListener('click', (e) => {
+      if (tapTimer) {
+        clearTimeout(tapTimer); tapTimer = null;
+        const rect = video.getBoundingClientRect();
+        const side = (e.clientX - rect.left) / rect.width;
+        const delta = side < 0.4 ? -10 : side > 0.6 ? 10 : 0;
+        if (delta) {
+          this._seekGlobal(this._globalTime() + delta, !video.paused);
+          flash.textContent = delta > 0 ? '+10s' : '−10s';
+          flash.className = `player-flash is-on ${delta > 0 ? 'is-right' : 'is-left'}`;
+          clearTimeout(flashTimer);
+          flashTimer = setTimeout(() => flash.classList.remove('is-on'), 650);
+        } else this._toggleFullscreen(container, video);
+        showControls();
+        return;
+      }
+      tapTimer = setTimeout(() => {
+        tapTimer = null;
+        if (!alive()) return;
+        if (container.classList.contains('controls-hidden')) showControls();
+        else togglePlay();
+      }, 260);
+    });
+    container.addEventListener('pointermove', () => { if (alive()) showControls(); });
+    container.addEventListener('keydown', (e) => {
+      if (!alive() || e.target.closest('input,textarea,select,button')) return;
+      const k = e.key.toLowerCase();
+      if (k === ' ' || k === 'k') { e.preventDefault(); e.stopPropagation(); togglePlay(); }
+      else if (k === 'arrowright') { e.preventDefault(); e.stopPropagation(); this._seekGlobal(this._globalTime() + 10, !video.paused); }
+      else if (k === 'arrowleft') { e.preventDefault(); e.stopPropagation(); this._seekGlobal(this._globalTime() - 10, !video.paused); }
+      else if (k === 'm') { muteBtn.click(); }
+      else if (k === 'f') { this._toggleFullscreen(container, video); }
+      else if (k === 'arrowup') { e.preventDefault(); video.muted = false; video.volume = Math.min(1, video.volume + 0.1); }
+      else if (k === 'arrowdown') { e.preventDefault(); video.volume = Math.max(0, video.volume - 0.1); }
+      showControls();
     });
     sync();
+  },
+
+  _toggleFullscreen(container, video) {
+    if (document.fullscreenElement) { document.exitFullscreen().catch(() => {}); return; }
+    if (container.requestFullscreen) container.requestFullscreen().catch(() => {
+      video.webkitEnterFullscreen?.();
+    });
+    else video.webkitEnterFullscreen?.();
+  },
+
+  /** Warm the next playlist part shortly before the boundary so the
+   *  segment transition does not stall on a cold Archive request. */
+  _maybePreloadNext() {
+    const version = this._versions[this.state.currentMode];
+    const parts = version?.playlist ?? [];
+    const next = parts[this._partIndex + 1];
+    if (!next || !this._video || this._preloadedSrc === next.src) return;
+    const remaining = (this._video.duration || 0) - this._video.currentTime;
+    if (remaining > 25 || this._video.paused) return;
+    this._preloadedSrc = next.src;
+    const warm = document.createElement('video');
+    warm.preload = 'metadata';
+    warm.muted = true;
+    warm.src = next.src;
+    this._warmVideo = warm;
   },
 
   _partSrc(version, index) {
@@ -163,15 +347,16 @@ export const DubEngine = {
     const src = this._partSrc(version, index);
     if (!video || !src) return;
     this._partIndex = index;
+    const token = (this._loadToken = (this._loadToken || 0) + 1);
     this.state.isReady = false;
-    this._syncPlaylistControls?.();
+    this._syncControls?.();
     const generation = this._generation;
     video.src = src;
     video.load();
     this._applyAspect(version);
     this._applySubtitle(version);
     video.addEventListener('loadedmetadata', () => {
-      if (generation !== this._generation) return;
+      if (generation !== this._generation || token !== this._loadToken) return;
       this.state.isReady = true;
       if (localTime > 0) {
         try { video.currentTime = localTime; } catch { /* not ready */ }
@@ -180,19 +365,12 @@ export const DubEngine = {
     }, { once: true });
   },
 
-  /** Some Archive derivatives carry an anamorphic stretch; pin the
-   *  picture to its true aspect inside the 16:9 frame. */
-  _applyAspect(version) {
-    const video = this._video;
-    if (!video) return;
-    video.dataset.aspect = version?.aspect ?? '';
-    // The 16:9 poster stays undistorted until playback starts.
-    video.classList.toggle('is-43', version?.aspect === '4/3' && !video.paused);
-    if (!video.dataset.aspectBound) {
-      video.dataset.aspectBound = '1';
-      video.addEventListener('playing', () =>
-        video.classList.toggle('is-43', video.dataset.aspect === '4/3'));
-    }
+  _applyAspect() {
+    // Picture is always object-fit:contain (CSS): true aspect in the
+    // 16:9 frame and in portrait/landscape fullscreen, black bars
+    // instead of any stretch. (The old is-43 width:75%+fill rule
+    // stretched vertically in portrait fullscreen.)
+    this._video?.classList.remove('is-43');
   },
 
   /** Attach the version's subtitle track (e.g. English), if any. */
@@ -240,14 +418,16 @@ export const DubEngine = {
       this.state.currentMode = mode;
       this._applyAspect(version);
       this._applySubtitle(version);
+      this._syncControls?.();
       return;
     }
     const wasPlaying = !video.paused && !video.ended;
     const time = this._globalTime();
-    const duration = this._versions[this.state.currentMode]?.duration
-      || video.duration || 0;
+    const duration = this._totalDuration() || video.duration || 0;
     this.state.currentMode = mode;
-    const newDuration = version.duration || 0;
+    const newDuration = version.playlist?.length
+      ? version.playlist.reduce((sum, p) => sum + (p.duration || 0), 0)
+      : version.duration || 0;
     // Same moment when the files run the same length; otherwise
     // the same proportion through the episode.
     const target = duration && newDuration
@@ -263,8 +443,7 @@ export const DubEngine = {
     if (!video) return null;
     return {
       time: this._globalTime(),
-      duration: this._versions[this.state.currentMode]?.duration
-        || video.duration || 0,
+      duration: this._totalDuration() || video.duration || 0,
       state: video.paused ? 2 : 1,
       mode: this.state.currentMode,
     };
@@ -301,12 +480,19 @@ export const DubEngine = {
       this._loadPart(index, local, autoplay);
     }
   },
-  seekMain(seconds) { this._seekGlobal(seconds); },
+  seekMain(seconds) { this._seekGlobal(seconds, !!this._video && !this._video.paused && !this._video.ended); },
   pauseMain() { this._video?.pause(); },
   playMain() { this._video?.play().catch(() => { /* autoplay policy */ }); },
 
   cleanup() {
     this._generation += 1;
+    if (this._fsListener) {
+      document.removeEventListener('fullscreenchange', this._fsListener);
+      this._fsListener = null;
+    }
+    if (this._warmVideo) { this._warmVideo.removeAttribute('src'); this._warmVideo = null; }
+    this._preloadedSrc = null;
+    document.getElementById('videoContainer')?.classList.remove('controls-hidden', 'is-playing');
     if (this._video) {
       this._video.pause();
       this._video.removeAttribute('src');
