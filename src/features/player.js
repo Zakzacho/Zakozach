@@ -136,18 +136,34 @@ export const DubEngine = {
     let flashTimer = null;
     let buffering = false;
     const alive = () => generation === this._generation && this._video === video;
-    const showControls = () => {
-      container.classList.remove('controls-hidden');
-      clearTimeout(hideTimer);
-      if (!video.paused && !video.ended && !scrubbing) {
-        hideTimer = setTimeout(() => {
-          if (alive() && !video.paused && !container.matches(':hover,:focus-within')) {
-            container.classList.add('controls-hidden');
-          }
-        }, 2600);
+    // Auto-hide 1.8s after the last interaction while playing.
+    // (The old 2.6s timer also refused to hide while :hover /
+    // :focus-within matched — sticky hover on touch screens meant
+    // it practically never hid — and pointermove kept re-arming it.)
+    const hideControls = () => {
+      clearTimeout(hideTimer); hideTimer = null;
+      if (alive() && !scrubbing && errorBox.classList.contains('hidden')) {
+        container.classList.add('controls-hidden');
       }
     };
+    const showControls = () => {
+      container.classList.remove('controls-hidden');
+      clearTimeout(hideTimer); hideTimer = null;
+      if (!video.paused && !video.ended && !scrubbing) {
+        hideTimer = setTimeout(hideControls, 1800);
+      }
+    };
+    const toggleControls = () => {
+      if (container.classList.contains('controls-hidden')) showControls();
+      else hideControls();
+    };
     this._showControls = showControls;
+    // Tapping anywhere else on the page hides the controls at once.
+    const onOutsideTap = (e) => {
+      if (alive() && !container.contains(e.target)) hideControls();
+    };
+    document.addEventListener('pointerdown', onOutsideTap, true);
+    this._outsideListener = onOutsideTap;
     const setBuffering = (on) => {
       buffering = on;
       spinner.classList.toggle('is-on', on && !video.paused && !video.ended);
@@ -195,7 +211,11 @@ export const DubEngine = {
       // Only (re)arm auto-hide on the play transition: sync runs on
       // every timeupdate and would otherwise postpone hiding forever.
       if (playing && !sync._wasPlaying) showControls();
-      if (!playing) { clearTimeout(hideTimer); container.classList.remove('controls-hidden'); }
+      // Force-show only on the pause/end transition (and first sync),
+      // so a manual tap-to-hide while paused is not undone by sync.
+      if (!playing && sync._wasPlaying !== false) {
+        clearTimeout(hideTimer); container.classList.remove('controls-hidden');
+      }
       sync._wasPlaying = playing;
       this._maybePreloadNext();
     };
@@ -246,6 +266,7 @@ export const DubEngine = {
         else if (video.requestPictureInPicture) await video.requestPictureInPicture();
         else video.webkitSetPresentationMode?.('picture-in-picture');
       } catch { /* PiP unavailable */ }
+      showControls();
     });
     fsBtn.addEventListener('click', () => this._toggleFullscreen(container, video));
     const onFsChange = () => { if (alive()) { sync(); showControls(); } };
@@ -258,17 +279,23 @@ export const DubEngine = {
       this._seekGlobal(Number(seek.value), wasPlaying);
       sync(); showControls();
     });
-    // Tap: show controls if hidden, else play/pause. Double-tap on a
-    // side seeks -/+10s (physical side, RTL-safe) with a flash hint.
-    let tapTimer = null;
+    // Single tap toggles the controls instantly (show if hidden,
+    // hide if shown) and never pauses — pausing is the centre /
+    // bar play button. A second tap within 320ms is a double-tap:
+    // sides seek -/+10s (physical side, RTL-safe) with a flash
+    // hint, centre toggles fullscreen; controls re-show briefly
+    // as feedback, then auto-hide.
+    let lastTapAt = 0;
     video.addEventListener('click', (e) => {
-      if (tapTimer) {
-        clearTimeout(tapTimer); tapTimer = null;
+      if (!alive()) return;
+      const now = performance.now();
+      if (now - lastTapAt < 320) {
+        lastTapAt = 0;
         const rect = video.getBoundingClientRect();
         const side = (e.clientX - rect.left) / rect.width;
         const delta = side < 0.4 ? -10 : side > 0.6 ? 10 : 0;
         if (delta) {
-          this._seekGlobal(this._globalTime() + delta, !video.paused);
+          this._seekGlobal(this._globalTime() + delta, !video.paused && !video.ended);
           flash.textContent = delta > 0 ? '+10s' : '−10s';
           flash.className = `player-flash is-on ${delta > 0 ? 'is-right' : 'is-left'}`;
           clearTimeout(flashTimer);
@@ -277,14 +304,15 @@ export const DubEngine = {
         showControls();
         return;
       }
-      tapTimer = setTimeout(() => {
-        tapTimer = null;
-        if (!alive()) return;
-        if (container.classList.contains('controls-hidden')) showControls();
-        else togglePlay();
-      }, 260);
+      lastTapAt = now;
+      toggleControls();
     });
-    container.addEventListener('pointermove', () => { if (alive()) showControls(); });
+    // Desktop: mouse movement reveals controls (and the cursor);
+    // they hide again 1.8s after the mouse stops. Touch pointer
+    // moves must not re-arm the timer — that kept controls up.
+    container.addEventListener('pointermove', (e) => {
+      if (alive() && e.pointerType === 'mouse') showControls();
+    });
     container.addEventListener('keydown', (e) => {
       if (!alive() || e.target.closest('input,textarea,select,button')) return;
       const k = e.key.toLowerCase();
@@ -489,6 +517,10 @@ export const DubEngine = {
     if (this._fsListener) {
       document.removeEventListener('fullscreenchange', this._fsListener);
       this._fsListener = null;
+    }
+    if (this._outsideListener) {
+      document.removeEventListener('pointerdown', this._outsideListener, true);
+      this._outsideListener = null;
     }
     if (this._warmVideo) { this._warmVideo.removeAttribute('src'); this._warmVideo = null; }
     this._preloadedSrc = null;
