@@ -246,7 +246,9 @@ export const BroadcastUI = {
     // size as the previous drawn badges (assets are 3x for retina).
     const src = id === 'spies'
       ? 'assets/programme-spies.svg'
-      : 'assets/programme-classic.svg';
+      : id === 'ppg'
+        ? 'assets/programme-ppg.svg'
+        : 'assets/programme-classic.svg';
     return `<img class="programme-logo programme-logo-${id}" src="${src}" alt="" aria-hidden="true" width="42" height="42" loading="lazy" decoding="async">`;
   },
 

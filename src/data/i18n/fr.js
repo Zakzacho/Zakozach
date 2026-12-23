@@ -103,6 +103,7 @@ export default {
  "programmesMenu": "Menu",
  "programmeClassic": "Dessins classiques",
  "programmeSpies": "Totally Spies!",
+ "programmePpg": "Les Supers Nanas",
  "mainProgramme": "Principal",
  "chooseProgramme": "Choisir un programme",
  "programmeEpisodes": "épisodes",

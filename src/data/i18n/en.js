@@ -103,6 +103,7 @@ export default {
  "programmesMenu": "Menu",
  "programmeClassic": "Classic Cartoons",
  "programmeSpies": "Totally Spies!",
+ "programmePpg": "The Powerpuff Girls",
  "mainProgramme": "Main",
  "chooseProgramme": "Choose a programme",
  "programmeEpisodes": "episodes",

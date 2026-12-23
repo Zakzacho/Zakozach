@@ -103,6 +103,7 @@ export default {
  "programmesMenu": "メニュー",
  "programmeClassic": "クラシックアニメ",
  "programmeSpies": "トータリー・スパイズ！",
+ "programmePpg": "パワーパフガールズ",
  "mainProgramme": "メイン",
  "chooseProgramme": "番組を選ぶ",
  "programmeEpisodes": "話",

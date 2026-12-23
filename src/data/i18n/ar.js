@@ -103,6 +103,7 @@ export default {
  "programmesMenu": "القائمة",
  "programmeClassic": "رسوم كلاسيكية",
  "programmeSpies": "الجاسوسات",
+ "programmePpg": "فتيات القوة",
  "mainProgramme": "الرئيسي",
  "chooseProgramme": "اختر برنامجًا",
  "programmeEpisodes": "حلقة",

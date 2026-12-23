@@ -32,6 +32,20 @@ export const PROGRAMMES = [
       return { blocks: m.SPIES_BLOCKS, epochMs: m.SPIES_EPOCH_MS };
     },
   },
+  {
+    id: 'ppg',
+    main: false,
+    logo: 'ppg',
+    titleKey: 'programmePpg',
+    // 80: Arabic-dub eps 1-23 + original English S2E11-S6E13 and
+    // the two specials — load() re-syncs from the real list.
+    episodes: 80,
+    load: async () => {
+      const m = await import('./ppg-data.js');
+      PROGRAMMES[2].episodes = m.PPG_BLOCKS.length;
+      return { blocks: m.PPG_BLOCKS, epochMs: m.PPG_EPOCH_MS };
+    },
+  },
 ];
 
 export const MAIN_PROGRAMME = PROGRAMMES[0];

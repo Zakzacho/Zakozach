@@ -100,7 +100,8 @@ for (const block of BROADCAST_BLOCKS) {
 // Programmes: classic is main/default; spies = S1-S6 complete (128 dubbed + 28 English).
 assert.equal(MAIN_PROGRAMME.id, 'classic');
 assert.equal(MAIN_PROGRAMME.main, true);
-assert.deepEqual(PROGRAMMES.map((p) => p.id), ['classic', 'spies']);
+assert.deepEqual(PROGRAMMES.map((p) => p.id), ['classic', 'spies', 'ppg']);
+assert.equal(PROGRAMMES[2].episodes, 80);
 assert.equal(PROGRAMMES[1].episodes, 156);
 assert.equal(SPIES_BLOCKS.length, 156);
 assert.ok(Number.isFinite(SPIES_EPOCH_MS));
