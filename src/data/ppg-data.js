@@ -1,47 +1,41 @@
 // «فتيات القوة» (The Powerpuff Girls, 1998) — third broadcast
-// programme, ordered first-to-last. Arabic dub: episodes 1-23 as
-// numbered by their Archive sources (items fataiat_alqua_* plus
-// videoplayback_20260425 for ep 1; 640x480, mixed broadcast
-// recordings with channel logos burned in — CN بالعربية /
-// السومرية kids — and ep 20 is a single segment, ~10 min). No
-// Arabic-dub files beyond ep 23 were found on Archive (searched
-// 2026-12-23), so the rest plays in original English, badged
-// «إنجليزي» like «الجاسوسات»: from S2E11 to S6E13 plus the two
-// specials (Christmas, Rule!!!) at the end, from item
-// the-powerpuff-girls-1998-the-complete-series (635x480 MPEG4,
-// file name rebuilt from season/episode/title below). The Arabic
-// numbering is the source's own and was not frame-matched episode
-// by episode, so the Arabic/English seam at ep 23/24 is probable,
-// not audited. Total 80 blocks, loop 29:02:49. Durations exact
-// from the Archive metadata API. Loaded lazily like spies-data.
+// programme, ordered first-to-last, all in original English for
+// uniformity (Zakaria's choice 2026-12-23: the 23 Arabic-dub
+// episodes found on Archive were replaced by their English
+// originals, since the rest has no Arabic-dub files on Archive).
+// Source: item the-powerpuff-girls-1998-the-complete-series
+// (635x480 MPEG4, file name rebuilt from season/episode/title
+// below): S1E01-S6E13 plus the two specials (Christmas, Rule!!!)
+// at the end. No «إنجليزي» badge — the whole programme is English.
+// Durations exact from the Archive metadata API. Loaded lazily
+// like spies-data.
 export const PPG_EPOCH_MS = Date.UTC(2026, 11, 21, 23, 0, 0);
 
-// ['ar', sourceEpisode, item, file, seconds] |
 // ['en', season, episode|'S1', englishTitle, seconds]
 const ROWS = [
-  ['ar', 1, 'videoplayback_20260425', 'videoplayback.mp4', 1049.54],
-  ['ar', 2, 'fataiat_alqua_02', 'fataiat_alqua_02.mp4', 1218.13],
-  ['ar', 3, 'fataiat_alqua_04', 'fataiat_alqua_04.mp4', 1211.0],
-  ['ar', 4, 'fataiat_alqua_03', 'fataiat_alqua_03.mp4', 1185.54],
-  ['ar', 5, 'fataiat_alqua_05', 'fataiat_alqua_05.mp4', 1338.75],
-  ['ar', 6, 'fataiat_alqua_06', 'fataiat_alqua_06.mp4', 1305.38],
-  ['ar', 7, 'fataiat_alqua_07', 'fataiat_alqua_07.mp4', 1138.58],
-  ['ar', 8, 'fataiat_alqua_08', 'fataiat_alqua_08.mp4', 1241.67],
-  ['ar', 9, 'fataiat_alqua_09', 'fataiat_alqua_09.mp4', 1182.04],
-  ['ar', 10, 'fataiat_alqua_10', 'fataiat_alqua_10.mp4', 1338.38],
-  ['ar', 11, 'fataiat_alqua_11', 'fataiat_alqua_11.mp4', 1135.71],
-  ['ar', 12, 'fataiat_alqua_12', 'fataiat_alqua_12.mp4', 1103.0],
-  ['ar', 13, 'fataiat_alqua_13', 'fataiat_alqua_13.mp4', 1246.42],
-  ['ar', 14, 'fataiat_alqua_14', 'fataiat_alqua_14.mp4', 1052.21],
-  ['ar', 15, 'fataiat_alqua_16', 'fataiat_alqua_16.mp4', 1092.13],
-  ['ar', 16, 'fataiat_alqua_15', 'fataiat_alqua_15.mp4', 1326.92],
-  ['ar', 17, 'fataiat_alqua_17', 'fataiat_alqua_17.mp4', 1259.04],
-  ['ar', 18, 'fataiat_alqua_18', 'fataiat_alqua_18.mp4', 1328.83],
-  ['ar', 19, 'fataiat_alqua_20', 'fataiat_alqua_20.mp4', 1064.92],
-  ['ar', 20, 'fataiat_alqua_19', 'fataiat_alqua_19.mp4', 618.38],
-  ['ar', 21, 'fataiat_alqua_21', 'fataiat_alqua_21.mp4', 1333.34],
-  ['ar', 22, 'fataiat_alqua_22', 'fataiat_alqua_22.mp4', 1427.79],
-  ['ar', 23, 'fataiat_alqua_23', 'fataiat_alqua_23.mp4', 1170.71],
+  ['en', 1, '01', 'Insect Inside - Powerpuff Bluff', 1365.35],
+  ['en', 1, '02', 'Monkey See, Doggie Do - Mommy Fearest', 1363.28],
+  ['en', 1, '03', 'Octi Evil - Geshundfight', 1358.14],
+  ['en', 1, '04', 'Buttercrush - Fuzzy Logic', 1319.02],
+  ['en', 1, '05', 'Boogie Frights - Abracadaver', 1359.94],
+  ['en', 1, '06', 'Telephonies - Tough Love', 1361.94],
+  ['en', 1, '07', 'Major Competition - Mr. Mojo’s Rising', 1352.87],
+  ['en', 1, '08', 'Paste Makes Waste - Ice Sore', 1357.44],
+  ['en', 1, '09', 'Bubblevicious - The Bare Facts', 1320.9],
+  ['en', 1, '10', 'Cat Man Do - Impeach Fuzz', 1375.73],
+  ['en', 1, '11', 'Just Another Manic Mojo - Mime for a Change', 1401.08],
+  ['en', 1, '12', 'The Rowdyruff Boys', 1323.5],
+  ['en', 1, '13', 'Uh Oh Dynamo', 1182.4],
+  ['en', 2, '01', 'Stuck Up, Up and Away - Schoolhouse Rocked', 1409.76],
+  ['en', 2, '02', 'Collect Her - Supper Villain', 1388.12],
+  ['en', 2, '03', 'Birthday Bash - Too Pooped to Puff', 1382.58],
+  ['en', 2, '04', 'Dream Scheme - You Snooze You Lose', 1345.86],
+  ['en', 2, '05', 'Beat Your Greens - Down n’ Dirty', 1373.34],
+  ['en', 2, '06', 'Slave the Day - Los Dos Mojos', 1445.29],
+  ['en', 2, '07', 'A Very Special Blossom - Daylight Savings', 1414.33],
+  ['en', 2, '08', 'Mo Job - Pet Feud', 1335.32],
+  ['en', 2, '09', 'Imaginary Fiend - Cootie Gras', 1340.24],
+  ['en', 2, '10', 'The Powerpuff Girls Best Rainy Day Adventure Ever - Just Desserts', 1391.57],
   ['en', 2, '11', 'Twisted Sister - Cover Up', 1279.83],
   ['en', 2, '12', 'Speed Demon - Mojo Jonesin', 1345.34],
   ['en', 2, '13', 'Something’s a Ms. - Slumbering with the Enemy', 1466.15],
@@ -105,19 +99,6 @@ const EN_ITEM = 'the-powerpuff-girls-1998-the-complete-series';
 const pad = (n) => String(n).padStart(2, '0');
 
 export const PPG_BLOCKS = ROWS.map((row) => {
-  if (row[0] === 'ar') {
-    const [, episode, item, file, durationSeconds] = row;
-    return {
-      title: {
-        ar: `فتيات القوة – الحلقة ${pad(episode)}`,
-        en: `The Powerpuff Girls – Episode ${pad(episode)} (Arabic dub)`,
-        fr: `Les Supers Nanas – Épisode ${pad(episode)} (doublage arabe)`,
-        ja: `パワーパフガールズ – 第${episode}話（アラビア語吹替）`,
-      },
-      url: `https://archive.org/download/${item}/${file}`,
-      durationSeconds,
-    };
-  }
   const [, season, episode, title, durationSeconds] = row;
   const tag = episode === 'S1' ? `0${season},S1` : `0${season},${pad(episode)}`;
   const label = episode === 'S1' ? `Special – ${title}` : `S${season}E${episode} – ${title}`;
@@ -131,6 +112,5 @@ export const PPG_BLOCKS = ROWS.map((row) => {
     url: 'https://archive.org/download/' + EN_ITEM + '/'
       + encodeURIComponent(`Powerpuff Girls - ${tag} - ${title}.mp4`),
     durationSeconds,
-    original: true,
   };
 });
