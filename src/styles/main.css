@@ -1961,7 +1961,7 @@ body[data-view="broadcast"] .programmes-crumb { display:flex; }
 .programme-item:active { transform:scale(.98); }
 .programme-item:focus-visible { outline:2px solid #fff; outline-offset:2px; }
 .programme-item.is-active { border-color:rgba(240,58,58,.65); background:rgba(217,35,35,.16); }
-.programme-logo { flex:0 0 auto; width:42px; height:42px; }
+.programme-logo { flex:0 0 auto; width:42px; height:42px; object-fit:contain; }
 .programme-item-main { display:grid; gap:2px; min-width:0; }
 .programme-item-title { font-weight:800; font-size:1rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .programme-item-meta { color:var(--text-faint); font-size:.8rem; font-weight:600; }

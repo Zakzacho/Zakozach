@@ -242,20 +242,12 @@ export const BroadcastUI = {
   // Exactly the same design as «الرجوع / البث», mirrored: «البرامج»
   // where «البث» sits, «القائمة» pill where «الرجوع» sits, arrow flipped.
   _programmeLogo(id) {
-    if (id === 'spies') {
-      // Recognisable mini badge drawn in site style (pink heart +
-      // spy shades), no downloaded artwork.
-      return `<svg class="programme-logo programme-logo-spies" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-        <path d="M24 42S6 30.5 6 17.8C6 10.9 11 6 17.2 6c3 0 5.4 1.4 6.8 3.6C25.4 7.4 27.8 6 30.8 6 37 6 42 10.9 42 17.8 42 30.5 24 42 24 42Z" fill="#ec2e7e"/>
-        <path d="M11 19h26l-2.2 7.2a4 4 0 0 1-3.8 2.8h-3.4a4 4 0 0 1-3.8-2.8L24 25l-.8 1.2a4 4 0 0 1-3.8 2.8H16a4 4 0 0 1-3.8-2.8L11 19Z" fill="#14161c"/>
-        <circle cx="17.5" cy="22.5" r="1.7" fill="#fff"/><circle cx="30.5" cy="22.5" r="1.7" fill="#fff"/>
-      </svg>`;
-    }
-    return `<svg class="programme-logo programme-logo-house" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-      <path d="M8 22 24 8l16 14v16a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V22Z" fill="none" stroke="#f5f7fa" stroke-width="3.4" stroke-linejoin="round"/>
-      <path d="M11 34c4-3 8 2 13-1s8 1 13-2v7a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2v-4Z" fill="#d92323"/>
-      <path d="m21 19 8 5-8 5v-10Z" fill="#f5f7fa"/>
-    </svg>`;
+    // Zakaria's own transparent artwork, shown at the same 42px menu
+    // size as the previous drawn badges (assets are 3x for retina).
+    const src = id === 'spies'
+      ? 'assets/programme-spies.svg'
+      : 'assets/programme-classic.svg';
+    return `<img class="programme-logo programme-logo-${id}" src="${src}" alt="" aria-hidden="true" width="42" height="42" loading="lazy" decoding="async">`;
   },
 
   _programmesCrumb() {
