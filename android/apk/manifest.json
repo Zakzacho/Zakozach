@@ -1,8 +1,8 @@
 {
   "file": "Darnafull.apk",
-  "version": "1.0.0",
-  "size": 4055230,
-  "sha256": "06925b0bbc8131fb2bbaccf0e02223773a1bd7a5c4a4516afd0e9872ef8f9895",
+  "version": "1.0.1",
+  "size": 4059326,
+  "sha256": "e1c2356bc6ac50d5055c6d080b4f7770ad058a61b504403a5743834b785c198b",
   "encoding": "base64-parts",
   "parts": [
     "part-00.b64",

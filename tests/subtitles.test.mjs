@@ -48,11 +48,11 @@ assert.equal(validateCues([{ start: 5, end: 4, text: 'x' }]).ok, false);
 assert.equal(validateCues([{ start: 0, end: 2000, text: 'x' }], 1303.76).ok, false);
 assert.equal(validateCues([]).ok, false);
 
-// Pending subtitled data: 28 entries, all inactive, none in the
-// programme yet — the 128 dubbed episodes are byte-for-byte the
-// same programme (count, total, order, no subtitle fields).
+// Original-English data: 28 entries, all in the programme now
+// (156 = 128 dubbed + 28 English), badged via original:true, no
+// subtitle field until an Arabic file is activated.
 assert.equal(SPIES_PENDING_SUBTITLED.length, 28);
-assert.ok(SPIES_PENDING_SUBTITLED.every((b) => b.active === false));
+assert.ok(SPIES_PENDING_SUBTITLED.every((b) => b.original === true && !b.subtitle));
 assert.deepEqual(
   SPIES_PENDING_SUBTITLED.map((b) => b.id),
   [...Array.from({ length: 26 }, (_, i) => `s03e${String(i + 1).padStart(2, '0')}`),
@@ -60,29 +60,30 @@ assert.deepEqual(
 for (const b of SPIES_PENDING_SUBTITLED) {
   assert.match(b.url, /^https:\/\/archive\.org\/download\/totally-spies-(s3-english|season-4)\//);
   assert.ok(b.durationSeconds > 1200);
-  assert.equal(b.subtitle.src, `subtitles/spies/${b.id}.ar.vtt`);
-  assert.equal(b.subtitle.lang, 'ar');
 }
-assert.equal(SPIES_BLOCKS.length, 128);
+assert.equal(SPIES_BLOCKS.length, 156);
 assert.ok(SPIES_BLOCKS.every((b) => !b.subtitle));
-assert.ok(Math.abs(SPIES_BLOCKS.reduce((n, b) => n + b.durationSeconds, 0) - 157997.51) < 0.01);
+assert.equal(SPIES_BLOCKS.filter((b) => b.original).length, 28);
+assert.ok(Math.abs(SPIES_BLOCKS.reduce((n, b) => n + b.durationSeconds, 0) - 194511.37) < 0.01);
 
-// Activation merge: one flag inserts in season position, count and
-// loop grow, subtitle rides along; S4 gaps fill in place.
-const merged = buildSpiesBlocks(new Set(['s03e01', 's03e26', 's04e12', 's04e14']));
-assert.equal(merged.length, 132);
+// Season positions: S3 between S2 and S4, S4 gaps filled in place.
 const tag = (b) => `S${b.season}E${b.episode}`;
-const at = (t) => merged.findIndex((b) => tag(b) === t);
+const at = (t) => SPIES_BLOCKS.findIndex((b) => tag(b) === t);
 assert.equal(at('S3E1'), at('S2E26') + 1);
 assert.equal(at('S3E26'), at('S4E1') - 1);
 assert.equal(at('S4E12'), at('S4E11') + 1);
 assert.equal(at('S4E12'), at('S4E13') - 1);
 assert.equal(at('S4E14'), at('S4E13') + 1);
 assert.equal(at('S4E14'), at('S4E15') - 1);
-assert.equal(merged[at('S3E1')].subtitle.src, 'subtitles/spies/s03e01.ar.vtt');
-assert.ok(!merged[at('S4E11')].subtitle);
-const all = buildSpiesBlocks(new Set(SPIES_PENDING_SUBTITLED.map((b) => b.id)));
-assert.equal(all.length, 156);
-assert.deepEqual([...new Set(all.map((b) => b.season))], [1, 2, 3, 4, 5, 6]);
+assert.deepEqual([...new Set(SPIES_BLOCKS.map((b) => b.season))], [1, 2, 3, 4, 5, 6]);
+for (const season of [1, 2, 3, 4, 5, 6]) {
+  assert.equal(SPIES_BLOCKS.filter((b) => b.season === season).length, 26, `S${season} 26`);
+}
+
+// Future Arabic activation attaches the track, count unchanged.
+const withAr = buildSpiesBlocks(new Set(['s03e01']));
+assert.equal(withAr.length, 156);
+assert.equal(withAr[at('S3E1')].subtitle.src, 'subtitles/spies/s03e01.ar.vtt');
+assert.ok(!withAr[at('S3E2')].subtitle);
 
 console.log('subtitle tests OK');

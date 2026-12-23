@@ -103,6 +103,7 @@ export default {
  "chooseProgramme": "番組を選ぶ",
  "programmeEpisodes": "話",
  "subtitledBadge": "字幕付き",
+ "englishBadge": "英語",
  "schedulePast": "放送済み",
  "scheduleLive": "現在",
  "broadcastSoon": "放送は近日開始",

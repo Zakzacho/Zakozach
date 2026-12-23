@@ -113,33 +113,38 @@ for (const block of BROADCAST_BLOCKS) {
   for (const lang of ['ar', 'en', 'fr', 'ja']) assert.ok(block.title[lang], `${lang} title`);
 }
 
-// Programmes: classic is main/default; spies = S1 + S2 + S4 (24) + S5 + S6.
+// Programmes: classic is main/default; spies = S1-S6 complete (128 dubbed + 28 English).
 assert.equal(MAIN_PROGRAMME.id, 'classic');
 assert.equal(MAIN_PROGRAMME.main, true);
 assert.deepEqual(PROGRAMMES.map((p) => p.id), ['classic', 'spies']);
-assert.equal(PROGRAMMES[1].episodes, 128);
-assert.equal(SPIES_BLOCKS.length, 128);
+assert.equal(PROGRAMMES[1].episodes, 156);
+assert.equal(SPIES_BLOCKS.length, 156);
 assert.ok(Number.isFinite(SPIES_EPOCH_MS));
-assert.ok(Math.abs(SPIES_BLOCKS.reduce((n, b) => n + b.durationSeconds, 0) - 157997.51) < 0.01);
-// Per-season counts/totals and order (S4 eps 12/14 absent in Arabic).
+assert.ok(Math.abs(SPIES_BLOCKS.reduce((n, b) => n + b.durationSeconds, 0) - 194511.37) < 0.01);
+// Per-season counts/totals and order (S3 + S4E12/E14 original English).
 const seasonOf = (b) => Number(b.title.en.match(/S(\d+)E(\d+)/)[1]);
 const episodeOf = (b) => Number(b.title.en.match(/S(\d+)E(\d+)/)[2]);
-for (const [season, count, total] of [[1, 26, 33292.38], [2, 26, 34376.4], [4, 24, 28927.82], [5, 26, 31485.79], [6, 26, 29915.12]]) {
+for (const [season, count, total] of [[1, 26, 33292.38], [2, 26, 34376.4], [3, 26, 33892.12], [4, 26, 31549.56], [5, 26, 31485.79], [6, 26, 29915.12]]) {
   const eps = SPIES_BLOCKS.filter((b) => seasonOf(b) === season);
   assert.equal(eps.length, count, `S${season} count`);
   assert.ok(Math.abs(eps.reduce((n, b) => n + b.durationSeconds, 0) - total) < 0.01, `S${season} total`);
   const nums = eps.map(episodeOf);
   assert.deepEqual(nums, [...nums].sort((a, b) => a - b), `S${season} ordered`);
 }
-assert.ok(!SPIES_BLOCKS.some((b) => seasonOf(b) === 4 && [12, 14].includes(episodeOf(b))));
-assert.equal(new Set(SPIES_BLOCKS.map((b) => b.url)).size, 128, 'no duplicate URLs');
-// Season order and boundaries: S1E26 -> S2E1 ... S2E26 -> S4E1.
-assert.deepEqual([...new Set(SPIES_BLOCKS.map(seasonOf))], [1, 2, 4, 5, 6]);
+assert.equal(SPIES_BLOCKS.filter((b) => b.original).length, 28, 'English originals');
+assert.ok(SPIES_BLOCKS.filter((b) => b.original).every((b) => !b.subtitle));
+assert.ok(SPIES_BLOCKS.filter((b) => !b.original).every((b) => seasonOf(b) !== 3));
+assert.equal(new Set(SPIES_BLOCKS.map((b) => b.url)).size, 156, 'no duplicate URLs');
+// Season order and boundaries: S1E26 -> S2E1 -> S3E1 ... S3E26 -> S4E1.
+assert.deepEqual([...new Set(SPIES_BLOCKS.map(seasonOf))], [1, 2, 3, 4, 5, 6]);
 const tag = (b) => b.title.en.match(/S\d+E\d+/)[0];
 assert.equal(tag(SPIES_BLOCKS[25]), 'S1E26');
 assert.equal(tag(SPIES_BLOCKS[26]), 'S2E1');
 assert.equal(tag(SPIES_BLOCKS[51]), 'S2E26');
-assert.equal(tag(SPIES_BLOCKS[52]), 'S4E1');
+assert.equal(tag(SPIES_BLOCKS[52]), 'S3E1');
+assert.equal(tag(SPIES_BLOCKS[77]), 'S3E26');
+assert.equal(tag(SPIES_BLOCKS[78]), 'S4E1');
+assert.equal(tag(SPIES_BLOCKS[155]), 'S6E26');
 assert.match(SPIES_BLOCKS[26].url, /archive\.org\/download\/jasos1\//);
 assert.match(decodeURIComponent(SPIES_BLOCKS[26].url), /- 041 /);
 assert.match(decodeURIComponent(SPIES_BLOCKS[51].url), /- 027 /);

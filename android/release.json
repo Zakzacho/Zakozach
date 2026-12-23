@@ -1,9 +1,9 @@
 {
-  "tag": "app-v1.0.0",
-  "version": "1.0.0",
+  "tag": "app-v1.0.1",
+  "version": "1.0.1",
   "asset": "Darnafull.apk",
   "download": "assembled in-browser from android/apk/ base64 parts (permanent, same repo)",
   "manifest": "android/apk/manifest.json",
-  "sha256": "06925b0bbc8131fb2bbaccf0e02223773a1bd7a5c4a4516afd0e9872ef8f9895",
-  "size": 4055230
+  "sha256": "e1c2356bc6ac50d5055c6d080b4f7770ad058a61b504403a5743834b785c198b",
+  "size": 4059326
 }

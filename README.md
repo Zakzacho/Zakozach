@@ -115,9 +115,9 @@ the real archive, edit only `src/data/broadcast-data.js`, then rebuild:
 ## Subtitled episodes (Arabic subtitle system)
 
 Episodes that exist on Archive only in English («الجاسوسات» season 3
-+ S4E12/E14) are data-ready as pending subtitled entries in
-`src/data/spies-data.js`, gated inactive until an Arabic subtitle
-file is supplied. The broadcast player renders a per-episode
++ S4E12/E14) play in the programme in original English, badged
+«إنجليزي»; supplying + activating an Arabic subtitle file attaches
+the track and swaps the badge to «مترجم». The broadcast player renders a per-episode
 `subtitle: { src, lang: 'ar', label }` as a native `<track>` inside
 the video rectangle (fullscreen-safe, swaps on CH+/CH−, preload and
 programme switch), and subtitled episodes carry a «مترجم» badge in

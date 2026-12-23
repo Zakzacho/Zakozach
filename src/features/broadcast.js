@@ -105,9 +105,13 @@ export const Broadcast = {
     track.addEventListener('load', show, { once: true });
   },
 
-  _subtitleBadge(block) {
-    return block?.subtitle
-      ? ` <span class="subtitle-badge">${esc(I18n.t('subtitledBadge'))}</span>` : '';
+  // Episode language badge: «مترجم» when an Arabic subtitle track
+  // rides along, «إنجليزي» for original-English episodes, nothing
+  // for the Arabic dub.
+  _episodeBadge(block) {
+    if (block?.subtitle) return ` <span class="subtitle-badge">${esc(I18n.t('subtitledBadge'))}</span>`;
+    if (block?.original) return ` <span class="subtitle-badge">${esc(I18n.t('englishBadge'))}</span>`;
+    return '';
   },
 
   _time(ms) {
@@ -772,10 +776,10 @@ export const Broadcast = {
     }
     const block = this._blocks[pos.index];
     const next = this._blocks[pos.nextIndex];
-    const nowHtml = esc(this._title(block)) + this._subtitleBadge(block);
+    const nowHtml = esc(this._title(block)) + this._episodeBadge(block);
     if (els.nowTitle.innerHTML !== nowHtml) els.nowTitle.innerHTML = nowHtml;
     this._setText(els.nowTime, `${this._time(pos.startMs)} – ${this._time(pos.endMs)}`);
-    const nextHtml = esc(this._title(next)) + this._subtitleBadge(next);
+    const nextHtml = esc(this._title(next)) + this._episodeBadge(next);
     if (els.nextTitle.innerHTML !== nextHtml) els.nextTitle.innerHTML = nextHtml;
     this._setText(els.nextTime, this._time(pos.endMs));
     if (els.progress) {
@@ -860,7 +864,7 @@ export const Broadcast = {
       const fx = slot.state === 'live' ? ` fx-${this._fxIndex}` : '';
       return `<li class="guide-item is-${slot.state}${surfed}${fx}" data-index="${slot.index}" data-start="${slot.startMs}"${slot.state === 'live' ? ' aria-current="true"' : ''}>
         <span class="guide-time">${esc(this._time(slot.startMs))}</span>
-        <span class="guide-main"><span class="guide-title">${esc(this._title(block))}${this._subtitleBadge(block)}</span>${progress}</span>
+        <span class="guide-main"><span class="guide-title">${esc(this._title(block))}${this._episodeBadge(block)}</span>${progress}</span>
         ${badge}
       </li>`;
     }).join('');

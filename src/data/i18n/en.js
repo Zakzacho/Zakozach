@@ -103,6 +103,7 @@ export default {
  "chooseProgramme": "Choose a programme",
  "programmeEpisodes": "episodes",
  "subtitledBadge": "Subtitled",
+ "englishBadge": "English",
  "schedulePast": "Aired",
  "scheduleLive": "Now",
  "broadcastSoon": "Broadcast coming soon",

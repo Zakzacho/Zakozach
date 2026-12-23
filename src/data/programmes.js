@@ -22,10 +22,10 @@ export const PROGRAMMES = [
     main: false,
     logo: 'spies',
     titleKey: 'programmeSpies',
-    // 128 dubbed today; grows automatically as subtitled episodes
-    // activate (spies-data.js ACTIVE_SUBTITLES) — load() re-syncs
-    // this count from the real block list for the menu.
-    episodes: 128,
+    // 156: seasons 1-6 complete (128 Arabic-dubbed + 28 original
+    // English) — load() re-syncs this count from the real block
+    // list for the menu.
+    episodes: 156,
     load: async () => {
       const m = await import('./spies-data.js');
       PROGRAMMES[1].episodes = m.SPIES_BLOCKS.length;

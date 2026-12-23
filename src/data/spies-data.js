@@ -6,15 +6,16 @@
 // frame-matched against the English season and reordered to the
 // official order on 2026-12-22: E1=file 041, E26=file 027,
 // E20/E21=files 048/047, the rest sequential), then seasons
-// 4 (24/26 — eps 12/14 do not exist in Arabic), 5 (26) and 6 (26)
-// deduplicated/reordered from item totally-spies-s5 after a visual
-// audit on 2026-12-22 (season 3 does not exist in Arabic there;
-// files so named were duplicates/renames of other seasons). Total
-// 128 episodes. Durations are exact from the Archive metadata API.
-// The 28 missing episodes (season 3 + S4E12/E14) exist on Archive in
-// English only; they are data-ready below as PENDING subtitled
-// entries and stay OUT of the programme until an Arabic subtitle
-// file is supplied and activated (see subtitles/spies/README.md).
+// 4 (24/26 dubbed — eps 12/14 do not exist in Arabic), 5 (26) and
+// 6 (26) deduplicated/reordered from item totally-spies-s5 after a
+// visual audit on 2026-12-22 (season 3 does not exist in Arabic
+// there; files so named were duplicates/renames of other seasons).
+// The 28 episodes with no Arabic dub (season 3 + S4E12/E14) joined
+// on 2026-12-23 in their original English at Zakaria's decision,
+// badged «إنجليزي» in the guide; an Arabic subtitle file can still
+// be attached per episode later (see subtitles/spies/README.md).
+// Total 156 episodes — seasons 1-6 complete, 26 each, loop
+// 54:01:51. Durations are exact from the Archive metadata API.
 // Loaded lazily only when the programmes menu/switch needs it, so the
 // home and classic routes never download this data.
 export const SPIES_EPOCH_MS = Date.UTC(2026, 11, 21, 23, 0, 0); // 2026-12-22 00:00 Africa/Algiers
@@ -171,8 +172,7 @@ const megaFile = (name) => `https://archive.org/download/totally-spies-s5/${name
 const jasosFile = (path) => 'https://archive.org/download/jasos1/'
   + path.split('/').map(encodeURIComponent).join('/');
 
-// --- Pending subtitled episodes (English Archive video, no Arabic
-// subtitle file yet) -------------------------------------------------
+// --- Original-English episodes (no Arabic dub exists) --------------
 // Season 3: item totally-spies-s3-english, MP4 640x480 derivatives of
 // MKVs that carry an embedded English subtitle track with native cue
 // timings (sync measured 2026-12-22: median speech-onset offset
@@ -182,9 +182,9 @@ const jasosFile = (path) => 'https://archive.org/download/jasos1/'
 // order; titles/durations are exact from the Archive metadata API.
 // S4E12/E14: item totally-spies-season-4, MP4 480x360, no embedded
 // track; external English timings align at a calibrated -7.6s offset
-// (drift <=100ms; re-confirm on activation — see README workflow).
+// (drift <=100ms; re-confirm before attaching Arabic subtitles).
 // [season, episode, englishTitle, archiveFile, durationSeconds]
-const PENDING_SUBTITLED = [
+const ENGLISH_ORIGINAL = [
   [3, 1, 'Physics 101 Much', 'S03x01 Totally Spies - Physics 101 Much.mp4', 1303.76],
   [3, 2, 'Freaky Circus Much', 'S03x02 Totally Spies - Freaky Circus Much.mp4', 1303.76],
   [3, 3, 'Computer Creep Much', 'S03x03 Totally Spies - Computer Creep Much.mp4', 1303.76],
@@ -215,10 +215,10 @@ const PENDING_SUBTITLED = [
   [4, 14, 'Evil Heiress Much?', 'Totally Spies S04 E14 Evil Heiress Much.mp4', 1310.49],
 ];
 
-// Activation switch: an episode joins the programme only when its
-// Arabic subtitle file exists at subtitles/spies/<id>.ar.vtt AND its
-// id (e.g. 's03e01') is listed here. One flag per episode; the merge
-// below inserts it in season order and count/loop recompute alone.
+// Arabic-subtitle switch: these episodes already play in English;
+// listing an id here (e.g. 's03e01') once its file exists at
+// subtitles/spies/<id>.ar.vtt attaches the Arabic track and swaps
+// the badge from «إنجليزي» to «مترجم». Nothing else changes.
 export const ACTIVE_SUBTITLES = new Set([
 ]);
 
@@ -245,26 +245,25 @@ const pendingUrl = (season, file) => 'https://archive.org/download/'
   + `${season === 3 ? 'totally-spies-s3-english' : 'totally-spies-season-4'}/`
   + encodeURIComponent(file);
 
-// All 28 data-ready entries with their activation state (for tooling
-// and tests; inactive ones never reach the player or guide).
-export const SPIES_PENDING_SUBTITLED = PENDING_SUBTITLED.map(
+// All 28 original-English entries (for tooling and tests). They
+// carry no subtitle field until an Arabic file is activated above;
+// `original: true` drives the «إنجليزي» badge.
+export const SPIES_ENGLISH_ORIGINAL = ENGLISH_ORIGINAL.map(
   ([season, episode, en, file, durationSeconds]) => {
     const id = subtitleId(season, episode);
     return {
-      ...makeBlock(season, episode, en, pendingUrl(season, file), durationSeconds, {
-        src: `subtitles/spies/${id}.ar.vtt`,
-        lang: 'ar',
-        label: 'العربية',
-      }),
+      ...makeBlock(season, episode, en, pendingUrl(season, file), durationSeconds),
+      original: true,
       id,
-      active: ACTIVE_SUBTITLES.has(id),
+      subtitleActive: ACTIVE_SUBTITLES.has(id),
     };
   });
+// Back-compat alias for subtitle tooling/tests.
+export const SPIES_PENDING_SUBTITLED = SPIES_ENGLISH_ORIGINAL;
 
-// Programme blocks: dubbed seasons + any activated subtitled
+// Programme blocks: dubbed seasons + the 28 original-English
 // episodes, merged in (season, episode) order — S3 lands between
-// S2 and S4, S4E12/E14 in their places. With no activations this is
-// exactly the current 128-episode programme, unchanged.
+// S2 and S4, S4E12/E14 in their places: 156 episodes, S1-S6 full.
 export function buildSpiesBlocks(activeSubtitles = ACTIVE_SUBTITLES) {
   const dubbed = SEASONS.flatMap(([season, episodes]) =>
     episodes.map(([episode, en, file, durationSeconds]) => makeBlock(
@@ -272,10 +271,11 @@ export function buildSpiesBlocks(activeSubtitles = ACTIVE_SUBTITLES) {
       !file ? s1File(episode)
         : file.startsWith('jasos1:') ? jasosFile(file.slice(7)) : megaFile(file),
       durationSeconds)));
-  const subtitled = SPIES_PENDING_SUBTITLED
-    .filter((b) => activeSubtitles.has(b.id))
-    .map(({ id, active, ...block }) => block);
-  return [...dubbed, ...subtitled]
+  const english = SPIES_ENGLISH_ORIGINAL.map(({ id, subtitleActive, ...block }) => (
+    activeSubtitles.has(id)
+      ? { ...block, subtitle: { src: `subtitles/spies/${id}.ar.vtt`, lang: 'ar', label: 'العربية' } }
+      : block));
+  return [...dubbed, ...english]
     .sort((a, b) => a.season - b.season || a.episode - b.episode);
 }
 

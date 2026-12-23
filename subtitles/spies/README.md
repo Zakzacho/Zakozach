@@ -2,10 +2,10 @@
 
 Season 3 (26 episodes) and S4E12/E14 exist on Internet Archive in
 English only. Their data (video URL, exact duration, season position)
-is already wired in `src/data/spies-data.js` as pending subtitled
-entries. An episode joins the programme automatically once its Arabic
-subtitle file is present here **and** activated — until then it is
-invisible: the programme stays the 128 dubbed episodes.
+is wired in `src/data/spies-data.js`; since 2026-12-23 these 28
+episodes play in the programme in their original English, badged
+«إنجليزي». Supplying + activating an Arabic subtitle file here
+attaches the track and swaps the badge to «مترجم».
 
 ## Supplying a subtitle file
 

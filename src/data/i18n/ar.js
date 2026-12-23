@@ -103,6 +103,7 @@ export default {
  "chooseProgramme": "اختر برنامجًا",
  "programmeEpisodes": "حلقة",
  "subtitledBadge": "مترجم",
+ "englishBadge": "إنجليزي",
  "schedulePast": "انتهى",
  "scheduleLive": "الآن",
  "broadcastSoon": "البث قريبًا",
