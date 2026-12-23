@@ -74,7 +74,7 @@ export const Dialogs = {
       cmds.push({ label: `${I18n.t(series.titleKey)} — ${I18n.t('viewEpisodes')}`,
         run: () => app.viewSeries(series.id) });
       for (const ep of series.episodes) {
-        cmds.push({ label: `${I18n.t(ep.titleKey)} — ${I18n.t('watchNow')}`,
+        cmds.push({ label: `${ep.titleKey ? I18n.t(ep.titleKey) : I18n.t('episodeTitle', { n: String(ep.n).padStart(2, '0') })} — ${I18n.t('watchNow')}`,
           run: () => { app.currentSeries = series; app.playEpisode(ep.id); } });
       }
     }

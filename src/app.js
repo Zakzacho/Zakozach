@@ -38,6 +38,14 @@ async function showModal(kind) {
 }
 
 const esc = Utils.escapeHtml;
+// Episodes beyond the first carry no bespoke title keys: their title
+// is the numbered template and their description the segment range.
+export const epTitle = (ep) => ep.titleKey
+  ? I18n.t(ep.titleKey)
+  : I18n.t('episodeTitle', { n: String(ep.n).padStart(2, '0') });
+export const epDesc = (ep) => ep.descriptionKey
+  ? I18n.t(ep.descriptionKey)
+  : I18n.t('episodeSegments', { range: ep.segments.join(' + ') });
 
 export const App = {
   library: LIBRARY,
@@ -277,7 +285,7 @@ export const App = {
     const titles = {
       home: `Darnafull — ${I18n.t('library')}`,
       series: this.currentSeries ? `${I18n.t(this.currentSeries.titleKey)} — Darnafull` : 'Darnafull',
-      video: this.currentEpisode ? `${I18n.t(this.currentEpisode.titleKey)} — Darnafull` : 'Darnafull',
+      video: this.currentEpisode ? `${epTitle(this.currentEpisode)} — Darnafull` : 'Darnafull',
       broadcast: `${I18n.t('broadcastChannel')} — ${I18n.t('liveBadge')}`,
     };
     Enhancements.setMeta({ title: titles[this.currentView] ?? 'Darnafull',
@@ -429,51 +437,75 @@ export const App = {
     });
     const grid = document.getElementById('libraryGrid');
     if (grid) {
-      grid.innerHTML = series.episodes.map((ep) => {
-        const title = esc(I18n.t(ep.titleKey));
-        return `
-        <button type="button" class="library-item" data-episode="${esc(ep.id)}" data-search="${title} ${esc(I18n.t(ep.descriptionKey))}" aria-label="${title}">
-          <span class="item-cover episode" style="--cover:url('${esc(`../../${ep.cover}`)}')">
-            <img src="${esc(ep.cover)}" srcset="${esc(ep.cover)} 800w, ${esc(ep.coverLarge)} 1280w"
-              sizes="(max-width: 768px) calc(100vw - 64px), 760px" width="800" height="450"
-              alt="${title}" loading="lazy" decoding="async" draggable="false" data-fallback="${esc(ep.coverFallback)}">
-            <span class="play-icon" aria-hidden="true">${ICONS.play}</span>
-          </span>
-          <span class="item-info">
-            <span class="item-title">${title}</span>
-            <span class="item-description">${esc(I18n.t(ep.descriptionKey))}</span>
-            <span class="card-meta">
-              <span class="card-badge">${ICONS.headphones}<span>${Object.keys(ep.versions ?? {}).length} ${esc(I18n.t('dubVersions'))}</span></span>
-              <span class="card-badge">${ICONS.mic}<span>${esc(I18n.t('badgeDub'))}</span></span>
+      // Many episodes: one compact numbered row each (with a muted
+      // row for numbers absent from the archive) instead of 51
+      // full-size cards. Few episodes keep the featured cards.
+      if (series.episodes.length > 8) {
+        const present = new Map(series.episodes.map((ep) => [ep.n, ep]));
+        const max = Math.max(...present.keys());
+        const rows = [];
+        for (let n = 1; n <= max; n++) {
+          const ep = present.get(n);
+          const num = String(n).padStart(2, '0');
+          if (!ep) {
+            rows.push(`<div class="episode-row is-missing" aria-disabled="true">
+              <span class="episode-num">${num}</span>
+              <span class="episode-row-title">${esc(I18n.t('episodeTitle', { n: num }))}</span>
+              <span class="episode-row-meta">${esc(I18n.t('episodeUnavailable'))}</span>
+            </div>`);
+            continue;
+          }
+          const title = esc(epTitle(ep));
+          rows.push(`<button type="button" class="episode-row" data-episode="${esc(ep.id)}"
+              data-search="${title} ${esc(epDesc(ep))}" aria-label="${title}">
+            <span class="episode-num">${num}</span>
+            <span class="episode-row-title">${title}</span>
+            <span class="episode-row-meta">${esc(epDesc(ep))}</span>
+            <span class="episode-row-play" aria-hidden="true">${ICONS.play}</span>
+          </button>`);
+        }
+        grid.innerHTML = `<div class="episode-list">${rows.join('')}</div>`;
+      } else {
+        grid.innerHTML = series.episodes.map((ep) => {
+          const title = esc(epTitle(ep));
+          return `
+          <button type="button" class="library-item" data-episode="${esc(ep.id)}" data-search="${title} ${esc(epDesc(ep))}" aria-label="${title}">
+            <span class="item-cover episode" style="--cover:url('${esc(`../../${ep.cover}`)}')">
+              <img src="${esc(ep.cover)}" srcset="${esc(ep.cover)} 800w, ${esc(ep.coverLarge)} 1280w"
+                sizes="(max-width: 768px) calc(100vw - 64px), 760px" width="800" height="450"
+                alt="${title}" loading="lazy" decoding="async" draggable="false" data-fallback="${esc(ep.coverFallback)}">
+              <span class="play-icon" aria-hidden="true">${ICONS.play}</span>
             </span>
-            <span class="card-cta">${ICONS.play}<span>${esc(I18n.t('watchNow'))}</span></span>
-          </span>
-        </button>`;
-      }).join('');
+            <span class="item-info">
+              <span class="item-title">${title}</span>
+              <span class="item-description">${esc(epDesc(ep))}</span>
+              <span class="card-meta">
+                <span class="card-badge">${ICONS.headphones}<span>${Object.keys(ep.versions ?? {}).length} ${esc(I18n.t('dubVersions'))}</span></span>
+                <span class="card-badge">${ICONS.mic}<span>${esc(I18n.t('badgeDub'))}</span></span>
+              </span>
+              <span class="card-cta">${ICONS.play}<span>${esc(I18n.t('watchNow'))}</span></span>
+            </span>
+          </button>`;
+        }).join('');
+      }
       grid.querySelectorAll('[data-episode]').forEach((el) =>
         el.addEventListener('click', () => this.playEpisode(el.dataset.episode)));
     }
     this.currentView = 'series';
     this._setView('series');
-    if (persist) {
-      sessionStorage.setItem(STORAGE_KEYS.lastView, JSON.stringify({ view: 'series', seriesId }));
-      this._scrollTop();
-      this._setRoute({ view: 'series', seriesId });
-    }
-    I18n.translatePage();
-    Enhancements.refresh();
-    this._syncMeta();
+    document.getElementById('libraryGrid')
+      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   },
 
   _setWatchTexts() {
     const ep = this.currentEpisode;
     if (!ep) return;
     const breadcrumb = document.getElementById('breadcrumbText');
-    if (breadcrumb) { delete breadcrumb.dataset.i18n; breadcrumb.textContent = I18n.t(ep.titleKey); }
+    if (breadcrumb) { delete breadcrumb.dataset.i18n; breadcrumb.textContent = epTitle(ep); }
     const title = document.getElementById('videoTitle');
-    if (title) title.textContent = I18n.t(ep.titleKey);
+    if (title) title.textContent = epTitle(ep);
     const desc = document.getElementById('videoDescription');
-    if (desc) desc.textContent = I18n.t(ep.descriptionKey);
+    if (desc) desc.textContent = epDesc(ep);
   },
 
   async playEpisode(episodeId) {
