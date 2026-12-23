@@ -112,13 +112,17 @@ export const Broadcast = {
     track.addEventListener('load', show, { once: true });
   },
 
-  // Episode language badge: «مترجم» when an Arabic subtitle track
-  // rides along, «إنجليزي» for original-English episodes, nothing
-  // for the Arabic dub.
+  // Episode language badge: always «إنجليزي» for original-English
+  // episodes, nothing for the Arabic dub. When an Arabic subtitle
+  // track rides along, a tiny CC mark inside the same pill hints
+  // that translation is available on request (the «ترجمة عربية»
+  // button in the now card) without taking an extra row.
   _episodeBadge(block) {
-    if (block?.original && block?.subtitle?.src) return ` <span class="subtitle-badge">${esc(I18n.t('subtitledBadge'))}</span>`;
-    if (block?.original) return ` <span class="subtitle-badge">${esc(I18n.t('englishBadge'))}</span>`;
-    return '';
+    if (!block?.original) return '';
+    const hint = block.subtitle?.src
+      ? `<span class="subtitle-badge-hint" role="img" aria-label="${esc(I18n.t('arabicSubtitles'))}" title="${esc(I18n.t('arabicSubtitles'))}"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cc"></use></svg></span>`
+      : '';
+    return ` <span class="subtitle-badge">${esc(I18n.t('englishBadge'))}${hint}</span>`;
   },
 
   // Arabic-subtitles pill: exists only while the current episode is

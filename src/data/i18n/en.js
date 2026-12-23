@@ -107,7 +107,6 @@ export default {
  "mainProgramme": "Main",
  "chooseProgramme": "Choose a programme",
  "programmeEpisodes": "episodes",
- "subtitledBadge": "Subtitled",
  "arabicSubtitles": "Arabic subtitles",
  "englishBadge": "English",
  "schedulePast": "Aired",

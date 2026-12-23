@@ -218,7 +218,7 @@ const ENGLISH_ORIGINAL = [
 // Arabic-subtitle switch: these episodes already play in English;
 // listing an id here (e.g. 's03e01') once its file exists at
 // subtitles/spies/<id>.ar.vtt attaches the Arabic track and swaps
-// the badge from «إنجليزي» to «مترجم». Nothing else changes.
+// a tiny CC hint inside the «إنجليزي» badge. Nothing else changes.
 export const ACTIVE_SUBTITLES = new Set([
   's03e01',
   's03e02',
