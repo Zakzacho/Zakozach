@@ -6,7 +6,8 @@
 // Source: item the-powerpuff-girls-1998-the-complete-series
 // (635x480 MPEG4, file name rebuilt from season/episode/title
 // below): S1E01-S6E13 plus the two specials (Christmas, Rule!!!)
-// at the end. No «إنجليزي» badge — the whole programme is English.
+// at the end. Every episode carries the «إنجليزي» badge (+ tiny
+// CC hint), same as the spies English episodes (Zakaria 2026-12-23).
 // Durations exact from the Archive metadata API. Loaded lazily
 // like spies-data.
 export const PPG_EPOCH_MS = Date.UTC(2026, 11, 21, 23, 0, 0);
@@ -197,7 +198,8 @@ export const PPG_BLOCKS = ROWS.map((row) => {
     url: 'https://archive.org/download/' + EN_ITEM + '/'
       + encodeURIComponent(`Powerpuff Girls - ${tag} - ${title}.mp4`),
     durationSeconds,
-    english: true, // Arabic-subs pill eligibility; no badge (whole programme is English)
+    english: true, // Arabic-subs pill eligibility
+    original: true, // drives the «إنجليزي»+CC badge in guide and now/next card
     ...(PPG_SUBTITLES.has(episode === 'S1' ? `s0${season}s1` : `s0${season}e${pad(episode)}`)
       ? { subtitle: { src: `subtitles/ppg/${episode === 'S1' ? `s0${season}s1` : `s0${season}e${pad(episode)}`}.ar.vtt`, lang: 'ar', label: 'العربية' } }
       : {}),

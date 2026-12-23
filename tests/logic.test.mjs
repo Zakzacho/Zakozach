@@ -8,6 +8,7 @@ import {
 import { PROGRAMMES, MAIN_PROGRAMME } from '../src/data/programmes.js';
 import { LIBRARY } from '../src/data/catalogue.js';
 import { SPIES_BLOCKS, SPIES_EPOCH_MS } from '../src/data/spies-data.js';
+import { PPG_BLOCKS } from '../src/data/ppg-data.js';
 import ar from '../src/data/i18n/ar.js';
 import en from '../src/data/i18n/en.js';
 import fr from '../src/data/i18n/fr.js';
@@ -102,6 +103,10 @@ assert.equal(MAIN_PROGRAMME.id, 'classic');
 assert.equal(MAIN_PROGRAMME.main, true);
 assert.deepEqual(PROGRAMMES.map((p) => p.id), ['classic', 'spies', 'ppg']);
 assert.equal(PROGRAMMES[2].episodes, 80);
+// Powerpuff: all 80 English, all badged «إنجليزي»+CC (original:true)
+// with an Arabic subtitle file attached, like the spies English eps.
+assert.equal(PPG_BLOCKS.length, 80);
+assert.ok(PPG_BLOCKS.every((b) => b.original === true && b.english === true && b.subtitle?.src));
 assert.equal(PROGRAMMES[1].episodes, 156);
 assert.equal(SPIES_BLOCKS.length, 156);
 assert.ok(Number.isFinite(SPIES_EPOCH_MS));
