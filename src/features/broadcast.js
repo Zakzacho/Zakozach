@@ -47,6 +47,8 @@ export const Broadcast = {
   _bound: false,
   _fxIndex: 0,
   _fxTimer: null,
+  _subsOn: false, // Arabic MT subtitles, English episodes only
+  _subsEligible: false,
 
   _elements() {
     if (this._els) return this._els;
@@ -72,6 +74,7 @@ export const Broadcast = {
       remaining: byId('broadcastRemaining'),
       clock: byId('broadcastClock'),
       house: byId('livingHouse'),
+      subsBtn: byId('broadcastSubsBtn'),
     };
     return this._els;
   },
@@ -90,17 +93,21 @@ export const Broadcast = {
   // path (join, CH+/CH-, preload, crossfade, programme switch).
   _applySubtitle(video, block) {
     if (!video) return;
-    for (const track of [...video.querySelectorAll('track')]) track.remove();
-    const sub = block?.subtitle;
-    if (!sub?.src) return;
+    const sub = this._subsAvailable(block) ? block.subtitle : null;
+    const existing = video.querySelector('track');
+    if (!sub?.src) { existing?.remove(); return; }
+    if (existing && existing.getAttribute('src') === sub.src) {
+      try { existing.track.mode = this._subsOn ? 'showing' : 'hidden'; } catch { /* not ready */ }
+      return;
+    }
+    existing?.remove();
     const track = document.createElement('track');
     track.kind = 'subtitles';
     track.srclang = sub.lang ?? 'ar';
     track.label = sub.label ?? 'العربية';
     track.src = sub.src;
-    track.default = true;
     video.append(track);
-    const show = () => { try { track.track.mode = 'showing'; } catch { /* not ready */ } };
+    const show = () => { try { track.track.mode = this._subsOn ? 'showing' : 'hidden'; } catch { /* not ready */ } };
     show();
     track.addEventListener('load', show, { once: true });
   },
@@ -109,9 +116,62 @@ export const Broadcast = {
   // rides along, «إنجليزي» for original-English episodes, nothing
   // for the Arabic dub.
   _episodeBadge(block) {
-    if (block?.subtitle) return ` <span class="subtitle-badge">${esc(I18n.t('subtitledBadge'))}</span>`;
+    if (block?.original && block?.subtitle?.src) return ` <span class="subtitle-badge">${esc(I18n.t('subtitledBadge'))}</span>`;
     if (block?.original) return ` <span class="subtitle-badge">${esc(I18n.t('englishBadge'))}</span>`;
     return '';
+  },
+
+  // Arabic-subtitles pill: exists only while the current episode is
+  // English AND an Arabic subtitle file is attached to it. Turning
+  // it on mounts/shows the track in the active video (fullscreen
+  // included, cues render inside the picture). The moment the
+  // broadcast moves to a dubbed episode (natural transition, CH,
+  // programme switch) it switches itself off and the pill folds
+  // away; it never carries over silently.
+  _subsAvailable(block) {
+    return Boolean(block?.subtitle?.src && (block.original || block.english));
+  },
+
+  _syncSubsButton(block) {
+    const btn = this._elements().subsBtn;
+    if (!btn) return;
+    const eligible = this._subsAvailable(block);
+    if (!eligible && this._subsOn) {
+      this._subsOn = false;
+      for (const v of this._elements().videos) this._applySubtitle(v, null);
+    }
+    this._subsEligible = eligible;
+    btn.setAttribute('aria-pressed', String(this._subsOn));
+    const slot = btn.parentElement;
+    if (eligible) {
+      clearTimeout(this._subsHideTimer); this._subsHideTimer = null;
+      btn.hidden = false;
+      btn.tabIndex = 0;
+      requestAnimationFrame(() => slot?.classList.add('is-open'));
+    } else if (slot?.classList.contains('is-open')) {
+      slot.classList.remove('is-open');
+      btn.tabIndex = -1;
+      if (document.activeElement === btn) btn.blur();
+      clearTimeout(this._subsHideTimer);
+      this._subsHideTimer = setTimeout(() => {
+        this._subsHideTimer = null;
+        if (!this._subsEligible) btn.hidden = true;
+      }, 480);
+    } else if (!this._subsHideTimer) {
+      btn.hidden = true;
+      btn.tabIndex = -1;
+    }
+  },
+
+  _toggleSubs() {
+    const pos = this._position();
+    const block = (pos ? this._blocks[pos.index] : null) ?? this._blocks[this.currentIndex] ?? null;
+    if (this.pausedByUser || this._manual || (pos && pos.index !== this.currentIndex)) return;
+    if (!this._subsAvailable(block)) { this._syncSubsButton(block); return; }
+    this._subsOn = !this._subsOn;
+    const video = this._activeVideo();
+    if (video) this._applySubtitle(video, block);
+    this._syncSubsButton(block);
   },
 
   _time(ms) {
@@ -119,7 +179,7 @@ export const Broadcast = {
     this._timeFormats[I18n.language] ??= new Intl.DateTimeFormat(I18n.language, {
       hour: '2-digit', minute: '2-digit',
     });
-    return this._timeFormats[I18n.language].format(new Date(ms));
+    return this._timeFormats[I18n.language].format(new Date(ms)).replace(/\s+(ص|م|AM|PM)$/i, '\u00a0$1');
   },
 
   _setText(el, text) { if (el && el.textContent !== text) el.textContent = text; },
@@ -151,6 +211,7 @@ export const Broadcast = {
     this._epochMs = MAIN_PROGRAMME.epochMs;
     this.joined = false;
     this.pausedByUser = false;
+    this._subsOn = false;
     this._manual = null;
     this._offsetMs = 0; // re-entering always starts at the true live edge
     this._bindControls();
@@ -197,6 +258,8 @@ export const Broadcast = {
     this._preloadedIndex = -1;
     this._manual = null;
     this._offsetMs = 0;
+    this._subsOn = false;
+    this._syncSubsButton(null);
     this._stopStatic();
     this._stopGuideFx();
     this._setBuffering(false);
@@ -216,6 +279,7 @@ export const Broadcast = {
     const els = this._elements();
     els.joinBtn.addEventListener('click', () => this._join());
     els.playBtn.addEventListener('click', () => this._togglePause());
+    els.subsBtn?.addEventListener('click', () => this._toggleSubs());
     document.addEventListener('visibilitychange', () => {
       if (this.active && this.joined && !this.pausedByUser && !document.hidden) {
         this._correctDrift();
@@ -396,6 +460,7 @@ export const Broadcast = {
       active.classList.remove('is-active');
       this._syncScreenAr(standby);
       const old = active;
+      try { const t = old.querySelector('track'); if (t) t.track.mode = 'hidden'; } catch { /* ignore */ }
       old.dataset.clearingUntil = String(Date.now() + 750);
       setTimeout(() => {
         if (old !== this._activeVideo()) { old.pause(); this._applySubtitle(old, null); old.removeAttribute('src'); old.load(); }
@@ -776,6 +841,7 @@ export const Broadcast = {
     }
     const block = this._blocks[pos.index];
     const next = this._blocks[pos.nextIndex];
+    this._syncSubsButton(block);
     const nowHtml = esc(this._title(block)) + this._episodeBadge(block);
     if (els.nowTitle.innerHTML !== nowHtml) els.nowTitle.innerHTML = nowHtml;
     this._setText(els.nowTime, `${this._time(pos.startMs)} – ${this._time(pos.endMs)}`);

@@ -220,6 +220,34 @@ const ENGLISH_ORIGINAL = [
 // subtitles/spies/<id>.ar.vtt attaches the Arabic track and swaps
 // the badge from «إنجليزي» to «مترجم». Nothing else changes.
 export const ACTIVE_SUBTITLES = new Set([
+  's03e01',
+  's03e02',
+  's03e03',
+  's03e04',
+  's03e05',
+  's03e06',
+  's03e07',
+  's03e08',
+  's03e09',
+  's03e10',
+  's03e11',
+  's03e12',
+  's03e13',
+  's03e14',
+  's03e15',
+  's03e16',
+  's03e17',
+  's03e18',
+  's03e19',
+  's03e20',
+  's03e21',
+  's03e22',
+  's03e23',
+  's03e24',
+  's03e25',
+  's03e26',
+  's04e12',
+  's04e14',
 ]);
 
 const subtitleId = (season, episode) =>

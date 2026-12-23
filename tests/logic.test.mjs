@@ -117,7 +117,7 @@ for (const [season, count, total] of [[1, 26, 33292.38], [2, 26, 34376.4], [3, 2
   assert.deepEqual(nums, [...nums].sort((a, b) => a - b), `S${season} ordered`);
 }
 assert.equal(SPIES_BLOCKS.filter((b) => b.original).length, 28, 'English originals');
-assert.ok(SPIES_BLOCKS.filter((b) => b.original).every((b) => !b.subtitle));
+assert.ok(SPIES_BLOCKS.filter((b) => b.original).every((b) => b.subtitle?.src));
 assert.ok(SPIES_BLOCKS.filter((b) => !b.original).every((b) => seasonOf(b) !== 3));
 assert.equal(new Set(SPIES_BLOCKS.map((b) => b.url)).size, 156, 'no duplicate URLs');
 // Season order and boundaries: S1E26 -> S2E1 -> S3E1 ... S3E26 -> S4E1.

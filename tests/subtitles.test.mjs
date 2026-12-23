@@ -62,7 +62,8 @@ for (const b of SPIES_PENDING_SUBTITLED) {
   assert.ok(b.durationSeconds > 1200);
 }
 assert.equal(SPIES_BLOCKS.length, 156);
-assert.ok(SPIES_BLOCKS.every((b) => !b.subtitle));
+assert.equal(SPIES_BLOCKS.filter((b) => b.subtitle).length, 28);
+assert.ok(SPIES_BLOCKS.filter((b) => b.subtitle).every((b) => b.original));
 assert.equal(SPIES_BLOCKS.filter((b) => b.original).length, 28);
 assert.ok(Math.abs(SPIES_BLOCKS.reduce((n, b) => n + b.durationSeconds, 0) - 194511.37) < 0.01);
 
@@ -112,3 +113,25 @@ for (const name of readdirSync(doraDir).filter((n) => n.endsWith('.ar.vtt'))) {
   });
 }
 console.log('doraemon subtitle stability OK');
+
+// Broadcast English-episode Arabic MT cues (spies/ppg): same
+// anti-repetition / runaway-length guard, no English pair needed.
+for (const dir of ['spies', 'ppg']) {
+  let files = [];
+  try { files = readdirSync(new URL(`../subtitles/${dir}/`, import.meta.url)); } catch { files = []; }
+  for (const name of files.filter((n) => n.endsWith('.ar.vtt'))) {
+    const ar = parseCues(readFileSync(new URL(`../subtitles/${dir}/${name}`, import.meta.url), 'utf8'));
+    assert.ok(ar.length > 50, `${dir}/${name} too few cues (${ar.length})`);
+    ar.forEach((cue, i) => {
+      const text = cue.text.replace(/\s+/g, ' ').trim();
+      assert.ok(text.length <= 190, `${dir}/${name}#${i} cue too long (${text.length})`);
+      const words = text.split(' ');
+      const counts = {};
+      for (const w of words) counts[w] = (counts[w] || 0) + 1;
+      const [topWord, topCount] = Object.entries(counts).sort((a, b) => b[1] - a[1])[0] || ['', 0];
+      assert.ok(!(topCount >= 6 && topCount / words.length > 0.3 && text.length > 70),
+        `${dir}/${name}#${i} repetition loop: ${topWord} x${topCount}`);
+    });
+  }
+}
+console.log('broadcast subtitle stability OK');

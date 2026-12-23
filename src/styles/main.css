@@ -1276,16 +1276,40 @@ body[data-view="home"] .breadcrumb { display:none; }
 .broadcast-sample { color:var(--text-faint); font-size:.82rem; font-weight:600; }
 .broadcast-channel { font-size:clamp(1.9rem,4.4vw,3rem); line-height:1.2; letter-spacing:-.02em; }
 .broadcast-tagline { color:#cbd3df; margin-top:8px; font-size:1rem; line-height:1.8; max-width:560px; }
-.broadcast-now-card { flex:0 1 380px; min-width:min(100%,300px); align-self:center; padding:18px 20px; border-radius:18px; background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.10); backdrop-filter:blur(10px); }
-.broadcast-now-label { display:flex; align-items:center; gap:8px; color:#ffb3b3; font-size:.84rem; font-weight:800; margin-bottom:6px; }
-.broadcast-now-label .icon { width:17px; height:17px; }
-.broadcast-now-title { font-size:1.14rem; font-weight:800; line-height:1.5; }
-.broadcast-now-time { color:var(--text-muted); font-size:.9rem; margin-top:2px; font-variant-numeric:tabular-nums; }
-.broadcast-progress { height:6px; border-radius:99px; background:rgba(255,255,255,.10); margin:12px 0 10px; overflow:hidden; }
+/* Now/next card — restructured 2026-12-23 (Zakaria): compact house
+   card, red roof-edge, meta chips (times never wrap mid-meridiem),
+   next row, clock footer, and the Arabic-subtitles pill that only
+   exists on English episodes. */
+.broadcast-now-card { position:relative; flex:0 1 380px; min-width:min(100%,300px); align-self:center; padding:16px 18px 14px; border-radius:20px; background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.03) 55%),rgba(13,16,21,.55); border:1px solid rgba(255,255,255,.11); box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 44px rgba(0,0,0,.35); backdrop-filter:blur(12px); overflow:hidden; }
+.broadcast-now-card::before { content:""; position:absolute; inset:0 0 auto; height:3px; background:linear-gradient(90deg,transparent,#bd171f 22%,#f03a3a 50%,#bd171f 78%,transparent); }
+.now-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:32px; }
+.broadcast-now-label { display:flex; align-items:center; gap:7px; color:#ffb3b3; font-size:.84rem; font-weight:800; }
+.broadcast-now-label .icon { width:16px; height:16px; }
+.now-live-dot { width:8px; height:8px; border-radius:50%; background:#ff4d4d; box-shadow:0 0 0 4px rgba(240,58,58,.16); flex:0 0 auto; }
+/* Subtitles pill slot: collapses like a closing house door — width,
+   lift, blur — when the broadcast moves to a dubbed episode. */
+.now-subs-slot { display:grid; grid-template-columns:0fr; opacity:0; transition:grid-template-columns .45s cubic-bezier(.22,1,.36,1),opacity .3s ease; }
+.now-subs-slot.is-open { grid-template-columns:1fr; opacity:1; }
+.now-subs-btn { overflow:hidden; white-space:nowrap; display:inline-flex; align-items:center; gap:6px; min-height:32px; padding:4px 12px; border-radius:999px; border:1px solid rgba(240,58,58,.5); background:rgba(217,35,35,.10); color:#ffd0d0; font:inherit; font-size:.8rem; font-weight:800; cursor:pointer; transform:translateY(4px) scale(.92); filter:blur(2px); transition:transform .45s cubic-bezier(.22,1,.36,1),filter .35s ease,background .18s,color .18s; }
+.now-subs-slot.is-open .now-subs-btn { transform:none; filter:none; }
+.now-subs-btn .icon { width:17px; height:17px; flex:0 0 auto; }
+.now-subs-btn[aria-pressed="true"] { background:linear-gradient(145deg,#e52b2b,#bd171f); border-color:rgba(255,255,255,.35); color:#fff; box-shadow:0 8px 20px rgba(217,35,35,.35); }
+.now-subs-btn[hidden] { display:none; }
+.now-subs-btn:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+.broadcast-now-title { font-size:1.13rem; font-weight:800; line-height:1.55; margin-top:6px; overflow-wrap:anywhere; }
+.now-card-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; margin-top:8px; }
+.broadcast-now-time,.broadcast-remaining { display:inline-flex; align-items:center; min-height:28px; padding:2px 11px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); font-size:.86rem; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.broadcast-now-time { color:#dbe2ec; font-weight:700; }
+.broadcast-remaining { color:#ffd0d0; font-weight:800; border-color:rgba(240,58,58,.32); background:rgba(217,35,35,.10); }
+.broadcast-progress { height:6px; border-radius:99px; background:rgba(255,255,255,.10); margin:12px 0 11px; overflow:hidden; }
 .broadcast-progress span { display:block; height:100%; width:100%; border-radius:99px; background:linear-gradient(90deg,#bd171f,#f03a3a); transform:scaleX(0); transform-origin:left; transition:transform 1s linear; }
 [dir="rtl"] .broadcast-progress span { transform-origin:right; }
-.broadcast-next { color:var(--text-muted); font-size:.9rem; line-height:1.7; }
-.broadcast-next #broadcastNextTitle { color:var(--text); font-weight:700; }
+.broadcast-next { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 8px; color:var(--text-muted); font-size:.9rem; line-height:1.65; padding-top:10px; border-top:1px dashed rgba(255,255,255,.10); }
+.now-next-label { flex:0 0 auto; padding:0 9px; border-radius:999px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.09); font-size:.78rem; font-weight:800; color:#ffb3b3; line-height:1.9; }
+.broadcast-next #broadcastNextTitle { color:var(--text); font-weight:700; min-width:0; overflow-wrap:anywhere; }
+.now-next-time { margin-inline-start:auto; white-space:nowrap; font-variant-numeric:tabular-nums; font-weight:700; color:#dbe2ec; }
+.broadcast-clock { margin-top:8px; color:var(--text-faint); font-size:.82rem; font-weight:600; font-variant-numeric:tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .now-subs-slot,.now-subs-btn { transition:none; } }
 
 .broadcast-stage { padding:clamp(16px,3vw,28px); background:radial-gradient(720px 340px at 50% -60px,rgba(217,35,35,.14),transparent 65%),#0d1015; }
 .broadcast-frame { position:relative; container-type:size; aspect-ratio:16/9; max-height:min(72vh,720px); margin:0 auto; border-radius:20px; overflow:hidden; background:radial-gradient(circle at 50% 42%,#232a37,#05070a 74%); box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 24px 60px rgba(0,0,0,.5); }
@@ -1334,7 +1358,7 @@ body[data-view="home"] .breadcrumb { display:none; }
 .guide-item.is-past { opacity:.45; }
 .guide-item.is-live { background:linear-gradient(90deg,rgba(217,35,35,.16),rgba(217,35,35,.04)); box-shadow:inset 3px 0 0 var(--primary-hover); }
 [dir="rtl"] .guide-item.is-live { box-shadow:inset -3px 0 0 var(--primary-hover); }
-.guide-time { flex:0 0 64px; font-weight:800; font-variant-numeric:tabular-nums; color:#e8edf5; }
+.guide-time { flex:0 0 auto; min-width:64px; white-space:nowrap; font-weight:800; font-variant-numeric:tabular-nums; color:#e8edf5; }
 .guide-item.is-live .guide-time { color:#ffb3b3; }
 .guide-main { flex:1; min-width:0; display:grid; gap:6px; }
 .guide-title { font-weight:700; line-height:1.55; overflow-wrap:anywhere; }
@@ -1581,8 +1605,6 @@ body[data-dayphase="night"] .library-header, body[data-dayphase="night"] .broadc
 .comment-form-meta output.is-near-limit { color:var(--warning); }
 
 /* Broadcast extras: remaining, clock, living house, CRT, static */
-.broadcast-remaining { margin-top:8px; color:#ffd0d0; font-weight:800; font-variant-numeric:tabular-nums; }
-.broadcast-clock { margin-top:2px; color:var(--text-faint); font-size:.86rem; font-weight:600; }
 .living-house { position:absolute; top:12px; inset-inline-end:12px; z-index:3; width:52px; height:52px; display:grid; place-items:center; border-radius:16px; background:rgba(8,10,13,.55); border:1px solid rgba(255,255,255,.18); backdrop-filter:blur(8px); overflow:hidden; --house-fill:0; }
 .living-house-fill { position:absolute; inset:0; transform:scaleY(var(--house-fill)); transform-origin:bottom; background:linear-gradient(180deg,rgba(240,58,58,.75),rgba(189,23,31,.9)); transition:transform 1s linear; }
 .living-house .broadcast-watermark { position:relative; top:auto; inset-inline-end:auto; width:38px; height:38px; opacity:1; }

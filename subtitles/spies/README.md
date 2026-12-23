@@ -4,8 +4,11 @@ Season 3 (26 episodes) and S4E12/E14 exist on Internet Archive in
 English only. Their data (video URL, exact duration, season position)
 is wired in `src/data/spies-data.js`; since 2026-12-23 these 28
 episodes play in the programme in their original English, badged
-«إنجليزي». Supplying + activating an Arabic subtitle file here
-attaches the track and swaps the badge to «مترجم».
+«إنجليزي». On 2026-12-23 Arabic machine-translated files for all 28 were
+added and activated at Zakaria's request; the now/next card shows
+a «ترجمة عربية» pill only on these English episodes (and on
+Powerpuff Girls, subtitles/ppg/), toggling the track; it switches
+off and folds away on dubbed episodes. Badge: «مترجم».
 
 ## Supplying a subtitle file
 
