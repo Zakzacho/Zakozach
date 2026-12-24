@@ -722,6 +722,342 @@ export default {
     "fr": "Génération avancée",
     "ja": "アドバンスジェネレーション"
    }
+  },
+  {
+   "n": 35,
+   "code": "ag035",
+   "title": {
+    "en": "May! First Pokémon Contest Challenge!!",
+    "ar": "ماي! أول تحدٍّ في مسابقة بوكيمون!!"
+   },
+   "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_311_-_AG035_-_Haruka!_Pokemon_Kontesuto_hatsu_chousen!!%5BB729A9DE%5D.mp4",
+   "duration": 1475,
+   "aspect": "4/3",
+   "subtitles": {
+    "en": "subtitles/pokemon/ag035.en.vtt",
+    "ar": "subtitles/pokemon/ag035.ar.vtt"
+   },
+   "seasonLabel": {
+    "ar": "الجيل المتقدم",
+    "en": "Advanced Generation",
+    "fr": "Génération avancée",
+    "ja": "アドバンスジェネレーション"
+   }
+  },
+  {
+   "n": 36,
+   "code": "ag036",
+   "title": {
+    "en": "Protect the Ocean Museum! Team Magma's Attack!!",
+    "ar": "احموا متحف المحيط! هجوم فريق ماغما!!"
+   },
+   "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_312_-_AG036_-_Umi_no_hakubutsukan_o_mamore!_Maguma-Dan_no_kougeki!!%5B8E4EDF03%5D.mp4",
+   "duration": 1475,
+   "aspect": "4/3",
+   "subtitles": {
+    "en": "subtitles/pokemon/ag036.en.vtt",
+    "ar": "subtitles/pokemon/ag036.ar.vtt"
+   },
+   "seasonLabel": {
+    "ar": "الجيل المتقدم",
+    "en": "Advanced Generation",
+    "fr": "Génération avancée",
+    "ja": "アドバンスジェネレーション"
+   }
+  },
+  {
+   "n": 37,
+   "code": "ag037",
+   "title": {
+    "en": "Beauty and the Beast!? Shiftry and Nurse Joy!",
+    "ar": "الجميلة والوحش!؟ شيفتري والممرضة جوي!"
+   },
+   "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_313_-_AG037_-_Bijo_to_yashuu!_Daatengu_to_Joui-san!%5B86D6DE71%5D.mp4",
+   "duration": 1475,
+   "aspect": "4/3",
+   "subtitles": {
+    "en": "subtitles/pokemon/ag037.en.vtt",
+    "ar": "subtitles/pokemon/ag037.ar.vtt"
+   },
+   "seasonLabel": {
+    "ar": "الجيل المتقدم",
+    "en": "Advanced Generation",
+    "fr": "Génération avancée",
+    "ja": "アドバンスジェネレーション"
+   }
+  },
+  {
+   "n": 38,
+   "code": "ag038",
+   "title": {
+    "en": "Plusle and Minun! The Mountain Lighthouse!!",
+    "ar": "بلاسل وماينن! منارة الجبل!!"
+   },
+   "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_314_-_AG038_-_Purasuru_to_Mainan!_Yama_no_toudai!%5B086C98E4%5D.mp4",
+   "duration": 1475,
+   "aspect": "4/3",
+   "subtitles": {
+    "en": "subtitles/pokemon/ag038.en.vtt",
+    "ar": "subtitles/pokemon/ag038.ar.vtt"
+   },
+   "seasonLabel": {
+    "ar": "الجيل المتقدم",
+    "en": "Advanced Generation",
+    "fr": "Génération avancée",
+    "ja": "アドバンスジェネレーション"
+   }
+  },
+  {
+   "n": 39,
+   "code": "ag039",
+   "title": {
+    "en": "Sing! The Pokémon Trick House!!",
+    "ar": "غنّوا! بيت خدع البوكيمون!!"
+   },
+   "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_315_-_AG039_-_Utau!_Pokemon_karakuri_yashiki!!%5B315B3B6B%5D.mp4",
+   "duration": 1475,
+   "aspect": "4/3",
+   "subtitles": {
+    "en": "subtitles/pokemon/ag039.en.vtt",
+    "ar": "subtitles/pokemon/ag039.ar.vtt"
+   },
+   "seasonLabel": {
+    "ar": "الجيل المتقدم",
+    "en": "Advanced Generation",
+    "fr": "Génération avancée",
+    "ja": "アドバンスジェネレーション"
+   }
+  },
+  {
+   "n": 40,
+   "code": "ag040",
+   "title": {
+    "en": "Mauville Gym! Wattson's Electric Shock Battle!!",
+    "ar": "صالة ماوفيل! معركة واتسون بالصدمة الكهربائية!!"
+   },
+   "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_316_-_AG040_-_Kinsetsu_Jimu!_Tessen_no_Dengeki_Batoru!%5B3BF1BA09%5D.mp4",
+   "duration": 1475,
+   "aspect": "4/3",
+   "subtitles": {
+    "en": "subtitles/pokemon/ag040.en.vtt",
+    "ar": "subtitles/pokemon/ag040.ar.vtt"
+   },
+   "seasonLabel": {
+    "ar": "الجيل المتقدم",
+    "en": "Advanced Generation",
+    "fr": "Génération avancée",
+    "ja": "アドバンスジェネレーション"
+   }
+  },
+  {
+   "n": 41,
+   "code": "ag041",
+   "title": {
+    "en": "Treecko's New Move!! Bullet Seed Machine Gun in the Watermelon Field!",
+    "ar": "حركة تريكو الجديدة!! رشاش بذور الرصاص في حقل البطيخ!"
+   },
+   "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_317_-_AG041_-_Kimori_no_shin_waza!!_Suika_hatena_no_Tane_Mashin_Gan!!%5BDA1703E6%5D.mp4",
+   "duration": 1475,
+   "aspect": "4/3",
+   "subtitles": {
+    "en": "subtitles/pokemon/ag041.en.vtt",
+    "ar": "subtitles/pokemon/ag041.ar.vtt"
+   },
+   "seasonLabel": {
+    "ar": "الجيل المتقدم",
+    "en": "Advanced Generation",
+    "fr": "Génération avancée",
+    "ja": "アドバンスジェネレーション"
+   }
+  },
+  {
+   "n": 42,
+   "code": "ag042",
+   "title": {
+    "en": "Volbeat and Illumise! Dance of Love!",
+    "ar": "فولبيت وإيلوميز! رقصة الحب!"
+   },
+   "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_318_-_AG042_-_Barubiito_to_Irumiize!_Ai_no_Dansu!%5BECE01C60%5D.mp4",
+   "duration": 1475,
+   "aspect": "4/3",
+   "subtitles": {
+    "en": "subtitles/pokemon/ag042.en.vtt",
+    "ar": "subtitles/pokemon/ag042.ar.vtt"
+   },
+   "seasonLabel": {
+    "ar": "الجيل المتقدم",
+    "en": "Advanced Generation",
+    "fr": "Génération avancée",
+    "ja": "アドバンスジェネレーション"
+   }
+  },
+  {
+   "n": 43,
+   "code": "ag043",
+   "title": {
+    "en": "Fly, Bagon! Towards Tomorrow!!",
+    "ar": "حلّق يا باغون! نحو الغد!!"
+   },
+   "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_319_-_AG043_-_Tobi_Tatsubei!_Myounichi_ni_mukatte!!%5B9ED6F0EA%5D.mp4",
+   "duration": 1387,
+   "aspect": "4/3",
+   "subtitles": {
+    "en": "subtitles/pokemon/ag043.en.vtt",
+    "ar": "subtitles/pokemon/ag043.ar.vtt"
+   },
+   "seasonLabel": {
+    "ar": "الجيل المتقدم",
+    "en": "Advanced Generation",
+    "fr": "Génération avancée",
+    "ja": "アドバンスジェネレーション"
+   }
+  },
+  {
+   "n": 44,
+   "code": "ag044",
+   "title": {
+    "en": "Misty Appears! Togepi and the Mirage Kingdom!!",
+    "ar": "ظهور ميستي! توغيبي ومملكة السراب!!"
+   },
+   "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_320_-_AG044_-_Kasumi_toujou!_Togepii_to_maboroshi_no_ookoku!%5B817DE9CF%5D.mp4",
+   "duration": 1474,
+   "aspect": "4/3",
+   "subtitles": {
+    "en": "subtitles/pokemon/ag044.en.vtt",
+    "ar": "subtitles/pokemon/ag044.ar.vtt"
+   },
+   "seasonLabel": {
+    "ar": "الجيل المتقدم",
+    "en": "Advanced Generation",
+    "fr": "Génération avancée",
+    "ja": "アドバンスジェネレーション"
+   }
+  },
+  {
+   "n": 45,
+   "code": "ag045",
+   "title": {
+    "en": "Beyond the Mirage!! Togepi's Paradise!",
+    "ar": "ما وراء السراب!! جنة توغيبي!"
+   },
+   "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_321_-_AG045_-_Shinkirou_no_kanata_ni!!_Togepii_no_rakuen!%5B5E368D49%5D.mp4",
+   "duration": 1475,
+   "aspect": "4/3",
+   "subtitles": {
+    "en": "subtitles/pokemon/ag045.en.vtt",
+    "ar": "subtitles/pokemon/ag045.ar.vtt"
+   },
+   "seasonLabel": {
+    "ar": "الجيل المتقدم",
+    "en": "Advanced Generation",
+    "fr": "Génération avancée",
+    "ja": "アドバンスジェネレーション"
+   }
+  },
+  {
+   "n": 46,
+   "code": "ag046",
+   "title": {
+    "en": "The Winstrate Family! 4 VS 4!!",
+    "ar": "عائلة وينستريت! ٤ ضد ٤!!"
+   },
+   "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_322_-_AG046_-_Kachinuki_Famirii!_4_VS_4_!!%5BAC303A14%5D.mp4",
+   "duration": 1475,
+   "aspect": "4/3",
+   "subtitles": {
+    "en": "subtitles/pokemon/ag046.en.vtt",
+    "ar": "subtitles/pokemon/ag046.ar.vtt"
+   },
+   "seasonLabel": {
+    "ar": "الجيل المتقدم",
+    "en": "Advanced Generation",
+    "fr": "Génération avancée",
+    "ja": "アドバンスジェネレーション"
+   }
+  },
+  {
+   "n": 47,
+   "code": "ag047",
+   "title": {
+    "en": "Skitty and Aromatherapy!",
+    "ar": "سكيتي والعلاج بالروائح!"
+   },
+   "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_323_-_AG047_-_Eneko_to_Aromaterapii!%5BE9C238F4%5D.mp4",
+   "duration": 1475,
+   "aspect": "4/3",
+   "subtitles": {
+    "en": "subtitles/pokemon/ag047.en.vtt",
+    "ar": "subtitles/pokemon/ag047.ar.vtt"
+   },
+   "seasonLabel": {
+    "ar": "الجيل المتقدم",
+    "en": "Advanced Generation",
+    "fr": "Génération avancée",
+    "ja": "アドバンスジェネレーション"
+   }
+  },
+  {
+   "n": 48,
+   "code": "ag048",
+   "title": {
+    "en": "Zangoose VS Seviper! Rival Showdown!",
+    "ar": "زانغوس ضد سيفيبر! مواجهة المنافسين!"
+   },
+   "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_324_-_AG048_-_Zanguusu_VS_Habuneeku!_Raibaru_Taiketsu!%5B852489EB%5D.mp4",
+   "duration": 1475,
+   "aspect": "4/3",
+   "subtitles": {
+    "en": "subtitles/pokemon/ag048.en.vtt",
+    "ar": "subtitles/pokemon/ag048.ar.vtt"
+   },
+   "seasonLabel": {
+    "ar": "الجيل المتقدم",
+    "en": "Advanced Generation",
+    "fr": "Génération avancée",
+    "ja": "アドバンスジェネレーション"
+   }
+  },
+  {
+   "n": 49,
+   "code": "ag049",
+   "title": {
+    "en": "Max and Max! Protect Surskit!",
+    "ar": "ماكس وماكس! احموا سورسكيت!"
+   },
+   "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_325_-_AG049_-_Masato_to_Masato!_Ametama_o_mamore!%5B5961684C%5D.mp4",
+   "duration": 1475,
+   "aspect": "4/3",
+   "subtitles": {
+    "en": "subtitles/pokemon/ag049.en.vtt",
+    "ar": "subtitles/pokemon/ag049.ar.vtt"
+   },
+   "seasonLabel": {
+    "ar": "الجيل المتقدم",
+    "en": "Advanced Generation",
+    "fr": "Génération avancée",
+    "ja": "アドバンスジェネレーション"
+   }
+  },
+  {
+   "n": 50,
+   "code": "ag050",
+   "title": {
+    "en": "Pokémon Contest! The Fallarbor Tournament!",
+    "ar": "مسابقة بوكيمون! بطولة فالاربور!"
+   },
+   "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_326_-_AG050_-_Pokemon_Kontesuto_-_Hajitsuge_daikai!%5B4D2DBBAF%5D.mp4",
+   "duration": 1475,
+   "aspect": "4/3",
+   "subtitles": {
+    "en": "subtitles/pokemon/ag050.en.vtt",
+    "ar": "subtitles/pokemon/ag050.ar.vtt"
+   },
+   "seasonLabel": {
+    "ar": "الجيل المتقدم",
+    "en": "Advanced Generation",
+    "fr": "Génération avancée",
+    "ja": "アドバンスジェネレーション"
+   }
   }
  ]
 };

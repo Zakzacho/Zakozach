@@ -40,11 +40,11 @@ const s1 = await loadPokemonSeason(POKEMON_SEASONS[0].n);
 assert.equal(s1.length, POKEMON_SEASONS[0].count);
 assert.ok(s1.every((e) => e.season === POKEMON_SEASONS[0].n && e.versions.japanese));
 assert.equal(await loadPokemonSeason(POKEMON_SEASONS[0].n), s1);
-// Milestone 1 real data: 5 eras, 597 available episodes, every one
+// Milestone 1 real data: 5 eras, 613 available episodes, every one
 // with 3 versions and both subtitle files present on disk.
 assert.deepEqual(POKEMON_SEASONS.map((s) => [s.code, s.count]),
-  [['ag', 34], ['xy', 136], ['sm', 146], ['jn', 147], ['hz', 134]]);
-assert.equal(POKEMON_EPISODE_COUNT, 597);
+  [['ag', 50], ['xy', 136], ['sm', 146], ['jn', 147], ['hz', 134]]);
+assert.equal(POKEMON_EPISODE_COUNT, 613);
 // Arabic UI purity: card + era names + every episode title must be
 // pure Arabic script (no Latin letters) in Arabic.
 assert.ok(!/[A-Za-z]/.test(arStrings['series.pokemon.title']));
@@ -68,4 +68,4 @@ for (const s of POKEMON_SEASONS) {
     }
   }
 }
-console.log('pokemon.test.mjs OK (597 episodes, 5 eras)');
+console.log('pokemon.test.mjs OK (613 episodes, 5 eras)');

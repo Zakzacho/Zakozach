@@ -9,7 +9,7 @@ export const POKEMON_SEASONS = [
       "fr": "Génération avancée",
       "ja": "アドバンスジェネレーション"
     },
-    "count": 34
+    "count": 50
   },
   {
     "n": 2,

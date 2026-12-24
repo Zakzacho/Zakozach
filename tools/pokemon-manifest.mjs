@@ -1,7 +1,11 @@
 // Convert completed Pokémon data phases into lazy era modules + copy
 // subtitle files into subtitles/pokemon/.
 //
-//   node tools/pokemon-manifest.mjs
+//   node tools/pokemon-manifest.mjs [--ag-max=<n>]
+//
+// --ag-max caps AG at episode <n> so a batch can publish exactly the
+// episodes its curated titles cover while the ASR phase keeps running
+// ahead locally (episodes beyond the cap stay unpublished).
 //
 // Sources (~/workspace/pokemon/):
 //   later/manifest.json  XY/SM/JN/HZ soft-sub phase — only episodes
@@ -156,7 +160,10 @@ for (const ep of later.episodes) {
 
 const asrState = JSON.parse(readFileSync(join(data, 'asr/state.json'), 'utf8'));
 const asrInv = JSON.parse(readFileSync(join(data, 'asr/inventory.json'), 'utf8'));
+const agMax = Number(process.argv.find((a) => a.startsWith('--ag-max='))
+  ?.slice('--ag-max='.length) ?? Infinity);
 for (const [rawCode, ep] of Object.entries(asrState.episodes)) {
+  if (Number(rawCode.slice(2)) > agMax) continue;
   if (ep.status !== 'done' || ep.en !== 'done' || ep.ar !== 'done') continue;
   const code = rawCode.toLowerCase();
   const file = asrInv.files.find((f) => f.name === ep.source_file
