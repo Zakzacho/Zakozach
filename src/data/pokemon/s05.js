@@ -12,6 +12,10 @@ export default {
   {
    "n": 1,
    "code": "hz001",
+   "title": {
+    "en": "The Pendant of Beginning, Part 1",
+    "ar": "قلادة البداية، الجزء ١"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-liko-and-roy-set-off/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20001%20%281080p%29%20%5BBA1A573D%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -29,6 +33,10 @@ export default {
   {
    "n": 2,
    "code": "hz002",
+   "title": {
+    "en": "The Pendant of Beginning, Part 2",
+    "ar": "قلادة البداية، الجزء ٢"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-liko-and-roy-set-off/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20002%20%281080p%29%20%5BC5CEA0C8%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -46,6 +54,10 @@ export default {
   {
    "n": 3,
    "code": "hz003",
+   "title": {
+    "en": "As Long as I'm With Sprigatito, I'm Sure",
+    "ar": "ما دمت مع سبريغاتيتو، أنا متأكدة"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-liko-and-roy-set-off/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20003%20%281080p%29%20%5B775F035D%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -63,6 +75,10 @@ export default {
   {
    "n": 4,
    "code": "hz004",
+   "title": {
+    "en": "A Washed-Ashore Treasure",
+    "ar": "كنز جرفته الأمواج إلى الشاطئ"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-liko-and-roy-set-off/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20004%20%281080p%29%20%5BF2882C40%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -80,6 +96,10 @@ export default {
   {
    "n": 5,
    "code": "hz005",
+   "title": {
+    "en": "I Found You, Fuecoco",
+    "ar": "وجدتك يا فويكوكو"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-liko-and-roy-set-off/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20005%20%281080p%29%20%5BFDE9A6DD%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -97,6 +117,10 @@ export default {
   {
    "n": 6,
    "code": "hz006",
+   "title": {
+    "en": "The Ancient Poké Ball",
+    "ar": "كرة البوكيمون القديمة"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-liko-and-roy-set-off/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20006%20%281080p%29%20%5B8BEC8AFB%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -114,6 +138,10 @@ export default {
   {
    "n": 7,
    "code": "hz007",
+   "title": {
+    "en": "Special Training! Captain Pikachu",
+    "ar": "تدريب خاص! القائد بيكاتشو"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-liko-and-roy-set-off/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20007%20%281080p%29%20%5B93185CC3%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -131,6 +159,10 @@ export default {
   {
    "n": 8,
    "code": "hz008",
+   "title": {
+    "en": "The Secret of the Unopened Door",
+    "ar": "سر الباب الذي لم يُفتح"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-liko-and-roy-set-off/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20008%20%281080p%29%20%5BF5101F00%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -148,6 +180,10 @@ export default {
   {
    "n": 9,
    "code": "hz009",
+   "title": {
+    "en": "Arrival in Paldea!",
+    "ar": "الوصول إلى بالديا!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-liko-and-roy-set-off/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20009%20%281080p%29%20%5BB36FEB35%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -165,6 +201,10 @@ export default {
   {
    "n": 10,
    "code": "hz010",
+   "title": {
+    "en": "With Nemona and Brassius",
+    "ar": "مع نيمونا وبراسيوس"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-liko-and-roy-set-off/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20010%20%281080p%29%20%5BB324CA46%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -182,6 +222,10 @@ export default {
   {
    "n": 11,
    "code": "hz011",
+   "title": {
+    "en": "Arboliva's Forest",
+    "ar": "غابة أربوليفا"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-liko-and-roy-set-off/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20011%20%281080p%29%20%5B5B185113%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -199,6 +243,10 @@ export default {
   {
    "n": 12,
    "code": "hz012",
+   "title": {
+    "en": "The Future I Choose",
+    "ar": "المستقبل الذي أختاره"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-liko-and-roy-set-off/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20012%20%281080p%29%20%5B23CDA807%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -216,6 +264,10 @@ export default {
   {
    "n": 13,
    "code": "hz013",
+   "title": {
+    "en": "A Sudden Picnic",
+    "ar": "نزهة مفاجئة"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-liko-and-roy-set-off/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20013%20%281080p%29%20%5BC874007A%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -233,6 +285,10 @@ export default {
   {
    "n": 14,
    "code": "hz014",
+   "title": {
+    "en": "Fly! Wattrel!!",
+    "ar": "طر يا واتريل!!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-liko-and-roy-set-off/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20014%20%281080p%29%20%5BF3C29226%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -250,6 +306,10 @@ export default {
   {
    "n": 15,
    "code": "hz015",
+   "title": {
+    "en": "Someone We Can't See! Whosawhatsit?",
+    "ar": "شخص لا نستطيع رؤيته! من هذا؟"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-liko-and-roy-set-off/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20015%20%281080p%29%20%5BEC9D53A3%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -267,6 +327,10 @@ export default {
   {
    "n": 16,
    "code": "hz016",
+   "title": {
+    "en": "As Long as I'm With Quaxly, I Can Do It",
+    "ar": "ما دمت مع كواكسلي، أستطيع فعلها"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-liko-and-roy-set-off/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20016%20%281080p%29%20%5B461F79D6%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -284,6 +348,10 @@ export default {
   {
    "n": 17,
    "code": "hz017",
+   "title": {
+    "en": "Wattrel and Fuecoco's Secret Big Training!",
+    "ar": "تدريب واتريل وفويكوكو الكبير السري!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-liko-and-roy-set-off/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20017%20%281080p%29%20%5B8F09D5AB%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -301,6 +369,10 @@ export default {
   {
    "n": 18,
    "code": "hz018",
+   "title": {
+    "en": "Flying Pikachu, Soaring High!",
+    "ar": "بيكاتشو الطائر، يحلق عاليًا!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-liko-and-roy-set-off/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20018%20%281080p%29%20%5BA32C8B1E%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -318,6 +390,10 @@ export default {
   {
    "n": 19,
    "code": "hz019",
+   "title": {
+    "en": "Alcremie's Truth",
+    "ar": "حقيقة ألكريمي"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-liko-and-roy-set-off/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20019%20%281080p%29%20%5B50450632%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -335,6 +411,10 @@ export default {
   {
    "n": 20,
    "code": "hz020",
+   "title": {
+    "en": "Kabu's Battle Training",
+    "ar": "تدريب كابو على المعركة"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-liko-and-roy-set-off/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20020%20%281080p%29%20%5BF1D8B928%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -352,6 +432,10 @@ export default {
   {
    "n": 21,
    "code": "hz021",
+   "title": {
+    "en": "The Lonely Hatenna",
+    "ar": "هاتينا الوحيدة"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-liko-and-roy-set-off/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20021%20%281080p%29%20%5B378A347B%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -369,6 +453,10 @@ export default {
   {
    "n": 22,
    "code": "hz022",
+   "title": {
+    "en": "Clash! Galar Mine",
+    "ar": "صدام! منجم غالار"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-liko-and-roy-set-off/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20022%20%281080p%29%20%5B6F6546B2%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -386,6 +474,10 @@ export default {
   {
    "n": 23,
    "code": "hz023",
+   "title": {
+    "en": "Burning Galarian Moltres",
+    "ar": "مولتريس غالار المحترق"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-liko-and-roy-set-off/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20023%20%281080p%29%20%5B409E8CF8%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -403,6 +495,10 @@ export default {
   {
    "n": 24,
    "code": "hz024",
+   "title": {
+    "en": "Reunion at the Old Castle",
+    "ar": "لمّ الشمل في القلعة القديمة"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-liko-and-roy-set-off/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20024%20%281080p%29%20%5B3EC5B2BE%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -420,6 +516,10 @@ export default {
   {
    "n": 25,
    "code": "hz025",
+   "title": {
+    "en": "Rivals in the Dark Night",
+    "ar": "منافسون في الليل المظلم"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-liko-and-roy-set-off/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20025%20%281080p%29%20%5BFE1A638A%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -437,6 +537,10 @@ export default {
   {
    "n": 26,
    "code": "hz026",
+   "title": {
+    "en": "Terapagos's Adventure",
+    "ar": "مغامرة تيراباغوس"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-the-gleam-of-terapagos/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20026%20%281080p%29%20%5B22E5297F%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -454,6 +558,10 @@ export default {
   {
    "n": 27,
    "code": "hz027",
+   "title": {
+    "en": "As Long as I'm With My Friends",
+    "ar": "ما دمت مع أصدقائي"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-the-gleam-of-terapagos/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20027%20%281080p%29%20%5B1DA00C05%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -471,6 +579,10 @@ export default {
   {
    "n": 28,
    "code": "hz028",
+   "title": {
+    "en": "The Stolen Treasure",
+    "ar": "الكنز المسروق"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-the-gleam-of-terapagos/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20028%20%281080p%29%20%5B07DE7391%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -488,6 +600,10 @@ export default {
   {
    "n": 29,
    "code": "hz029",
+   "title": {
+    "en": "Orla and the Poké Ball Craftsman",
+    "ar": "أورلا وحرفي كرات البوكيمون"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-the-gleam-of-terapagos/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20029%20%281080p%29%20%5BBFAADB91%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -505,6 +621,10 @@ export default {
   {
    "n": 30,
    "code": "hz030",
+   "title": {
+    "en": "The Slipping, Smashing Mystery Pokémon!?",
+    "ar": "البوكيمون الغامض المنزلق المحطم!؟"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-the-gleam-of-terapagos/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20030%20%281080p%29%20%5B8EE3AA50%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -522,6 +642,10 @@ export default {
   {
    "n": 31,
    "code": "hz031",
+   "title": {
+    "en": "The Singing Voice in the White Mist",
+    "ar": "صوت الغناء في الضباب الأبيض"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-the-gleam-of-terapagos/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20031%20%281080p%29%20%5BC8A192F3%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -539,6 +663,10 @@ export default {
   {
    "n": 32,
    "code": "hz032",
+   "title": {
+    "en": "Lapras's Memories of its Companions",
+    "ar": "ذكريات لابراس عن رفاقه"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-the-gleam-of-terapagos/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20032%20%281080p%29%20%5B1326CAE4%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -556,6 +684,10 @@ export default {
   {
    "n": 33,
    "code": "hz033",
+   "title": {
+    "en": "The Roaring Black Rayquaza",
+    "ar": "رايكوازا الأسود الهادر"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-the-gleam-of-terapagos/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20033%20%281080p%29%20%5B4018A173%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -573,6 +705,10 @@ export default {
   {
    "n": 34,
    "code": "hz034",
+   "title": {
+    "en": "Respective Departures",
+    "ar": "رحيل كلٍّ على حدة"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-the-gleam-of-terapagos/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20034%20%281080p%29%20%5BD0FF51D1%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -590,6 +726,10 @@ export default {
   {
    "n": 35,
    "code": "hz035",
+   "title": {
+    "en": "A Duo in the Wilderness: Friede and Cap",
+    "ar": "ثنائي في البرية: فريدي وكاب"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-the-gleam-of-terapagos/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20035%20%281080p%29%20%5B46AEE8DE%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -607,6 +747,10 @@ export default {
   {
    "n": 36,
    "code": "hz036",
+   "title": {
+    "en": "Operation Oinkologne Friendship!",
+    "ar": "عملية صداقة أوينكولون!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-the-gleam-of-terapagos/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20036%20%281080p%29%20%5B8DC5031D%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -624,6 +768,10 @@ export default {
   {
    "n": 37,
    "code": "hz037",
+   "title": {
+    "en": "Fuecoco, You're Becoming a Delinquent?!",
+    "ar": "فويكوكو، هل أصبحت جانحًا؟!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-the-gleam-of-terapagos/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20037%20%281080p%29%20%5BADE1E869%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -641,6 +789,10 @@ export default {
   {
    "n": 38,
    "code": "hz038",
+   "title": {
+    "en": "SOS from Tandemaus?",
+    "ar": "نداء استغاثة من تانديماوس؟"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-the-gleam-of-terapagos/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20038%20%281080p%29%20%5BBD333C46%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -658,6 +810,10 @@ export default {
   {
    "n": 39,
    "code": "hz039",
+   "title": {
+    "en": "Tinkatink and its Special Hammer",
+    "ar": "تينكاتينك ومطرقتها الخاصة"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-the-gleam-of-terapagos/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20039%20%281080p%29%20%5B36F605E9%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -675,6 +831,10 @@ export default {
   {
    "n": 40,
    "code": "hz040",
+   "title": {
+    "en": "Farewell, Sprigatito?",
+    "ar": "وداعًا يا سبريغاتيتو؟"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-the-gleam-of-terapagos/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20040%20%281080p%29%20%5BAA70F50C%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -692,6 +852,10 @@ export default {
   {
    "n": 41,
    "code": "hz041",
+   "title": {
+    "en": "Enter the Intense Mom!",
+    "ar": "دخول الأم الشديدة!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-the-gleam-of-terapagos/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20041%20%281080p%29%20%5BB9C99B2C%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -709,6 +873,10 @@ export default {
   {
    "n": 42,
    "code": "hz042",
+   "title": {
+    "en": "Transform! The Hero of the Sea, Palafin!",
+    "ar": "تحول! بطل البحر، بالافين!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-the-gleam-of-terapagos/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20042%20%281080p%29%20%5BDD12568D%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -726,6 +894,10 @@ export default {
   {
    "n": 43,
    "code": "hz043",
+   "title": {
+    "en": "A Letter of Challenge from the Explorers",
+    "ar": "رسالة تحدٍّ من المستكشفين"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-the-gleam-of-terapagos/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20043%20%281080p%29%20%5BB01B2059%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -743,6 +915,10 @@ export default {
   {
    "n": 44,
    "code": "hz044",
+   "title": {
+    "en": "A Plan to Capture Rayquaza",
+    "ar": "خطة للإمساك برايكوازا"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-the-gleam-of-terapagos/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20044%20%281080p%29%20%5BC4009AA3%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -760,6 +936,10 @@ export default {
   {
    "n": 45,
    "code": "hz045",
+   "title": {
+    "en": "To a Place Far, Far Away",
+    "ar": "إلى مكان بعيد، بعيد جدًا"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-the-gleam-of-terapagos/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20045%20%281080p%29%20%5BDBA10D0B%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -777,6 +957,10 @@ export default {
   {
    "n": 46,
    "code": "hz046",
+   "title": {
+    "en": "How Thrilling! Naranja Academy",
+    "ar": "كم هو مثير! أكاديمية نارانخا"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-terastal-debut/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20046%20%281080p%29%20%5BFF0773EF%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -794,6 +978,10 @@ export default {
   {
    "n": 47,
    "code": "hz047",
+   "title": {
+    "en": "Liko and Floragato, Put All Your Heart Into It",
+    "ar": "ليكو وفلوراغاتو، ضعا كل قلبكما فيه"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-terastal-debut/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20047%20%281080p%29%20%5B19B8671F%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -811,6 +999,10 @@ export default {
   {
    "n": 48,
    "code": "hz048",
+   "title": {
+    "en": "Shine! The Brilliance of Fire and Art",
+    "ar": "تألق! بريق النار والفن"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-terastal-debut/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20048%20%281080p%29%20%5B967988C8%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -828,6 +1020,10 @@ export default {
   {
    "n": 49,
    "code": "hz049",
+   "title": {
+    "en": "Dot and Nidothing",
+    "ar": "دوت ونيدوثينغ"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-terastal-debut/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20049%20%281080p%29%20%5BB956BC27%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -845,6 +1041,10 @@ export default {
   {
    "n": 50,
    "code": "hz050",
+   "title": {
+    "en": "Shine, Terastal! Dance Dance Quaxly!!",
+    "ar": "تألق يا تيراستال! ارقص ارقص يا كواكسلي!!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-terastal-debut/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20050%20%281080p%29%20%5B35B600F6%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -862,6 +1062,10 @@ export default {
   {
    "n": 51,
    "code": "hz051",
+   "title": {
+    "en": "Thorny Floragato!? The Mysterious Flower Pillar",
+    "ar": "فلوراغاتو الشائك!؟ عمود الزهرة الغامض"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-terastal-debut/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20051%20%281080p%29%20%5B661585E0%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -879,6 +1083,10 @@ export default {
   {
    "n": 52,
    "code": "hz052",
+   "title": {
+    "en": "Wattrel, High Wind Warning!",
+    "ar": "واتريل، تحذير رياح عاتية!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-terastal-debut/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20052%20%281080p%29%20%5B2FA2FD91%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -896,6 +1104,10 @@ export default {
   {
    "n": 53,
    "code": "hz053",
+   "title": {
+    "en": "Hatenna and the Unworldly",
+    "ar": "هاتينا والعالم الآخر"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-terastal-debut/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20053%20%281080p%29%20%5B3C8AF1F8%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -913,6 +1125,10 @@ export default {
   {
    "n": 54,
    "code": "hz054",
+   "title": {
+    "en": "The Eternal Blessing",
+    "ar": "البركة الأبدية"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-terastal-debut/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20054%20%281080p%29%20%5B52613F4A%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -930,6 +1146,10 @@ export default {
   {
    "n": 55,
    "code": "hz055",
+   "title": {
+    "en": "Showdown! Elite Four of Paldea",
+    "ar": "مواجهة! الأربعة النخبة في بالديا"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-terastal-debut/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20055%20%281080p%29%20%5B9929C928%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -947,6 +1167,10 @@ export default {
   {
    "n": 56,
    "code": "hz056",
+   "title": {
+    "en": "Liko VS Rika! Beyond the Battle",
+    "ar": "ليكو ضد ريكا! ما وراء المعركة"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-terastal-debut/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20056%20%281080p%29%20%5BF72F7970%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -964,6 +1188,10 @@ export default {
   {
    "n": 57,
    "code": "hz057",
+   "title": {
+    "en": "A Terapagos I Don't Know",
+    "ar": "تيراباغوس لا أعرفه"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-terastal-debut/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20057%20%281080p%29%20%5BDB58BD8E%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -981,6 +1209,10 @@ export default {
   {
    "n": 58,
    "code": "hz058",
+   "title": {
+    "en": "The Signature Pokémon is Kingambit!?",
+    "ar": "البوكيمون المميز هو كينغامبيت!؟"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-terastal-debut/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20058%20%281080p%29%20%5B996067E2%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -998,6 +1230,10 @@ export default {
   {
    "n": 59,
    "code": "hz059",
+   "title": {
+    "en": "Dance, Quaxly! Blue Medali Steps!!",
+    "ar": "ارقص يا كواكسلي! خطوات ميدالي الزرقاء!!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-terastal-debut/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20059%20%281080p%29%20%5BEB701213%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1015,6 +1251,10 @@ export default {
   {
    "n": 60,
    "code": "hz060",
+   "title": {
+    "en": "The First Snow! Fue Fue Co!!",
+    "ar": "الثلج الأول! فوي فوي كو!!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-terastal-debut/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20060%20%281080p%29%20%5BB64455F3%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1032,6 +1272,10 @@ export default {
   {
    "n": 61,
    "code": "hz061",
+   "title": {
+    "en": "Let Your Soul Resonate! A Challenge to Ryme",
+    "ar": "دع روحك ترن! تحدٍّ لرايم"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-terastal-debut/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20061%20%281080p%29%20%5B127A8B79%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1049,6 +1293,10 @@ export default {
   {
    "n": 62,
    "code": "hz062",
+   "title": {
+    "en": "Me and Fuecoco's Song",
+    "ar": "أغنيتي أنا وفويكوكو"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-terastal-debut/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20062%20%281080p%29%20%5BB471C667%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1066,6 +1314,10 @@ export default {
   {
    "n": 63,
    "code": "hz063",
+   "title": {
+    "en": "Battle of Ice! The Cold-Eyed Grusha",
+    "ar": "معركة الجليد! غروشا بارد العينين"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-terastal-debut/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20063%20%281080p%29%20%5BA2A506B5%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1083,6 +1335,10 @@ export default {
   {
    "n": 64,
    "code": "hz064",
+   "title": {
+    "en": "Glaseado Mountain, the Creeping Shadow",
+    "ar": "جبل غلاسيادو، الظل الزاحف"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-terastal-debut/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20064%20%281080p%29%20%5BD31EB336%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1100,6 +1356,10 @@ export default {
   {
    "n": 65,
    "code": "hz065",
+   "title": {
+    "en": "Liko and Amethio",
+    "ar": "ليكو وأميثيو"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-terastal-debut/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20065%20%281080p%29%20%5B2F5E7094%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1117,6 +1377,10 @@ export default {
   {
    "n": 66,
    "code": "hz066",
+   "title": {
+    "en": "System Invasion! Crisis at Naranja Academy!!",
+    "ar": "غزو النظام! أزمة في أكاديمية نارانخا!!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-terastal-debut/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20066%20%281080p%29%20%5BC10C7F74%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1134,6 +1398,10 @@ export default {
   {
    "n": 67,
    "code": "hz067",
+   "title": {
+    "en": "Shine, Terastal! Liko VS Roy!!",
+    "ar": "تألق يا تيراستال! ليكو ضد روي!!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-terastal-debut/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20067%20%281080p%29%20%5BC1279FE6%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1151,6 +1419,10 @@ export default {
   {
    "n": 68,
    "code": "hz068",
+   "title": {
+    "en": "To a New Sky! Brave Olivine!!",
+    "ar": "إلى سماء جديدة! بريف أوليفين!!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rayquaza-rising/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20068%20%281080p%29%20%5BDD179BD3%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1168,6 +1440,10 @@ export default {
   {
    "n": 69,
    "code": "hz069",
+   "title": {
+    "en": "I'm a Pokémon and You're Me!?",
+    "ar": "أنا بوكيمون وأنت أنا!؟"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rayquaza-rising/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20069%20%281080p%29%20%5B89FDA7D5%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1185,6 +1461,10 @@ export default {
   {
    "n": 70,
    "code": "hz070",
+   "title": {
+    "en": "Tinkatink's Hammer Wasn't Made in a Day",
+    "ar": "مطرقة تينكاتينك لم تُصنع في يوم واحد"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rayquaza-rising/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20070%20%281080p%29%20%5B7C8867DC%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1202,6 +1482,10 @@ export default {
   {
    "n": 71,
    "code": "hz071",
+   "title": {
+    "en": "Encounter at the Crystal Pool",
+    "ar": "لقاء عند بركة البلور"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rayquaza-rising/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20071%20%281080p%29%20%5BC31D9783%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1219,6 +1503,10 @@ export default {
   {
    "n": 72,
    "code": "hz072",
+   "title": {
+    "en": "Pursuit! The Search for Kleavor!!",
+    "ar": "مطاردة! البحث عن كليفور!!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rayquaza-rising/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20072%20%281080p%29%20%5B6A742411%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1236,6 +1524,10 @@ export default {
   {
    "n": 73,
    "code": "hz073",
+   "title": {
+    "en": "The Lone Warrior Kleavor",
+    "ar": "المحارب الوحيد كليفور"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rayquaza-rising/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20073%20%281080p%29%20%5B0F6877B0%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1253,6 +1545,10 @@ export default {
   {
    "n": 74,
    "code": "hz074",
+   "title": {
+    "en": "The Three Explorers",
+    "ar": "المستكشفون الثلاثة"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rayquaza-rising/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20074%20%281080p%29%20%5B444DEC32%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1270,6 +1566,10 @@ export default {
   {
    "n": 75,
    "code": "hz075",
+   "title": {
+    "en": "The Entrusted Future, the Shine of This World",
+    "ar": "المستقبل الموكول، بريق هذا العالم"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rayquaza-rising/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20075%20%281080p%29%20%5BB132B710%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1287,6 +1587,10 @@ export default {
   {
    "n": 76,
    "code": "hz076",
+   "title": {
+    "en": "Wynaut? Wy-Yes!",
+    "ar": "واينوت؟ نعم بالتأكيد!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rayquaza-rising/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20076%20%281080p%29%20%5B6352A276%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1304,6 +1608,10 @@ export default {
   {
    "n": 77,
    "code": "hz077",
+   "title": {
+    "en": "Ludlow Returns Home",
+    "ar": "لودلو يعود إلى المنزل"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rayquaza-rising/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20077%20%281080p%29%20%5B3DE96A1E%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1321,6 +1629,10 @@ export default {
   {
    "n": 78,
    "code": "hz078",
+   "title": {
+    "en": "Fierce Fighting Entei! War Cry of Flames!!",
+    "ar": "قتال شرس إنتي! صرخة حرب اللهب!!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rayquaza-rising/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20078%20%281080p%29%20%5B7AEB1A4E%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1338,6 +1650,10 @@ export default {
   {
    "n": 79,
    "code": "hz079",
+   "title": {
+    "en": "Over the La Primera",
+    "ar": "تجاوز لا بريميرا"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rayquaza-rising/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20079%20%281080p%29%20%5B941EC423%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1355,6 +1671,10 @@ export default {
   {
    "n": 80,
    "code": "hz080",
+   "title": {
+    "en": "Totally Awesome Pokémon in Area Zero?!",
+    "ar": "بوكيمون رائع تمامًا في المنطقة صفر؟!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rayquaza-rising/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20080%20%281080p%29%20%5BCD83B1C2%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1372,6 +1692,10 @@ export default {
   {
    "n": 81,
    "code": "hz081",
+   "title": {
+    "en": "A Great Battle! The Earth-Gouging Fire",
+    "ar": "معركة عظيمة! نار حفر الأرض"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rayquaza-rising/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20081%20%281080p%29%20%5BD038A369%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1389,6 +1713,10 @@ export default {
   {
    "n": 82,
    "code": "hz082",
+   "title": {
+    "en": "At the End of the Shining Rainbow",
+    "ar": "في نهاية قوس قزح المشع"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rayquaza-rising/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20082%20%281080p%29%20%5B3FD423F5%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1406,6 +1734,10 @@ export default {
   {
    "n": 83,
    "code": "hz083",
+   "title": {
+    "en": "The Truth Revealed? Amethio's Determination!",
+    "ar": "الحقيقة مكشوفة؟ عزيمة أميثيو!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rayquaza-rising/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20083%20%281080p%29%20%5BBC2C6871%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1423,6 +1755,10 @@ export default {
   {
    "n": 84,
    "code": "hz084",
+   "title": {
+    "en": "Where Heaven and Earth Meet",
+    "ar": "حيث تلتقي السماء والأرض"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rayquaza-rising/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20084%20%281080p%29%20%5BA98E07FC%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1440,6 +1776,10 @@ export default {
   {
    "n": 85,
    "code": "hz085",
+   "title": {
+    "en": "Arrival! The Paradise of Laqua",
+    "ar": "الوصول! جنة لاكوا"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rayquaza-rising/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20085%20%281080p%29%20%5B5AE47F6F%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1457,6 +1797,10 @@ export default {
   {
    "n": 86,
    "code": "hz086",
+   "title": {
+    "en": "The Rising Volt Tacklers VS The Explorers!",
+    "ar": "مهاجمو الفولت الصاعدون ضد المستكشفين!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rayquaza-rising/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20086%20%281080p%29%20%5BD8F5037C%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1474,6 +1818,10 @@ export default {
   {
    "n": 87,
    "code": "hz087",
+   "title": {
+    "en": "Guidance of the Black Rayquaza",
+    "ar": "إرشاد رايكوازا الأسود"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rayquaza-rising/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20087%20%281080p%29%20%5B2ACAD748%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1491,6 +1839,10 @@ export default {
   {
    "n": 88,
    "code": "hz088",
+   "title": {
+    "en": "Shockwaves from the White Zygarde",
+    "ar": "موجات صادمة من زايغارد الأبيض"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rayquaza-rising/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20088%20%281080p%29%20%5B8E396C8F%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1508,6 +1860,10 @@ export default {
   {
    "n": 89,
    "code": "hz089",
+   "title": {
+    "en": "At the End of the Adventure",
+    "ar": "في نهاية المغامرة"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rayquaza-rising/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20089%20%281080p%29%20%5BA3AF433B%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1525,6 +1881,10 @@ export default {
   {
    "n": 90,
    "code": "hz090",
+   "title": {
+    "en": "Once More, To the Skies, Part 1",
+    "ar": "مرة أخرى، إلى السماء، الجزء ١"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-mega-voltage/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20090%20%281080p%29%20%5B73336819%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1542,6 +1902,10 @@ export default {
   {
    "n": 91,
    "code": "hz091",
+   "title": {
+    "en": "Once More, To the Skies, Part 2",
+    "ar": "مرة أخرى، إلى السماء، الجزء ٢"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-mega-voltage/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20091%20%281080p%29%20%5BC37F22E0%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1559,6 +1923,10 @@ export default {
   {
    "n": 92,
    "code": "hz092",
+   "title": {
+    "en": "Follow the Laquium Signs",
+    "ar": "اتبعوا علامات لاكويوم"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-mega-voltage/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20092%20%281080p%29%20%5B61258BE5%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1576,6 +1944,10 @@ export default {
   {
    "n": 93,
    "code": "hz093",
+   "title": {
+    "en": "Super-Stans?! A Nidothing Fan Battle!!",
+    "ar": "معجبون خارقون؟! معركة معجبي نيدوثينغ!!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-mega-voltage/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20093%20%281080p%29%20%5BD275BD15%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1593,6 +1965,10 @@ export default {
   {
    "n": 94,
    "code": "hz094",
+   "title": {
+    "en": "The Pokémon Center Lady",
+    "ar": "سيدة مركز البوكيمون"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-mega-voltage/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20094%20%281080p%29%20%5BE5736CA5%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1610,6 +1986,10 @@ export default {
   {
    "n": 95,
    "code": "hz095",
+   "title": {
+    "en": "The Strong Sphere",
+    "ar": "الكرة القوية"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-mega-voltage/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20095%20%281080p%29%20%5BE1BA198A%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1627,6 +2007,10 @@ export default {
   {
    "n": 96,
    "code": "hz096",
+   "title": {
+    "en": "Clash! The Team Dragon Rampage",
+    "ar": "صدام! هيجان فريق التنين"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-mega-voltage/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20096%20%281080p%29%20%5BE07B5912%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1644,6 +2028,10 @@ export default {
   {
    "n": 97,
    "code": "hz097",
+   "title": {
+    "en": "The Mischievous Stunfisk's Great Smile?",
+    "ar": "ابتسامة ستانضدك المشاغب الكبيرة؟"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-mega-voltage/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20097%20%281080p%29%20%5BFA107162%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1661,6 +2049,10 @@ export default {
   {
    "n": 98,
    "code": "hz098",
+   "title": {
+    "en": "Reunion in Cortondo!",
+    "ar": "لمّ الشمل في كورتوندو!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-mega-voltage/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20098%20%281080p%29%20%5B04EC0119%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1678,6 +2070,10 @@ export default {
   {
    "n": 99,
    "code": "hz099",
+   "title": {
+    "en": "With a Flightless Orla",
+    "ar": "مع أورلا العاجزة عن الطيران"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-mega-voltage/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20099%20%281080p%29%20%5BCB9136BC%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1695,6 +2091,10 @@ export default {
   {
    "n": 100,
    "code": "hz100",
+   "title": {
+    "en": "We Are the Rising Volt Tacklers!",
+    "ar": "نحن مهاجمو الفولت الصاعدون!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-mega-voltage/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20100%20%281080p%29%20%5B5F4A42AD%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1712,6 +2112,10 @@ export default {
   {
    "n": 101,
    "code": "hz101",
+   "title": {
+    "en": "Fight! Terastal VS Mega Evolution!!",
+    "ar": "قاتلوا! تيراستال ضد التطور الميغا!!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-mega-voltage/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20101%20%281080p%29%20%5B58A3F55E%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1729,6 +2133,10 @@ export default {
   {
    "n": 102,
    "code": "hz102",
+   "title": {
+    "en": "The Knight Encountered in the Ruins",
+    "ar": "الفارس الذي التقيناه في الأطلال"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-mega-voltage/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20102%20%281080p%29%20%5B23DC3EB9%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1746,6 +2154,10 @@ export default {
   {
    "n": 103,
    "code": "hz103",
+   "title": {
+    "en": "Burn, Nidothing Love!",
+    "ar": "احترق يا حب نيدوثينغ!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-mega-voltage/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20103%20%281080p%29%20%5B45C9AB33%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1763,6 +2175,10 @@ export default {
   {
    "n": 104,
    "code": "hz104",
+   "title": {
+    "en": "Charcadet's Wish",
+    "ar": "أمنية تشاركاديت"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-mega-voltage/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20104%20%281080p%29%20%5B37FA1C43%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1780,6 +2196,10 @@ export default {
   {
    "n": 105,
    "code": "hz105",
+   "title": {
+    "en": "Surfing Gholdengo After the Storm",
+    "ar": "غولدينغو راكب الأمواج بعد العاصفة"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-mega-voltage/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20105%20%281080p%29%20%5B61F2A869%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1797,6 +2217,10 @@ export default {
   {
    "n": 106,
    "code": "hz106",
+   "title": {
+    "en": "Mega Awesome!? The Unopenable Dusk Ball",
+    "ar": "رائع ميغا!؟ كرة الغسق التي لا تُفتح"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-mega-voltage/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20106%20%281080p%29%20%5B72AC505E%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1814,6 +2238,10 @@ export default {
   {
    "n": 107,
    "code": "hz107",
+   "title": {
+    "en": "Two People, As Friends",
+    "ar": "شخصان، كصديقين"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-mega-voltage/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20107%20%281080p%29%20%5B47B093B9%5D.mp4",
    "duration": 1426,
    "aspect": "16/9",
@@ -1831,6 +2259,10 @@ export default {
   {
    "n": 108,
    "code": "hz108",
+   "title": {
+    "en": "Diana Comes Back!!!!",
+    "ar": "ديانا تعود!!!!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-mega-voltage/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20108%20%281080p%29%20%5B23379360%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1848,6 +2280,10 @@ export default {
   {
    "n": 109,
    "code": "hz109",
+   "title": {
+    "en": "How Tinkatuff Makes the Ultimate Hammer",
+    "ar": "كيف تصنع تينكاتاف المطرقة القصوى"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-mega-voltage/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20109%20%281080p%29%20%5B027F32FA%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1865,6 +2301,10 @@ export default {
   {
    "n": 110,
    "code": "hz110",
+   "title": {
+    "en": "The Six Heroes Bare Their Fangs",
+    "ar": "الأبطال الستة يكشفون أنيابهم"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-mega-voltage/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20110%20%281080p%29%20%5B766ACFA8%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1882,6 +2322,10 @@ export default {
   {
    "n": 111,
    "code": "hz111",
+   "title": {
+    "en": "Get Stronger, Aim Higher",
+    "ar": "ازدد قوة، استهدف الأعلى"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-mega-voltage/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20111%20%281080p%29%20%5BA38BE528%5D.mp4",
    "duration": 1441,
    "aspect": "16/9",
@@ -1899,6 +2343,10 @@ export default {
   {
    "n": 112,
    "code": "hz112",
+   "title": {
+    "en": "Roy—Training",
+    "ar": "روي — التدريب"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-episode-mega-evolution/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20112%20%281080p%29%20%5BB4C5550D%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1916,6 +2364,10 @@ export default {
   {
    "n": 113,
    "code": "hz113",
+   "title": {
+    "en": "Ult—Strongest",
+    "ar": "أولت — الأقوى"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-episode-mega-evolution/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20113%20%281080p%29%20%5B1D66E558%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1933,6 +2385,10 @@ export default {
   {
    "n": 114,
    "code": "hz114",
+   "title": {
+    "en": "Mega Evolution—Bonds",
+    "ar": "التطور الميغا — الروابط"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-episode-mega-evolution/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20114%20%281080p%29%20%5BC81DA53F%5D.mp4",
    "duration": 1441,
    "aspect": "16/9",
@@ -1950,6 +2406,10 @@ export default {
   {
    "n": 115,
    "code": "hz115",
+   "title": {
+    "en": "Tera☆Sparkle! Blueberry Academy",
+    "ar": "تيرا☆تألق! أكاديمية بلو بيري"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rising-again_202511/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20115%20%281080p%29%20%5B6CDBFD94%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1967,6 +2427,10 @@ export default {
   {
    "n": 116,
    "code": "hz116",
+   "title": {
+    "en": "Training Begins! Terarium Dome",
+    "ar": "بدء التدريب! قبة التيراريوم"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rising-again_202511/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20116%20%281080p%29%20%5BAF7656EA%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1984,6 +2448,10 @@ export default {
   {
    "n": 117,
    "code": "hz117",
+   "title": {
+    "en": "Quiz Time! What is Ult's Training?",
+    "ar": "وقت المسابقة! ما هو تدريب أولت؟"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rising-again_202511/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20117%20%281080p%29%20%5B2065802B%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -2001,6 +2469,10 @@ export default {
   {
    "n": 118,
    "code": "hz118",
+   "title": {
+    "en": "Liko and Hattrem - The Bond of Happiness!",
+    "ar": "ليكو وهاتريم - رابطة السعادة!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rising-again_202511/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20118%20%281080p%29%20%5B347B7C23%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -2018,6 +2490,10 @@ export default {
   {
    "n": 119,
    "code": "hz119",
+   "title": {
+    "en": "Give it Your All, Crocalor - For the Sake of Tomorrow",
+    "ar": "ابذل كل ما لديك يا كروكالور - من أجل الغد"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rising-again_202511/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20119%20%281080p%29%20%5BABEB8183%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -2035,6 +2511,10 @@ export default {
   {
    "n": 120,
    "code": "hz120",
+   "title": {
+    "en": "Dot and Penny! Secret Mission",
+    "ar": "دوت وبيني! مهمة سرية"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rising-again_202511/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20120%20%281080p%29%20%5B8ECA9465%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -2052,6 +2532,10 @@ export default {
   {
    "n": 121,
    "code": "hz121",
+   "title": {
+    "en": "The Catcher in the Sky",
+    "ar": "الماسك في السماء"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rising-again_202511/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20121%20%281080p%29%20%5BBC549BDE%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -2069,6 +2553,10 @@ export default {
   {
    "n": 122,
    "code": "hz122",
+   "title": {
+    "en": "Wings of Blazing Heat! Roy VS Friede",
+    "ar": "أجنحة الحرارة المشتعلة! روي ضد فريدي"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rising-again_202511/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20122%20%281080p%29%20%5B91C1C19A%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -2086,6 +2574,10 @@ export default {
   {
    "n": 123,
    "code": "hz123",
+   "title": {
+    "en": "Tremble with Fear! Mochi Mayhem on the Ship",
+    "ar": "ارتجفوا خوفًا! فوضى الموتشي على السفينة"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rising-again_202511/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20123%20%281080p%29%20%5BF9F1285C%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -2103,6 +2595,10 @@ export default {
   {
    "n": 124,
    "code": "hz124",
+   "title": {
+    "en": "Break In! The Explorers' Headquarters",
+    "ar": "اقتحام! مقر المستكشفين"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rising-again_202511/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20124%20%281080p%29%20%5BDF611927%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -2120,6 +2616,10 @@ export default {
   {
    "n": 125,
    "code": "hz125",
+   "title": {
+    "en": "Get The Six Heroes Back!",
+    "ar": "استعيدوا الأبطال الستة!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rising-again_202511/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20125%20%281080p%29%20%5B1CFD18D4%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -2137,6 +2637,10 @@ export default {
   {
    "n": 126,
    "code": "hz126",
+   "title": {
+    "en": "A Battle You Can’t Afford to Lose! The Bond That's Put to the Test!!",
+    "ar": "معركة لا يمكنك تحمل خسارتها! الرابطة على المحك!!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rising-again_202511/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20126%20%281080p%29%20%5B20A2C2FB%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -2154,6 +2658,10 @@ export default {
   {
    "n": 127,
    "code": "hz127",
+   "title": {
+    "en": "Hyper Training! Everyone's Respective Feelings",
+    "ar": "تدريب فائق! مشاعر كلٍّ على حدة"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rising-again_202511/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20127%20%281080p%29%20%5BBAB88880%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -2171,6 +2679,10 @@ export default {
   {
    "n": 128,
    "code": "hz128",
+   "title": {
+    "en": "Step by Step! Dot and Quaxwell!!",
+    "ar": "خطوة بخطوة! دوت وكواكسويل!!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rising-again_202511/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20128%20%281080p%29%20%5B1A055454%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -2188,6 +2700,10 @@ export default {
   {
    "n": 129,
    "code": "hz129",
+   "title": {
+    "en": "The Black Rayquaza, Time for the Showdown",
+    "ar": "رايكوازا الأسود، حان وقت المواجهة"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rising-again_202511/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20129%20%281080p%29%20%5BB1560ECF%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -2205,6 +2721,10 @@ export default {
   {
    "n": 130,
    "code": "hz130",
+   "title": {
+    "en": "Hamber on the Night of the Blood Moon",
+    "ar": "هامبر في ليلة القمر الدموي"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rising-again_202511/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20130%20%281080p%29%20%5B47A4321F%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -2222,6 +2742,10 @@ export default {
   {
    "n": 131,
    "code": "hz131",
+   "title": {
+    "en": "Come On! Gather Up! Our Fellow Companions",
+    "ar": "هيا! اجتمعوا! رفاقنا"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rising-again_202511/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20131%20%281080p%29%20%5B1DCE80C2%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -2239,6 +2763,10 @@ export default {
   {
    "n": 132,
    "code": "hz132",
+   "title": {
+    "en": "The Revenge Match! Lucario's Challenge!!",
+    "ar": "مباراة الانتقام! تحدي لوكاريو!!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rising-again_202511/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20132%20%281080p%29%20%5BD3FB25C8%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -2256,6 +2784,10 @@ export default {
   {
    "n": 133,
    "code": "hz133",
+   "title": {
+    "en": "To the Final Battle",
+    "ar": "إلى المعركة الأخيرة"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rising-again_202511/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20133%20%281080p%29%20%5B6CA5C6C1%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -2273,6 +2805,10 @@ export default {
   {
    "n": 134,
    "code": "hz134",
+   "title": {
+    "en": "Showdown at the Summit! Mega Evolution!!",
+    "ar": "مواجهة عند القمة! التطور الميغا!!"
+   },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-rising-again_202511/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20134%20%281080p%29%20%5B0049A5AD%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",

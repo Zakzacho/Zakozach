@@ -40,8 +40,11 @@ async function showModal(kind) {
 const esc = Utils.escapeHtml;
 // Episodes beyond the first carry no bespoke title keys: their title
 // is the numbered template and their description the segment range.
+// Arabic UI never falls back to a Latin title: a missing ar text
+// yields '' so callers use the Arabic numbered template instead.
 const localText = (value) => typeof value === 'object' && value
-  ? (value[I18n.language] ?? value.en ?? Object.values(value)[0] ?? '')
+  ? (value[I18n.language]
+    ?? (I18n.language === 'ar' ? '' : value.en ?? Object.values(value)[0] ?? ''))
   : (value ?? '');
 export const epTitle = (ep) => ep.titleKey
   ? I18n.t(ep.titleKey)

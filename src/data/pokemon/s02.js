@@ -13,7 +13,8 @@ export default {
    "n": 1,
    "code": "xy001",
    "title": {
-    "en": "We've Come to the Kalos Region! The Beginning of the Dream and the Adventure!!"
+    "en": "We've Arrived in the Kalos Region! The Beginning of Dreams and Adventures!!",
+    "ar": "وصلنا إلى منطقة كالوس! بداية الأحلام والمغامرات!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_001_We%27ve_Come_to_the_Kalos_Region%21_The_Beginning_of_the_Dream_and_the_Adventure%21%21%5BH264_720P%5D%5BB35DEB12%5D.mp4",
    "duration": 1378,
@@ -33,7 +34,8 @@ export default {
    "n": 2,
    "code": "xy002",
    "title": {
-    "en": "Mega Evolution and the Prism Tower!"
+    "en": "Mega Evolution and the Prism Tower!",
+    "ar": "التطور الميغا وبرج المنشور!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_002_Mega_Evolution_and_the_Prism_Tower%21%5BH264_720P%5D%5BBE260ABF%5D.mp4",
    "duration": 1556,
@@ -53,7 +55,8 @@ export default {
    "n": 3,
    "code": "xy003",
    "title": {
-    "en": "Keromatsu VS Yayakoma! Air Assault Battle!!"
+    "en": "Froakie VS Fletchling! Aerial Battle Maneuvers!!",
+    "ar": "فروكي ضد فليتشلينغ! مناورات معركة جوية!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_003_Keromatsu_VS_Yayakoma%21_Air_Assault_Battle%21%21%5BH264_720P%5D%5BAB43991F%5D.mp4",
    "duration": 1495,
@@ -73,7 +76,8 @@ export default {
    "n": 4,
    "code": "xy004",
    "title": {
-    "en": "Pikachu and Dedenne! Nuzzle!!"
+    "en": "Pikachu and Dedenne! Nuzzle!!",
+    "ar": "بيكاتشو وديديني! احتكاك الخدين!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_004_Pikachu_and_Dedenne%21_Nuzzle%21%21%5BH264_720P%5D%5BDBF46DA7%5D.mp4",
    "duration": 1495,
@@ -93,7 +97,8 @@ export default {
    "n": 5,
    "code": "xy005",
    "title": {
-    "en": "Hakudan Gym Match! The Elegant Vivillon's Dance Battling!!"
+    "en": "The Santalune Gym Battle! The Magnificent Vivillon's Dance Battle!!",
+    "ar": "معركة صالة سانتالون! معركة رقص فيفيون الرائعة!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_005_Hakudan_Gym_Match%21_The_Elegant_Vivillon%27s_Dance_Battling%21%21%5BH264_720P%5D%5BC3A66E8B%5D.mp4",
    "duration": 1495,
@@ -113,7 +118,8 @@ export default {
    "n": 6,
    "code": "xy006",
    "title": {
-    "en": "A Decisive Battle on Ice! Pikachu VS Vivillon!!"
+    "en": "Decisive Battle on the Ice! Pikachu VS Vivillon!!",
+    "ar": "معركة حاسمة على الجليد! بيكاتشو ضد فيفيون!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_006_A_Decisive_Battle_on_Ice%21_Pikachu_VS_Vivillon%21%21%5BH264_720P%5D%5BE7C1888B%5D.mp4",
    "duration": 1495,
@@ -133,7 +139,8 @@ export default {
    "n": 7,
    "code": "xy007",
    "title": {
-    "en": "Leave it All to Serena! The Wild Sihorn Race!!"
+    "en": "Leave it to Serena!? The Charging Rhyhorn Race!",
+    "ar": "اتركها لسيرينا!؟ سباق رايهورن المندفع!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_007_Leave_it_All_to_Serena%21_The_Wild_Sihorn_Race%21%21%5BH264_720P%5D%5BBB977276%5D.mp4",
    "duration": 1495,
@@ -153,7 +160,8 @@ export default {
    "n": 8,
    "code": "xy008",
    "title": {
-    "en": "The Pokemon Groomer and Trimmien!"
+    "en": "Pokémon Trimmer and Furfrou!",
+    "ar": "مصفف البوكيمون وفورفرو!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_008_The_Pokemon_Groomer_and_Trimmien%21%5BH264_720P%5D%5B7073E04B%5D.mp4",
    "duration": 1495,
@@ -173,7 +181,8 @@ export default {
    "n": 9,
    "code": "xy009",
    "title": {
-    "en": "Retake the Miare Gym! Citron's Secret!!"
+    "en": "Subdue Lumiose Gym! Clemont's Secret!!",
+    "ar": "إخضاع صالة لوميوز! سر كليمونت!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_009_Retake_the_Miare_Gym%21_Citron%27s_Secret%21%21%5BH264_720P%5D%5B35285284%5D.mp4",
    "duration": 1495,
@@ -193,7 +202,8 @@ export default {
    "n": 10,
    "code": "xy010",
    "title": {
-    "en": "Harimaron VS Mega Mega Nyarth!!"
+    "en": "Chespin VS Mega Mega Meowth!!",
+    "ar": "تشيسبين ضد ميغا ميغا مياوث!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_010_Harimaron_VS_Mega_Mega_Nyarth%21%21%5BH264_720P%5D%5BBEF0FEC0%5D.mp4",
    "duration": 1495,
@@ -213,7 +223,8 @@ export default {
    "n": 11,
    "code": "xy011",
    "title": {
-    "en": "A Chase Through the Bamboo Grove! Yancham and Goronda!!"
+    "en": "Pursuit in the Bamboo Forest! Pancham and Pangoro!!",
+    "ar": "مطاردة في غابة الخيزران! بانشام وبانغورو!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_011_A_Chase_Through_the_Bamboo_Grove%21_Yancham_and_Goronda%21%21%5BH264_720P%5D%5BAF2E4031%5D.mp4",
    "duration": 1495,
@@ -233,7 +244,8 @@ export default {
    "n": 13,
    "code": "xy013",
    "title": {
-    "en": "Nymphia VS Keromatsu! Panic in Kindergarten!!"
+    "en": "Sylveon VS Froakie! Big Commotion in the Kindergarten!!",
+    "ar": "سيلفيون ضد فروكي! ضجة كبيرة في الروضة!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_013_Nymphia_VS_Keromatsu%21_Panic_in_Kindergarten%21%21%5BH264_720P%5D%5B5FF9A677%5D.mp4",
    "duration": 1495,
@@ -253,7 +265,8 @@ export default {
    "n": 14,
    "code": "xy014",
    "title": {
-    "en": "The Eerie Rain Shelter! Nyasper Saw Everything!!"
+    "en": "The Mysterious Rain Shelter! Espurr is Watching!!",
+    "ar": "مأوى المطر الغامض! إسبور يراقب!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_014_The_Eerie_Rain_Shelter%21_Nyasper_Saw_Everything%21%21%5BH264_720P%5D%5B7CF9CEEC%5D.mp4",
    "duration": 1495,
@@ -273,7 +286,8 @@ export default {
    "n": 15,
    "code": "xy015",
    "title": {
-    "en": "Harimaron VS Mafoxy! A Weight Loss Battle!"
+    "en": "Chespin VS Delphox! A Diet Battle!?",
+    "ar": "تشيسبين ضد ديلفوكس! معركة حمية!؟"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_015_Harimaron_VS_Mafoxy%21_A_Weight_Loss_Battle%21%5BH264_720P%5D%5BBE9206BA%5D.mp4",
    "duration": 1495,
@@ -293,7 +307,8 @@ export default {
    "n": 16,
    "code": "xy016",
    "title": {
-    "en": "Dedenne is Pichu and Pichu is Dedenne...!"
+    "en": "Dedenne is Pichu, Pichu is Dedenne...!?",
+    "ar": "ديديني هو بيتشو، بيتشو هو ديديني...!؟"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_016_Dedenne_is_Pichu_and_Pichu_is_Dedenne...%21%5BH264_720P%5D%5BB0D917CF%5D.mp4",
    "duration": 1495,
@@ -313,7 +328,8 @@ export default {
    "n": 17,
    "code": "xy017",
    "title": {
-    "en": "Keromatsu VS Gekogashira! Ninja Battle!!"
+    "en": "Froakie VS Frogadier! Ninja Battle!!",
+    "ar": "فروكي ضد فروغادير! معركة نينجا!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_017_Keromatsu_VS_Gekogashira%21_Ninja_Battle%21%21%5BH264_720P%5D%5B661C9E97%5D.mp4",
    "duration": 1495,
@@ -333,7 +349,8 @@ export default {
    "n": 18,
    "code": "xy018",
    "title": {
-    "en": "Wake Up Kabigon! Please, Let's Have a Battle in Parfum Palace!"
+    "en": "Wake Up Snorlax! Battle in Parfum Palace!",
+    "ar": "استيقظ يا سنورلاكس! معركة في قصر بارفوم!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_018_Wake_Up_Kabigon%21_Please%2C_Let%27s_Have_a_Battle_in_Parfum_Palace%21%5BH264_720P%5D%5BEE1E069F%5D.mp4",
    "duration": 1495,
@@ -353,7 +370,8 @@ export default {
    "n": 19,
    "code": "xy019",
    "title": {
-    "en": "Madame X's Evil Plot! The Terrifying Calamanero!!"
+    "en": "Madame X's Plot! The Scary Malamar!!",
+    "ar": "مؤامرة مدام إكس! مالامار المخيف!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_019_Madame_X%27s_Evil_Plot%21_The_Terrifying_Calamanero%21%21%5BH264_720P%5D%5BD22BFFD9%5D.mp4",
    "duration": 1495,
@@ -373,7 +391,8 @@ export default {
    "n": 20,
    "code": "xy020",
    "title": {
-    "en": "The Battle Chateau Challenge! Viola VS Zakuro!!"
+    "en": "Battle Chateau Challenge! Viola VS Grant!!",
+    "ar": "تحدي قصر المعركة! فيولا ضد غرانت!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_020_The_Battle_Chateau_Challenge%21_Viola_VS_Zakuro%21%21%5BH264_720P%5D%5B14D888E7%5D.mp4",
    "duration": 1495,
@@ -393,7 +412,8 @@ export default {
    "n": 21,
    "code": "xy021",
    "title": {
-    "en": "Time to Debut! PokeVision with Serena and Fokko!!"
+    "en": "Debut! Serena and Fennekin on Pokévision!!",
+    "ar": "الظهور الأول! سيرينا وفينيكين على بوكيفيجن!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_021_Time_to_Debut%21_PokeVision_with_Serena_and_Fokko%21%21%5BH264_720P%5D%5BE2E21780%5D.mp4",
    "duration": 1385,
@@ -413,7 +433,8 @@ export default {
    "n": 22,
    "code": "xy022",
    "title": {
-    "en": "Fish the Golden Koiking!!"
+    "en": "Fish up the Golden Magikarp!!",
+    "ar": "اصطد الماجيكارب الذهبي!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_022_Fish_the_Golden_Koiking%21%21%5BH264_720P%5D%5B504E45DB%5D.mp4",
    "duration": 1494,
@@ -433,7 +454,8 @@ export default {
    "n": 23,
    "code": "xy023",
    "title": {
-    "en": "The Aurora Bond! Amarus and Amaruruga!!"
+    "en": "The Bond of the Aurora! Amaura and Aurorus!!",
+    "ar": "رابطة الشفق القطبي! أمورا وأوروروس!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_023_The_Aurora_Bond%21_Amarus_and_Amaruruga%21%21%5BH264_720P%5D%5B6B7CA7B6%5D.mp4",
    "duration": 1495,
@@ -453,7 +475,8 @@ export default {
    "n": 24,
    "code": "xy024",
    "title": {
-    "en": "The Castle on the Seabed! Kuzumo and Dramidoro!!"
+    "en": "The Undersea Castle! Skrelp and Dragalge!!",
+    "ar": "قلعة أعماق البحر! سكريلب ودراغالجي!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_024_The_Castle_on_the_Seabed%21_Kuzumo_and_Dramidoro%21%21%5BH264_720P%5D%5B110376DA%5D.mp4",
    "duration": 1495,
@@ -473,7 +496,8 @@ export default {
    "n": 25,
    "code": "xy025",
    "title": {
-    "en": "The Shoyo Gym Match! Pikachu VS Chigoras!!"
+    "en": "Cyllage Gym Battle! Pikachu VS Tyrunt!!",
+    "ar": "معركة صالة سيلاج! بيكاتشو ضد تايرنت!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_025_The_Shoyo_Gym_Match%21_Pikachu_VS_Chigoras%21%21%5BH264_720P%5D%5B600D7DD9%5D.mp4",
    "duration": 1495,
@@ -493,7 +517,8 @@ export default {
    "n": 26,
    "code": "xy026",
    "title": {
-    "en": "Peroppuff and Peroream!! A Sweet Fight Gets Anything But Sweet!"
+    "en": "Swirlix and Slurpuff!! The Sweet Battle isn't a Piece of Cake!?",
+    "ar": "سويرليكس وسلورباف!! المعركة الحلوة ليست سهلة!؟"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_026_Peroppuff_and_Peroream%21%21_A_Sweet_Fight_Gets_Anything_But_Sweet%21%5BH264_720P%5D%5BAE3F2E7A%5D.mp4",
    "duration": 1495,
@@ -513,7 +538,8 @@ export default {
    "n": 27,
    "code": "xy027",
    "title": {
-    "en": "Flabebe and the Fairy Flower!"
+    "en": "Flabébé and the Fairy Flower!",
+    "ar": "فلابيبي وزهرة الجنية!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_027_Flabebe_and_the_Fairy_Flower%21%5BH264_720P%5D%5B9C578474%5D.mp4",
    "duration": 1495,
@@ -533,7 +559,8 @@ export default {
    "n": 28,
    "code": "xy028",
    "title": {
-    "en": "Enter Champion Carne! Mega Sirknight in Mist!!"
+    "en": "Champion Diantha Appears! Mega Gardevoir in the Mist!!",
+    "ar": "ظهور البطلة ديانثا! ميغا غارديفوار في الضباب!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_028_Enter_Champion_Carne%21_Mega_Sirknight_in_Mist%21%21%5BH264_720P%5D%5BF43A9BAD%5D.mp4",
    "duration": 1495,
@@ -553,7 +580,8 @@ export default {
    "n": 29,
    "code": "xy029",
    "title": {
-    "en": "Ta-da! A Fake Satoshi Appears!!"
+    "en": "Ta-da! Fake Ash Appears!!",
+    "ar": "تا-دا! ظهور آش المزيف!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_029_Ta-da%21_A_Fake_Satoshi_Appears%21%21%5BH264_720P%5D%5B6539F09C%5D.mp4",
    "duration": 1385,
@@ -573,7 +601,8 @@ export default {
    "n": 30,
    "code": "xy030",
    "title": {
-    "en": "Corni and Lucario! The Secrets of Mega Evolution!!"
+    "en": "Korrina and Lucario! The Secret of Mega Evolution!!",
+    "ar": "كورينا ولوكاريو! سر التطور الميغا!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_030_Corni_and_Lucario%21_The_Secrets_of_Mega_Evolution%21%21%5BH264_720P%5D%5B7AE8C496%5D.mp4",
    "duration": 1551,
@@ -593,7 +622,8 @@ export default {
    "n": 31,
    "code": "xy031",
    "title": {
-    "en": "Lucario VS Burshamo! The Cave of Trials!!"
+    "en": "Lucario VS Blaziken! The Cave of Trials!!",
+    "ar": "لوكاريو ضد بلازيكين! كهف التجارب!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_031_Lucario_VS_Burshamo%21_The_Cave_of_Trials%21%21%5BH264_720P%5D%5BB889B1FC%5D.mp4",
    "duration": 1495,
@@ -613,7 +643,8 @@ export default {
    "n": 32,
    "code": "xy032",
    "title": {
-    "en": "Mega Lucario VS Mega Lucario! A Storm of Wave Guidance!!"
+    "en": "Mega Lucario VS Mega Lucario! The Aura Storm!!",
+    "ar": "ميغا لوكاريو ضد ميغا لوكاريو! عاصفة الهالة!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_032_Mega_Lucario_VS_Mega_Lucario%21_A_Storm_of_Wave_Guidance%21%21%5BH264_720P%5D%5BEA7584B4%5D.mp4",
    "duration": 1495,
@@ -633,7 +664,8 @@ export default {
    "n": 33,
    "code": "xy033",
    "title": {
-    "en": "Hearts Calling Out to One Another! Go Beyond Wave!!"
+    "en": "Hearts Calling to Each Other! To the Other Side of Aura!!",
+    "ar": "قلوب تنادي بعضها! إلى الجانب الآخر من الهالة!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_033_Hearts_Calling_Out_to_One_Another%21_Go_Beyond_Wave%21%21%5BH264_720P%5D%5BA8571200%5D.mp4",
    "duration": 1495,
@@ -653,7 +685,8 @@ export default {
    "n": 34,
    "code": "xy034",
    "title": {
-    "en": "Mega Lucario VS Mega Kucheat! The Mega Evolution Bond!!"
+    "en": "Mega Lucario VS Mega Mawile! The Bonds of Mega Evolution!!",
+    "ar": "ميغا لوكاريو ضد ميغا ماوايل! روابط التطور الميغا!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_034_Mega_Lucario_VS_Mega_Kucheat%21_The_Mega_Evolution_Bond%21%21%5BH264_720P%5D%5B1D4F2421%5D.mp4",
    "duration": 1495,
@@ -673,7 +706,8 @@ export default {
    "n": 35,
    "code": "xy035",
    "title": {
-    "en": "The Forest Champion! Enter Luchabull!!"
+    "en": "Champion of the Forest! Hawlucha Appears!!",
+    "ar": "بطل الغابة! ظهور هاولوتشا!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_035_The_Forest_Champion%21_Enter_Luchabull%21%21%5BH264_720P%5D%5B52C4E97A%5D.mp4",
    "duration": 1495,
@@ -693,7 +727,8 @@ export default {
    "n": 36,
    "code": "xy036",
    "title": {
-    "en": "A Sky Battle! Luchabull VS Fiarrow!!"
+    "en": "A Sky Battle!? Hawlucha VS Talonflame!!",
+    "ar": "معركة سماوية!؟ هاولوتشا ضد تالون فليم!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_036_A_Sky_Battle%21_Luchabull_VS_Fiarrow%21%21%5BH264_720P%5D%5BC8B9B7DE%5D.mp4",
    "duration": 1495,
@@ -713,7 +748,8 @@ export default {
    "n": 37,
    "code": "xy037",
    "title": {
-    "en": "Reflection Cave! Satoshi and Satoshi Through the Looking-Glass!"
+    "en": "Reflection Cave! Mirror World Ash and Satoshi!?",
+    "ar": "كهف الانعكاس! آش عالم المرآة وساتوشي!؟"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_037_Reflection_Cave%21_Satoshi_and_Satoshi_Through_the_Looking-Glass%21%5BH264_720P%5D%5B94113BF4%5D.mp4",
    "duration": 1495,
@@ -733,7 +769,8 @@ export default {
    "n": 38,
    "code": "xy038",
    "title": {
-    "en": "The Ohrot from the Wriggling Forest!"
+    "en": "Trevenant of the Crawling Forest!",
+    "ar": "تريفينانت الغابة الزاحفة!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_038_The_Ohrot_from_the_Wriggling_Forest%21%5BH264_720P%5D%5B9A9316D6%5D.mp4",
    "duration": 1495,
@@ -753,7 +790,8 @@ export default {
    "n": 39,
    "code": "xy039",
    "title": {
-    "en": "Pokemon Summer Camp! Enter the Rival Trio!!"
+    "en": "Pokémon Summer Camp! Enter the Rival Trio!!",
+    "ar": "مخيم بوكيمون الصيفي! دخول ثلاثي المنافسين!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_039_Pokemon_Summer_Camp%21_Enter_the_Rival_Trio%21%21%5BH264_720P%5D%5B3A43E201%5D.mp4",
    "duration": 1495,
@@ -773,7 +811,8 @@ export default {
    "n": 40,
    "code": "xy040",
    "title": {
-    "en": "Serena VS Sana! PokeVision Showdown!!"
+    "en": "Serena VS Shauna! Pokévision Showdown!!",
+    "ar": "سيرينا ضد شونا! مواجهة بوكيفيجن!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_040_Serena_VS_Sana%21_PokeVision_Showdown%21%21%5BH264_720P%5D%5BCDD4A455%5D.mp4",
    "duration": 1497,
@@ -793,7 +832,8 @@ export default {
    "n": 41,
    "code": "xy041",
    "title": {
-    "en": "PokeEnteering! The X in the Mist!!"
+    "en": "PokéEnteering! The X in the Mist!",
+    "ar": "بوكي-مغامرة! الإكس في الضباب!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_041_PokeEnteering%21_The_X_in_the_Mist%21%21%5BH264_720P%5D%5BFB08EDBA%5D.mp4",
    "duration": 1497,
@@ -813,7 +853,8 @@ export default {
    "n": 42,
    "code": "xy042",
    "title": {
-    "en": "Team Battle! Competing for the Hall of Fame!!"
+    "en": "Team Battle! Competing for the Hall of Fame!!",
+    "ar": "معركة الفرق! التنافس على قاعة المشاهير!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_042_Team_Battle%21_Competing_for_the_Hall_of_Fame%21%21%5BH264_720P%5D%5B83A94819%5D.mp4",
    "duration": 1497,
@@ -833,7 +874,8 @@ export default {
    "n": 44,
    "code": "xy044",
    "title": {
-    "en": "Shala Gym Match! Pikachu VS Mega Lucario!!"
+    "en": "Shalour Gym Match! Pikachu VS Mega Lucario!!",
+    "ar": "مباراة صالة شالور! بيكاتشو ضد ميغا لوكاريو!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_044_Shala_Gym_Match%21_Pikachu_VS_Mega_Lucario%21%21%5BH264_720P%5D%5B3F179839%5D.mp4",
    "duration": 1497,
@@ -853,7 +895,8 @@ export default {
    "n": 45,
    "code": "xy045",
    "title": {
-    "en": "Citron VS Eureka! A Sibling Battle with Nyaonix!!"
+    "en": "Clemont VS Bonnie!? A Sibling Battle for Meowstic!!",
+    "ar": "كليمونت ضد بوني!؟ معركة أخوة من أجل مياوستيك!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_045_Citron_VS_Eureka%21_A_Sibling_Battle_with_Nyaonix%21%21%5BH264_720P%5D%5B598BAD2A%5D.mp4",
    "duration": 1497,
@@ -873,7 +916,8 @@ export default {
    "n": 47,
    "code": "xy047",
    "title": {
-    "en": "Serena Gets Her First Pokemon! Yancham VS Fokko!!"
+    "en": "Serena's First Capture!? Pancham VS Fennekin!!",
+    "ar": "أول إمساك لسيرينا!؟ بانشام ضد فينيكين!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_047_Serena_Gets_Her_First_Pokemon%21_Yancham_VS_Fokko%21%21%5BH264_720P%5D%5BC9835AF8%5D.mp4",
    "duration": 1497,
@@ -893,7 +937,8 @@ export default {
    "n": 48,
    "code": "xy048",
    "title": {
-    "en": "Citron's Campus of Memories! An Electrifying Reunion!!"
+    "en": "Clemont's Campus of Memories! An Electrifying Reunion!!",
+    "ar": "حرم كليمونت للذكريات! لمّ شمل مكهرب!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_048_Citron%27s_Campus_of_Memories%21_An_Electrifying_Reunion%21%21%5BH264_720P%5D%5B5436610D%5D.mp4",
    "duration": 1497,
@@ -913,7 +958,8 @@ export default {
    "n": 49,
    "code": "xy049",
    "title": {
-    "en": "Mobilize, Laplace Defense Corps! Eureka Does Her Best!!"
+    "en": "Dispatch the Lapras Protection Team! Do Your Best, Bonnie!!",
+    "ar": "إرسال فريق حماية لابراس! ابذلي جهدك يا بوني!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_049_Mobilize%2C_Laplace_Defense_Corps%21_Eureka_Does_Her_Best%21%21%5BH264_720P%5D%5B8E00DD3E%5D.mp4",
    "duration": 1496,
@@ -933,7 +979,8 @@ export default {
    "n": 50,
    "code": "xy050",
    "title": {
-    "en": "Dance, Yancham; Charm the Crowd, Fokko! Steps Towards Tomorrow!!"
+    "en": "Dance, Pancham — Captivate, Fennekin! The Dance for Tomorrow!!",
+    "ar": "ارقص يا بانشام — اسحري يا فينيكين! رقصة الغد!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_050_Dance%2C_Yancham%3B_Charm_the_Crowd%2C_Fokko%21_Steps_Towards_Tomorrow%21%21%5BH264_720P%5D%5B0BBF8C42%5D.mp4",
    "duration": 1495,
@@ -953,7 +1000,8 @@ export default {
    "n": 51,
    "code": "xy051",
    "title": {
-    "en": "Luchabull and Dark Luchabull!"
+    "en": "Hawlucha and Dark Luchabull!",
+    "ar": "هاولوتشا ولوتشابول المظلم!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_051_Luchabull_and_Dark_Luchabull%21%5BH264_720P%5D%5BCCDF4D46%5D.mp4",
    "duration": 1495,
@@ -973,7 +1021,8 @@ export default {
    "n": 52,
    "code": "xy052",
    "title": {
-    "en": "Ninja Art Showdown! Gekogashira VS Gamenodes!!"
+    "en": "Ninja Arts Showdown! Frogadier VS Barbaracle!!",
+    "ar": "مواجهة فنون النينجا! فروغادير ضد بارباراكل!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_052_Ninja_Art_Showdown%21_Gekogashira_VS_Gamenodes%21%21%5BH264_720P%5D%5BAF92C080%5D.mp4",
    "duration": 1495,
@@ -993,7 +1042,8 @@ export default {
    "n": 53,
    "code": "xy053",
    "title": {
-    "en": "Serena Gets Serious! The Wild Meecle Race!!"
+    "en": "Serena's Earnest! The Wild Skiddo Race!!",
+    "ar": "جدّية سيرينا! سباق سكيدو البري!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_053_Serena_Gets_Serious%21_The_Wild_Meecle_Race%21%21%5BH264_720P%5D%5BEE73426A%5D.mp4",
    "duration": 1495,
@@ -1013,7 +1063,8 @@ export default {
    "n": 54,
    "code": "xy054",
    "title": {
-    "en": "Calamanero VS Maaiika! A Bond That Saves the World!!"
+    "en": "Malamar VS Inkay! The Bonds that Would Save the World!!",
+    "ar": "مالامار ضد إنكاي! الروابط التي ستنقذ العالم!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_054_Calamanero_VS_Maaiika%21_A_Bond_That_Saves_the_World%21%21%5BH264_720P%5D%5B0E068329%5D.mp4",
    "duration": 1495,
@@ -1033,7 +1084,8 @@ export default {
    "n": 55,
    "code": "xy055",
    "title": {
-    "en": "The Weakest Dragon Ever! Enter Numera!!"
+    "en": "The Weakest Dragon!? Goomy Appears!!",
+    "ar": "أضعف تنين!؟ ظهور غومي!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_055_The_Weakest_Dragon_Ever%21_Enter_Numera%21%21%5BH264_720P%5D%5BBE7BA5F6%5D.mp4",
    "duration": 1496,
@@ -1053,7 +1105,8 @@ export default {
    "n": 56,
    "code": "xy056",
    "title": {
-    "en": "Dedenne Does Its Best! All for Numera!!"
+    "en": "Do Your Best, Dedenne! Do it for Goomy!!",
+    "ar": "ابذل جهدك يا ديديني! افعلها من أجل غومي!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_056_Dedenne_Does_Its_Best%21_All_for_Numera%21%21%5BH264_720P%5D%5BC9622ED3%5D.mp4",
    "duration": 1496,
@@ -1073,7 +1126,8 @@ export default {
    "n": 57,
    "code": "xy057",
    "title": {
-    "en": "Vanipeti Panic! Left Cold by a Whiteout!!"
+    "en": "Vanillite Panic! An Ice-Covered Whiteout!!",
+    "ar": "ذعر فانيليت! عاصفة بيضاء مغطاة بالجليد!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_057_Vanipeti_Panic%21_Left_Cold_by_a_Whiteout%21%21%5BH264_720P%5D%5BC90DD52F%5D.mp4",
    "duration": 1496,
@@ -1093,7 +1147,8 @@ export default {
    "n": 58,
    "code": "xy058",
    "title": {
-    "en": "Hiyoku Gym Match! Gekogashira VS Gogoat!!"
+    "en": "Coumarine Gym Battle! Frogadier VS Gogoat!!",
+    "ar": "معركة صالة كومارين! فروغادير ضد غوغوت!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_058_Hiyoku_Gym_Match%21_Gekogashira_VS_Gogoat%21%21%5BH264_720P%5D%5B9F3CBC88%5D.mp4",
    "duration": 1496,
@@ -1113,7 +1168,8 @@ export default {
    "n": 59,
    "code": "xy059",
    "title": {
-    "en": "Satoshi and Serena's First Date! The Vow Tree and the Presents!!"
+    "en": "Ash and Serena's First Date!? The Tree of Promises and the Presents!!",
+    "ar": "أول موعد لآش وسيرينا!؟ شجرة الوعود والهدايا!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_059_Satoshi_and_Serena%27s_First_Date%21_The_Vow_Tree_and_the_Presents%21%21%5BH264_720P%5D%5B070B730C%5D.mp4",
    "duration": 1496,
@@ -1133,7 +1189,8 @@ export default {
    "n": 60,
    "code": "xy060",
    "title": {
-    "en": "Aim to Become Kalos Queen! Serena's Grand Debut!!"
+    "en": "Aim to be the Kalos Queen! Serena Makes Her Debut!!",
+    "ar": "الهدف ملكة كالوس! ظهور سيرينا الأول!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_060_Aim_to_Become_Kalos_Queen%21_Serena%27s_Grand_Debut%21%21%5BH264_720P%5D%5B29B79C60%5D.mp4",
    "duration": 1495,
@@ -1153,7 +1210,8 @@ export default {
    "n": 61,
    "code": "xy061",
    "title": {
-    "en": "Into the Badlands! Fight, Numera!!"
+    "en": "Decisive Battle in the Badlands! Fight, Goomy!!",
+    "ar": "معركة حاسمة في الأراضي القاحلة! قاتل يا غومي!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_061_Into_the_Badlands%21_Fight%2C_Numera%21%21%5BH264_720P%5D%5B5780D399%5D.mp4",
    "duration": 1495,
@@ -1173,7 +1231,8 @@ export default {
    "n": 62,
    "code": "xy062",
    "title": {
-    "en": "Protect the Future of Science! The Labyrinth of Electricity!!"
+    "en": "Protect the Future of Science! The Electric Labyrinth!!",
+    "ar": "احموا مستقبل العلم! المتاهة الكهربائية!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_062_Protect_the_Future_of_Science%21_The_Labyrinth_of_Electricity%21%21%5BH264_720P%5D%5B77F6A260%5D.mp4",
    "duration": 1496,
@@ -1193,7 +1252,8 @@ export default {
    "n": 63,
    "code": "xy063",
    "title": {
-    "en": "Being Lost and Torn is the Road to Separation! Musashi and Sonansu!!"
+    "en": "A Fork in the Path of Indecision!? Jessie and Wobbuffet!!",
+    "ar": "مفترق طريق التردد!؟ جيسي وووبافيت!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_063_Being_Lost_and_Torn_is_the_Road_to_Separation%21_Musashi_and_Sonansu%21%21%5BH264_720P%5D%5B75762B21%5D.mp4",
    "duration": 1495,
@@ -1213,7 +1273,8 @@ export default {
    "n": 64,
    "code": "xy064",
    "title": {
-    "en": "Fokko VS Mafoxy! A Gorgeous Performer Battle!!"
+    "en": "Fennekin VS Delphox! A Splendid Performance Battle!!",
+    "ar": "فينيكين ضد ديلفوكس! معركة أداء رائعة!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_064_Fokko_VS_Mafoxy%21_A_Gorgeous_Performer_Battle%21%21%5BH264_720P%5D%5B17712E1C%5D.mp4",
    "duration": 1495,
@@ -1233,7 +1294,8 @@ export default {
    "n": 65,
    "code": "xy065",
    "title": {
-    "en": "Enter Kameil and Raichu! Numeil Does its Best!!"
+    "en": "Wartortle and Raichu Appear! Good Luck Sliggoo!!",
+    "ar": "ظهور وارتورتل ورايتشو! حظًا موفقًا يا سليغو!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_065_Enter_Kameil_and_Raichu%21_Numeil_Does_its_Best%21%21%5BH264_720P%5D%5B55411C19%5D.mp4",
    "duration": 1495,
@@ -1253,7 +1315,8 @@ export default {
    "n": 66,
    "code": "xy066",
    "title": {
-    "en": "Criminal Investigation in Miare City! Citroid VS Black Citroid!!"
+    "en": "The Lumiose City Investigation! Clembot VS Dark Clembot!!",
+    "ar": "تحقيق مدينة لوميوز! كليمبوت ضد كليمبوت المظلم!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_066_Criminal_Investigation_in_Miare_City%21_Citroid_VS_Black_Citroid%21%21%5BH264_720P%5D%5B93920E5A%5D.mp4",
    "duration": 1496,
@@ -1273,7 +1336,8 @@ export default {
    "n": 67,
    "code": "xy067",
    "title": {
-    "en": "Miare Gym Match! Satoshi VS Citron!!"
+    "en": "Lumiose Gym Battle! Ash VS Clemont!!",
+    "ar": "معركة صالة لوميوز! آش ضد كليمونت!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_067_Miare_Gym_Match%21_Satoshi_VS_Citron%21%21%5BH264_720P%5D%5B2F27669B%5D.mp4",
    "duration": 1496,
@@ -1293,7 +1357,8 @@ export default {
    "n": 68,
    "code": "xy068",
    "title": {
-    "en": "Mega Evolution is Being Targeted! The Bond with Gablias!!"
+    "en": "The Coveted Mega Evolution! Garchomp's Bonds!!",
+    "ar": "التطور الميغا المنشود! روابط غارشومب!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_068_Mega_Evolution_is_Being_Targeted%21_The_Bond_with_Gablias%21%21%5BH264_720P%5D%5B28291E3C%5D.mp4",
    "duration": 1496,
@@ -1313,7 +1378,8 @@ export default {
    "n": 69,
    "code": "xy069",
    "title": {
-    "en": "A Fight in the Wetlands! Numelgon VS Florges!!"
+    "en": "Battle in the Wetlands! Goodra VS Florges!!",
+    "ar": "معركة في الأراضي الرطبة! غودرا ضد فلورجيس!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_069_A_Fight_in_the_Wetlands%21_Numelgon_VS_Florges%21%21%5BH264_720P%5D%5B11E60454%5D.mp4",
    "duration": 1496,
@@ -1333,7 +1399,8 @@ export default {
    "n": 70,
    "code": "xy070",
    "title": {
-    "en": "Conclusion! Numelgon, Somewhere Over the Rainbow!!"
+    "en": "Conclusion! Goodra, Somewhere Over the Rainbow!!",
+    "ar": "الخاتمة! غودرا، في مكان ما فوق قوس قزح!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_070_Conclusion%21_Numelgon%2C_Somewhere_Over_the_Rainbow%21%21%5BH264_720P%5D%5B758C57CC%5D.mp4",
    "duration": 1496,
@@ -1353,7 +1420,8 @@ export default {
    "n": 71,
    "code": "xy071",
    "title": {
-    "en": "The Worst Possible Luck Eureka VS Nyarth!!"
+    "en": "The Worst Luck? Bonnie VS Meowth!!",
+    "ar": "أسوأ حظ؟ بوني ضد مياوث!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_071_The_Worst_Possible_Luck_Eureka_VS_Nyarth%21%21%5BH264_720P%5D%5B6C9FDF7E%5D.mp4",
    "duration": 1496,
@@ -1373,7 +1441,8 @@ export default {
    "n": 72,
    "code": "xy072",
    "title": {
-    "en": "The Scary House's Welcoming Services!"
+    "en": "The Scary House's Hospitality!",
+    "ar": "ضيافة البيت المخيف!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_072_The_Scary_House%27s_Welcoming_Services%21%5BH264_720P%5D%5BE818991F%5D.mp4",
    "duration": 1496,
@@ -1393,7 +1462,8 @@ export default {
    "n": 73,
    "code": "xy073",
    "title": {
-    "en": "We Will Have a Battle at the Fashion Show! Tatsubay VS Shushupu!!"
+    "en": "Battle at the Fashion Show! Bagon VS Spritzee!!",
+    "ar": "معركة في عرض الأزياء! باغون ضد سبريتزي!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_073_We_Will_Have_a_Battle_at_the_Fashion_Show%21_Tatsubay_VS_Shushupu%21%21%5BH264_720P%5D%5B83E470EB%5D.mp4",
    "duration": 1496,
@@ -1413,7 +1483,8 @@ export default {
    "n": 74,
    "code": "xy074",
    "title": {
-    "en": "Kunoe Gym Match! The Beautiful Fairy Trap!!"
+    "en": "Laverre Gym Battle! The Beautiful Fairy Trap!!",
+    "ar": "معركة صالة لافير! فخ الجنية الجميل!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_074_Kunoe_Gym_Match%21_The_Beautiful_Fairy_Trap%21%21%5BH264_720P%5D%5B007C8036%5D.mp4",
    "duration": 1496,
@@ -1433,7 +1504,8 @@ export default {
    "n": 75,
    "code": "xy075",
    "title": {
-    "en": "A Three-Round Rival Battle! Aim Towards Tomorrow!!"
+    "en": "Three-Match Rival Battle! Towards the Future!!",
+    "ar": "معركة منافسين من ثلاث مباريات! نحو المستقبل!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_075_A_Three-Round_Rival_Battle%21_Aim_Towards_Tomorrow%21%21%5BH264_720P%5D%5B18AAF946%5D.mp4",
    "duration": 1496,
@@ -1453,7 +1525,8 @@ export default {
    "n": 76,
    "code": "xy076",
    "title": {
-    "en": "The Wind, the Egg and the Onbat!"
+    "en": "The Wind, the Egg and Noibat!",
+    "ar": "الريح والبيضة ونويبات!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_076_The_Wind%2C_the_Egg_and_the_Onbat%21%5BH264_720P%5D%5B716A747D%5D.mp4",
    "duration": 1496,
@@ -1473,7 +1546,8 @@ export default {
    "n": 77,
    "code": "xy077",
    "title": {
-    "en": "The Pokemon Sky Relay Challenge! Fly, Onbat!!"
+    "en": "The Pokémon Sky Relay Challenge! Fly, Noibat!!",
+    "ar": "تحدي تتابع بوكيمون السماوي! طر يا نويبات!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_077_The_Pokemon_Sky_Relay_Challenge%21_Fly%2C_Onbat%21%21%5BH264_720P%5D%5BBD5FEC0B%5D.mp4",
    "duration": 1339,
@@ -1493,7 +1567,8 @@ export default {
    "n": 78,
    "code": "xy078",
    "title": {
-    "en": "Pikachu Becomes a Star! Its Movie Debut!!, etc"
+    "en": "Pikachu Becomes a Star!? Its Movie Debut!!",
+    "ar": "بيكاتشو يصبح نجمًا!؟ ظهوره السينمائي الأول!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_078_Pikachu_Becomes_a_Star%21_Its_Movie_Debut%21%21%2C_etc%5BH264_720P%5D%5B84334933%5D.mp4",
    "duration": 1566,
@@ -1513,7 +1588,8 @@ export default {
    "n": 79,
    "code": "xy079",
    "title": {
-    "en": "A Fierce Fight at the Monster Ball Factory! Pikachu VS Nyarth!!"
+    "en": "Fierce Battle in the Poké Ball Factory! Pikachu VS Meowth!!",
+    "ar": "معركة شرسة في مصنع كرات البوكيمون! بيكاتشو ضد مياوث!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_079_A_Fierce_Fight_at_the_Monster_Ball_Factory%21_Pikachu_VS_Nyarth%21%21%5BH264_720P%5D%5B9C69C944%5D.mp4",
    "duration": 1496,
@@ -1533,7 +1609,8 @@ export default {
    "n": 80,
    "code": "xy080",
    "title": {
-    "en": "Tairenar and Yancham! Charm Everyone With Your Firey Performance!!"
+    "en": "Braixen and Pancham!! A Captivating Fiery Performance!!",
+    "ar": "برايكسن وبانشام!! أداء ناري آسِر!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_080_Tairenar_and_Yancham%21_Charm_Everyone_With_Your_Firey_Performance%21%21%5BH264_720P%5D%5B5A5E6D31%5D.mp4",
    "duration": 1496,
@@ -1553,7 +1630,8 @@ export default {
    "n": 81,
    "code": "xy081",
    "title": {
-    "en": "The Satoshi Who Leapt Through Time! Rotom's Wish!!"
+    "en": "Ash Leaps Through Time! Rotom's Wish!!",
+    "ar": "آش يقفز عبر الزمن! أمنية روتوم!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_081_The_Satoshi_Who_Leapt_Through_Time%21_Rotom%27s_Wish%21%21%5BH264_720P%5D%5B3A226D96%5D.mp4",
    "duration": 1496,
@@ -1573,7 +1651,8 @@ export default {
    "n": 82,
    "code": "xy082",
    "title": {
-    "en": "The Pumpjin Festival! Farewell, Bakeccha!"
+    "en": "The Gourgeist Festival! Farewell, Pumpkaboo!?",
+    "ar": "مهرجان غورغايست! وداعًا يا بامبكابو!؟"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_082_The_Pumpjin_Festival%21_Farewell%2C_Bakeccha%21%5BH264_720P%5D%5BE2E2A63B%5D.mp4",
    "duration": 1496,
@@ -1593,7 +1672,8 @@ export default {
    "n": 83,
    "code": "xy083",
    "title": {
-    "en": "Cross the Snow Mountains! Manmoo and Yukinooh!!"
+    "en": "Crossing the Snow Mountains! Mamoswine and Abomasnow!!",
+    "ar": "عبور جبال الثلج! ماموسواين وأبوماسنو!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_083_Cross_the_Snow_Mountains%21_Manmoo_and_Yukinooh%21%21%5BH264_720P%5D%5B1CCAA867%5D.mp4",
    "duration": 1496,
@@ -1613,7 +1693,8 @@ export default {
    "n": 84,
    "code": "xy084",
    "title": {
-    "en": "Harimaron! Its First Errand!!"
+    "en": "Chespin! Its First Errand!!",
+    "ar": "تشيسبين! مهمته الأولى!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_084_Harimaron%21_Its_First_Errand%21%21%5BH264_720P%5D%5BF2BCAD62%5D.mp4",
    "duration": 1496,
@@ -1633,7 +1714,8 @@ export default {
    "n": 85,
    "code": "xy085",
    "title": {
-    "en": "A Broken Twig - A Broken Heart! Tairenar's Strong Feelings!!"
+    "en": "A Broken Branch and a Broken Heart! Braixen's Strong Feelings!!",
+    "ar": "غصن مكسور وقلب مكسور! مشاعر برايكسن القوية!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_085_A_Broken_Twig_-_A_Broken_Heart%21_Tairenar%27s_Strong_Feelings%21%21%5BH264_720P%5D%5B62F4CDEC%5D.mp4",
    "duration": 1496,
@@ -1653,7 +1735,8 @@ export default {
    "n": 86,
    "code": "xy086",
    "title": {
-    "en": "Fire in Focus! Snap the Legend!!"
+    "en": "Photo Op on Moltres! Snap the Legend!!",
+    "ar": "فرصة تصوير مولتريس! التقط الأسطورة!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_086_Fire_in_Focus%21_Snap_the_Legend%21%21%5BH264_720P%5D%5B0A010F61%5D.mp4",
    "duration": 1496,
@@ -1673,7 +1756,8 @@ export default {
    "n": 87,
    "code": "xy087",
    "title": {
-    "en": "Eureka Will Take Care of You! The Pampered Chigoras!!"
+    "en": "Bonnie the Caretaker! The Spoiled Tyrunt!!",
+    "ar": "بوني المربية! تايرنت المدلّل!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_087_Eureka_Will_Take_Care_of_You%21_The_Pampered_Chigoras%21%21%5BH264_720P%5D%5B818D1524%5D.mp4",
    "duration": 1496,
@@ -1693,7 +1777,8 @@ export default {
    "n": 88,
    "code": "xy088",
    "title": {
-    "en": "A Train Revisited! Citron and Horubee!!"
+    "en": "Memories of the Train! Clemont and Bunnelby!!",
+    "ar": "ذكريات القطار! كليمونت وبانيلباي!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_088_A_Train_Revisited%21_Citron_and_Horubee%21%21%5BH264_720P%5D%5B351F5261%5D.mp4",
    "duration": 1496,
@@ -1713,7 +1798,8 @@ export default {
    "n": 89,
    "code": "xy089",
    "title": {
-    "en": "Eievui is Shy with Strangers! The Catcher in the Flowers!!"
+    "en": "The Eevee Who is Shy of Strangers!? Capture at the Flower Garden!!",
+    "ar": "الإيفي الخجول من الغرباء!؟ الإمساك في حديقة الزهور!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_089_Eievui_is_Shy_with_Strangers%21_The_Catcher_in_the_Flowers%21%21%5BH264_720P%5D%5B4D5B08B4%5D.mp4",
    "duration": 1496,
@@ -1733,7 +1819,8 @@ export default {
    "n": 90,
    "code": "xy090",
    "title": {
-    "en": "A Tag Battle is a Friendship Battle! Eievui Fights for the First Time!!"
+    "en": "A Tag Battle is a Friendship Battle! Eevee's First Time in a Fight!!",
+    "ar": "معركة الفريق معركة صداقة! أول قتال لإيفي!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_090_A_Tag_Battle_is_a_Friendship_Battle%21_Eievui_Fights_for_the_First_Time%21%21%5BH264_720P%5D%5B94DDA945%5D.mp4",
    "duration": 1496,
@@ -1753,7 +1840,8 @@ export default {
    "n": 91,
    "code": "xy091",
    "title": {
-    "en": "The Happy Dance Comes After a Quiz! The Hyakkoku Tripokalon Tournament!!"
+    "en": "The Happy Dance Comes After the Quiz!? The Anistar Pokémon Showcase Tournament!!",
+    "ar": "رقصة السعادة بعد المسابقة!؟ بطولة عرض بوكيمون أنيستار!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_091_The_Happy_Dance_Comes_After_a_Quiz%21_The_Hyakkoku_Tripokalon_Tournament%21%21%5BH264_720P%5D%5B5E46AD69%5D.mp4",
    "duration": 1496,
@@ -1773,7 +1861,8 @@ export default {
    "n": 92,
    "code": "xy092",
    "title": {
-    "en": "A Kalos Crisis! Battle of the Giant Sundial!!"
+    "en": "The Crisis in Kalos! The Battle of the Giant Sundial!!",
+    "ar": "الأزمة في كالوس! معركة المزولة الشمسية العملاقة!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_092_A_Kalos_Crisis%21_Battle_of_the_Giant_Sundial%21%21%5BH264_720P%5D%5B4D16314A%5D.mp4",
    "duration": 1496,
@@ -1793,7 +1882,8 @@ export default {
    "n": 93,
    "code": "xy093",
    "title": {
-    "en": "Double Battle at the Hyakkoku Gym! Gojika's Future Sight!!"
+    "en": "The Double Battle in the Anistar Gym! Olympia's Future Sight!",
+    "ar": "المعركة المزدوجة في صالة أنيستار! رؤية أولمبيا المستقبلية!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_093_Double_Battle_at_the_Hyakkoku_Gym%21_Gojika%27s_Future_Sight%21%21%5BH264_720P%5D%5B3C7FE6BD%5D.mp4",
    "duration": 1496,
@@ -1813,7 +1903,8 @@ export default {
    "n": 94,
    "code": "xyz001",
    "title": {
-    "en": "The Explosive Birth of Z! That Which Lies Hidden in Kalos!!"
+    "en": "Z's Explosive Birth! What Lurks in Kalos!!",
+    "ar": "ولادة زد المتفجرة! ما يتربص في كالوس!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_001_The_Explosive_Birth_of_Z%21_That_Which_Lies_Hidden_in_Kalos%21%21%5BH264_720P%5D%5BA5BC5744%5D.mp4",
    "duration": 1508,
@@ -1833,7 +1924,8 @@ export default {
    "n": 95,
    "code": "xyz002",
    "title": {
-    "en": "Hot-blooded Hariborg! Squishy is Being Targeted!!"
+    "en": "Hot-blooded Quilladin! Squishy is Being Targeted!!",
+    "ar": "كويلادين المتحمس! سكويشي مستهدَف!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_002_Hot-blooded_Hariborg%21_Squishy_is_Being_Targeted%21%21%5BH264_720P%5D%5B191159A8%5D.mp4",
    "duration": 1496,
@@ -1853,7 +1945,8 @@ export default {
    "n": 96,
    "code": "xyz003",
    "title": {
-    "en": "Mega Tabunne VS Giga Giga Nyarth!!"
+    "en": "Mega Audino VS Giga Giga Meowth!!",
+    "ar": "ميغا أودينو ضد غيغا غيغا مياوث!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_003_Mega_Tabunne_VS_Giga_Giga_Nyarth%21%21%5BH264_720P%5D%5B8938F861%5D.mp4",
    "duration": 1496,
@@ -1873,7 +1966,8 @@ export default {
    "n": 97,
    "code": "xyz004",
    "title": {
-    "en": "Shishiko and Kaenjishi! A Fiery Departure!!"
+    "en": "Litleo and Pyroar! A Fiery Journey!!",
+    "ar": "ليتليو وبايرور! رحلة نارية!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_004_Shishiko_and_Kaenjishi%21_A_Fiery_Departure%21%21%5BH264_720P%5D%5B9938E7AA%5D.mp4",
    "duration": 1496,
@@ -1893,7 +1987,8 @@ export default {
    "n": 98,
    "code": "xyz005",
    "title": {
-    "en": "Pikachu Dreams of Squishy!"
+    "en": "Pikachu Has Squishy's Dream!",
+    "ar": "بيكاتشو يرى حلم سكويشي!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_005_Pikachu_Dreams_of_Squishy%21%5BH264_720P%5D%5BC13414BE%5D.mp4",
    "duration": 1496,
@@ -1913,7 +2008,8 @@ export default {
    "n": 99,
    "code": "xyz006",
    "title": {
-    "en": "Welcome to the Ninja Village! The Legend of the Hero Gekkouga!!"
+    "en": "Welcome to the Ninja Village! The Legend of the Heroic Greninja!!",
+    "ar": "مرحبًا بكم في قرية النينجا! أسطورة غرينينجا البطل!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_006_Welcome_to_the_Ninja_Village%21_The_Legend_of_the_Hero_Gekkouga%21%21%5BH264_720P%5D%5BD165BFD7%5D.mp4",
    "duration": 1496,
@@ -1933,7 +2029,8 @@ export default {
    "n": 100,
    "code": "xyz007",
    "title": {
-    "en": "Decisive Battle in the Ninja Village! Gekogashira VS Kirikizan!!"
+    "en": "Decisive Battle in the Ninja Village! Frogadier VS Bisharp!!",
+    "ar": "معركة حاسمة في قرية النينجا! فروغادير ضد بيشاب!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_007_Decisive_Battle_in_the_Ninja_Village%21_Gekogashira_VS_Kirikizan%21%21%5BH264_720P%5D%5B87DE0083%5D.mp4",
    "duration": 1496,
@@ -1953,7 +2050,8 @@ export default {
    "n": 101,
    "code": "xyz008",
    "title": {
-    "en": "Dance, Eievui! Its Tripokalon Debut!!"
+    "en": "Dance, Eevee! Its Pokémon Showcase Debut!!",
+    "ar": "ارقص يا إيفي! ظهوره الأول في عرض بوكيمون!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_008_Dance%2C_Eievui%21_Its_Tripokalon_Debut%21%21%5BH264_720P%5D%5BFF57884D%5D.mp4",
    "duration": 1496,
@@ -1973,7 +2071,8 @@ export default {
    "n": 102,
    "code": "xyz009",
    "title": {
-    "en": "Terminus Cave! The Mystery of Z is Set in Motion!!"
+    "en": "Terminus Cave! The Mystery of Z is Set in Motion!!",
+    "ar": "كهف تيرمينوس! لغز زد يتحرك!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_009_Terminus_Cave%21_The_Mystery_of_Z_is_Set_in_Motion%21%21%5BH264_720P%5D%5B55E72F7E%5D.mp4",
    "duration": 1496,
@@ -1993,7 +2092,8 @@ export default {
    "n": 103,
    "code": "xyz010",
    "title": {
-    "en": "Eureka and Squishy!"
+    "en": "Bonnie and Squishy!",
+    "ar": "بوني وسكويشي!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_010_Eureka_and_Squishy%21%5BH264_720P%5D%5B60541E40%5D.mp4",
    "duration": 1496,
@@ -2013,7 +2113,8 @@ export default {
    "n": 104,
    "code": "xyz011",
    "title": {
-    "en": "Onbat and Floette! An Encounter in the Wind!!"
+    "en": "Noibat and Floette! An Encounter in the Wind!!",
+    "ar": "نويبات وفلوويت! لقاء في الريح!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_011_Onbat_and_Floette%21_An_Encounter_in_the_Wind%21%21%5BH264_720P%5D%5BE04B8EB1%5D.mp4",
    "duration": 1496,
@@ -2033,7 +2134,8 @@ export default {
    "n": 105,
    "code": "xyz012",
    "title": {
-    "en": "Satoshi and Serena! Getting One at a Dance Party!!"
+    "en": "Ash and Serena! Catch One at the Dance Party!!",
+    "ar": "آش وسيرينا! امسك واحدًا في حفلة الرقص!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_012_Satoshi_and_Serena%21_Getting_One_at_a_Dance_Party%21%21%5BH264_720P%5D%5BEC6942B2%5D.mp4",
    "duration": 1496,
@@ -2053,7 +2155,8 @@ export default {
    "n": 106,
    "code": "xyz013",
    "title": {
-    "en": "The Strongest Mega Battle! Gekkouga VS Mega Lizardon!!"
+    "en": "The Strongest Mega Battle! Greninja VS Mega Charizard!!",
+    "ar": "أقوى معركة ميغا! غرينينجا ضد ميغا تشاريزارد!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_013_The_Strongest_Mega_Battle%21_Gekkouga_VS_Mega_Lizardon%21%21%5BH264_720P%5D%5BC5EA8BB9%5D.mp4",
    "duration": 1496,
@@ -2073,7 +2176,8 @@ export default {
    "n": 107,
    "code": "xyz014",
    "title": {
-    "en": "The Explosive Land's Wrath! Operation Capture Zygarde!!"
+    "en": "The Explosive Land's Wrath! The Zygarde Capture Operation!!",
+    "ar": "غضب الأرض المتفجر! عملية الإمساك بزايغارد!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_014_The_Explosive_Land%27s_Wrath%21_Operation_Capture_Zygarde%21%21%5BH264_720P%5D%5B0597581D%5D.mp4",
    "duration": 1496,
@@ -2093,7 +2197,8 @@ export default {
    "n": 108,
    "code": "xyz015",
    "title": {
-    "en": "A Brigarron from the Wilderness! The Tree-planting Robon!!"
+    "en": "The Chesnaught from the Wilderness! The Tree-planting Robon!!",
+    "ar": "تشيسنوت من البرية! روبون زارع الأشجار!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_015_A_Brigarron_from_the_Wilderness%21_The_Tree-planting_Robon%21%21%5BH264_720P%5D%5B5E769613%5D.mp4",
    "duration": 1496,
@@ -2113,7 +2218,8 @@ export default {
    "n": 109,
    "code": "xyz016",
    "title": {
-    "en": "The Master Class Trial! What Will You Do, Serena!"
+    "en": "The Master Class Trial! What Will You Do, Serena!?",
+    "ar": "محاكمة الفئة الرئيسية! ماذا ستفعلين يا سيرينا!؟"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_016_The_Master_Class_Trial%21_What_Will_You_Do%2C_Serena%21%5BH264_720P%5D%5BD422DD85%5D.mp4",
    "duration": 1496,
@@ -2133,7 +2239,8 @@ export default {
    "n": 110,
    "code": "xyz017",
    "title": {
-    "en": "Thunder and Onvern! A Furious Strike of Lightning!!"
+    "en": "Zapdos and Noivern! The Lightning of Anger!!",
+    "ar": "زابدوس ونويفيرن! برق الغضب!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_017_Thunder_and_Onvern%21_A_Furious_Strike_of_Lightning%21%21%5BH264_720P%5D%5BBDABE452%5D.mp4",
    "duration": 1496,
@@ -2153,7 +2260,8 @@ export default {
    "n": 111,
    "code": "xyz018",
    "title": {
-    "en": "Left and Right! The Indecisive Kametete!!"
+    "en": "Left and Right! The Binacle's Swaying Heart!!",
+    "ar": "يسار ويمين! قلب بايناكل المتمايل!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_018_Left_and_Right%21_The_Indecisive_Kametete%21%21%5BH264_720P%5D%5BD6E2CC0D%5D.mp4",
    "duration": 1496,
@@ -2173,7 +2281,8 @@ export default {
    "n": 112,
    "code": "xyz019",
    "title": {
-    "en": "The Master Class Begins! A Maidens' Fight Where Sparks Fly!!"
+    "en": "The Master Class Begins! A Maidens' Fierce Fight Where Sparks Fly!!",
+    "ar": "بدء الفئة الرئيسية! قتال الفتيات الشرس حيث تتطاير الشرر!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_019_The_Master_Class_Begins%21_A_Maidens%27_Fight_Where_Sparks_Fly%21%21%5BH264_720P%5D%5B9E3AD790%5D.mp4",
    "duration": 1496,
@@ -2193,7 +2302,8 @@ export default {
    "n": 113,
    "code": "xyz020",
    "title": {
-    "en": "Elle VS Serena! Open the Door to the Future!!"
+    "en": "Aria VS Serena! Open the Door to the Future!!",
+    "ar": "آريا ضد سيرينا! افتحي باب المستقبل!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_020_Elle_VS_Serena%21_Open_the_Door_to_the_Future%21%21%5BH264_720P%5D%5B65F0FC71%5D.mp4",
    "duration": 1496,
@@ -2213,7 +2323,8 @@ export default {
    "n": 115,
    "code": "xyz022",
    "title": {
-    "en": "Serena Becomes Satoshi! The Ultimate Pikachu Showdown!!"
+    "en": "Serena Becomes Ash! The Strongest Pikachu Showdown!!",
+    "ar": "سيرينا تصبح آش! مواجهة أقوى بيكاتشو!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_022_Serena_Becomes_Satoshi%21_The_Ultimate_Pikachu_Showdown%21%21%5BH264_720P%5D%5B9F660979%5D.mp4",
    "duration": 1496,
@@ -2233,7 +2344,8 @@ export default {
    "n": 116,
    "code": "xyz023",
    "title": {
-    "en": "Satoshi and Alan! Gekkouga VS Mega Lizardon Once Again!!"
+    "en": "Ash and Alain! Greninja VS Mega Charizard Once Again!!",
+    "ar": "آش وآلان! غرينينجا ضد ميغا تشاريزارد مرة أخرى!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_023_Satoshi_and_Alan%21_Gekkouga_VS_Mega_Lizardon_Once_Again%21%21%5BH264_720P%5D%5B0A13C307%5D.mp4",
    "duration": 1496,
@@ -2253,7 +2365,8 @@ export default {
    "n": 117,
    "code": "xyz024",
    "title": {
-    "en": "The Forest's Curse and the White Bokurei!"
+    "en": "The Forest's Curse and the White Phantump!",
+    "ar": "لعنة الغابة وفانتومب الأبيض!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_024_The_Forest%27s_Curse_and_the_White_Bokurei%21%5BH264_720P%5D%5B77CFDF1D%5D.mp4",
    "duration": 1496,
@@ -2273,7 +2386,8 @@ export default {
    "n": 118,
    "code": "xyz025",
    "title": {
-    "en": "Satoshi VS Champion Carne! VS Mega Sirknight!!"
+    "en": "Ash VS Champion Diantha! VS Mega Gardevoir!!",
+    "ar": "آش ضد البطلة ديانثا! ضد ميغا غارديفوار!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_025_Satoshi_VS_Champion_Carne%21_VS_Mega_Sirknight%21%21%5BH264_720P%5D%5B6F2FBDEF%5D.mp4",
    "duration": 1496,
@@ -2293,7 +2407,8 @@ export default {
    "n": 119,
    "code": "xyz026",
    "title": {
-    "en": "Rival Showdown! Satoshi VS Shota!!"
+    "en": "Rival Showdown! Ash VS Sawyer!!",
+    "ar": "مواجهة المنافسين! آش ضد سوير!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_026_Rival_Showdown%21_Satoshi_VS_Shota%21%21%5BH264_720P%5D%5B9357EB8E%5D.mp4",
    "duration": 1496,
@@ -2313,7 +2428,8 @@ export default {
    "n": 120,
    "code": "xyz027",
    "title": {
-    "en": "Eisetsu Gym Match! A Battlefield of Ice!!"
+    "en": "Snowbelle Gym Battle! Battlefield of Ice!!",
+    "ar": "معركة صالة سنوبيل! ساحة معركة الجليد!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_027_Eisetsu_Gym_Match%21_A_Battlefield_of_Ice%21%21%5BH264_720P%5D%5B8008B708%5D.mp4",
    "duration": 1496,
@@ -2333,7 +2449,8 @@ export default {
    "n": 121,
    "code": "xyz028",
    "title": {
-    "en": "The Winding Woods... The Dawn of Evolution!"
+    "en": "The Winding Woods... The Dawn of Evolution!",
+    "ar": "الغابات المتعرجة... فجر التطور!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_028_The_Winding_Woods..._The_Dawn_of_Evolution%21%5BH264_720P%5D%5B1D9848FB%5D.mp4",
    "duration": 1496,
@@ -2353,7 +2470,8 @@ export default {
    "n": 122,
    "code": "xyz029",
    "title": {
-    "en": "Satoshi Gekkouga VS Mega Yukinooh! The Giant Water Shuriken Triggers!!"
+    "en": "Ash-Greninja VS Mega Abomasnow! Unleash the Giant Water Shuriken!!",
+    "ar": "آش-غرينينجا ضد ميغا أبوماسنو! أطلق شوريكن الماء العملاق!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_029_Satoshi_Gekkouga_VS_Mega_Yukinooh%21_The_Giant_Water_Shuriken_Triggers%21%21%5BH264_720P%5D%5BAD45C334%5D.mp4",
    "duration": 1496,
@@ -2373,7 +2491,8 @@ export default {
    "n": 123,
    "code": "xyz030",
    "title": {
-    "en": "Find Melecie! Numelgon and Dedenne!!"
+    "en": "Find Carbink! Goodra and Dedenne!!",
+    "ar": "اعثروا على كاربينك! غودرا وديديني!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_030_Find_Melecie%21_Numelgon_and_Dedenne%21%21%5BH264_720P%5D%5B617EE2E4%5D.mp4",
    "duration": 1496,
@@ -2393,7 +2512,8 @@ export default {
    "n": 124,
    "code": "xyz031",
    "title": {
-    "en": "Heatbursts at the Ingenuity Festival!"
+    "en": "The Explosive Heat at the Mechanical Festival!",
+    "ar": "الحرارة المتفجرة في المهرجان الميكانيكي!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_031_Heatbursts_at_the_Ingenuity_Festival%21%5BH264_720P%5D%5B843A8C3A%5D.mp4",
    "duration": 1496,
@@ -2413,7 +2533,8 @@ export default {
    "n": 125,
    "code": "xyz032",
    "title": {
-    "en": "The Kalos League Begins! Mega Lizardon Showdown X VS Y!!"
+    "en": "The Kalos League Begins! The Mega Charizard Showdown: X VS Y!!",
+    "ar": "بدء دوري كالوس! مواجهة ميغا تشاريزارد: إكس ضد واي!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_032_The_Kalos_League_Begins%21_Mega_Lizardon_Showdown_X_VS_Y%21%21%5BH264_720P%5D%5BF0635DAC%5D.mp4",
    "duration": 1496,
@@ -2433,7 +2554,8 @@ export default {
    "n": 126,
    "code": "xyz033",
    "title": {
-    "en": "Mega Jukain VS Raichu! I Received Some EXP!!"
+    "en": "Mega Sceptile VS Raichu! I Received Some Experience Points!!",
+    "ar": "ميغا سيبتايل ضد رايتشو! حصلت على بعض نقاط الخبرة!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_033_Mega_Jukain_VS_Raichu%21_I_Received_Some_EXP%21%21%5BH264_720P%5D%5B3FF3BDA8%5D.mp4",
    "duration": 1496,
@@ -2453,7 +2575,8 @@ export default {
    "n": 127,
    "code": "xyz034",
    "title": {
-    "en": "Semifinal Full Battle! Satoshi VS Shota!!"
+    "en": "The Semifinal Full Battle! Ash VS Sawyer!!",
+    "ar": "معركة نصف النهائي الكاملة! آش ضد سوير!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_034_Semifinal_Full_Battle%21_Satoshi_VS_Shota%21%21%5BH264_720P%5D%5B14421E60%5D.mp4",
    "duration": 1496,
@@ -2473,7 +2596,8 @@ export default {
    "n": 128,
    "code": "xyz035",
    "title": {
-    "en": "Rival Showdown! Satoshi Gekkouga VS Mega Jukain!!"
+    "en": "Decisive Rival Battle! Ash-Greninja VS Mega Sceptile!!",
+    "ar": "معركة منافسين حاسمة! آش-غرينينجا ضد ميغا سيبتايل!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_035_Rival_Showdown%21_Satoshi_Gekkouga_VS_Mega_Jukain%21%21%5BH264_720P%5D%5B16B28D07%5D.mp4",
    "duration": 1496,
@@ -2493,7 +2617,8 @@ export default {
    "n": 129,
    "code": "xyz036",
    "title": {
-    "en": "Fierce Fighting at the Kalos League! Gather, All of My Passion!!"
+    "en": "Fierce Fighting at the Kalos League! Gather, All of My Passion!!",
+    "ar": "قتال شرس في دوري كالوس! اجتمع يا كل شغفي!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_036_Fierce_Fighting_at_the_Kalos_League%21_Gather%2C_All_of_My_Passion%21%21%5BH264_720P%5D%5B53FB69AD%5D.mp4",
    "duration": 1496,
@@ -2513,7 +2638,8 @@ export default {
    "n": 130,
    "code": "xyz037",
    "title": {
-    "en": "The Finals! Satoshi VS Alan!!"
+    "en": "The Finals! Ash VS Alain!!",
+    "ar": "النهائي! آش ضد آلان!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_037_The_Finals%21_Satoshi_VS_Alan%21%21%5BH264_720P%5D%5B429D17E9%5D.mp4",
    "duration": 1491,
@@ -2533,7 +2659,8 @@ export default {
    "n": 131,
    "code": "xyz038",
    "title": {
-    "en": "Kalos League Victory! Satoshi's Ultimate Match!!"
+    "en": "Kalos League Victory! Ash's Ultimate Match!!",
+    "ar": "النصر في دوري كالوس! مباراة آش القصوى!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_038_Kalos_League_Victory%21_Satoshi%27s_Ultimate_Match%21%21%5BH264_720P%5D%5B918FFA54%5D.mp4",
    "duration": 1496,
@@ -2553,7 +2680,8 @@ export default {
    "n": 132,
    "code": "xyz039",
    "title": {
-    "en": "The Flare Gang Attacks! The Zygarde at the Prism Tower!!"
+    "en": "Team Flare Attacks! The Zygarde at the Prism Tower!!",
+    "ar": "فريق فلير يهاجم! زايغارد عند برج المنشور!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_039_The_Flare_Gang_Attacks%21_The_Zygarde_at_the_Prism_Tower%21%21%5BH264_720P%5D%5B6028B300%5D.mp4",
    "duration": 1495,
@@ -2573,7 +2701,8 @@ export default {
    "n": 133,
    "code": "xyz040",
    "title": {
-    "en": "The Shocking Zygarde VS Zygarde! The Breaking World!!"
+    "en": "The Shocking Zygarde VS Zygarde! The Collapsing World!!",
+    "ar": "زايغارد الصادم ضد زايغارد! العالم المنهار!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_040_The_Shocking_Zygarde_VS_Zygarde%21_The_Breaking_World%21%21%5BH264_720P%5D%5B8E47C4C4%5D.mp4",
    "duration": 1496,
@@ -2593,7 +2722,8 @@ export default {
    "n": 134,
    "code": "xyz041",
    "title": {
-    "en": "Attack on Miare Gym! The Citroid Forever!!"
+    "en": "Siege of Lumiose Gym! Clembot Forever!!",
+    "ar": "حصار صالة لوميوز! كليمبوت إلى الأبد!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_041_Attack_on_Miare_Gym%21_The_Citroid_Forever%21%21%5BH264_720P%5D%5B8EC6EDD1%5D.mp4",
    "duration": 1496,
@@ -2613,7 +2743,8 @@ export default {
    "n": 135,
    "code": "xyz042",
    "title": {
-    "en": "The Megalith Advances! Kalos' Defense Line!!"
+    "en": "The Advancing Giant Rock! The Kalos Line of Defense!!",
+    "ar": "الصخرة العملاقة المتقدمة! خط دفاع كالوس!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_042_The_Megalith_Advances%21_Kalos%27_Defense_Line%21%21%5BH264_720P%5D%5B4752582B%5D.mp4",
    "duration": 1439,
@@ -2633,7 +2764,8 @@ export default {
    "n": 136,
    "code": "xyz043",
    "title": {
-    "en": "Zygarde Fights Back! The Final Battle for Kalos!!"
+    "en": "The Zygarde Counterattack! The Final Decisive Battle of Kalos!!",
+    "ar": "هجوم زايغارد المضاد! المعركة الحاسمة الأخيرة في كالوس!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_043_Zygarde_Fights_Back%21_The_Final_Battle_for_Kalos%21%21%5BH264_720P%5D%5B1EBFAD05%5D.mp4",
    "duration": 1466,
@@ -2653,7 +2785,8 @@ export default {
    "n": 137,
    "code": "xyz044",
    "title": {
-    "en": "We Start at Zero! Citron's Decision!!"
+    "en": "Starting from Zero! Clemont's Decision!!",
+    "ar": "البدء من الصفر! قرار كليمونت!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_044_We_Start_at_Zero%21_Citron%27s_Decision%21%21%5BH264_720P%5D%5BF5DD9654%5D.mp4",
    "duration": 1496,
@@ -2673,7 +2806,8 @@ export default {
    "n": 138,
    "code": "xyz045",
    "title": {
-    "en": "One Last Battle with Satoshi! Serena's Choice!!"
+    "en": "The Last Battle with Ash! Serena's Choice!!",
+    "ar": "المعركة الأخيرة مع آش! اختيار سيرينا!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_045_One_Last_Battle_with_Satoshi%21_Serena%27s_Choice%21%21%5BH264_720P%5D%5BF01710A5%5D.mp4",
    "duration": 1496,
@@ -2693,7 +2827,8 @@ export default {
    "n": 139,
    "code": "xyz046",
    "title": {
-    "en": "Farewell, Satoshi Gekkouga! Xerosicy Strikes Back!!"
+    "en": "Farewell, Ash-Greninja! Xerosic's Counterattack!!",
+    "ar": "وداعًا يا آش-غرينينجا! هجوم زيروسيك المضاد!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_046_Farewell%2C_Satoshi_Gekkouga%21_Xerosicy_Strikes_Back%21%21%5BH264_720P%5D%5B1351ED22%5D.mp4",
    "duration": 1496,
@@ -2713,7 +2848,8 @@ export default {
    "n": 140,
    "code": "xyz047",
    "title": {
-    "en": "No End to the Zeros! Till the Day We Meet Again!!"
+    "en": "The Endless Zero! Until the Day We Meet Again!!",
+    "ar": "الصفر الذي لا ينتهي! حتى يوم نلتقي مجددًا!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_047_No_End_to_the_Zeros%21_Till_the_Day_We_Meet_Again%21%21%5BH264_720P%5D%5BEB1C0BCC%5D.mp4",
    "duration": 1496,

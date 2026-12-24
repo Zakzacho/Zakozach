@@ -12,6 +12,10 @@ export default {
   {
    "n": 1,
    "code": "jn001",
+   "title": {
+    "en": "Pikachu is Born!",
+    "ar": "ولادة بيكاتشو!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_001_%281080p%29_%5B0CF97158%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -29,6 +33,10 @@ export default {
   {
    "n": 2,
    "code": "jn002",
+   "title": {
+    "en": "Ash and Goh, Let's Go by Lugia!",
+    "ar": "آش وغو، لنذهب على لوغيا!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_002_%281080p%29_%5BCCBE335E%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -46,6 +54,10 @@ export default {
   {
    "n": 3,
    "code": "jn003",
+   "title": {
+    "en": "Ivysaur, Isn't it Mysterious?",
+    "ar": "آيضدور، أليس غامضًا؟"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_003_%281080p%29_%5BC090F860%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -63,6 +75,10 @@ export default {
   {
    "n": 4,
    "code": "jn004",
+   "title": {
+    "en": "Let's Go to the Galar Region! An Encounter with Scorbunny!!",
+    "ar": "لنذهب إلى منطقة غالار! لقاء مع سكورباني!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_004_%281080p%29_%5BFA8386A6%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -80,6 +96,10 @@ export default {
   {
    "n": 5,
    "code": "jn005",
+   "title": {
+    "en": "Snorlax Became Gigantic!? The Mystery of Dynamax!!",
+    "ar": "سنورلاكس أصبح عملاقًا!؟ لغز دايناماكس!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_005_%281080p%29_%5B15741375%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -97,6 +117,10 @@ export default {
   {
    "n": 6,
    "code": "jn006",
+   "title": {
+    "en": "Catch a Lot of Pokémon! The Path to Mew!!",
+    "ar": "امسك الكثير من البوكيمون! الطريق إلى ميو!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_006_%281080p%29_%5B51699C32%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -114,6 +138,10 @@ export default {
   {
    "n": 7,
    "code": "jn007",
+   "title": {
+    "en": "The Hoenn Region, Site of Fierce Fights! The Battle Frontier Challenge!!",
+    "ar": "منطقة هوين، موقع القتالات الشرسة! تحدي حدود المعركة!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_007_%281080p%29_%5B88305FCA%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -131,6 +159,10 @@ export default {
   {
    "n": 8,
    "code": "jn008",
+   "title": {
+    "en": "Don't Lose, Piplup! The Iceberg Race in the Sinnoh Region!!",
+    "ar": "لا تخسر يا بيبلاب! سباق الجبل الجليدي في منطقة سينوه!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_008_%281080p%29_%5BDA2CA60D%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -148,6 +180,10 @@ export default {
   {
    "n": 9,
    "code": "jn009",
+   "title": {
+    "en": "The Promise We Made that Day! The Ho-Oh Legend of the Johto Region!!",
+    "ar": "الوعد الذي قطعناه ذلك اليوم! أسطورة هو-أوه في منطقة جوهتو!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_009_%281080p%29_%5B14F9D3EF%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -165,6 +201,10 @@ export default {
   {
    "n": 10,
    "code": "jn010",
+   "title": {
+    "en": "The Dragonite Paradise and Dragonair's Ordeal!",
+    "ar": "جنة دراغونايت ومحنة دراغونير!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_010_%281080p%29_%5BD945D042%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -182,6 +222,10 @@ export default {
   {
    "n": 11,
    "code": "jn011",
+   "title": {
+    "en": "Chloe, Yamper, and Sometimes Gengar Too",
+    "ar": "كلوي ويامبر، وأحيانًا غينغار أيضًا"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_011_%281080p%29_%5B8DE7E6E7%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -199,6 +243,10 @@ export default {
   {
    "n": 12,
    "code": "jn012",
+   "title": {
+    "en": "Dynamax Battle! Leon, The Greatest of Them All!!",
+    "ar": "معركة دايناماكس! ليون، الأعظم بين الجميع!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_012_%281080p%29_%5B4A0E437F%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -216,6 +264,10 @@ export default {
   {
    "n": 13,
    "code": "jn013",
+   "title": {
+    "en": "Ash VS Leon! The Road to the Strongest!!",
+    "ar": "آش ضد ليون! الطريق إلى الأقوى!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_013_%281080p%29_%5BBD270CDD%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -233,6 +285,10 @@ export default {
   {
    "n": 14,
    "code": "jn014",
+   "title": {
+    "en": "First in the Unova Region! The Raid Battle at the Ruins!!",
+    "ar": "الأول في منطقة يونوفا! معركة الغارة عند الأطلال!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_014_%281080p%29_%5B37AC1DA8%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -250,6 +306,10 @@ export default {
   {
    "n": 15,
    "code": "jn015",
+   "title": {
+    "en": "Snow Day, Where is Cubone's Bone?",
+    "ar": "يوم الثلج، أين عظمة كيوبون؟"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_015_%281080p%29_%5B698F49CF%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -267,6 +327,10 @@ export default {
   {
    "n": 16,
    "code": "jn016",
+   "title": {
+    "en": "Cursed Ash...!",
+    "ar": "آش الملعون...!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_016_%281080p%29_%5B3F09E224%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -284,6 +348,10 @@ export default {
   {
    "n": 17,
    "code": "jn017",
+   "title": {
+    "en": "Scorbunny, Use Your Flaming Kick! Face Tomorrow!!",
+    "ar": "سكورباني، استخدم ركلتك النارية! واجه الغد!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_017_%281080p%29_%5B0F77F20B%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -301,6 +369,10 @@ export default {
   {
    "n": 18,
    "code": "jn018",
+   "title": {
+    "en": "Ash Participates! The World Coronation Series!!",
+    "ar": "آش يشارك! سلسلة التتويج العالمية!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_018_%281080p%29_%5B44951AF5%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -318,6 +390,10 @@ export default {
   {
    "n": 19,
    "code": "jn019",
+   "title": {
+    "en": "I Am Ditto!",
+    "ar": "أنا ديتو!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_019_%281080p%29_%5B8EC4CC70%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -335,6 +411,10 @@ export default {
   {
    "n": 20,
    "code": "jn020",
+   "title": {
+    "en": "Go Towards Your Dream! Ash and Goh!!",
+    "ar": "اذهب نحو حلمك! آش وغو!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_020_%281080p%29_%5B5E6AE424%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -352,6 +432,10 @@ export default {
   {
    "n": 21,
    "code": "jn021",
+   "title": {
+    "en": "Convey the Aura! Ash and the Mysterious Egg!!",
+    "ar": "انقل الهالة! آش والبيضة الغامضة!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_021_%281080p%29_%5BF10D1963%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -369,6 +453,10 @@ export default {
   {
    "n": 22,
    "code": "jn022",
+   "title": {
+    "en": "Goodbye, Raboot!",
+    "ar": "وداعًا يا رابوت!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_022_%281080p%29_%5BDB795476%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -386,6 +474,10 @@ export default {
   {
    "n": 23,
    "code": "jn023",
+   "title": {
+    "en": "A Massive Panic! Cerise Park!",
+    "ar": "ذعر هائل! حديقة سيريز!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_023_%281080p%29_%5BE31C1FC4%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -403,6 +495,10 @@ export default {
   {
    "n": 24,
    "code": "jn024",
+   "title": {
+    "en": "Take a Break! Team Rocket!",
+    "ar": "خذوا استراحة! فريق روكيت!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_024_%281080p%29_%5B0C38D8B9%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -420,6 +516,10 @@ export default {
   {
    "n": 25,
    "code": "jn025",
+   "title": {
+    "en": "A Battle Festival Challenge Exploding With Life! VS Mega Lucario!!",
+    "ar": "تحدي مهرجان معركة ينفجر بالحياة! ضد ميغا لوكاريو!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_025_%281080p%29_%5B14504601%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -437,6 +537,10 @@ export default {
   {
    "n": 26,
    "code": "jn026",
+   "title": {
+    "en": "Jump! Magikarp / Put it On! Slowking",
+    "ar": "اقفز! ماجيكارب — البسه! سلوكينغ"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_026_%281080p%29_%5BD05F1717%5D.mp4",
    "duration": 1480,
    "aspect": "16/9",
@@ -454,6 +558,10 @@ export default {
   {
    "n": 27,
    "code": "jn027",
+   "title": {
+    "en": "Legends of Heroes! Leon's Greatest Battle!!",
+    "ar": "أساطير الأبطال! أعظم معركة لليون!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_027_%281080p%29_%5B4E463598%5D.mp4",
    "duration": 1480,
    "aspect": "16/9",
@@ -471,6 +579,10 @@ export default {
   {
    "n": 28,
    "code": "jn028",
+   "title": {
+    "en": "Sobbing Sobble",
+    "ar": "سوبل الباكي"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_028_%281080p%29_%5BE5439795%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -488,6 +600,10 @@ export default {
   {
    "n": 29,
    "code": "jn029",
+   "title": {
+    "en": "Electrifying Jealousy! Yamper's Feelings",
+    "ar": "غيرة مكهربة! مشاعر يامبر"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_029_%281080p%29_%5B0E605DB4%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -505,6 +621,10 @@ export default {
   {
    "n": 30,
    "code": "jn030",
+   "title": {
+    "en": "The Reluctant Pikachu and the Exasperated Mr. Mime",
+    "ar": "بيكاتشو المتردد والسيد مايم المنزعج"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_030_%281080p%29_%5B0B401593%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -522,6 +642,10 @@ export default {
   {
    "n": 31,
    "code": "jn031",
+   "title": {
+    "en": "Feebas's Prism Scale",
+    "ar": "قشرة منشور فيباس"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_031_%281080p%29_%5B6478CEDD%5D.mp4",
    "duration": 1417,
    "aspect": "16/9",
@@ -539,6 +663,10 @@ export default {
   {
    "n": 32,
    "code": "jn032",
+   "title": {
+    "en": "Celebi: A Timeless Promise",
+    "ar": "سيليبي: وعد خالد"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_032_%281080p%29_%5BE622875A%5D.mp4",
    "duration": 1417,
    "aspect": "16/9",
@@ -556,6 +684,10 @@ export default {
   {
    "n": 33,
    "code": "jn033",
+   "title": {
+    "en": "Would You Like To Do a Pokémon Trade?",
+    "ar": "هل تريد مبادلة بوكيمون؟"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_033_%281080p%29_%5BAA3593BA%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -573,6 +705,10 @@ export default {
   {
    "n": 34,
    "code": "jn034",
+   "title": {
+    "en": "The Solitary Fighter Bea! The Threatening Grapploct!!",
+    "ar": "المقاتلة المنعزلة بيا! غرابلوكت المهدد!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_034_%281080p%29_v2_%5BEA12CD0B%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -590,6 +726,10 @@ export default {
   {
    "n": 35,
    "code": "jn035",
+   "title": {
+    "en": "Catch Pikachu!!",
+    "ar": "امسكوا بيكاتشو!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_035_%281080p%29_%5B43A9C634%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -607,6 +747,10 @@ export default {
   {
    "n": 36,
    "code": "jn036",
+   "title": {
+    "en": "Ash and Goh, Crawl Up From the Sand Tomb!",
+    "ar": "آش وغو، ازحفا من مقبرة الرمل!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_036_%281080p%29_%5B93502542%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -624,6 +768,10 @@ export default {
   {
    "n": 37,
    "code": "jn037",
+   "title": {
+    "en": "I'm Back, Nice to Meet You, Alola!",
+    "ar": "عدت، سعيد بلقائك يا ألولا!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_037_%281080p%29_%5BEEA2B633%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -641,6 +789,10 @@ export default {
   {
    "n": 38,
    "code": "jn038",
+   "title": {
+    "en": "Miracle Restoration, the Fossil Pokémon!",
+    "ar": "ترميم معجزة، بوكيمون الأحافير!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_038_%281080p%29_%5BBF5FD09C%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -658,6 +810,10 @@ export default {
   {
    "n": 39,
    "code": "jn039",
+   "title": {
+    "en": "Ash VS Bea! Conquer the Octolock!!",
+    "ar": "آش ضد بيا! اقهر قبضة الأخطبوط!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_039_%281080p%29_%5B0E2F9312%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -675,6 +831,10 @@ export default {
   {
    "n": 40,
    "code": "jn040",
+   "title": {
+    "en": "VS Zapdos! A Legendary Raid Battle!!",
+    "ar": "ضد زابدوس! معركة غارة أسطورية!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_040_%281080p%29_%5B483B0FF3%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -692,6 +852,10 @@ export default {
   {
    "n": 41,
    "code": "jn041",
+   "title": {
+    "en": "The Great Pikachu Dubbing Operation! / Half a Marshtomp",
+    "ar": "عملية دبلجة بيكاتشو الكبرى! — نصف مارشتومب"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_041_%281080p%29_%5B7DEC6F08%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -709,6 +873,10 @@ export default {
   {
    "n": 42,
    "code": "jn042",
+   "title": {
+    "en": "Sword & Shield I - \"Slumbering Weald\"",
+    "ar": "السيف والدرع ١ - «الغابة النائمة»"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_042_%281080p%29_%5B2B8ABC69%5D.mp4",
    "duration": 1475,
    "aspect": "16/9",
@@ -726,6 +894,10 @@ export default {
   {
    "n": 43,
    "code": "jn043",
+   "title": {
+    "en": "Sword & Shield II - \"Darkest Day\"",
+    "ar": "السيف والدرع ٢ - «اليوم الأظلم»"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_043_%281080p%29_%5B992B3B7D%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -743,6 +915,10 @@ export default {
   {
    "n": 44,
    "code": "jn044",
+   "title": {
+    "en": "Sword & Shield III - \"Eternatus\"",
+    "ar": "السيف والدرع ٣ - «إتيرناتوس»"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_044_%281080p%29_%5BFFAF4E96%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -760,6 +936,10 @@ export default {
   {
    "n": 45,
    "code": "jn045",
+   "title": {
+    "en": "Sword & Shield IV - \"The Ultimate Sword and Shield\"",
+    "ar": "السيف والدرع ٤ - «السيف والدرع الأقصيان»"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_045_%281080p%29_%5BBFBCF6C5%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -777,6 +957,10 @@ export default {
   {
    "n": 46,
    "code": "jn046",
+   "title": {
+    "en": "Battle & Catch! The Revival of Mewtwo",
+    "ar": "قاتل وامسك! إحياء ميوتو"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_046_%281080p%29_%5B57612BF5%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -794,6 +978,10 @@ export default {
   {
    "n": 47,
    "code": "jn047",
+   "title": {
+    "en": "Pokémon Champion! The Battle of Big Eaters!!",
+    "ar": "بطل البوكيمون! معركة كبار الأكّالين!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_047_%281080p%29_%5B4F80E788%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -811,6 +999,10 @@ export default {
   {
    "n": 48,
    "code": "jn048",
+   "title": {
+    "en": "A Close Call with Practically Pikachu!",
+    "ar": "نجاة وشيكة مع بيكاتشو تقريبًا!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_048_%281080p%29_%5BDE403C9F%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -828,6 +1020,10 @@ export default {
   {
    "n": 49,
    "code": "jn049",
+   "title": {
+    "en": "Chloe and the Mysterious, Mysterious Eevee!",
+    "ar": "كلوي والإيفي الغامض الغامض!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_049_%281080p%29_%5B3E075C82%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -845,6 +1041,10 @@ export default {
   {
    "n": 50,
    "code": "jn050",
+   "title": {
+    "en": "Galar Fossils! Stick 'Em Together!!",
+    "ar": "أحافير غالار! الصقوها معًا!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_050_%281080p%29_%5BAD740459%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -862,6 +1062,10 @@ export default {
   {
    "n": 51,
    "code": "jn051",
+   "title": {
+    "en": "Farfetch'd's Great Trials!",
+    "ar": "محن فارفيتشد الكبرى!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_051_%281080p%29_%5B0BD62881%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -879,6 +1083,10 @@ export default {
   {
    "n": 52,
    "code": "jn052",
+   "title": {
+    "en": "Agricultural Experience! Where is Diglett!?",
+    "ar": "تجربة زراعية! أين ديغليت!؟"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_052_%281080p%29_%5BA9E206B9%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -896,6 +1104,10 @@ export default {
   {
    "n": 53,
    "code": "jn053",
+   "title": {
+    "en": "Catch the Legend!? Find the Guardian of Water - Suicune!!",
+    "ar": "امسك الأسطورة!؟ اعثر على حارس الماء - سويكون!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_053_%281080p%29_v2_%5BC7791761%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -913,6 +1125,10 @@ export default {
   {
    "n": 54,
    "code": "jn054",
+   "title": {
+    "en": "Sobble in Possible!",
+    "ar": "سوبل المستحيل!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_054_%281080p%29_%5B1B25A454%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -930,6 +1146,10 @@ export default {
   {
    "n": 55,
    "code": "jn055",
+   "title": {
+    "en": "The Tale of You and Glimwood Tangle",
+    "ar": "حكايتك وتشابك غليم وود"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_055_%281080p%29_%5B774D5BE0%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -947,6 +1167,10 @@ export default {
   {
    "n": 56,
    "code": "jn056",
+   "title": {
+    "en": "Wikstrom of Elite Four! The Castle of Chivalry!!",
+    "ar": "ويكستروم من الأربعة النخبة! قلعة الفروسية!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_056_%281080p%29_%5BCA379DB6%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -964,6 +1188,10 @@ export default {
   {
    "n": 57,
    "code": "jn057",
+   "title": {
+    "en": "Love is Psyduck",
+    "ar": "الحب هو سايداك"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_057_%281080p%29_v2_%5B3B37F167%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -981,6 +1209,10 @@ export default {
   {
    "n": 58,
    "code": "jn058",
+   "title": {
+    "en": "Panic! Gulpin Ball!! / Come on, Chewtle - The Turtle Race!",
+    "ar": "ذعر! كرة غولبين!! — هيا يا تشيوتل - سباق السلاحف!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_058_%281080p%29_%5BC7070A1B%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -998,6 +1230,10 @@ export default {
   {
    "n": 59,
    "code": "jn059",
+   "title": {
+    "en": "The Lost Grookey! Who is the Trainer!?",
+    "ar": "غروكي الضائع! من هو المدرب!؟"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_059_%281080p%29_%5B7833682A%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1015,6 +1251,10 @@ export default {
   {
    "n": 60,
    "code": "jn060",
+   "title": {
+    "en": "Aim to Be a Leek Master! Charge with Chivalry!!",
+    "ar": "الهدف سيد الكراث! اهجم بفروسية!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_060_%281080p%29_v2_%5B7A045068%5D.mp4",
    "duration": 1475,
    "aspect": "16/9",
@@ -1032,6 +1272,10 @@ export default {
   {
    "n": 61,
    "code": "jn061",
+   "title": {
+    "en": "Leave Everything to Us! Plusle and Minun All Service!!",
+    "ar": "اتركوا كل شيء لنا! خدمة بلاسل وماينن الكاملة!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_061_%281080p%29_%5B83210148%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1049,6 +1293,10 @@ export default {
   {
    "n": 62,
    "code": "jn062",
+   "title": {
+    "en": "Damp Drizzile",
+    "ar": "دريزايل الرطب"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_062_%281080p%29_%5BADAAF1E4%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1066,6 +1314,10 @@ export default {
   {
    "n": 63,
    "code": "jn063",
+   "title": {
+    "en": "Challenge! Pokémon Marine Athletic!!",
+    "ar": "التحدي! ألعاب بوكيمون البحرية!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_063_%281080p%29_%5BFBC34DBE%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1083,6 +1335,10 @@ export default {
   {
    "n": 64,
    "code": "jn064",
+   "title": {
+    "en": "The Detested Absol",
+    "ar": "أبسول المكروه"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_064_%281080p%29_%5B39E31D13%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1100,6 +1356,10 @@ export default {
   {
    "n": 65,
    "code": "jn065",
+   "title": {
+    "en": "Dragon Battle! Ash VS Iris!!",
+    "ar": "معركة التنانين! آش ضد آيريس!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_065_%281080p%29_%5B6FB5AC44%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1117,6 +1377,10 @@ export default {
   {
    "n": 66,
    "code": "jn066",
+   "title": {
+    "en": "Flabébé's White Flower",
+    "ar": "زهرة فلابيبي البيضاء"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_066_%281080p%29_%5B62B4E922%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1134,6 +1398,10 @@ export default {
   {
    "n": 67,
    "code": "jn067",
+   "title": {
+    "en": "Suspect Pikachu!?",
+    "ar": "المشتبه به بيكاتشو!؟"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_067_%281080p%29_%5B332460D6%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1151,6 +1419,10 @@ export default {
   {
    "n": 68,
    "code": "jn068",
+   "title": {
+    "en": "A Rival for Goh!? The Road to Mew!!",
+    "ar": "منافس لغو!؟ الطريق إلى ميو!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_068_%281080p%29_%5B80697B28%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1168,6 +1440,10 @@ export default {
   {
    "n": 69,
    "code": "jn069",
+   "title": {
+    "en": "Watch Over My First Errand!",
+    "ar": "راقبوا مهمتي الأولى!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_069_%281080p%29_%5B4D90B0DD%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1185,6 +1461,10 @@ export default {
   {
    "n": 70,
    "code": "jn070",
+   "title": {
+    "en": "Please! Catch Morpeko!!",
+    "ar": "من فضلكم! امسكوا موربيكو!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_070_%281080p%29_%5BBB7F44F2%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1202,6 +1482,10 @@ export default {
   {
    "n": 71,
    "code": "jn071",
+   "title": {
+    "en": "Let's Go! Project Mew!!",
+    "ar": "لنذهب! مشروع ميو!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_071_%281080p%29_%5B4CAABFD6%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1219,6 +1503,10 @@ export default {
   {
    "n": 72,
    "code": "jn072",
+   "title": {
+    "en": "Shuffle Panic in the Underground Labyrinth!?",
+    "ar": "ذعر الخلط في المتاهة تحت الأرض!؟"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_072_%281080p%29_%5B602F6AFC%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1236,6 +1524,10 @@ export default {
   {
    "n": 73,
    "code": "jn073",
+   "title": {
+    "en": "Captain Pikachu! Advance, Falinks!!",
+    "ar": "القائد بيكاتشو! تقدموا يا فالينكس!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_073_%281080p%29_%5B13694E81%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1253,6 +1545,10 @@ export default {
   {
    "n": 74,
    "code": "jn074",
+   "title": {
+    "en": "Darkrai - A Midsummer Night's Dream",
+    "ar": "داركراي - حلم ليلة منتصف الصيف"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_074_%281080p%29_%5B5080EADD%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1270,6 +1566,10 @@ export default {
   {
    "n": 75,
    "code": "jn075",
+   "title": {
+    "en": "Cresselia - A Midsummer Night's Light",
+    "ar": "كريسيليا - نور ليلة منتصف الصيف"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_075_%281080p%29_%5B1054C6A2%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1287,6 +1587,10 @@ export default {
   {
    "n": 76,
    "code": "jn076",
+   "title": {
+    "en": "Full Power! Alola Deserted Island Race!!",
+    "ar": "القوة الكاملة! سباق جزيرة ألولا المهجورة!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_076_%281080p%29_%5BC6D91281%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1304,6 +1608,10 @@ export default {
   {
    "n": 77,
    "code": "jn077",
+   "title": {
+    "en": "Super Electromagnetic Ultra Class Battle!",
+    "ar": "معركة الفئة الفائقة الكهرومغناطيسية الخارقة!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_077_%281080p%29_%5BA26D4D00%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1321,6 +1629,10 @@ export default {
   {
    "n": 78,
    "code": "jn078",
+   "title": {
+    "en": "The Targeted Cerise Laboratory!",
+    "ar": "مختبر سيريز المستهدَف!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_078_%281080p%29_%5B817E5197%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1338,6 +1650,10 @@ export default {
   {
    "n": 79,
    "code": "jn079",
+   "title": {
+    "en": "Moon and Sun, Chloe and Soleil",
+    "ar": "القمر والشمس، كلوي وسولاي"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_079_%281080p%29_v2_%5BFA8F1F8A%5D.mp4",
    "duration": 1419,
    "aspect": "16/9",
@@ -1355,6 +1671,10 @@ export default {
   {
    "n": 80,
    "code": "jn080",
+   "title": {
+    "en": "Trial Mission! Volcarona's Golden Scales!!",
+    "ar": "مهمة تجريبية! قشور فولكارونا الذهبية!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_080_%281080p%29_%5B136B9D8B%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1372,6 +1692,10 @@ export default {
   {
    "n": 81,
    "code": "jn081",
+   "title": {
+    "en": "Clash!? The Blue Poké Maniacs!",
+    "ar": "صدام!؟ مهووسو البوكيمون الزرق!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_081_%281080p%29_%5B82A90BF2%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1389,6 +1713,10 @@ export default {
   {
    "n": 82,
    "code": "jn082",
+   "title": {
+    "en": "Alcremie's Sweet Battle!?",
+    "ar": "معركة ألكريمي الحلوة!؟"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_082_%281080p%29_%5B10EC98DE%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1406,6 +1734,10 @@ export default {
   {
    "n": 83,
    "code": "jn083",
+   "title": {
+    "en": "The Cleffa That Became A Star",
+    "ar": "الكليفا الذي أصبح نجمًا"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_083_%281080p%29_%5B768FCF05%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1423,6 +1755,10 @@ export default {
   {
    "n": 84,
    "code": "jn084",
+   "title": {
+    "en": "Lucarionite! Adventure on Mega Island!!",
+    "ar": "لوكاريونايت! مغامرة في جزيرة ميغا!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_084_%281080p%29_%5BCC5C0B1E%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1440,6 +1776,10 @@ export default {
   {
    "n": 85,
    "code": "jn085",
+   "title": {
+    "en": "Rival Showdown! Ash VS Bea!!",
+    "ar": "مواجهة المنافسين! آش ضد بيا!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_085_%281080p%29_%5BB8A87230%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1457,6 +1797,10 @@ export default {
   {
    "n": 86,
    "code": "jn086",
+   "title": {
+    "en": "Mega Evolution VS Gigantamax",
+    "ar": "التطور الميغا ضد غيغانتاماكس"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_086_%281080p%29_%5BC629BF90%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1474,6 +1818,10 @@ export default {
   {
    "n": 87,
    "code": "jn087",
+   "title": {
+    "en": "The Ice Queen and Glaceon",
+    "ar": "ملكة الجليد وغلاسيون"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_087_%281080p%29_%5BE3513A15%5D.mp4",
    "duration": 1417,
    "aspect": "16/9",
@@ -1491,6 +1839,10 @@ export default {
   {
    "n": 88,
    "code": "jn088",
+   "title": {
+    "en": "Trial Mission! The Deep Sea Diver Research Team!!",
+    "ar": "مهمة تجريبية! فريق أبحاث غواصي أعماق البحر!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_088_%281080p%29_%5B0AA4D76E%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1508,6 +1860,10 @@ export default {
   {
    "n": 89,
    "code": "jn089",
+   "title": {
+    "en": "Dialga & Palkia! The Space-Time Cataclysm!!",
+    "ar": "ديالغا وبالكيا! كارثة الزمكان!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_089_%281080p%29_%5B5E8D733E%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1525,6 +1881,10 @@ export default {
   {
    "n": 90,
    "code": "jn090",
+   "title": {
+    "en": "Dialga & Palkia! The Space-Time Showdown!!",
+    "ar": "ديالغا وبالكيا! مواجهة الزمكان!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_090_%281080p%29_%5B26F7BCCC%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1542,6 +1902,10 @@ export default {
   {
    "n": 91,
    "code": "jn091",
+   "title": {
+    "en": "The Ghost Train Departs...",
+    "ar": "قطار الأشباح يغادر..."
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_091_%281080p%29_%5BAAA67653%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1559,6 +1923,10 @@ export default {
   {
    "n": 92,
    "code": "jn092",
+   "title": {
+    "en": "Gengar Does Its Best! The Road to Gigantamax!!",
+    "ar": "غينغار يبذل قصارى جهده! الطريق إلى غيغانتاماكس!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_092_%281080p%29_%5BA62EEE6D%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1576,6 +1944,10 @@ export default {
   {
    "n": 93,
    "code": "jn093",
+   "title": {
+    "en": "Your Name is Francois",
+    "ar": "اسمك فرانسوا"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_093_%281080p%29_%5B3231EE37%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1593,6 +1965,10 @@ export default {
   {
    "n": 94,
    "code": "jn094",
+   "title": {
+    "en": "The Heracross Loss and the Pinsir in Love",
+    "ar": "خسارة هيراكروس وبينسير العاشق"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_094_%281080p%29_%5BAEA6D596%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1610,6 +1986,10 @@ export default {
   {
    "n": 95,
    "code": "jn095",
+   "title": {
+    "en": "Farewell! The Wandering Team Rocket!",
+    "ar": "وداعًا! فريق روكيت المتجول!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_095_%281080p%29_%5BEF3559C0%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1627,6 +2007,10 @@ export default {
   {
    "n": 96,
    "code": "jn096",
+   "title": {
+    "en": "Reach Out to Space! Ampharos's Light!!",
+    "ar": "امتدوا إلى الفضاء! نور أمفاروس!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_096_%281080p%29_%5B034C95A5%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1644,6 +2028,10 @@ export default {
   {
    "n": 97,
    "code": "jn097",
+   "title": {
+    "en": "Slowking! Curry Encounter!!",
+    "ar": "سلوكينغ! لقاء الكاري!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_097_%281080p%29_%5B4A520D41%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1661,6 +2049,10 @@ export default {
   {
    "n": 98,
    "code": "jn098",
+   "title": {
+    "en": "Pokémon Circus! Flareon and Jolteon!!",
+    "ar": "سيرك البوكيمون! فلاريون وجولتيون!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_098_%281080p%29_%5B324CFA6B%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1678,6 +2070,10 @@ export default {
   {
    "n": 99,
    "code": "jn099",
+   "title": {
+    "en": "Marnie of Spikemuth!",
+    "ar": "مارني من سبايكموث!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_099_%281080p%29_%5BE7377C9A%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1695,6 +2091,10 @@ export default {
   {
    "n": 100,
    "code": "jn100",
+   "title": {
+    "en": "Close Contact! Leon's Special Training!!",
+    "ar": "اتصال وثيق! تدريب ليون الخاص!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_100_%281080p%29_%5B05C84844%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1712,6 +2112,10 @@ export default {
   {
    "n": 101,
    "code": "jn101",
+   "title": {
+    "en": "One Stick, Thwackey!",
+    "ar": "عصا واحدة يا ثواكي!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_101_%281080p%29_%5B7FD758B4%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1729,6 +2133,10 @@ export default {
   {
    "n": 102,
    "code": "jn102",
+   "title": {
+    "en": "Trial Mission! A Freezing Raid Battle!!",
+    "ar": "مهمة تجريبية! معركة غارة متجمدة!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_102_%281080p%29_%5B94D333C2%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1746,6 +2154,10 @@ export default {
   {
    "n": 103,
    "code": "jn103",
+   "title": {
+    "en": "Ash and Clemont! Great Friendship Training!!",
+    "ar": "آش وكليمونت! تدريب صداقة عظيم!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_103_%281080p%29_%5B7FDC0EC5%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1763,6 +2175,10 @@ export default {
   {
    "n": 104,
    "code": "jn104",
+   "title": {
+    "en": "Ultra Class! VS Drasna of Elite Four!!",
+    "ar": "الفئة الفائقة! ضد دراسنا من الأربعة النخبة!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_104_%281080p%29_%5BAD6FD24C%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1780,6 +2196,10 @@ export default {
   {
    "n": 105,
    "code": "jn105",
+   "title": {
+    "en": "Eevee and Sylveon! Encounters and Reunions!!",
+    "ar": "إيفي وسيلفيون! لقاءات ولمّ شمل!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_105_%281080p%29_%5B6B9654A9%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1797,6 +2217,10 @@ export default {
   {
    "n": 106,
    "code": "jn106",
+   "title": {
+    "en": "A New Show! Team Rocket's Covert Kingdom Radio!!",
+    "ar": "عرض جديد! إذاعة مملكة فريق روكيت السرية!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_106_%281080p%29_%5B150C1EF5%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1814,6 +2238,10 @@ export default {
   {
    "n": 107,
    "code": "jn107",
+   "title": {
+    "en": "Help, Big Brother Yamper!",
+    "ar": "ساعدنا يا أخي الكبير يامبر!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_107_%281080p%29_%5BA239A563%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1831,6 +2259,10 @@ export default {
   {
    "n": 108,
    "code": "jn108",
+   "title": {
+    "en": "Lucario and Greninja! The Aura of Destiny!!",
+    "ar": "لوكاريو وغرينينجا! هالة القدر!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_108_%281080p%29_%5B2A6FA68A%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1848,6 +2280,10 @@ export default {
   {
    "n": 109,
    "code": "jn109",
+   "title": {
+    "en": "VS Raihan! Battle for Masters Eight!!",
+    "ar": "ضد رايهان! معركة من أجل ثمانية الأساتذة!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_109_%281080p%29_%5B800523C1%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1865,6 +2301,10 @@ export default {
   {
    "n": 110,
    "code": "jn110",
+   "title": {
+    "en": "The Battle Royale of Betrayal!",
+    "ar": "المعركة الملكية للخيانة!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_110_%281080p%29_%5B6095AB6D%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1882,6 +2322,10 @@ export default {
   {
    "n": 111,
    "code": "jn111",
+   "title": {
+    "en": "Mohn and Lillie, Tundra Reunion",
+    "ar": "مون وليلي، لمّ شمل التندرا"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_111_%281080p%29_%5B72A67F3C%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -1899,6 +2343,10 @@ export default {
   {
    "n": 112,
    "code": "jn112",
+   "title": {
+    "en": "A Triumphant Return! The Alola Champion!!",
+    "ar": "عودة منتصرة! بطل ألولا!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_112_%281080p%29_%5BC3D2B7C3%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1916,6 +2364,10 @@ export default {
   {
    "n": 113,
    "code": "jn113",
+   "title": {
+    "en": "The Last Mission! Catch Regieleki and Regidrago!!",
+    "ar": "المهمة الأخيرة! امسكوا ريجيليكي وريجيدراغو!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_113_%281080p%29_%5B8397DF71%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1933,6 +2385,10 @@ export default {
   {
    "n": 114,
    "code": "jn114",
+   "title": {
+    "en": "Training Battle of Flames! Ash VS Paul!!",
+    "ar": "معركة تدريب اللهب! آش ضد بول!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_114_%281080p%29_%5B750E1FD2%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1950,6 +2406,10 @@ export default {
   {
    "n": 115,
    "code": "jn115",
+   "title": {
+    "en": "Opening! Masters Eight Tournament!!",
+    "ar": "الافتتاح! بطولة ثمانية الأساتذة!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_115_%281080p%29_%5B2FF541EC%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1967,6 +2427,10 @@ export default {
   {
    "n": 116,
    "code": "jn116",
+   "title": {
+    "en": "Champions' Pride! Lance VS Diantha!!",
+    "ar": "فخر الأبطال! لانس ضد ديانثا!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_116_%281080p%29_%5BCBC50EBF%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -1984,6 +2448,10 @@ export default {
   {
    "n": 117,
    "code": "jn117",
+   "title": {
+    "en": "VS Cynthia! Iris's Road to Dragon Master!!",
+    "ar": "ضد سينثيا! طريق آيريس إلى سيدة التنانين!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_117_%281080p%29_%5B0CFE9F07%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -2001,6 +2469,10 @@ export default {
   {
    "n": 118,
    "code": "jn118",
+   "title": {
+    "en": "Ash Goes into Battle! VS Steven!!",
+    "ar": "آش يدخل المعركة! ضد ستيفن!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_118_%281080p%29_%5BF35E7744%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -2018,6 +2490,10 @@ export default {
   {
    "n": 119,
    "code": "jn119",
+   "title": {
+    "en": "Chloe and Eevee - The Miracle of Evolution",
+    "ar": "كلوي وإيفي - معجزة التطور"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_119_%281080p%29_%5BC2A15E5F%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -2035,6 +2511,10 @@ export default {
   {
    "n": 120,
    "code": "jn120",
+   "title": {
+    "en": "Chloe and Eevee, the Possibilities are Endless!",
+    "ar": "كلوي وإيفي، الاحتمالات لا نهاية لها!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_120_%281080p%29_%5BA82D1CAE%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -2052,6 +2532,10 @@ export default {
   {
    "n": 121,
    "code": "jn121",
+   "title": {
+    "en": "The Climax Begins! Ash's Masters Eight Tournament Experience!!",
+    "ar": "بدء الذروة! تجربة آش في بطولة ثمانية الأساتذة!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_121_%281080p%29_v2_%5B3B56B9AE%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -2069,6 +2553,10 @@ export default {
   {
    "n": 122,
    "code": "jn122",
+   "title": {
+    "en": "The Semifinals I: \"Overwhelming Victory\"",
+    "ar": "نصف النهائي ١: «نصر ساحق»"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_122_%281080p%29_%5B877C383F%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -2086,6 +2574,10 @@ export default {
   {
    "n": 123,
    "code": "jn123",
+   "title": {
+    "en": "The Semifinals II: \"Dazzle\"",
+    "ar": "نصف النهائي ٢: «إبهار»"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_123_%281080p%29_%5BE4A012ED%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -2103,6 +2595,10 @@ export default {
   {
    "n": 124,
    "code": "jn124",
+   "title": {
+    "en": "The Semifinals III: \"Valor\"",
+    "ar": "نصف النهائي ٣: «بسالة»"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_124_%281080p%29_%5B8553DA58%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -2120,6 +2616,10 @@ export default {
   {
    "n": 125,
    "code": "jn125",
+   "title": {
+    "en": "The Semifinals IV: \"Impact\"",
+    "ar": "نصف النهائي ٤: «تأثير»"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_125_%281080p%29_%5B37B6DE19%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -2137,6 +2637,10 @@ export default {
   {
    "n": 126,
    "code": "jn126",
+   "title": {
+    "en": "GO FOR DREAM! Goh's Road to Mew!!",
+    "ar": "انطلق نحو الحلم! طريق غو إلى ميو!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_126_%281080p%29_%5B45BF2EEA%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -2154,6 +2658,10 @@ export default {
   {
    "n": 127,
    "code": "jn127",
+   "title": {
+    "en": "Goh and Cinderace! The Place of Beginnings!!",
+    "ar": "غو وسيندرايس! مكان البدايات!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_127_%281080p%29_%5B95BD3621%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -2171,6 +2679,10 @@ export default {
   {
    "n": 128,
    "code": "jn128",
+   "title": {
+    "en": "Climax! The Night Before the Decisive Battle! Ash VS Leon!!",
+    "ar": "الذروة! الليلة قبل المعركة الحاسمة! آش ضد ليون!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_128_%281080p%29_%5BD155451C%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -2188,6 +2700,10 @@ export default {
   {
    "n": 129,
    "code": "jn129",
+   "title": {
+    "en": "The Finals I: \"Torrent\"",
+    "ar": "النهائي ١: «سيل جارف»"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_129_%281080p%29_%5BECE39F4E%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -2205,6 +2721,10 @@ export default {
   {
    "n": 130,
    "code": "jn130",
+   "title": {
+    "en": "The Finals II: \"Toy Around\"",
+    "ar": "النهائي ٢: «العبث»"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_130_%281080p%29_%5B195EFB58%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -2222,6 +2742,10 @@ export default {
   {
    "n": 131,
    "code": "jn131",
+   "title": {
+    "en": "The Finals III: \"The Strongest\"",
+    "ar": "النهائي ٣: «الأقوى»"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_131_%281080p%29_%5BA7E32972%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -2239,6 +2763,10 @@ export default {
   {
    "n": 132,
    "code": "jn132",
+   "title": {
+    "en": "The Finals IV: \"Partner\"",
+    "ar": "النهائي ٤: «الشريك»"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_132_%281080p%29_%5BE78E236A%5D.mp4",
    "duration": 1416,
    "aspect": "16/9",
@@ -2256,6 +2784,10 @@ export default {
   {
    "n": 133,
    "code": "jn133",
+   "title": {
+    "en": "Project Mew",
+    "ar": "مشروع ميو"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_133_%281080p%29_%5BC1654979%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -2273,6 +2805,10 @@ export default {
   {
    "n": 134,
    "code": "jn134",
+   "title": {
+    "en": "Seize the Future!",
+    "ar": "اقتنصوا المستقبل!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_134_%281080p%29_%5BF0B2325C%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -2290,6 +2826,10 @@ export default {
   {
    "n": 135,
    "code": "jn135",
+   "title": {
+    "en": "Pokémon! I'm Glad I Got to Meet You!",
+    "ar": "بوكيمون! سعيد أنني التقيت بك!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_135_%281080p%29_%5B507F1713%5D.mp4",
    "duration": 1471,
    "aspect": "16/9",
@@ -2307,6 +2847,10 @@ export default {
   {
    "n": 136,
    "code": "jn136",
+   "title": {
+    "en": "Ash and Goh! Embark on a New Journey!!",
+    "ar": "آش وغو! الانطلاق في رحلة جديدة!!"
+   },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_136_%281080p%29_%5B1EA75741%5D.mp4",
    "duration": 1386,
    "aspect": "16/9",
@@ -2325,7 +2869,8 @@ export default {
    "n": 137,
    "code": "jn137",
    "title": {
-    "en": "Aim to be a Pokemon Master"
+    "en": "Winds of Beginning! The Eon Road!!",
+    "ar": "رياح البداية! طريق الأيونات!!"
    },
    "src": "https://archive.org/download/pocket_monsters_2023_stuff/%5BSome-Stuffs%5D%20Pocket%20Monsters%20-%20Aim%20to%20be%20a%20Pok%C3%A9mon%20Master%2001%20%28PM19%20137%29%20%281080p%29%20v2%20%5BC55CAF83%5D.mp4",
    "duration": 1471,
@@ -2345,7 +2890,8 @@ export default {
    "n": 138,
    "code": "jn138",
    "title": {
-    "en": "Aim to be a Pokemon Master"
+    "en": "Ash VS Misty! Seaside One-on-One!!",
+    "ar": "آش ضد ميستي! مواجهة فردية على الشاطئ!!"
    },
    "src": "https://archive.org/download/pocket_monsters_2023_stuff/%5BSome-Stuffs%5D%20Pocket%20Monsters%20-%20Aim%20to%20be%20a%20Pok%C3%A9mon%20Master%2002%20%28PM19%20138%29%20%281080p%29%20v2%20%5B0E4D4C71%5D.mp4",
    "duration": 1471,
@@ -2365,7 +2911,8 @@ export default {
    "n": 139,
    "code": "jn139",
    "title": {
-    "en": "Aim to be a Pokemon Master"
+    "en": "Brock and Cilan and the Forest Witch!",
+    "ar": "بروك وسيلان وساحرة الغابة!"
    },
    "src": "https://archive.org/download/pocket_monsters_2023_stuff/%5BSome-Stuffs%5D%20Pocket%20Monsters%20-%20Aim%20to%20be%20a%20Pok%C3%A9mon%20Master%2003%20%28PM19%20139%29%20%281080p%29%20v2%20%5BDF5244C9%5D.mp4",
    "duration": 1416,
@@ -2385,7 +2932,8 @@ export default {
    "n": 140,
    "code": "jn140",
    "title": {
-    "en": "Aim to be a Pokemon Master"
+    "en": "Beartic's Sigh!",
+    "ar": "تنهيدة بيرتيك!"
    },
    "src": "https://archive.org/download/pocket_monsters_2023_stuff/%5BSome-Stuffs%5D%20Pocket%20Monsters%20-%20Aim%20to%20be%20a%20Pok%C3%A9mon%20Master%2004%20%28PM19%20140%29%20%281080p%29%20%5BB64530EB%5D.mp4",
    "duration": 1416,
@@ -2405,7 +2953,8 @@ export default {
    "n": 141,
    "code": "jn141",
    "title": {
-    "en": "Aim to be a Pokemon Master"
+    "en": "Burn! The Squirtle Fire Brigade!!",
+    "ar": "احترقوا! فرقة إطفاء سكويرتل!!"
    },
    "src": "https://archive.org/download/pocket_monsters_2023_stuff/%5BSome-Stuffs%5D%20Pocket%20Monsters%20-%20Aim%20to%20be%20a%20Pok%C3%A9mon%20Master%2005%20%28PM19%20141%29%20%281080p%29%20%5B38998F4B%5D.mp4",
    "duration": 1416,
@@ -2425,7 +2974,8 @@ export default {
    "n": 142,
    "code": "jn142",
    "title": {
-    "en": "Aim to be a Pokemon Master"
+    "en": "And We're Looking at the Same Moon!",
+    "ar": "ونحن ننظر إلى القمر نفسه!"
    },
    "src": "https://archive.org/download/pocket_monsters_2023_stuff/%5BSome-Stuffs%5D%20Pocket%20Monsters%20-%20Aim%20to%20be%20a%20Pok%C3%A9mon%20Master%2006%20%28PM19%20142%29%20%281080p%29%20%5B6E81987E%5D.mp4",
    "duration": 1416,
@@ -2445,7 +2995,8 @@ export default {
    "n": 143,
    "code": "jn143",
    "title": {
-    "en": "Aim to be a Pokemon Master"
+    "en": "Riding on Lapras♪",
+    "ar": "ركوب لابراس"
    },
    "src": "https://archive.org/download/pocket_monsters_2023_stuff/%5BSome-Stuffs%5D%20Pocket%20Monsters%20-%20Aim%20to%20be%20a%20Pok%C3%A9mon%20Master%2007%20%28PM19%20143%29%20%281080p%29%20%5BD8AA79DC%5D.mp4",
    "duration": 1416,
@@ -2465,7 +3016,8 @@ export default {
    "n": 144,
    "code": "jn144",
    "title": {
-    "en": "Aim to be a Pokemon Master"
+    "en": "Banette's Search!",
+    "ar": "بحث بانيت!"
    },
    "src": "https://archive.org/download/pocket_monsters_2023_stuff/%5BSome-Stuffs%5D%20Pocket%20Monsters%20-%20Aim%20to%20be%20a%20Pok%C3%A9mon%20Master%2008%20%28PM19%20144%29%20%281080p%29%20%5B8C47DA2E%5D.mp4",
    "duration": 1416,
@@ -2485,7 +3037,8 @@ export default {
    "n": 145,
    "code": "jn145",
    "title": {
-    "en": "Aim to be a Pokemon Master"
+    "en": "Team Rocket Strikes Back!",
+    "ar": "فريق روكيت يرد الضربة!"
    },
    "src": "https://archive.org/download/pocket_monsters_2023_stuff/%5BSome-Stuffs%5D%20Pocket%20Monsters%20-%20Aim%20to%20be%20a%20Pok%C3%A9mon%20Master%2009%20%28PM19%20145%29%20%281080p%29%20%5BF243FB55%5D.mp4",
    "duration": 1416,
@@ -2505,7 +3058,8 @@ export default {
    "n": 146,
    "code": "jn146",
    "title": {
-    "en": "Aim to be a Pokemon Master"
+    "en": "Ash and Latios!",
+    "ar": "آش ولاتيوس!"
    },
    "src": "https://archive.org/download/pocket_monsters_2023_stuff/%5BSome-Stuffs%5D%20Pocket%20Monsters%20-%20Aim%20to%20be%20a%20Pok%C3%A9mon%20Master%2010%20%28PM19%20146%29%20%281080p%29%20%5B319275C2%5D.mp4",
    "duration": 1416,
@@ -2525,7 +3079,8 @@ export default {
    "n": 147,
    "code": "jn147",
    "title": {
-    "en": "Aim to be a Pokemon Master"
+    "en": "The Rainbow and the Pokémon Master!",
+    "ar": "قوس قزح وسيد البوكيمون!"
    },
    "src": "https://archive.org/download/pocket_monsters_2023_stuff/%5BSome-Stuffs%5D%20Pocket%20Monsters%20-%20Aim%20to%20be%20a%20Pok%C3%A9mon%20Master%2011%20%28PM19%20147%29%20%281080p%29%20%5BC860BF95%5D.mp4",
    "duration": 1386,

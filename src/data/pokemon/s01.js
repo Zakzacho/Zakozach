@@ -13,7 +13,8 @@ export default {
    "n": 1,
    "code": "ag001",
    "title": {
-    "en": "Arata-naru daichi! Arata-naru bouken!"
+    "en": "A New Land! A New Adventure!!",
+    "ar": "أرض جديدة! مغامرة جديدة!!"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_277_-_AG001_-_Arata-naru_daichi!_Arata-naru_bouken!!%5B108E0BC0%5D.mp4",
    "duration": 1475,
@@ -33,7 +34,8 @@ export default {
    "n": 2,
    "code": "ag002",
    "title": {
-    "en": "Kodai Pokemon to nazo no gundan!"
+    "en": "Ancient Pokémon and the Mysterious Teams!",
+    "ar": "البوكيمون القديم والفرق الغامضة!"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_278_-_AG002_-_Kodai_Pokemon_to_nazo_no_gundan!%5B3738F31B%5D.mp4",
    "duration": 1475,
@@ -53,7 +55,8 @@ export default {
    "n": 3,
    "code": "ag003",
    "title": {
-    "en": "Touka Jimu! VS Yarukimono!"
+    "en": "Petalburg Gym! VS Vigoroth!",
+    "ar": "صالة بيتالبورغ! ضد فيغوروث!"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_279_-_AG003_-_Touka_Jimu!_VS_Yarukimono!%5BEA0D2702%5D.mp4",
    "duration": 1475,
@@ -73,7 +76,8 @@ export default {
    "n": 4,
    "code": "ag004",
    "title": {
-    "en": "Subame ga ippai kiken ga ippai! Touka no mori de Getto da ze!"
+    "en": "A Lot of Taillow, A Lot of Danger! Capture in Petalburg Woods!!",
+    "ar": "الكثير من تايلو، الكثير من الخطر! الإمساك في غابة بيتالبورغ!!"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_280_-_AG004_-_Subame_ga_ippai_kiken_ga_ippai!_Touka_no_mori_de_Getto_da_ze!!%5BE0F51428%5D%5BDVDRip%5D.mp4",
    "duration": 1476,
@@ -93,7 +97,8 @@ export default {
    "n": 5,
    "code": "ag005",
    "title": {
-    "en": "Jigujaguma to Tan pan kozou! Haruka Hajimete no Batoru!"
+    "en": "Zigzagoon and the Youngster! May's First Battle!!",
+    "ar": "زيغزاغون والفتى الصغير! أول معركة لماي!!"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_281_-_AG005_-_Jigujaguma_to_Tan_pan_kozou!_Haruka_Hajimete_no_Batoru!!%5B548C9712%5D%5BDVDRip%5D.mp4",
    "duration": 1476,
@@ -113,7 +118,8 @@ export default {
    "n": 6,
    "code": "ag006",
    "title": {
-    "en": "Roketto-Dan! Midare hikkagi de Sayounara!"
+    "en": "Team Rocket! A Fury Swipes Goodbye!!",
+    "ar": "فريق روكيت! وداع بمخالب الغضب!!"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_282_-_AG006_-_Roketto-Dan!_Midare_hikkagi_de_Sayounara!!%5BF8DEE18F%5D%5BDVDRip%5D.mp4",
    "duration": 1476,
@@ -133,7 +139,8 @@ export default {
    "n": 7,
    "code": "ag007",
    "title": {
-    "en": "Kimori no mori! Kyoudaijuu o mamore!"
+    "en": "Forest of Treecko! Protect the Gigantic Tree!!",
+    "ar": "غابة تريكو! احموا الشجرة العملاقة!!"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_283_-_AG007_-_Kimori_no_mori!_Kyoudaijuu_o_mamore!!%5B5DDC1705%5D.mp4",
    "duration": 1475,
@@ -153,7 +160,8 @@ export default {
    "n": 8,
    "code": "ag008",
    "title": {
-    "en": "Habuneeku VS Kimori! Hissatsu no hataku kougeki!"
+    "en": "Seviper VS Treecko! The Strike Offensive of Certain Kills!!",
+    "ar": "سيفيبر ضد تريكو! هجوم الضربة القاتلة المؤكدة!!"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_284_-_AG008_-_Habuneeku_VS_Kimori!_Hissatsu_no_hataku_kougeki!!%5B3D92240E%5D.mp4",
    "duration": 1475,
@@ -173,7 +181,8 @@ export default {
    "n": 9,
    "code": "ag009",
    "title": {
-    "en": "Kaiki! Kinokoko yashiki no nazo!"
+    "en": "Bizarre! Mystery of the Shroomish Mansion!?",
+    "ar": "غريب! لغز قصر شروميش!؟"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_285_-_AG009_-_Kaiki!_Kinokoko_yashiki_no_nazo!%5BCF4D4C7B%5D.mp4",
    "duration": 1475,
@@ -193,7 +202,8 @@ export default {
    "n": 10,
    "code": "ag010",
    "title": {
-    "en": "Shijou saikyou no Perippaa genru!"
+    "en": "The Greatest Pelipper Show in History!!",
+    "ar": "أعظم عرض بيليبر في التاريخ!!"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_286_-_AG010_-_Shijou_saikyou_no_Perippaa_genru!!%5B50062170%5D.mp4",
    "duration": 1475,
@@ -213,7 +223,8 @@ export default {
    "n": 11,
    "code": "ag011",
    "title": {
-    "en": "Guraena to Pochiena! Shinka no shinpi!"
+    "en": "Mightyena and Poochyena! Mystery of Evolution!!",
+    "ar": "مايتينا وبوتشيينا! لغز التطور!!"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_287_-_AG011_-_Guraena_to_Pochiena!_Shinka_no_shinpi!!%5B08761A08%5D.mp4",
    "duration": 1475,
@@ -233,7 +244,8 @@ export default {
    "n": 12,
    "code": "ag012",
    "title": {
-    "en": "Hasubou to Furawaa Shoppu no san shimai!"
+    "en": "Lotad and the Three Sisters of the Flower Shop!",
+    "ar": "لوتاد وأخوات محل الزهور الثلاث!"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_288_-_AG012_-_Hasubou_to_Furawaa_Shoppu_no_san_shimai!!%5B476F24D4%5D.mp4",
    "duration": 1475,
@@ -253,7 +265,8 @@ export default {
    "n": 13,
    "code": "ag013",
    "title": {
-    "en": "Pokemon Kontesuto! Agehanto no karei na Batoru!"
+    "en": "Pokémon Contest! Beautifly's Magnificent Battle!!",
+    "ar": "مسابقة بوكيمون! معركة بيوتيفلاي الرائعة!!"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_289_-_AG013_-_Pokemon_Kontesuto!_Agehanto_no_karei_na_Batoru!!%5B2AB96FEF%5D.mp4",
    "duration": 1495,
@@ -273,7 +286,8 @@ export default {
    "n": 14,
    "code": "ag014",
    "title": {
-    "en": "Daburu Batoru to Daburu de Kemusso!"
+    "en": "Double Battle and Double Wurmple!?",
+    "ar": "معركة مزدوجة وورمبل مزدوج!؟"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_290_-_AG014_-_Daburu_Batoru_to_Daburu_de_Kemusso!%5B68B1A38E%5D.mp4",
    "duration": 1495,
@@ -293,7 +307,8 @@ export default {
    "n": 15,
    "code": "ag015",
    "title": {
-    "en": "Benkyoushimasu! Pokemon Toreenaazu Sukuuru!"
+    "en": "Try to Study! Pokémon Trainer's School!!",
+    "ar": "حاول أن تدرس! مدرسة مدربي البوكيمون!!"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_291_-_AG015_-_Benkyoushimasu!_Pokemon_Toreenaazu_Sukuuru!%5BC3BE6FB8%5D.mp4",
    "duration": 1475,
@@ -313,7 +328,8 @@ export default {
    "n": 16,
    "code": "ag016",
    "title": {
-    "en": "Kanazumi Jimu! Nozupasu no himitsu heiki!"
+    "en": "Rustboro Gym! Nosepass's Secret Weapon!!",
+    "ar": "صالة راستبورو! سلاح نوزباس السري!!"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_292_-_AG016_-_Kanazumi_Jimu!_Nozupasu_no_himitsu_heiki!!%5B95C7C20E%5D%5BDVDRip%5D.mp4",
    "duration": 1476,
@@ -333,7 +349,8 @@ export default {
    "n": 17,
    "code": "ag017",
    "title": {
-    "en": "Debon Kouporeeshon! Akua-Dan no kage!"
+    "en": "Devon Corporation! Shadow of Team Aqua!!",
+    "ar": "شركة ديفون! ظل فريق أكوا!!"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_293_-_AG017_-_Debon_Kouporeeshon!_Akua-Dan_no_kage!!%5BC00CCF50%5D%5BDVDRip%5D.mp4",
    "duration": 1476,
@@ -353,7 +370,8 @@ export default {
    "n": 18,
    "code": "ag018",
    "title": {
-    "en": "Hagi Roujin to Kyamome no Piiko-chan!"
+    "en": "Mr. Briney and the Wingull Peeko!",
+    "ar": "السيد برايني والوينغل بيكو!"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_294_-_AG018_-_Hagi_Roujin_to_Kyamome_no_Piiko-chan!%5BB0437C67%5D%5BDVDRip%5D.mp4",
    "duration": 1476,
@@ -373,7 +391,8 @@ export default {
    "n": 19,
    "code": "ag019",
    "title": {
-    "en": "Dasshutsu! Samehadaa no shima!"
+    "en": "Escape! Sharpedo Island!!",
+    "ar": "الهروب! جزيرة شاربيدو!!"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_295_-_AG019_-_Dasshutsu!_Samehadaa_no_shima!!%5BBE4B209B%5D.mp4",
    "duration": 1495,
@@ -393,7 +412,8 @@ export default {
    "n": 20,
    "code": "ag020",
    "title": {
-    "en": "Muro Jimu! Naminori Jimu Riidaa - Touki toujou!"
+    "en": "Dewford Gym! Enter Brawly the Surfing Gym Leader!",
+    "ar": "صالة ديوفورد! ظهور براولي، قائد الصالة راكب الأمواج!"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_296_-_AG020_-_Muro_Jimu!_Naminori_Jimu_Riidaa_-_Touki_toujou!%5B84719C9C%5D.mp4",
    "duration": 1495,
@@ -413,7 +433,8 @@ export default {
    "n": 21,
    "code": "ag021",
    "title": {
-    "en": "Kemusso VS Kemusso! Dotchi ga dotchi!"
+    "en": "Wurmple VS Kemusso! Which is Which!?",
+    "ar": "ورمبل ضد كيموسو! أيهما أيّ!؟"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_297_-_AG021_-_Kemusso_VS_Kemusso!_Dotchi_ga_dotchi!%5B98979FD8%5D.mp4",
    "duration": 1475,
@@ -433,7 +454,8 @@ export default {
    "n": 22,
    "code": "ag022",
    "title": {
-    "en": "Daigo Kokodora Bosugodora!"
+    "en": "Steven, Aron, Aggron!",
+    "ar": "ستيفن، آرون، أغرون!"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_298_-_AG022_-_Daigo_Kokodora_Bosugodora!%5BF5E3E6F6%5D.mp4",
    "duration": 1475,
@@ -453,7 +475,8 @@ export default {
    "n": 23,
    "code": "ag023",
    "title": {
-    "en": "Umibe no abaremono - Heigani toujou!"
+    "en": "Roughneck of the Sea, Corphish Enters!",
+    "ar": "مشاغب البحر، كورفيش يدخل!"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_299_-_AG023_-_Umibe_no_abaremono_-_Heigani_toujou!%5B5214C7B5%5D.mp4",
    "duration": 1475,
@@ -473,7 +496,8 @@ export default {
    "n": 24,
    "code": "ag024",
    "title": {
-    "en": "Hashire Satoshi! Kibania no kawa o koe!"
+    "en": "Run Ash! Cross the Carvana River!",
+    "ar": "اركض يا آش! اعبر نهر كارفانا!"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_300_-_AG024_-_Hashire_Satoshi!_Kibania_no_kawa_o_koe!%5B49CFF755%5D.mp4",
    "duration": 1475,
@@ -493,7 +517,8 @@ export default {
    "n": 25,
    "code": "ag025",
    "title": {
-    "en": "Himitsu no ike! Mizugorou ga ippai!"
+    "en": "Secret Pond! Full of Mudkip!?",
+    "ar": "البركة السرية! مليئة بمادكيب!؟"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_301_-_AG025_-_Himitsu_no_ike!_Mizugorou_ga_ippai!%5B2F036FC9%5D.mp4",
    "duration": 1476,
@@ -513,7 +538,8 @@ export default {
    "n": 26,
    "code": "ag026",
    "title": {
-    "en": "Konohana-zoku no kougeki!"
+    "en": "Attack of the Nuzleaf Family!",
+    "ar": "هجوم عائلة نوزليف!"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_302_-_AG026_-_Konohana-zoku_no_kougeki!!%5B464CD6C8%5D.mp4",
    "duration": 1475,
@@ -533,7 +559,8 @@ export default {
    "n": 27,
    "code": "ag027",
    "title": {
-    "en": "Maguma-Dan VS Akua-Dan! Himitsu kichi no tatakai!"
+    "en": "Team Magma VS Team Aqua! Secret Base Battle!",
+    "ar": "فريق ماغما ضد فريق أكوا! معركة القاعدة السرية!"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_303_-_AG027_-_Maguma-Dan_VS_Akua-Dan!_Himitsu_kichi_no_tatakai!%5BE0EEAB37%5D.mp4",
    "duration": 1475,
@@ -553,7 +580,8 @@ export default {
    "n": 28,
    "code": "ag028",
    "title": {
-    "en": "Agehanto to Dokukeiru! Shinka no hate ni!"
+    "en": "Beautifly and Dustox! The Final Evolution!",
+    "ar": "بيوتيفلاي وداستوكس! التطور الأخير!"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_304_-_AG028_-_Agehanto_to_Dokukeiru!_Shinka_no_hate_ni!%5B9BEC6357%5D.mp4",
    "duration": 1475,
@@ -573,7 +601,8 @@ export default {
    "n": 29,
    "code": "ag029",
    "title": {
-    "en": "Yamirami de Tokkiri!"
+    "en": "The Startling Sableye!",
+    "ar": "سابل آي المذهل!"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_305_-_AG029_-_Yamirami_de_Tokkiri!%5BF24DA905%5D.mp4",
    "duration": 1475,
@@ -593,7 +622,8 @@ export default {
    "n": 30,
    "code": "ag030",
    "title": {
-    "en": "Batoru Gaaru to Asanan! Arashi no naka de!"
+    "en": "Meditite and the Battle Girl! In a Storm!",
+    "ar": "ميديتايت وفتاة المعركة! في عاصفة!"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_306_-_AG030_-_Batoru_Gaaru_to_Asanan!_Arashi_no_naka_de!%5B750A456E%5D.mp4",
    "duration": 1475,
@@ -613,7 +643,8 @@ export default {
    "n": 31,
    "code": "ag031",
    "title": {
-    "en": "Muro Jimu saisen! Naminori Batoru Fiirudo!"
+    "en": "Dewford Gym Rematch! Surfing Battlefield!",
+    "ar": "إعادة معركة صالة ديوفورد! ساحة معركة ركوب الأمواج!"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_307_-_AG031_-_Muro_Jimu_saisen!_Naminori_Batoru_Fiirudo!%5BEF54F146%5D.mp4",
    "duration": 1475,
@@ -633,7 +664,8 @@ export default {
    "n": 32,
    "code": "ag032",
    "title": {
-    "en": "Suterare fuwa! Shinobi yoru kage!"
+    "en": "The Abandoned Ship! The Creeping Shadow!!",
+    "ar": "السفينة المهجورة! الظل الزاحف!!"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_308_-_AG032_-_Suterare_fuwa!_Shinobi_yoru_kage!!%5BD95619F4%5D.mp4",
    "duration": 1475,
@@ -653,7 +685,8 @@ export default {
    "n": 33,
    "code": "ag033",
    "title": {
-    "en": "Haruka ni Raibaru! Tokkun Pokemon Kontesuto!"
+    "en": "A Rival For May! Intensive Pokémon Contest Training!!",
+    "ar": "منافسة لماي! تدريب مكثف على مسابقة بوكيمون!!"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_309_-_AG033_-_Haruka_ni_Raibaru!_Tokkun_Pokemon_Kontesuto!!%5BAB39FB4C%5D.mp4",
    "duration": 1475,
@@ -673,7 +706,8 @@ export default {
    "n": 34,
    "code": "ag034",
    "title": {
-    "en": "Hajimete no Pokemon de dai Panikku!"
+    "en": "The Great First partner Pokémon Panic!!",
+    "ar": "ذعر بوكيمون الشريك الأول الكبير!!"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_310_-_AG034_-_Hajimete_no_Pokemon_de_dai_Panikku!!%5B416E87E2%5D.mp4",
    "duration": 1475,

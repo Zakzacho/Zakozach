@@ -3,6 +3,7 @@
 import assert from 'node:assert';
 import { adaptPokemonEpisode, loadPokemonSeason, POKEMON_SEASONS, POKEMON_EPISODE_COUNT } from '../src/data/pokemon.js';
 import { LIBRARY } from '../src/data/catalogue.js';
+import arStrings from '../src/data/i18n/ar.js';
 import { existsSync, readFileSync } from 'node:fs';
 
 // Full manifest episode -> 3 versions, subtitles attached.
@@ -44,10 +45,20 @@ assert.equal(await loadPokemonSeason(POKEMON_SEASONS[0].n), s1);
 assert.deepEqual(POKEMON_SEASONS.map((s) => [s.code, s.count]),
   [['ag', 34], ['xy', 136], ['sm', 146], ['jn', 147], ['hz', 134]]);
 assert.equal(POKEMON_EPISODE_COUNT, 597);
+// Arabic UI purity: card + era names + every episode title must be
+// pure Arabic script (no Latin letters) in Arabic.
+assert.ok(!/[A-Za-z]/.test(arStrings['series.pokemon.title']));
+assert.ok(!/[A-Za-z]/.test(arStrings['series.pokemon.description']));
 for (const s of POKEMON_SEASONS) {
+  assert.ok(s.label.ar && !/[A-Za-z]/.test(s.label.ar), `era ${s.code} label`);
   const eps = await loadPokemonSeason(s.n);
   assert.equal(eps.length, s.count);
   for (const ep of eps) {
+    assert.ok(ep.title?.ar, `${ep.code} missing Arabic title`);
+    assert.ok(!/[A-Za-z]/.test(ep.title.ar),
+      `${ep.code} Arabic title has Latin: ${ep.title.ar}`);
+    assert.ok(ep.seasonLabel?.ar && !/[A-Za-z]/.test(ep.seasonLabel.ar),
+      `${ep.code} season label`);
     assert.equal(ep.placeholder, false, ep.code);
     assert.deepEqual(Object.keys(ep.versions), ['japanese', 'english', 'arabic'], ep.code);
     for (const lang of ['english', 'arabic']) {

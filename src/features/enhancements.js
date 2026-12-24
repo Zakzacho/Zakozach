@@ -316,7 +316,11 @@ export const Enhancements = {
         if (!ep) return '';
         return `<button type="button" class="continue-card" data-continue="${esc(e.seriesId)}/${esc(e.episodeId)}">
           <img src="${esc(ep.cover)}" alt="" loading="lazy" decoding="async" width="320" height="180">
-          <span class="continue-meta"><strong>${esc(I18n.t(ep.titleKey))}</strong>
+          <span class="continue-meta"><strong>${esc(ep.titleKey ? I18n.t(ep.titleKey)
+            : (ep.title?.[I18n.language]
+              ?? (I18n.language === 'ar'
+                ? I18n.t('episodeTitle', { n: String(ep.n).padStart(2, '0') })
+                : ep.title?.en ?? '')))}</strong>
           <small>${esc(I18n.t('resumeFrom', { time: formatClock(e.time) }))}</small>
           <span class="card-progress static"><span style="width:${progressPercent(e.time, e.duration)}%"></span></span></span>
         </button>`;

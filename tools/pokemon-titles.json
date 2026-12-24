@@ -1,0 +1,2390 @@
+{
+ "ag001": {
+  "en": "A New Land! A New Adventure!!",
+  "ar": "أرض جديدة! مغامرة جديدة!!"
+ },
+ "ag002": {
+  "en": "Ancient Pokémon and the Mysterious Teams!",
+  "ar": "البوكيمون القديم والفرق الغامضة!"
+ },
+ "ag003": {
+  "en": "Petalburg Gym! VS Vigoroth!",
+  "ar": "صالة بيتالبورغ! ضد فيغوروث!"
+ },
+ "ag004": {
+  "en": "A Lot of Taillow, A Lot of Danger! Capture in Petalburg Woods!!",
+  "ar": "الكثير من تايلو، الكثير من الخطر! الإمساك في غابة بيتالبورغ!!"
+ },
+ "ag005": {
+  "en": "Zigzagoon and the Youngster! May's First Battle!!",
+  "ar": "زيغزاغون والفتى الصغير! أول معركة لماي!!"
+ },
+ "ag006": {
+  "en": "Team Rocket! A Fury Swipes Goodbye!!",
+  "ar": "فريق روكيت! وداع بمخالب الغضب!!"
+ },
+ "ag007": {
+  "en": "Forest of Treecko! Protect the Gigantic Tree!!",
+  "ar": "غابة تريكو! احموا الشجرة العملاقة!!"
+ },
+ "ag008": {
+  "en": "Seviper VS Treecko! The Strike Offensive of Certain Kills!!",
+  "ar": "سيفيبر ضد تريكو! هجوم الضربة القاتلة المؤكدة!!"
+ },
+ "ag009": {
+  "en": "Bizarre! Mystery of the Shroomish Mansion!?",
+  "ar": "غريب! لغز قصر شروميش!؟"
+ },
+ "ag010": {
+  "en": "The Greatest Pelipper Show in History!!",
+  "ar": "أعظم عرض بيليبر في التاريخ!!"
+ },
+ "ag011": {
+  "en": "Mightyena and Poochyena! Mystery of Evolution!!",
+  "ar": "مايتينا وبوتشيينا! لغز التطور!!"
+ },
+ "ag012": {
+  "en": "Lotad and the Three Sisters of the Flower Shop!",
+  "ar": "لوتاد وأخوات محل الزهور الثلاث!"
+ },
+ "ag013": {
+  "en": "Pokémon Contest! Beautifly's Magnificent Battle!!",
+  "ar": "مسابقة بوكيمون! معركة بيوتيفلاي الرائعة!!"
+ },
+ "ag014": {
+  "en": "Double Battle and Double Wurmple!?",
+  "ar": "معركة مزدوجة وورمبل مزدوج!؟"
+ },
+ "ag015": {
+  "en": "Try to Study! Pokémon Trainer's School!!",
+  "ar": "حاول أن تدرس! مدرسة مدربي البوكيمون!!"
+ },
+ "ag016": {
+  "en": "Rustboro Gym! Nosepass's Secret Weapon!!",
+  "ar": "صالة راستبورو! سلاح نوزباس السري!!"
+ },
+ "ag017": {
+  "en": "Devon Corporation! Shadow of Team Aqua!!",
+  "ar": "شركة ديفون! ظل فريق أكوا!!"
+ },
+ "ag018": {
+  "en": "Mr. Briney and the Wingull Peeko!",
+  "ar": "السيد برايني والوينغل بيكو!"
+ },
+ "ag019": {
+  "en": "Escape! Sharpedo Island!!",
+  "ar": "الهروب! جزيرة شاربيدو!!"
+ },
+ "ag020": {
+  "en": "Dewford Gym! Enter Brawly the Surfing Gym Leader!",
+  "ar": "صالة ديوفورد! ظهور براولي، قائد الصالة راكب الأمواج!"
+ },
+ "ag021": {
+  "en": "Wurmple VS Kemusso! Which is Which!?",
+  "ar": "ورمبل ضد كيموسو! أيهما أيّ!؟"
+ },
+ "ag022": {
+  "en": "Steven, Aron, Aggron!",
+  "ar": "ستيفن، آرون، أغرون!"
+ },
+ "ag023": {
+  "en": "Roughneck of the Sea, Corphish Enters!",
+  "ar": "مشاغب البحر، كورفيش يدخل!"
+ },
+ "ag024": {
+  "en": "Run Ash! Cross the Carvana River!",
+  "ar": "اركض يا آش! اعبر نهر كارفانا!"
+ },
+ "ag025": {
+  "en": "Secret Pond! Full of Mudkip!?",
+  "ar": "البركة السرية! مليئة بمادكيب!؟"
+ },
+ "ag026": {
+  "en": "Attack of the Nuzleaf Family!",
+  "ar": "هجوم عائلة نوزليف!"
+ },
+ "ag027": {
+  "en": "Team Magma VS Team Aqua! Secret Base Battle!",
+  "ar": "فريق ماغما ضد فريق أكوا! معركة القاعدة السرية!"
+ },
+ "ag028": {
+  "en": "Beautifly and Dustox! The Final Evolution!",
+  "ar": "بيوتيفلاي وداستوكس! التطور الأخير!"
+ },
+ "ag029": {
+  "en": "The Startling Sableye!",
+  "ar": "سابل آي المذهل!"
+ },
+ "ag030": {
+  "en": "Meditite and the Battle Girl! In a Storm!",
+  "ar": "ميديتايت وفتاة المعركة! في عاصفة!"
+ },
+ "ag031": {
+  "en": "Dewford Gym Rematch! Surfing Battlefield!",
+  "ar": "إعادة معركة صالة ديوفورد! ساحة معركة ركوب الأمواج!"
+ },
+ "ag032": {
+  "en": "The Abandoned Ship! The Creeping Shadow!!",
+  "ar": "السفينة المهجورة! الظل الزاحف!!"
+ },
+ "ag033": {
+  "en": "A Rival For May! Intensive Pokémon Contest Training!!",
+  "ar": "منافسة لماي! تدريب مكثف على مسابقة بوكيمون!!"
+ },
+ "ag034": {
+  "en": "The Great First partner Pokémon Panic!!",
+  "ar": "ذعر بوكيمون الشريك الأول الكبير!!"
+ },
+ "xy001": {
+  "en": "We've Arrived in the Kalos Region! The Beginning of Dreams and Adventures!!",
+  "ar": "وصلنا إلى منطقة كالوس! بداية الأحلام والمغامرات!!"
+ },
+ "xy002": {
+  "en": "Mega Evolution and the Prism Tower!",
+  "ar": "التطور الميغا وبرج المنشور!"
+ },
+ "xy003": {
+  "en": "Froakie VS Fletchling! Aerial Battle Maneuvers!!",
+  "ar": "فروكي ضد فليتشلينغ! مناورات معركة جوية!!"
+ },
+ "xy004": {
+  "en": "Pikachu and Dedenne! Nuzzle!!",
+  "ar": "بيكاتشو وديديني! احتكاك الخدين!!"
+ },
+ "xy005": {
+  "en": "The Santalune Gym Battle! The Magnificent Vivillon's Dance Battle!!",
+  "ar": "معركة صالة سانتالون! معركة رقص فيفيون الرائعة!!"
+ },
+ "xy006": {
+  "en": "Decisive Battle on the Ice! Pikachu VS Vivillon!!",
+  "ar": "معركة حاسمة على الجليد! بيكاتشو ضد فيفيون!!"
+ },
+ "xy007": {
+  "en": "Leave it to Serena!? The Charging Rhyhorn Race!",
+  "ar": "اتركها لسيرينا!؟ سباق رايهورن المندفع!"
+ },
+ "xy008": {
+  "en": "Pokémon Trimmer and Furfrou!",
+  "ar": "مصفف البوكيمون وفورفرو!"
+ },
+ "xy009": {
+  "en": "Subdue Lumiose Gym! Clemont's Secret!!",
+  "ar": "إخضاع صالة لوميوز! سر كليمونت!!"
+ },
+ "xy010": {
+  "en": "Chespin VS Mega Mega Meowth!!",
+  "ar": "تشيسبين ضد ميغا ميغا مياوث!!"
+ },
+ "xy011": {
+  "en": "Pursuit in the Bamboo Forest! Pancham and Pangoro!!",
+  "ar": "مطاردة في غابة الخيزران! بانشام وبانغورو!!"
+ },
+ "xy013": {
+  "en": "Sylveon VS Froakie! Big Commotion in the Kindergarten!!",
+  "ar": "سيلفيون ضد فروكي! ضجة كبيرة في الروضة!!"
+ },
+ "xy014": {
+  "en": "The Mysterious Rain Shelter! Espurr is Watching!!",
+  "ar": "مأوى المطر الغامض! إسبور يراقب!!"
+ },
+ "xy015": {
+  "en": "Chespin VS Delphox! A Diet Battle!?",
+  "ar": "تشيسبين ضد ديلفوكس! معركة حمية!؟"
+ },
+ "xy016": {
+  "en": "Dedenne is Pichu, Pichu is Dedenne...!?",
+  "ar": "ديديني هو بيتشو، بيتشو هو ديديني...!؟"
+ },
+ "xy017": {
+  "en": "Froakie VS Frogadier! Ninja Battle!!",
+  "ar": "فروكي ضد فروغادير! معركة نينجا!!"
+ },
+ "xy018": {
+  "en": "Wake Up Snorlax! Battle in Parfum Palace!",
+  "ar": "استيقظ يا سنورلاكس! معركة في قصر بارفوم!"
+ },
+ "xy019": {
+  "en": "Madame X's Plot! The Scary Malamar!!",
+  "ar": "مؤامرة مدام إكس! مالامار المخيف!!"
+ },
+ "xy020": {
+  "en": "Battle Chateau Challenge! Viola VS Grant!!",
+  "ar": "تحدي قصر المعركة! فيولا ضد غرانت!!"
+ },
+ "xy021": {
+  "en": "Debut! Serena and Fennekin on Pokévision!!",
+  "ar": "الظهور الأول! سيرينا وفينيكين على بوكيفيجن!!"
+ },
+ "xy022": {
+  "en": "Fish up the Golden Magikarp!!",
+  "ar": "اصطد الماجيكارب الذهبي!!"
+ },
+ "xy023": {
+  "en": "The Bond of the Aurora! Amaura and Aurorus!!",
+  "ar": "رابطة الشفق القطبي! أمورا وأوروروس!!"
+ },
+ "xy024": {
+  "en": "The Undersea Castle! Skrelp and Dragalge!!",
+  "ar": "قلعة أعماق البحر! سكريلب ودراغالجي!!"
+ },
+ "xy025": {
+  "en": "Cyllage Gym Battle! Pikachu VS Tyrunt!!",
+  "ar": "معركة صالة سيلاج! بيكاتشو ضد تايرنت!!"
+ },
+ "xy026": {
+  "en": "Swirlix and Slurpuff!! The Sweet Battle isn't a Piece of Cake!?",
+  "ar": "سويرليكس وسلورباف!! المعركة الحلوة ليست سهلة!؟"
+ },
+ "xy027": {
+  "en": "Flabébé and the Fairy Flower!",
+  "ar": "فلابيبي وزهرة الجنية!"
+ },
+ "xy028": {
+  "en": "Champion Diantha Appears! Mega Gardevoir in the Mist!!",
+  "ar": "ظهور البطلة ديانثا! ميغا غارديفوار في الضباب!!"
+ },
+ "xy029": {
+  "en": "Ta-da! Fake Ash Appears!!",
+  "ar": "تا-دا! ظهور آش المزيف!!"
+ },
+ "xy030": {
+  "en": "Korrina and Lucario! The Secret of Mega Evolution!!",
+  "ar": "كورينا ولوكاريو! سر التطور الميغا!!"
+ },
+ "xy031": {
+  "en": "Lucario VS Blaziken! The Cave of Trials!!",
+  "ar": "لوكاريو ضد بلازيكين! كهف التجارب!!"
+ },
+ "xy032": {
+  "en": "Mega Lucario VS Mega Lucario! The Aura Storm!!",
+  "ar": "ميغا لوكاريو ضد ميغا لوكاريو! عاصفة الهالة!!"
+ },
+ "xy033": {
+  "en": "Hearts Calling to Each Other! To the Other Side of Aura!!",
+  "ar": "قلوب تنادي بعضها! إلى الجانب الآخر من الهالة!!"
+ },
+ "xy034": {
+  "en": "Mega Lucario VS Mega Mawile! The Bonds of Mega Evolution!!",
+  "ar": "ميغا لوكاريو ضد ميغا ماوايل! روابط التطور الميغا!!"
+ },
+ "xy035": {
+  "en": "Champion of the Forest! Hawlucha Appears!!",
+  "ar": "بطل الغابة! ظهور هاولوتشا!!"
+ },
+ "xy036": {
+  "en": "A Sky Battle!? Hawlucha VS Talonflame!!",
+  "ar": "معركة سماوية!؟ هاولوتشا ضد تالون فليم!!"
+ },
+ "xy037": {
+  "en": "Reflection Cave! Mirror World Ash and Satoshi!?",
+  "ar": "كهف الانعكاس! آش عالم المرآة وساتوشي!؟"
+ },
+ "xy038": {
+  "en": "Trevenant of the Crawling Forest!",
+  "ar": "تريفينانت الغابة الزاحفة!"
+ },
+ "xy039": {
+  "en": "Pokémon Summer Camp! Enter the Rival Trio!!",
+  "ar": "مخيم بوكيمون الصيفي! دخول ثلاثي المنافسين!!"
+ },
+ "xy040": {
+  "en": "Serena VS Shauna! Pokévision Showdown!!",
+  "ar": "سيرينا ضد شونا! مواجهة بوكيفيجن!!"
+ },
+ "xy041": {
+  "en": "PokéEnteering! The X in the Mist!",
+  "ar": "بوكي-مغامرة! الإكس في الضباب!"
+ },
+ "xy042": {
+  "en": "Team Battle! Competing for the Hall of Fame!!",
+  "ar": "معركة الفرق! التنافس على قاعة المشاهير!!"
+ },
+ "xy044": {
+  "en": "Shalour Gym Match! Pikachu VS Mega Lucario!!",
+  "ar": "مباراة صالة شالور! بيكاتشو ضد ميغا لوكاريو!!"
+ },
+ "xy045": {
+  "en": "Clemont VS Bonnie!? A Sibling Battle for Meowstic!!",
+  "ar": "كليمونت ضد بوني!؟ معركة أخوة من أجل مياوستيك!!"
+ },
+ "xy047": {
+  "en": "Serena's First Capture!? Pancham VS Fennekin!!",
+  "ar": "أول إمساك لسيرينا!؟ بانشام ضد فينيكين!!"
+ },
+ "xy048": {
+  "en": "Clemont's Campus of Memories! An Electrifying Reunion!!",
+  "ar": "حرم كليمونت للذكريات! لمّ شمل مكهرب!!"
+ },
+ "xy049": {
+  "en": "Dispatch the Lapras Protection Team! Do Your Best, Bonnie!!",
+  "ar": "إرسال فريق حماية لابراس! ابذلي جهدك يا بوني!!"
+ },
+ "xy050": {
+  "en": "Dance, Pancham — Captivate, Fennekin! The Dance for Tomorrow!!",
+  "ar": "ارقص يا بانشام — اسحري يا فينيكين! رقصة الغد!!"
+ },
+ "xy051": {
+  "en": "Hawlucha and Dark Luchabull!",
+  "ar": "هاولوتشا ولوتشابول المظلم!"
+ },
+ "xy052": {
+  "en": "Ninja Arts Showdown! Frogadier VS Barbaracle!!",
+  "ar": "مواجهة فنون النينجا! فروغادير ضد بارباراكل!!"
+ },
+ "xy053": {
+  "en": "Serena's Earnest! The Wild Skiddo Race!!",
+  "ar": "جدّية سيرينا! سباق سكيدو البري!!"
+ },
+ "xy054": {
+  "en": "Malamar VS Inkay! The Bonds that Would Save the World!!",
+  "ar": "مالامار ضد إنكاي! الروابط التي ستنقذ العالم!!"
+ },
+ "xy055": {
+  "en": "The Weakest Dragon!? Goomy Appears!!",
+  "ar": "أضعف تنين!؟ ظهور غومي!!"
+ },
+ "xy056": {
+  "en": "Do Your Best, Dedenne! Do it for Goomy!!",
+  "ar": "ابذل جهدك يا ديديني! افعلها من أجل غومي!!"
+ },
+ "xy057": {
+  "en": "Vanillite Panic! An Ice-Covered Whiteout!!",
+  "ar": "ذعر فانيليت! عاصفة بيضاء مغطاة بالجليد!!"
+ },
+ "xy058": {
+  "en": "Coumarine Gym Battle! Frogadier VS Gogoat!!",
+  "ar": "معركة صالة كومارين! فروغادير ضد غوغوت!!"
+ },
+ "xy059": {
+  "en": "Ash and Serena's First Date!? The Tree of Promises and the Presents!!",
+  "ar": "أول موعد لآش وسيرينا!؟ شجرة الوعود والهدايا!!"
+ },
+ "xy060": {
+  "en": "Aim to be the Kalos Queen! Serena Makes Her Debut!!",
+  "ar": "الهدف ملكة كالوس! ظهور سيرينا الأول!!"
+ },
+ "xy061": {
+  "en": "Decisive Battle in the Badlands! Fight, Goomy!!",
+  "ar": "معركة حاسمة في الأراضي القاحلة! قاتل يا غومي!!"
+ },
+ "xy062": {
+  "en": "Protect the Future of Science! The Electric Labyrinth!!",
+  "ar": "احموا مستقبل العلم! المتاهة الكهربائية!!"
+ },
+ "xy063": {
+  "en": "A Fork in the Path of Indecision!? Jessie and Wobbuffet!!",
+  "ar": "مفترق طريق التردد!؟ جيسي وووبافيت!!"
+ },
+ "xy064": {
+  "en": "Fennekin VS Delphox! A Splendid Performance Battle!!",
+  "ar": "فينيكين ضد ديلفوكس! معركة أداء رائعة!!"
+ },
+ "xy065": {
+  "en": "Wartortle and Raichu Appear! Good Luck Sliggoo!!",
+  "ar": "ظهور وارتورتل ورايتشو! حظًا موفقًا يا سليغو!!"
+ },
+ "xy066": {
+  "en": "The Lumiose City Investigation! Clembot VS Dark Clembot!!",
+  "ar": "تحقيق مدينة لوميوز! كليمبوت ضد كليمبوت المظلم!!"
+ },
+ "xy067": {
+  "en": "Lumiose Gym Battle! Ash VS Clemont!!",
+  "ar": "معركة صالة لوميوز! آش ضد كليمونت!!"
+ },
+ "xy068": {
+  "en": "The Coveted Mega Evolution! Garchomp's Bonds!!",
+  "ar": "التطور الميغا المنشود! روابط غارشومب!!"
+ },
+ "xy069": {
+  "en": "Battle in the Wetlands! Goodra VS Florges!!",
+  "ar": "معركة في الأراضي الرطبة! غودرا ضد فلورجيس!!"
+ },
+ "xy070": {
+  "en": "Conclusion! Goodra, Somewhere Over the Rainbow!!",
+  "ar": "الخاتمة! غودرا، في مكان ما فوق قوس قزح!!"
+ },
+ "xy071": {
+  "en": "The Worst Luck? Bonnie VS Meowth!!",
+  "ar": "أسوأ حظ؟ بوني ضد مياوث!!"
+ },
+ "xy072": {
+  "en": "The Scary House's Hospitality!",
+  "ar": "ضيافة البيت المخيف!"
+ },
+ "xy073": {
+  "en": "Battle at the Fashion Show! Bagon VS Spritzee!!",
+  "ar": "معركة في عرض الأزياء! باغون ضد سبريتزي!!"
+ },
+ "xy074": {
+  "en": "Laverre Gym Battle! The Beautiful Fairy Trap!!",
+  "ar": "معركة صالة لافير! فخ الجنية الجميل!!"
+ },
+ "xy075": {
+  "en": "Three-Match Rival Battle! Towards the Future!!",
+  "ar": "معركة منافسين من ثلاث مباريات! نحو المستقبل!!"
+ },
+ "xy076": {
+  "en": "The Wind, the Egg and Noibat!",
+  "ar": "الريح والبيضة ونويبات!"
+ },
+ "xy077": {
+  "en": "The Pokémon Sky Relay Challenge! Fly, Noibat!!",
+  "ar": "تحدي تتابع بوكيمون السماوي! طر يا نويبات!!"
+ },
+ "xy078": {
+  "en": "Pikachu Becomes a Star!? Its Movie Debut!!",
+  "ar": "بيكاتشو يصبح نجمًا!؟ ظهوره السينمائي الأول!!"
+ },
+ "xy079": {
+  "en": "Fierce Battle in the Poké Ball Factory! Pikachu VS Meowth!!",
+  "ar": "معركة شرسة في مصنع كرات البوكيمون! بيكاتشو ضد مياوث!!"
+ },
+ "xy080": {
+  "en": "Braixen and Pancham!! A Captivating Fiery Performance!!",
+  "ar": "برايكسن وبانشام!! أداء ناري آسِر!!"
+ },
+ "xy081": {
+  "en": "Ash Leaps Through Time! Rotom's Wish!!",
+  "ar": "آش يقفز عبر الزمن! أمنية روتوم!!"
+ },
+ "xy082": {
+  "en": "The Gourgeist Festival! Farewell, Pumpkaboo!?",
+  "ar": "مهرجان غورغايست! وداعًا يا بامبكابو!؟"
+ },
+ "xy083": {
+  "en": "Crossing the Snow Mountains! Mamoswine and Abomasnow!!",
+  "ar": "عبور جبال الثلج! ماموسواين وأبوماسنو!!"
+ },
+ "xy084": {
+  "en": "Chespin! Its First Errand!!",
+  "ar": "تشيسبين! مهمته الأولى!!"
+ },
+ "xy085": {
+  "en": "A Broken Branch and a Broken Heart! Braixen's Strong Feelings!!",
+  "ar": "غصن مكسور وقلب مكسور! مشاعر برايكسن القوية!!"
+ },
+ "xy086": {
+  "en": "Photo Op on Moltres! Snap the Legend!!",
+  "ar": "فرصة تصوير مولتريس! التقط الأسطورة!!"
+ },
+ "xy087": {
+  "en": "Bonnie the Caretaker! The Spoiled Tyrunt!!",
+  "ar": "بوني المربية! تايرنت المدلّل!!"
+ },
+ "xy088": {
+  "en": "Memories of the Train! Clemont and Bunnelby!!",
+  "ar": "ذكريات القطار! كليمونت وبانيلباي!!"
+ },
+ "xy089": {
+  "en": "The Eevee Who is Shy of Strangers!? Capture at the Flower Garden!!",
+  "ar": "الإيفي الخجول من الغرباء!؟ الإمساك في حديقة الزهور!!"
+ },
+ "xy090": {
+  "en": "A Tag Battle is a Friendship Battle! Eevee's First Time in a Fight!!",
+  "ar": "معركة الفريق معركة صداقة! أول قتال لإيفي!!"
+ },
+ "xy091": {
+  "en": "The Happy Dance Comes After the Quiz!? The Anistar Pokémon Showcase Tournament!!",
+  "ar": "رقصة السعادة بعد المسابقة!؟ بطولة عرض بوكيمون أنيستار!!"
+ },
+ "xy092": {
+  "en": "The Crisis in Kalos! The Battle of the Giant Sundial!!",
+  "ar": "الأزمة في كالوس! معركة المزولة الشمسية العملاقة!!"
+ },
+ "xy093": {
+  "en": "The Double Battle in the Anistar Gym! Olympia's Future Sight!",
+  "ar": "المعركة المزدوجة في صالة أنيستار! رؤية أولمبيا المستقبلية!"
+ },
+ "xyz001": {
+  "en": "Z's Explosive Birth! What Lurks in Kalos!!",
+  "ar": "ولادة زد المتفجرة! ما يتربص في كالوس!!"
+ },
+ "xyz002": {
+  "en": "Hot-blooded Quilladin! Squishy is Being Targeted!!",
+  "ar": "كويلادين المتحمس! سكويشي مستهدَف!!"
+ },
+ "xyz003": {
+  "en": "Mega Audino VS Giga Giga Meowth!!",
+  "ar": "ميغا أودينو ضد غيغا غيغا مياوث!!"
+ },
+ "xyz004": {
+  "en": "Litleo and Pyroar! A Fiery Journey!!",
+  "ar": "ليتليو وبايرور! رحلة نارية!!"
+ },
+ "xyz005": {
+  "en": "Pikachu Has Squishy's Dream!",
+  "ar": "بيكاتشو يرى حلم سكويشي!"
+ },
+ "xyz006": {
+  "en": "Welcome to the Ninja Village! The Legend of the Heroic Greninja!!",
+  "ar": "مرحبًا بكم في قرية النينجا! أسطورة غرينينجا البطل!!"
+ },
+ "xyz007": {
+  "en": "Decisive Battle in the Ninja Village! Frogadier VS Bisharp!!",
+  "ar": "معركة حاسمة في قرية النينجا! فروغادير ضد بيشاب!!"
+ },
+ "xyz008": {
+  "en": "Dance, Eevee! Its Pokémon Showcase Debut!!",
+  "ar": "ارقص يا إيفي! ظهوره الأول في عرض بوكيمون!!"
+ },
+ "xyz009": {
+  "en": "Terminus Cave! The Mystery of Z is Set in Motion!!",
+  "ar": "كهف تيرمينوس! لغز زد يتحرك!!"
+ },
+ "xyz010": {
+  "en": "Bonnie and Squishy!",
+  "ar": "بوني وسكويشي!"
+ },
+ "xyz011": {
+  "en": "Noibat and Floette! An Encounter in the Wind!!",
+  "ar": "نويبات وفلوويت! لقاء في الريح!!"
+ },
+ "xyz012": {
+  "en": "Ash and Serena! Catch One at the Dance Party!!",
+  "ar": "آش وسيرينا! امسك واحدًا في حفلة الرقص!!"
+ },
+ "xyz013": {
+  "en": "The Strongest Mega Battle! Greninja VS Mega Charizard!!",
+  "ar": "أقوى معركة ميغا! غرينينجا ضد ميغا تشاريزارد!!"
+ },
+ "xyz014": {
+  "en": "The Explosive Land's Wrath! The Zygarde Capture Operation!!",
+  "ar": "غضب الأرض المتفجر! عملية الإمساك بزايغارد!!"
+ },
+ "xyz015": {
+  "en": "The Chesnaught from the Wilderness! The Tree-planting Robon!!",
+  "ar": "تشيسنوت من البرية! روبون زارع الأشجار!!"
+ },
+ "xyz016": {
+  "en": "The Master Class Trial! What Will You Do, Serena!?",
+  "ar": "محاكمة الفئة الرئيسية! ماذا ستفعلين يا سيرينا!؟"
+ },
+ "xyz017": {
+  "en": "Zapdos and Noivern! The Lightning of Anger!!",
+  "ar": "زابدوس ونويفيرن! برق الغضب!!"
+ },
+ "xyz018": {
+  "en": "Left and Right! The Binacle's Swaying Heart!!",
+  "ar": "يسار ويمين! قلب بايناكل المتمايل!!"
+ },
+ "xyz019": {
+  "en": "The Master Class Begins! A Maidens' Fierce Fight Where Sparks Fly!!",
+  "ar": "بدء الفئة الرئيسية! قتال الفتيات الشرس حيث تتطاير الشرر!!"
+ },
+ "xyz020": {
+  "en": "Aria VS Serena! Open the Door to the Future!!",
+  "ar": "آريا ضد سيرينا! افتحي باب المستقبل!!"
+ },
+ "xyz022": {
+  "en": "Serena Becomes Ash! The Strongest Pikachu Showdown!!",
+  "ar": "سيرينا تصبح آش! مواجهة أقوى بيكاتشو!!"
+ },
+ "xyz023": {
+  "en": "Ash and Alain! Greninja VS Mega Charizard Once Again!!",
+  "ar": "آش وآلان! غرينينجا ضد ميغا تشاريزارد مرة أخرى!!"
+ },
+ "xyz024": {
+  "en": "The Forest's Curse and the White Phantump!",
+  "ar": "لعنة الغابة وفانتومب الأبيض!"
+ },
+ "xyz025": {
+  "en": "Ash VS Champion Diantha! VS Mega Gardevoir!!",
+  "ar": "آش ضد البطلة ديانثا! ضد ميغا غارديفوار!!"
+ },
+ "xyz026": {
+  "en": "Rival Showdown! Ash VS Sawyer!!",
+  "ar": "مواجهة المنافسين! آش ضد سوير!!"
+ },
+ "xyz027": {
+  "en": "Snowbelle Gym Battle! Battlefield of Ice!!",
+  "ar": "معركة صالة سنوبيل! ساحة معركة الجليد!!"
+ },
+ "xyz028": {
+  "en": "The Winding Woods... The Dawn of Evolution!",
+  "ar": "الغابات المتعرجة... فجر التطور!"
+ },
+ "xyz029": {
+  "en": "Ash-Greninja VS Mega Abomasnow! Unleash the Giant Water Shuriken!!",
+  "ar": "آش-غرينينجا ضد ميغا أبوماسنو! أطلق شوريكن الماء العملاق!!"
+ },
+ "xyz030": {
+  "en": "Find Carbink! Goodra and Dedenne!!",
+  "ar": "اعثروا على كاربينك! غودرا وديديني!!"
+ },
+ "xyz031": {
+  "en": "The Explosive Heat at the Mechanical Festival!",
+  "ar": "الحرارة المتفجرة في المهرجان الميكانيكي!"
+ },
+ "xyz032": {
+  "en": "The Kalos League Begins! The Mega Charizard Showdown: X VS Y!!",
+  "ar": "بدء دوري كالوس! مواجهة ميغا تشاريزارد: إكس ضد واي!!"
+ },
+ "xyz033": {
+  "en": "Mega Sceptile VS Raichu! I Received Some Experience Points!!",
+  "ar": "ميغا سيبتايل ضد رايتشو! حصلت على بعض نقاط الخبرة!!"
+ },
+ "xyz034": {
+  "en": "The Semifinal Full Battle! Ash VS Sawyer!!",
+  "ar": "معركة نصف النهائي الكاملة! آش ضد سوير!!"
+ },
+ "xyz035": {
+  "en": "Decisive Rival Battle! Ash-Greninja VS Mega Sceptile!!",
+  "ar": "معركة منافسين حاسمة! آش-غرينينجا ضد ميغا سيبتايل!!"
+ },
+ "xyz036": {
+  "en": "Fierce Fighting at the Kalos League! Gather, All of My Passion!!",
+  "ar": "قتال شرس في دوري كالوس! اجتمع يا كل شغفي!!"
+ },
+ "xyz037": {
+  "en": "The Finals! Ash VS Alain!!",
+  "ar": "النهائي! آش ضد آلان!!"
+ },
+ "xyz038": {
+  "en": "Kalos League Victory! Ash's Ultimate Match!!",
+  "ar": "النصر في دوري كالوس! مباراة آش القصوى!!"
+ },
+ "xyz039": {
+  "en": "Team Flare Attacks! The Zygarde at the Prism Tower!!",
+  "ar": "فريق فلير يهاجم! زايغارد عند برج المنشور!!"
+ },
+ "xyz040": {
+  "en": "The Shocking Zygarde VS Zygarde! The Collapsing World!!",
+  "ar": "زايغارد الصادم ضد زايغارد! العالم المنهار!!"
+ },
+ "xyz041": {
+  "en": "Siege of Lumiose Gym! Clembot Forever!!",
+  "ar": "حصار صالة لوميوز! كليمبوت إلى الأبد!!"
+ },
+ "xyz042": {
+  "en": "The Advancing Giant Rock! The Kalos Line of Defense!!",
+  "ar": "الصخرة العملاقة المتقدمة! خط دفاع كالوس!!"
+ },
+ "xyz043": {
+  "en": "The Zygarde Counterattack! The Final Decisive Battle of Kalos!!",
+  "ar": "هجوم زايغارد المضاد! المعركة الحاسمة الأخيرة في كالوس!!"
+ },
+ "xyz044": {
+  "en": "Starting from Zero! Clemont's Decision!!",
+  "ar": "البدء من الصفر! قرار كليمونت!!"
+ },
+ "xyz045": {
+  "en": "The Last Battle with Ash! Serena's Choice!!",
+  "ar": "المعركة الأخيرة مع آش! اختيار سيرينا!!"
+ },
+ "xyz046": {
+  "en": "Farewell, Ash-Greninja! Xerosic's Counterattack!!",
+  "ar": "وداعًا يا آش-غرينينجا! هجوم زيروسيك المضاد!!"
+ },
+ "xyz047": {
+  "en": "The Endless Zero! Until the Day We Meet Again!!",
+  "ar": "الصفر الذي لا ينتهي! حتى يوم نلتقي مجددًا!!"
+ },
+ "sm001": {
+  "en": "Alola! The First Island, the First Pokémon!!",
+  "ar": "ألولا! الجزيرة الأولى، البوكيمون الأول!!"
+ },
+ "sm002": {
+  "en": "The Guardian Deity Tapu Koko Appears! Challenge, Our Z-Move!!",
+  "ar": "ظهور الإله الحارس تابو كوكو! التحدي، حركتنا زد!!"
+ },
+ "sm003": {
+  "en": "Hello, Roto, I'm the Rotom Pokédex, Roto!",
+  "ar": "مرحبًا روتو، أنا روتوم بوكيديكس، روتو!"
+ },
+ "sm004": {
+  "en": "It's Rowlet! Catching Pokémon in Alola!!",
+  "ar": "إنه راوليت! الإمساك بالبوكيمون في ألولا!!"
+ },
+ "sm005": {
+  "en": "Popplio, Give it Your bALLoon!",
+  "ar": "بوبليو، ابذل جهدك بالبالون!"
+ },
+ "sm006": {
+  "en": "The Zing Zap Togedemaru!",
+  "ar": "توغيديمارو الصاعق!"
+ },
+ "sm007": {
+  "en": "The Vagabond in the Market, Litten!",
+  "ar": "المتشرد في السوق، ليتن!"
+ },
+ "sm008": {
+  "en": "Who'll Be in Charge of the Egg?",
+  "ar": "من سيكون مسؤولًا عن البيضة؟"
+ },
+ "sm009": {
+  "en": "The Totem Pokémon is Gumshoos!",
+  "ar": "بوكيمون الطوطم هو غامشوس!"
+ },
+ "sm010": {
+  "en": "Will the Z-Move Work! Challenge the Grand Trial!!",
+  "ar": "هل ستنجح حركة زد! تحدي المحاكمة الكبرى!!"
+ },
+ "sm011": {
+  "en": "Ash Visits Kiawe!",
+  "ar": "آش يزور كياوي!"
+ },
+ "sm012": {
+  "en": "The Extracurricular Lesson is Mareanie!?",
+  "ar": "الدرس اللامنهجي هو ماريني!؟"
+ },
+ "sm013": {
+  "en": "The Big Alola Pancake Race!",
+  "ar": "سباق فطائر ألولا الكبير!"
+ },
+ "sm014": {
+  "en": "The Crystal of Courage, Lillie and Vulpix!",
+  "ar": "بلورة الشجاعة، ليلي وفولبكس!"
+ },
+ "sm015": {
+  "en": "Clawmark Hill, Rockruff and Lycanroc!!",
+  "ar": "تل علامات المخالب، روكراف ولايكانروك!!"
+ },
+ "sm016": {
+  "en": "A Small Trio on a Big Adventure!",
+  "ar": "ثلاثي صغير في مغامرة كبيرة!"
+ },
+ "sm017": {
+  "en": "Alola Detective Rotom! The Mystery of the Missing Crystal!!",
+  "ar": "المحقق روتوم في ألولا! لغز البلورة المفقودة!!"
+ },
+ "sm018": {
+  "en": "Really!? Mallow's Great Cooking Operation!!",
+  "ar": "حقًا!؟ عملية مالو الكبرى للطبخ!!"
+ },
+ "sm019": {
+  "en": "Intense Electrifying Training! Rematch with Tapu Koko!!",
+  "ar": "تدريب مكهرب مكثف! إعادة المباراة مع تابو كوكو!!"
+ },
+ "sm020": {
+  "en": "Ash and Pikachu, the Promise between Them",
+  "ar": "آش وبيكاتشو، الوعد بينهما"
+ },
+ "sm021": {
+  "en": "Litten, Time to Begin the Journey!",
+  "ar": "ليتن، حان وقت بدء الرحلة!"
+ },
+ "sm022": {
+  "en": "Beware of Shovels!!!",
+  "ar": "احذروا المجارف!!!"
+ },
+ "sm023": {
+  "en": "Shocking! Dugtrio Split Up!?",
+  "ar": "صادم! داغتريو ينقسم!؟"
+ },
+ "sm024": {
+  "en": "Alola! The First Visiting Day!!",
+  "ar": "ألولا! يوم الزيارة الأول!!"
+ },
+ "sm025": {
+  "en": "Fighting for a Crystal! Team Rocket VS Team Skull!!",
+  "ar": "القتال من أجل بلورة! فريق روكيت ضد فريق سكال!!"
+ },
+ "sm026": {
+  "en": "Farewell, Sophocles!",
+  "ar": "وداعًا يا سوفوكليس!"
+ },
+ "sm027": {
+  "en": "Come Forth! Crimson Gaze Lycanroc!!",
+  "ar": "اخرج! لايكانروك ذو النظرة القرمزية!!"
+ },
+ "sm028": {
+  "en": "The Fierce Pokémon Base Match! Aim for a Home Run to Turn the Tide!!",
+  "ar": "مباراة قاعدة البوكيمون الشرسة! الهدف ضربة قاضية لقلب الموازين!!"
+ },
+ "sm029": {
+  "en": "Are You Going to Have a Nap-masyu in the Morelull Forest Too?",
+  "ar": "هل ستأخذ قيلولة في غابة موريلول أيضًا؟"
+ },
+ "sm030": {
+  "en": "Lillie, Take Good Care of Pikachu",
+  "ar": "ليلي، اعتني ببيكاتشو جيدًا"
+ },
+ "sm031": {
+  "en": "Olivia Appears! Laugh and Cry, Island Kahuna!!",
+  "ar": "ظهور أوليفيا! اضحكي وابكي يا كاهونا الجزيرة!!"
+ },
+ "sm032": {
+  "en": "Treasure Found! Stoutland Search!!",
+  "ar": "العثور على كنز! البحث عن ستاوتلاند!!"
+ },
+ "sm033": {
+  "en": "Wishiwashi the Powerhouse, Totem of the Lake!",
+  "ar": "ويشيواشي القوي، طوطم البحيرة!"
+ },
+ "sm034": {
+  "en": "Battle of Fire! Marowak Appears!!",
+  "ar": "معركة النار! ظهور مارواك!!"
+ },
+ "sm035": {
+  "en": "A Beautiful Curry Battle! The Dance of Lurantis!!",
+  "ar": "معركة كاري جميلة! رقصة لورانتيس!!"
+ },
+ "sm036": {
+  "en": "Olivia's Grand Trial! The Hardest Pokémon Match!!",
+  "ar": "المحاكمة الكبرى لأوليفيا! أصعب مباراة بوكيمون!!"
+ },
+ "sm037": {
+  "en": "Rockruff and the Guardian Deity of the Ruins of Life!",
+  "ar": "روكراف وإله أطلال الحياة الحارس!"
+ },
+ "sm038": {
+  "en": "Mimikyu's Disguise!",
+  "ar": "تنكر ميميكيو!"
+ },
+ "sm039": {
+  "en": "Mallow Runs Away from Home and Oranguru!",
+  "ar": "مالو تهرب من المنزل وأورانغورو!"
+ },
+ "sm040": {
+  "en": "Popplio, Brionne, and the Anch-gry Dhelmise!",
+  "ar": "بوبليو وبرايون وديلمايز الغاضب!"
+ },
+ "sm041": {
+  "en": "Dash! Charjabug",
+  "ar": "انطلق! تشارجاباغ"
+ },
+ "sm042": {
+  "en": "Alola at Kanto! Brock and Misty!!",
+  "ar": "ألولا في كانتو! بروك وميستي!!"
+ },
+ "sm043": {
+  "en": "Gym Battle! Z-Move VS Mega Evolution!!",
+  "ar": "معركة الصالة! حركة زد ضد التطور الميغا!!"
+ },
+ "sm044": {
+  "en": "Ash and Nebby! Mysterious Encounter!!",
+  "ar": "آش ونيبي! لقاء غامض!!"
+ },
+ "sm045": {
+  "en": "Nebby Panic! A Sudden Teleport!!",
+  "ar": "ذعر نيبي! انتقال فجائي!!"
+ },
+ "sm046": {
+  "en": "The Shapeshifting Ditto, Find that 'mon!",
+  "ar": "ديتو المتحول، اعثروا على ذلك البوكيمون!"
+ },
+ "sm047": {
+  "en": "Gladion and Silvally! The Mask of Punishment!!",
+  "ar": "غلاديون وسيلفالي! قناع العقاب!!"
+ },
+ "sm048": {
+  "en": "Full Force Pose at the Sleepover!",
+  "ar": "وضعية القوة الكاملة في حفلة المبيت!"
+ },
+ "sm049": {
+  "en": "Lillie and Silvally, the Resurrected Memory",
+  "ar": "ليلي وسيلفالي، الذاكرة المستعادة"
+ },
+ "sm050": {
+  "en": "Faba's Counterattack! The Kidnapped Nebby!!",
+  "ar": "هجوم فابا المضاد! نيبي المخطوف!!"
+ },
+ "sm051": {
+  "en": "Lively Lillie! A Determined Runaway!!",
+  "ar": "ليلي المفعمة بالحيوية! هروب مصمم!!"
+ },
+ "sm052": {
+  "en": "The Altar of the Sunne! Solgaleo Descends!!",
+  "ar": "مذبح الشمس! نزول سولغاليو!!"
+ },
+ "sm053": {
+  "en": "Hurry! The Great Lusamine Rescue Operation!!",
+  "ar": "أسرعوا! عملية إنقاذ لوسامين الكبرى!!"
+ },
+ "sm054": {
+  "en": "Shine, Z-Power Ring! Super Full-Force 10,000,000 Volt Thunderbolt!!",
+  "ar": "تألق يا خاتم قوة زد! صاعقة عشرة ملايين فولت بكامل القوة!!"
+ },
+ "sm055": {
+  "en": "Thank You, Solgaleo! Our Nebby!!",
+  "ar": "شكرًا يا سولغاليو! نيبي خاصتنا!!"
+ },
+ "sm056": {
+  "en": "The Strong Sleeper, Komala's Secret!",
+  "ar": "النائم القوي، سر كومالا!"
+ },
+ "sm057": {
+  "en": "Rotom, Can't Stop the Form Change!",
+  "ar": "روتوم، لا يستطيع إيقاف تغيير الشكل!"
+ },
+ "sm058": {
+  "en": "Don't Cry, Mareanie!",
+  "ar": "لا تبكي يا ماريني!"
+ },
+ "sm059": {
+  "en": "Mallow and Lana, the Bittersweet Memories!",
+  "ar": "مالو ولانا، الذكريات الحلوة المرة!"
+ },
+ "sm060": {
+  "en": "Lillie Soars Through the Air! The Pokémon Sled Jump Games!!",
+  "ar": "ليلي تحلق في الهواء! ألعاب قفز مزلجة البوكيمون!!"
+ },
+ "sm061": {
+  "en": "Set Off! Our Ultra Guardians!!",
+  "ar": "انطلقوا! حراسنا الفائقون!!"
+ },
+ "sm062": {
+  "en": "The Evil Meowth is an Alolan Nyarth!?",
+  "ar": "مياوث الشرير هو نيارث ألولا!؟"
+ },
+ "sm063": {
+  "en": "Blaze, Litten! Overthrow Incineroar!!",
+  "ar": "اشتعل يا ليتن! أطيح بإنسينيرور!!"
+ },
+ "sm064": {
+  "en": "Ash and Passimian! Touchdown of Friendship!!",
+  "ar": "آش وباسيميان! هدف الصداقة!!"
+ },
+ "sm065": {
+  "en": "Ilima and Eevee IliMake Their Entrance!!",
+  "ar": "إليما وإيفي يدخلان!!"
+ },
+ "sm066": {
+  "en": "Smash with Sketch! The Fierce Fighting Poké-Ping Pong!",
+  "ar": "حطم بالرسم! بينغ بونغ البوكيمون القتالي الشرس!"
+ },
+ "sm067": {
+  "en": "Shining Love! Spinning Poipole!!",
+  "ar": "حب مشع! بويبول الدوار!!"
+ },
+ "sm068": {
+  "en": "Work Experience! 24-Hour Pokémon Center!!",
+  "ar": "تجربة عمل! مركز بوكيمون على مدار الساعة!!"
+ },
+ "sm069": {
+  "en": "The Shining Starship Celesteela!",
+  "ar": "السفينة النجمية المشعة سيليستيلا!"
+ },
+ "sm070": {
+  "en": "Protect the Ranch! The Blue Flame's Counterattack!!",
+  "ar": "احموا المزرعة! هجوم اللهب الأزرق المضاد!!"
+ },
+ "sm071": {
+  "en": "Dewpider, Get Lana!",
+  "ar": "ديوبايدر، امسك لانا!"
+ },
+ "sm072": {
+  "en": "Ta-ta-ta-dough! Fire it Up, Mallow's Family!!",
+  "ar": "تا-تا-تا-عجين! أشعلوا الحماس يا عائلة مالو!!"
+ },
+ "sm073": {
+  "en": "Team Rocket's Island Challenge!? Get the Z-Ring!!",
+  "ar": "تحدي جزيرة فريق روكيت!؟ احصلوا على خاتم زد!!"
+ },
+ "sm074": {
+  "en": "The Big Old Thug is an Island Kahuna!?",
+  "ar": "البلطجي العجوز الكبير كاهونا جزيرة!؟"
+ },
+ "sm075": {
+  "en": "Tapu Bulu! Intense Lazy Training!!",
+  "ar": "تابو بولو! تدريب كسول مكثف!!"
+ },
+ "sm076": {
+  "en": "Super Decisive Battle! Pikachu VS Mimikyu!!",
+  "ar": "معركة حاسمة خارقة! بيكاتشو ضد ميميكيو!!"
+ },
+ "sm077": {
+  "en": "Nanu's Grand Trial! Lycanroc Awakens!!",
+  "ar": "المحاكمة الكبرى لنانو! لايكانروك يستيقظ!!"
+ },
+ "sm078": {
+  "en": "Ultra Beast Clash! The Great Crackling Rumble Operation!!",
+  "ar": "صدام الوحوش الفائقة! عملية الهدير الفرقعي الكبرى!!"
+ },
+ "sm079": {
+  "en": "Minior and Poipole, the Promise that Disappeared into the Starry Sky!",
+  "ar": "مينيور وبويبول، الوعد الذي اختفى في سماء النجوم!"
+ },
+ "sm080": {
+  "en": "Sandshrew's Storm! Ice Cave Double Battle!!",
+  "ar": "عاصفة ساندشرو! معركة مزدوجة في كهف الجليد!!"
+ },
+ "sm081": {
+  "en": "Alola's Young Fire! Ash Royal's Birth!!",
+  "ar": "نار ألولا الشابة! ولادة آش رويال!!"
+ },
+ "sm082": {
+  "en": "Dance Dance in Evolution!?",
+  "ar": "ارقص ارقص في التطور!؟"
+ },
+ "sm083": {
+  "en": "Ash Becomes Small",
+  "ar": "آش يصبح صغيرًا"
+ },
+ "sm084": {
+  "en": "The Shape of Family, Poipole's Feelings!",
+  "ar": "شكل العائلة، مشاعر بويبول!"
+ },
+ "sm085": {
+  "en": "Leap and Climb, Stakataka!",
+  "ar": "اقفز وتسلق يا ستاكاتاكا!"
+ },
+ "sm086": {
+  "en": "I Choose Here! Pokémon Hot Spring Paradise!!",
+  "ar": "أختار هنا! جنة ينابيع البوكيمون الساخنة!!"
+ },
+ "sm087": {
+  "en": "A Crisis in Alola! The Darkness that Devours Radiance!!",
+  "ar": "أزمة في ألولا! الظلام الذي يلتهم الإشراق!!"
+ },
+ "sm088": {
+  "en": "Lunala VS UB Black! A Full Moon Battle!!",
+  "ar": "لونالا ضد الوحش الفائق الأسود! معركة البدر الكامل!!"
+ },
+ "sm089": {
+  "en": "The Prism of Light and Darkness - Its Name is Necrozma!",
+  "ar": "منشور النور والظلام - اسمه نيكروزما!"
+ },
+ "sm090": {
+  "en": "Connect to the Future! The Legend of the Blinding One!!",
+  "ar": "الاتصال بالمستقبل! أسطورة المُعمي!!"
+ },
+ "sm091": {
+  "en": "It's a Pikachu Outbreak! The Pikachu Valley!!",
+  "ar": "إنه تفشي بيكاتشو! وادي بيكاتشو!!"
+ },
+ "sm092": {
+  "en": "Kukui's Desperate Situation! Another Masked Royal!!",
+  "ar": "موقف كوكوي اليائس! ملك مقنع آخر!!"
+ },
+ "sm093": {
+  "en": "The Hero Lillier and the Staff of Alola!",
+  "ar": "البطلة ليليير وعصا ألولا!"
+ },
+ "sm094": {
+  "en": "Great Gathering of Ghost Pokémon! Everyone's Haunted House!!",
+  "ar": "تجمع كبير لبوكيمون الأشباح! بيت الجميع المسكون!!"
+ },
+ "sm095": {
+  "en": "Wela Volcano, Graveler, Golem, and the Hikers!",
+  "ar": "بركان ويلا وغرافيلر وغولم والمتنزهون!"
+ },
+ "sm096": {
+  "en": "Team Rocket and Stufful!",
+  "ar": "فريق روكيت وستافول!"
+ },
+ "sm097": {
+  "en": "Dartrix the Artisan!!! Sleeping Rowlet zzz",
+  "ar": "دارتريكس الحرفي!!! راوليت النائم"
+ },
+ "sm098": {
+  "en": "Splitting Up the Combination!? Ash and Rotom",
+  "ar": "انقسام الثنائي!؟ آش وروتوم"
+ },
+ "sm099": {
+  "en": "Eevee, Where Are You Going? To Go Anywhere to Meet Up!",
+  "ar": "إيفي، إلى أين تذهب؟ الذهاب إلى أي مكان للقاء!"
+ },
+ "sm100": {
+  "en": "The Lighting Bolt that Severs the Wind! Its Name is Zeraora!!",
+  "ar": "الصاعقة التي تقطع الريح! اسمها زيراورا!!"
+ },
+ "sm101": {
+  "en": "Fire! The Twin Gigavolt Havoc of Friendship!!",
+  "ar": "أطلقوا! دمار غيغافولت التوأم للصداقة!!"
+ },
+ "sm102": {
+  "en": "Alola at Alola! Brock and Misty!!",
+  "ar": "ألولا في ألولا! بروك وميستي!!"
+ },
+ "sm103": {
+  "en": "A Passionate Heart That Can Smash Even Rock! Olivia and Brock!!",
+  "ar": "قلب شغوف يحطم حتى الصخر! أوليفيا وبروك!!"
+ },
+ "sm104": {
+  "en": "Poni Island Research Project! Search for the Island Kahuna!!",
+  "ar": "مشروع بحث جزيرة بوني! ابحثوا عن كاهونا الجزيرة!!"
+ },
+ "sm105": {
+  "en": "Decisive Lycanroc Battle! Ash VS Gladion!!",
+  "ar": "معركة لايكانروك الحاسمة! آش ضد غلاديون!!"
+ },
+ "sm106": {
+  "en": "We Have a Sea and We Have a Valley! Great Intensive Pokémon Evolution Training!!",
+  "ar": "لدينا بحر ولدينا وادٍ! تدريب مكثف كبير على تطور البوكيمون!!"
+ },
+ "sm107": {
+  "en": "Run Kiawe! Surpass Yourself!!",
+  "ar": "اركض يا كياوي! تجاوز نفسك!!"
+ },
+ "sm108": {
+  "en": "Inside Tapu Fini's Mist",
+  "ar": "داخل ضباب تابو فيني"
+ },
+ "sm109": {
+  "en": "The Birth of an Island Kahuna! Ash's Grand Trial!!",
+  "ar": "ولادة كاهونا جزيرة! المحاكمة الكبرى لآش!!"
+ },
+ "sm110": {
+  "en": "Hole in One at PokéGolf!",
+  "ar": "ضربة واحدة في بوكي-غولف!"
+ },
+ "sm111": {
+  "en": "Arrival in Alola! Dripping Metal Panic!!",
+  "ar": "الوصول إلى ألولا! ذعر المعدن المتقاطر!!"
+ },
+ "sm112": {
+  "en": "Discovering a New Species! Catch Meltan!!",
+  "ar": "اكتشاف نوع جديد! امسكوا ميلتان!!"
+ },
+ "sm113": {
+  "en": "A New Program!? Melody of the Small Magikarp",
+  "ar": "برنامج جديد!؟ لحن الماجيكارب الصغير"
+ },
+ "sm114": {
+  "en": "Beauty and Meowth!",
+  "ar": "الجميلة ومياوث!"
+ },
+ "sm115": {
+  "en": "Emperor of Destruction Guzma!",
+  "ar": "إمبراطور الدمار غوزما!"
+ },
+ "sm116": {
+  "en": "Lillie and the Secret Mechanical Princess!",
+  "ar": "ليلي وأميرة الميكانيكا السرية!"
+ },
+ "sm117": {
+  "en": "Shaymin, Meltan, Sandy! The Lost Explorers!!",
+  "ar": "شايمين وميلتان وساندي! المستكشفون الضائعون!!"
+ },
+ "sm118": {
+  "en": "Aim for the Top Floor! The Explosive Dragon Gym!!",
+  "ar": "الهدف الطابق العلوي! صالة التنين المتفجرة!!"
+ },
+ "sm119": {
+  "en": "Super Fast Vikavolt! The Awakening of Sophocles!!",
+  "ar": "فيكافولت فائق السرعة! يقظة سوفوكليس!!"
+ },
+ "sm120": {
+  "en": "Lana Fishes a Kyogre!?",
+  "ar": "لانا تصطاد كيوغري!؟"
+ },
+ "sm121": {
+  "en": "Mallow's Valiant Effort! The Forest Pokémon Café!!",
+  "ar": "جهد مالو الشجاع! مقهى بوكيمون الغابة!!"
+ },
+ "sm122": {
+  "en": "You're Being Watched! Team Rocket's Alola Forms!!",
+  "ar": "أنتم مراقبون! أشكال ألولا لفريق روكيت!!"
+ },
+ "sm123": {
+  "en": "Master the Z-Move! Kiawe's Fierce Boot Camp!!",
+  "ar": "أتقن حركة زد! معسكر كياوي التدريبي الشرس!!"
+ },
+ "sm124": {
+  "en": "Perfect Sharpness! Kartana has Arrived!!",
+  "ar": "حدة مثالية! وصول كارتانا!!"
+ },
+ "sm125": {
+  "en": "Ash, Encounter Beyond Time!",
+  "ar": "آش، لقاء يتجاوز الزمن!"
+ },
+ "sm126": {
+  "en": "Pikachu's Exciting Expedition!",
+  "ar": "رحلة بيكاتشو المثيرة!"
+ },
+ "sm127": {
+  "en": "Gladion and Lillie! Chasing a Father's Phantom!!",
+  "ar": "غلاديون وليلي! مطاردة شبح الأب!!"
+ },
+ "sm128": {
+  "en": "The Curtain Rises! The Alola Pokémon League!!",
+  "ar": "يرتفع الستار! دوري بوكيمون ألولا!!"
+ },
+ "sm129": {
+  "en": "The Great Fray! Battle Royal 151!!",
+  "ar": "العراك الكبير! المعركة الملكية ١٥١!!"
+ },
+ "sm130": {
+  "en": "Mallow and Lana! Super Full-Force Friendship Battle!!",
+  "ar": "مالو ولانا! معركة صداقة بكامل القوة!!"
+ },
+ "sm131": {
+  "en": "Jessie VS James! Battlefield of Truth and Love!!",
+  "ar": "جيسي ضد جيمس! ساحة معركة الحقيقة والحب!!"
+ },
+ "sm132": {
+  "en": "Overcome Decidueye!",
+  "ar": "تغلب على ديسيديواي!"
+ },
+ "sm133": {
+  "en": "Bird Battle! Brave Bird VS Sky Attack!!",
+  "ar": "معركة الطيور! الطائر الشجاع ضد هجوم السماء!!"
+ },
+ "sm134": {
+  "en": "Everyone's Fully Powered! The Road to the Semifinals!!",
+  "ar": "الجميع بكامل قوتهم! الطريق إلى نصف النهائي!!"
+ },
+ "sm135": {
+  "en": "The Semifinals! Kiawe VS Gladion!!",
+  "ar": "نصف النهائي! كياوي ضد غلاديون!!"
+ },
+ "sm136": {
+  "en": "Rising Fire! There's More Than One Rival!!",
+  "ar": "النار المتصاعدة! هناك أكثر من منافس واحد!!"
+ },
+ "sm137": {
+  "en": "Undefeated Emperor Guzma!",
+  "ar": "الإمبراطور الذي لا يُهزم غوزما!"
+ },
+ "sm138": {
+  "en": "The Finals! The Strongest Rival Showdown!!",
+  "ar": "النهائي! مواجهة أقوى المنافسين!!"
+ },
+ "sm139": {
+  "en": "Birth! The Alola Champion!!",
+  "ar": "الولادة! بطل ألولا!!"
+ },
+ "sm140": {
+  "en": "Guzzlord Invasion! The Great Z-Move Battle!!",
+  "ar": "غزو غازلورد! معركة حركة زد الكبرى!!"
+ },
+ "sm141": {
+  "en": "Final Battle! Ash VS Kukui!!",
+  "ar": "المعركة الأخيرة! آش ضد كوكوي!!"
+ },
+ "sm142": {
+  "en": "Burn! Swell Up!! Full Battle!!!",
+  "ar": "احترق! انتفخ!! معركة كاملة!!!"
+ },
+ "sm143": {
+  "en": "Conclusion! Incineroar VS Torracat!!",
+  "ar": "الخاتمة! إنسينيرور ضد توراكات!!"
+ },
+ "sm144": {
+  "en": "Alola's Strongest Z! Tapu Koko VS Pikachu!!",
+  "ar": "أقوى زد في ألولا! تابو كوكو ضد بيكاتشو!!"
+ },
+ "sm145": {
+  "en": "The Sun, the Moon, and Everyone's Dreams!",
+  "ar": "الشمس والقمر وأحلام الجميع!"
+ },
+ "sm146": {
+  "en": "Thank You, Alola! Respective Departures!!",
+  "ar": "شكرًا يا ألولا! رحيل كلٍّ على حدة!!"
+ },
+ "jn001": {
+  "en": "Pikachu is Born!",
+  "ar": "ولادة بيكاتشو!"
+ },
+ "jn002": {
+  "en": "Ash and Goh, Let's Go by Lugia!",
+  "ar": "آش وغو، لنذهب على لوغيا!"
+ },
+ "jn003": {
+  "en": "Ivysaur, Isn't it Mysterious?",
+  "ar": "آيضدور، أليس غامضًا؟"
+ },
+ "jn004": {
+  "en": "Let's Go to the Galar Region! An Encounter with Scorbunny!!",
+  "ar": "لنذهب إلى منطقة غالار! لقاء مع سكورباني!!"
+ },
+ "jn005": {
+  "en": "Snorlax Became Gigantic!? The Mystery of Dynamax!!",
+  "ar": "سنورلاكس أصبح عملاقًا!؟ لغز دايناماكس!!"
+ },
+ "jn006": {
+  "en": "Catch a Lot of Pokémon! The Path to Mew!!",
+  "ar": "امسك الكثير من البوكيمون! الطريق إلى ميو!!"
+ },
+ "jn007": {
+  "en": "The Hoenn Region, Site of Fierce Fights! The Battle Frontier Challenge!!",
+  "ar": "منطقة هوين، موقع القتالات الشرسة! تحدي حدود المعركة!!"
+ },
+ "jn008": {
+  "en": "Don't Lose, Piplup! The Iceberg Race in the Sinnoh Region!!",
+  "ar": "لا تخسر يا بيبلاب! سباق الجبل الجليدي في منطقة سينوه!!"
+ },
+ "jn009": {
+  "en": "The Promise We Made that Day! The Ho-Oh Legend of the Johto Region!!",
+  "ar": "الوعد الذي قطعناه ذلك اليوم! أسطورة هو-أوه في منطقة جوهتو!!"
+ },
+ "jn010": {
+  "en": "The Dragonite Paradise and Dragonair's Ordeal!",
+  "ar": "جنة دراغونايت ومحنة دراغونير!"
+ },
+ "jn011": {
+  "en": "Chloe, Yamper, and Sometimes Gengar Too",
+  "ar": "كلوي ويامبر، وأحيانًا غينغار أيضًا"
+ },
+ "jn012": {
+  "en": "Dynamax Battle! Leon, The Greatest of Them All!!",
+  "ar": "معركة دايناماكس! ليون، الأعظم بين الجميع!!"
+ },
+ "jn013": {
+  "en": "Ash VS Leon! The Road to the Strongest!!",
+  "ar": "آش ضد ليون! الطريق إلى الأقوى!!"
+ },
+ "jn014": {
+  "en": "First in the Unova Region! The Raid Battle at the Ruins!!",
+  "ar": "الأول في منطقة يونوفا! معركة الغارة عند الأطلال!!"
+ },
+ "jn015": {
+  "en": "Snow Day, Where is Cubone's Bone?",
+  "ar": "يوم الثلج، أين عظمة كيوبون؟"
+ },
+ "jn016": {
+  "en": "Cursed Ash...!",
+  "ar": "آش الملعون...!"
+ },
+ "jn017": {
+  "en": "Scorbunny, Use Your Flaming Kick! Face Tomorrow!!",
+  "ar": "سكورباني، استخدم ركلتك النارية! واجه الغد!!"
+ },
+ "jn018": {
+  "en": "Ash Participates! The World Coronation Series!!",
+  "ar": "آش يشارك! سلسلة التتويج العالمية!!"
+ },
+ "jn019": {
+  "en": "I Am Ditto!",
+  "ar": "أنا ديتو!"
+ },
+ "jn020": {
+  "en": "Go Towards Your Dream! Ash and Goh!!",
+  "ar": "اذهب نحو حلمك! آش وغو!!"
+ },
+ "jn021": {
+  "en": "Convey the Aura! Ash and the Mysterious Egg!!",
+  "ar": "انقل الهالة! آش والبيضة الغامضة!!"
+ },
+ "jn022": {
+  "en": "Goodbye, Raboot!",
+  "ar": "وداعًا يا رابوت!"
+ },
+ "jn023": {
+  "en": "A Massive Panic! Cerise Park!",
+  "ar": "ذعر هائل! حديقة سيريز!"
+ },
+ "jn024": {
+  "en": "Take a Break! Team Rocket!",
+  "ar": "خذوا استراحة! فريق روكيت!"
+ },
+ "jn025": {
+  "en": "A Battle Festival Challenge Exploding With Life! VS Mega Lucario!!",
+  "ar": "تحدي مهرجان معركة ينفجر بالحياة! ضد ميغا لوكاريو!!"
+ },
+ "jn026": {
+  "en": "Jump! Magikarp / Put it On! Slowking",
+  "ar": "اقفز! ماجيكارب — البسه! سلوكينغ"
+ },
+ "jn027": {
+  "en": "Legends of Heroes! Leon's Greatest Battle!!",
+  "ar": "أساطير الأبطال! أعظم معركة لليون!!"
+ },
+ "jn028": {
+  "en": "Sobbing Sobble",
+  "ar": "سوبل الباكي"
+ },
+ "jn029": {
+  "en": "Electrifying Jealousy! Yamper's Feelings",
+  "ar": "غيرة مكهربة! مشاعر يامبر"
+ },
+ "jn030": {
+  "en": "The Reluctant Pikachu and the Exasperated Mr. Mime",
+  "ar": "بيكاتشو المتردد والسيد مايم المنزعج"
+ },
+ "jn031": {
+  "en": "Feebas's Prism Scale",
+  "ar": "قشرة منشور فيباس"
+ },
+ "jn032": {
+  "en": "Celebi: A Timeless Promise",
+  "ar": "سيليبي: وعد خالد"
+ },
+ "jn033": {
+  "en": "Would You Like To Do a Pokémon Trade?",
+  "ar": "هل تريد مبادلة بوكيمون؟"
+ },
+ "jn034": {
+  "en": "The Solitary Fighter Bea! The Threatening Grapploct!!",
+  "ar": "المقاتلة المنعزلة بيا! غرابلوكت المهدد!!"
+ },
+ "jn035": {
+  "en": "Catch Pikachu!!",
+  "ar": "امسكوا بيكاتشو!!"
+ },
+ "jn036": {
+  "en": "Ash and Goh, Crawl Up From the Sand Tomb!",
+  "ar": "آش وغو، ازحفا من مقبرة الرمل!"
+ },
+ "jn037": {
+  "en": "I'm Back, Nice to Meet You, Alola!",
+  "ar": "عدت، سعيد بلقائك يا ألولا!"
+ },
+ "jn038": {
+  "en": "Miracle Restoration, the Fossil Pokémon!",
+  "ar": "ترميم معجزة، بوكيمون الأحافير!"
+ },
+ "jn039": {
+  "en": "Ash VS Bea! Conquer the Octolock!!",
+  "ar": "آش ضد بيا! اقهر قبضة الأخطبوط!!"
+ },
+ "jn040": {
+  "en": "VS Zapdos! A Legendary Raid Battle!!",
+  "ar": "ضد زابدوس! معركة غارة أسطورية!!"
+ },
+ "jn041": {
+  "en": "The Great Pikachu Dubbing Operation! / Half a Marshtomp",
+  "ar": "عملية دبلجة بيكاتشو الكبرى! — نصف مارشتومب"
+ },
+ "jn042": {
+  "en": "Sword & Shield I - \"Slumbering Weald\"",
+  "ar": "السيف والدرع ١ - «الغابة النائمة»"
+ },
+ "jn043": {
+  "en": "Sword & Shield II - \"Darkest Day\"",
+  "ar": "السيف والدرع ٢ - «اليوم الأظلم»"
+ },
+ "jn044": {
+  "en": "Sword & Shield III - \"Eternatus\"",
+  "ar": "السيف والدرع ٣ - «إتيرناتوس»"
+ },
+ "jn045": {
+  "en": "Sword & Shield IV - \"The Ultimate Sword and Shield\"",
+  "ar": "السيف والدرع ٤ - «السيف والدرع الأقصيان»"
+ },
+ "jn046": {
+  "en": "Battle & Catch! The Revival of Mewtwo",
+  "ar": "قاتل وامسك! إحياء ميوتو"
+ },
+ "jn047": {
+  "en": "Pokémon Champion! The Battle of Big Eaters!!",
+  "ar": "بطل البوكيمون! معركة كبار الأكّالين!!"
+ },
+ "jn048": {
+  "en": "A Close Call with Practically Pikachu!",
+  "ar": "نجاة وشيكة مع بيكاتشو تقريبًا!"
+ },
+ "jn049": {
+  "en": "Chloe and the Mysterious, Mysterious Eevee!",
+  "ar": "كلوي والإيفي الغامض الغامض!"
+ },
+ "jn050": {
+  "en": "Galar Fossils! Stick 'Em Together!!",
+  "ar": "أحافير غالار! الصقوها معًا!!"
+ },
+ "jn051": {
+  "en": "Farfetch'd's Great Trials!",
+  "ar": "محن فارفيتشد الكبرى!"
+ },
+ "jn052": {
+  "en": "Agricultural Experience! Where is Diglett!?",
+  "ar": "تجربة زراعية! أين ديغليت!؟"
+ },
+ "jn053": {
+  "en": "Catch the Legend!? Find the Guardian of Water - Suicune!!",
+  "ar": "امسك الأسطورة!؟ اعثر على حارس الماء - سويكون!!"
+ },
+ "jn054": {
+  "en": "Sobble in Possible!",
+  "ar": "سوبل المستحيل!"
+ },
+ "jn055": {
+  "en": "The Tale of You and Glimwood Tangle",
+  "ar": "حكايتك وتشابك غليم وود"
+ },
+ "jn056": {
+  "en": "Wikstrom of Elite Four! The Castle of Chivalry!!",
+  "ar": "ويكستروم من الأربعة النخبة! قلعة الفروسية!!"
+ },
+ "jn057": {
+  "en": "Love is Psyduck",
+  "ar": "الحب هو سايداك"
+ },
+ "jn058": {
+  "en": "Panic! Gulpin Ball!! / Come on, Chewtle - The Turtle Race!",
+  "ar": "ذعر! كرة غولبين!! — هيا يا تشيوتل - سباق السلاحف!"
+ },
+ "jn059": {
+  "en": "The Lost Grookey! Who is the Trainer!?",
+  "ar": "غروكي الضائع! من هو المدرب!؟"
+ },
+ "jn060": {
+  "en": "Aim to Be a Leek Master! Charge with Chivalry!!",
+  "ar": "الهدف سيد الكراث! اهجم بفروسية!!"
+ },
+ "jn061": {
+  "en": "Leave Everything to Us! Plusle and Minun All Service!!",
+  "ar": "اتركوا كل شيء لنا! خدمة بلاسل وماينن الكاملة!!"
+ },
+ "jn062": {
+  "en": "Damp Drizzile",
+  "ar": "دريزايل الرطب"
+ },
+ "jn063": {
+  "en": "Challenge! Pokémon Marine Athletic!!",
+  "ar": "التحدي! ألعاب بوكيمون البحرية!!"
+ },
+ "jn064": {
+  "en": "The Detested Absol",
+  "ar": "أبسول المكروه"
+ },
+ "jn065": {
+  "en": "Dragon Battle! Ash VS Iris!!",
+  "ar": "معركة التنانين! آش ضد آيريس!!"
+ },
+ "jn066": {
+  "en": "Flabébé's White Flower",
+  "ar": "زهرة فلابيبي البيضاء"
+ },
+ "jn067": {
+  "en": "Suspect Pikachu!?",
+  "ar": "المشتبه به بيكاتشو!؟"
+ },
+ "jn068": {
+  "en": "A Rival for Goh!? The Road to Mew!!",
+  "ar": "منافس لغو!؟ الطريق إلى ميو!!"
+ },
+ "jn069": {
+  "en": "Watch Over My First Errand!",
+  "ar": "راقبوا مهمتي الأولى!"
+ },
+ "jn070": {
+  "en": "Please! Catch Morpeko!!",
+  "ar": "من فضلكم! امسكوا موربيكو!!"
+ },
+ "jn071": {
+  "en": "Let's Go! Project Mew!!",
+  "ar": "لنذهب! مشروع ميو!!"
+ },
+ "jn072": {
+  "en": "Shuffle Panic in the Underground Labyrinth!?",
+  "ar": "ذعر الخلط في المتاهة تحت الأرض!؟"
+ },
+ "jn073": {
+  "en": "Captain Pikachu! Advance, Falinks!!",
+  "ar": "القائد بيكاتشو! تقدموا يا فالينكس!!"
+ },
+ "jn074": {
+  "en": "Darkrai - A Midsummer Night's Dream",
+  "ar": "داركراي - حلم ليلة منتصف الصيف"
+ },
+ "jn075": {
+  "en": "Cresselia - A Midsummer Night's Light",
+  "ar": "كريسيليا - نور ليلة منتصف الصيف"
+ },
+ "jn076": {
+  "en": "Full Power! Alola Deserted Island Race!!",
+  "ar": "القوة الكاملة! سباق جزيرة ألولا المهجورة!!"
+ },
+ "jn077": {
+  "en": "Super Electromagnetic Ultra Class Battle!",
+  "ar": "معركة الفئة الفائقة الكهرومغناطيسية الخارقة!"
+ },
+ "jn078": {
+  "en": "The Targeted Cerise Laboratory!",
+  "ar": "مختبر سيريز المستهدَف!"
+ },
+ "jn079": {
+  "en": "Moon and Sun, Chloe and Soleil",
+  "ar": "القمر والشمس، كلوي وسولاي"
+ },
+ "jn080": {
+  "en": "Trial Mission! Volcarona's Golden Scales!!",
+  "ar": "مهمة تجريبية! قشور فولكارونا الذهبية!!"
+ },
+ "jn081": {
+  "en": "Clash!? The Blue Poké Maniacs!",
+  "ar": "صدام!؟ مهووسو البوكيمون الزرق!"
+ },
+ "jn082": {
+  "en": "Alcremie's Sweet Battle!?",
+  "ar": "معركة ألكريمي الحلوة!؟"
+ },
+ "jn083": {
+  "en": "The Cleffa That Became A Star",
+  "ar": "الكليفا الذي أصبح نجمًا"
+ },
+ "jn084": {
+  "en": "Lucarionite! Adventure on Mega Island!!",
+  "ar": "لوكاريونايت! مغامرة في جزيرة ميغا!!"
+ },
+ "jn085": {
+  "en": "Rival Showdown! Ash VS Bea!!",
+  "ar": "مواجهة المنافسين! آش ضد بيا!!"
+ },
+ "jn086": {
+  "en": "Mega Evolution VS Gigantamax",
+  "ar": "التطور الميغا ضد غيغانتاماكس"
+ },
+ "jn087": {
+  "en": "The Ice Queen and Glaceon",
+  "ar": "ملكة الجليد وغلاسيون"
+ },
+ "jn088": {
+  "en": "Trial Mission! The Deep Sea Diver Research Team!!",
+  "ar": "مهمة تجريبية! فريق أبحاث غواصي أعماق البحر!!"
+ },
+ "jn089": {
+  "en": "Dialga & Palkia! The Space-Time Cataclysm!!",
+  "ar": "ديالغا وبالكيا! كارثة الزمكان!!"
+ },
+ "jn090": {
+  "en": "Dialga & Palkia! The Space-Time Showdown!!",
+  "ar": "ديالغا وبالكيا! مواجهة الزمكان!!"
+ },
+ "jn091": {
+  "en": "The Ghost Train Departs...",
+  "ar": "قطار الأشباح يغادر..."
+ },
+ "jn092": {
+  "en": "Gengar Does Its Best! The Road to Gigantamax!!",
+  "ar": "غينغار يبذل قصارى جهده! الطريق إلى غيغانتاماكس!!"
+ },
+ "jn093": {
+  "en": "Your Name is Francois",
+  "ar": "اسمك فرانسوا"
+ },
+ "jn094": {
+  "en": "The Heracross Loss and the Pinsir in Love",
+  "ar": "خسارة هيراكروس وبينسير العاشق"
+ },
+ "jn095": {
+  "en": "Farewell! The Wandering Team Rocket!",
+  "ar": "وداعًا! فريق روكيت المتجول!"
+ },
+ "jn096": {
+  "en": "Reach Out to Space! Ampharos's Light!!",
+  "ar": "امتدوا إلى الفضاء! نور أمفاروس!!"
+ },
+ "jn097": {
+  "en": "Slowking! Curry Encounter!!",
+  "ar": "سلوكينغ! لقاء الكاري!!"
+ },
+ "jn098": {
+  "en": "Pokémon Circus! Flareon and Jolteon!!",
+  "ar": "سيرك البوكيمون! فلاريون وجولتيون!!"
+ },
+ "jn099": {
+  "en": "Marnie of Spikemuth!",
+  "ar": "مارني من سبايكموث!"
+ },
+ "jn100": {
+  "en": "Close Contact! Leon's Special Training!!",
+  "ar": "اتصال وثيق! تدريب ليون الخاص!!"
+ },
+ "jn101": {
+  "en": "One Stick, Thwackey!",
+  "ar": "عصا واحدة يا ثواكي!"
+ },
+ "jn102": {
+  "en": "Trial Mission! A Freezing Raid Battle!!",
+  "ar": "مهمة تجريبية! معركة غارة متجمدة!!"
+ },
+ "jn103": {
+  "en": "Ash and Clemont! Great Friendship Training!!",
+  "ar": "آش وكليمونت! تدريب صداقة عظيم!!"
+ },
+ "jn104": {
+  "en": "Ultra Class! VS Drasna of Elite Four!!",
+  "ar": "الفئة الفائقة! ضد دراسنا من الأربعة النخبة!!"
+ },
+ "jn105": {
+  "en": "Eevee and Sylveon! Encounters and Reunions!!",
+  "ar": "إيفي وسيلفيون! لقاءات ولمّ شمل!!"
+ },
+ "jn106": {
+  "en": "A New Show! Team Rocket's Covert Kingdom Radio!!",
+  "ar": "عرض جديد! إذاعة مملكة فريق روكيت السرية!!"
+ },
+ "jn107": {
+  "en": "Help, Big Brother Yamper!",
+  "ar": "ساعدنا يا أخي الكبير يامبر!"
+ },
+ "jn108": {
+  "en": "Lucario and Greninja! The Aura of Destiny!!",
+  "ar": "لوكاريو وغرينينجا! هالة القدر!!"
+ },
+ "jn109": {
+  "en": "VS Raihan! Battle for Masters Eight!!",
+  "ar": "ضد رايهان! معركة من أجل ثمانية الأساتذة!!"
+ },
+ "jn110": {
+  "en": "The Battle Royale of Betrayal!",
+  "ar": "المعركة الملكية للخيانة!"
+ },
+ "jn111": {
+  "en": "Mohn and Lillie, Tundra Reunion",
+  "ar": "مون وليلي، لمّ شمل التندرا"
+ },
+ "jn112": {
+  "en": "A Triumphant Return! The Alola Champion!!",
+  "ar": "عودة منتصرة! بطل ألولا!!"
+ },
+ "jn113": {
+  "en": "The Last Mission! Catch Regieleki and Regidrago!!",
+  "ar": "المهمة الأخيرة! امسكوا ريجيليكي وريجيدراغو!!"
+ },
+ "jn114": {
+  "en": "Training Battle of Flames! Ash VS Paul!!",
+  "ar": "معركة تدريب اللهب! آش ضد بول!!"
+ },
+ "jn115": {
+  "en": "Opening! Masters Eight Tournament!!",
+  "ar": "الافتتاح! بطولة ثمانية الأساتذة!!"
+ },
+ "jn116": {
+  "en": "Champions' Pride! Lance VS Diantha!!",
+  "ar": "فخر الأبطال! لانس ضد ديانثا!!"
+ },
+ "jn117": {
+  "en": "VS Cynthia! Iris's Road to Dragon Master!!",
+  "ar": "ضد سينثيا! طريق آيريس إلى سيدة التنانين!!"
+ },
+ "jn118": {
+  "en": "Ash Goes into Battle! VS Steven!!",
+  "ar": "آش يدخل المعركة! ضد ستيفن!!"
+ },
+ "jn119": {
+  "en": "Chloe and Eevee - The Miracle of Evolution",
+  "ar": "كلوي وإيفي - معجزة التطور"
+ },
+ "jn120": {
+  "en": "Chloe and Eevee, the Possibilities are Endless!",
+  "ar": "كلوي وإيفي، الاحتمالات لا نهاية لها!"
+ },
+ "jn121": {
+  "en": "The Climax Begins! Ash's Masters Eight Tournament Experience!!",
+  "ar": "بدء الذروة! تجربة آش في بطولة ثمانية الأساتذة!!"
+ },
+ "jn122": {
+  "en": "The Semifinals I: \"Overwhelming Victory\"",
+  "ar": "نصف النهائي ١: «نصر ساحق»"
+ },
+ "jn123": {
+  "en": "The Semifinals II: \"Dazzle\"",
+  "ar": "نصف النهائي ٢: «إبهار»"
+ },
+ "jn124": {
+  "en": "The Semifinals III: \"Valor\"",
+  "ar": "نصف النهائي ٣: «بسالة»"
+ },
+ "jn125": {
+  "en": "The Semifinals IV: \"Impact\"",
+  "ar": "نصف النهائي ٤: «تأثير»"
+ },
+ "jn126": {
+  "en": "GO FOR DREAM! Goh's Road to Mew!!",
+  "ar": "انطلق نحو الحلم! طريق غو إلى ميو!!"
+ },
+ "jn127": {
+  "en": "Goh and Cinderace! The Place of Beginnings!!",
+  "ar": "غو وسيندرايس! مكان البدايات!!"
+ },
+ "jn128": {
+  "en": "Climax! The Night Before the Decisive Battle! Ash VS Leon!!",
+  "ar": "الذروة! الليلة قبل المعركة الحاسمة! آش ضد ليون!!"
+ },
+ "jn129": {
+  "en": "The Finals I: \"Torrent\"",
+  "ar": "النهائي ١: «سيل جارف»"
+ },
+ "jn130": {
+  "en": "The Finals II: \"Toy Around\"",
+  "ar": "النهائي ٢: «العبث»"
+ },
+ "jn131": {
+  "en": "The Finals III: \"The Strongest\"",
+  "ar": "النهائي ٣: «الأقوى»"
+ },
+ "jn132": {
+  "en": "The Finals IV: \"Partner\"",
+  "ar": "النهائي ٤: «الشريك»"
+ },
+ "jn133": {
+  "en": "Project Mew",
+  "ar": "مشروع ميو"
+ },
+ "jn134": {
+  "en": "Seize the Future!",
+  "ar": "اقتنصوا المستقبل!"
+ },
+ "jn135": {
+  "en": "Pokémon! I'm Glad I Got to Meet You!",
+  "ar": "بوكيمون! سعيد أنني التقيت بك!"
+ },
+ "jn136": {
+  "en": "Ash and Goh! Embark on a New Journey!!",
+  "ar": "آش وغو! الانطلاق في رحلة جديدة!!"
+ },
+ "jn137": {
+  "en": "Winds of Beginning! The Eon Road!!",
+  "ar": "رياح البداية! طريق الأيونات!!"
+ },
+ "jn138": {
+  "en": "Ash VS Misty! Seaside One-on-One!!",
+  "ar": "آش ضد ميستي! مواجهة فردية على الشاطئ!!"
+ },
+ "jn139": {
+  "en": "Brock and Cilan and the Forest Witch!",
+  "ar": "بروك وسيلان وساحرة الغابة!"
+ },
+ "jn140": {
+  "en": "Beartic's Sigh!",
+  "ar": "تنهيدة بيرتيك!"
+ },
+ "jn141": {
+  "en": "Burn! The Squirtle Fire Brigade!!",
+  "ar": "احترقوا! فرقة إطفاء سكويرتل!!"
+ },
+ "jn142": {
+  "en": "And We're Looking at the Same Moon!",
+  "ar": "ونحن ننظر إلى القمر نفسه!"
+ },
+ "jn143": {
+  "en": "Riding on Lapras♪",
+  "ar": "ركوب لابراس"
+ },
+ "jn144": {
+  "en": "Banette's Search!",
+  "ar": "بحث بانيت!"
+ },
+ "jn145": {
+  "en": "Team Rocket Strikes Back!",
+  "ar": "فريق روكيت يرد الضربة!"
+ },
+ "jn146": {
+  "en": "Ash and Latios!",
+  "ar": "آش ولاتيوس!"
+ },
+ "jn147": {
+  "en": "The Rainbow and the Pokémon Master!",
+  "ar": "قوس قزح وسيد البوكيمون!"
+ },
+ "hz001": {
+  "en": "The Pendant of Beginning, Part 1",
+  "ar": "قلادة البداية، الجزء ١"
+ },
+ "hz002": {
+  "en": "The Pendant of Beginning, Part 2",
+  "ar": "قلادة البداية، الجزء ٢"
+ },
+ "hz003": {
+  "en": "As Long as I'm With Sprigatito, I'm Sure",
+  "ar": "ما دمت مع سبريغاتيتو، أنا متأكدة"
+ },
+ "hz004": {
+  "en": "A Washed-Ashore Treasure",
+  "ar": "كنز جرفته الأمواج إلى الشاطئ"
+ },
+ "hz005": {
+  "en": "I Found You, Fuecoco",
+  "ar": "وجدتك يا فويكوكو"
+ },
+ "hz006": {
+  "en": "The Ancient Poké Ball",
+  "ar": "كرة البوكيمون القديمة"
+ },
+ "hz007": {
+  "en": "Special Training! Captain Pikachu",
+  "ar": "تدريب خاص! القائد بيكاتشو"
+ },
+ "hz008": {
+  "en": "The Secret of the Unopened Door",
+  "ar": "سر الباب الذي لم يُفتح"
+ },
+ "hz009": {
+  "en": "Arrival in Paldea!",
+  "ar": "الوصول إلى بالديا!"
+ },
+ "hz010": {
+  "en": "With Nemona and Brassius",
+  "ar": "مع نيمونا وبراسيوس"
+ },
+ "hz011": {
+  "en": "Arboliva's Forest",
+  "ar": "غابة أربوليفا"
+ },
+ "hz012": {
+  "en": "The Future I Choose",
+  "ar": "المستقبل الذي أختاره"
+ },
+ "hz013": {
+  "en": "A Sudden Picnic",
+  "ar": "نزهة مفاجئة"
+ },
+ "hz014": {
+  "en": "Fly! Wattrel!!",
+  "ar": "طر يا واتريل!!"
+ },
+ "hz015": {
+  "en": "Someone We Can't See! Whosawhatsit?",
+  "ar": "شخص لا نستطيع رؤيته! من هذا؟"
+ },
+ "hz016": {
+  "en": "As Long as I'm With Quaxly, I Can Do It",
+  "ar": "ما دمت مع كواكسلي، أستطيع فعلها"
+ },
+ "hz017": {
+  "en": "Wattrel and Fuecoco's Secret Big Training!",
+  "ar": "تدريب واتريل وفويكوكو الكبير السري!"
+ },
+ "hz018": {
+  "en": "Flying Pikachu, Soaring High!",
+  "ar": "بيكاتشو الطائر، يحلق عاليًا!"
+ },
+ "hz019": {
+  "en": "Alcremie's Truth",
+  "ar": "حقيقة ألكريمي"
+ },
+ "hz020": {
+  "en": "Kabu's Battle Training",
+  "ar": "تدريب كابو على المعركة"
+ },
+ "hz021": {
+  "en": "The Lonely Hatenna",
+  "ar": "هاتينا الوحيدة"
+ },
+ "hz022": {
+  "en": "Clash! Galar Mine",
+  "ar": "صدام! منجم غالار"
+ },
+ "hz023": {
+  "en": "Burning Galarian Moltres",
+  "ar": "مولتريس غالار المحترق"
+ },
+ "hz024": {
+  "en": "Reunion at the Old Castle",
+  "ar": "لمّ الشمل في القلعة القديمة"
+ },
+ "hz025": {
+  "en": "Rivals in the Dark Night",
+  "ar": "منافسون في الليل المظلم"
+ },
+ "hz026": {
+  "en": "Terapagos's Adventure",
+  "ar": "مغامرة تيراباغوس"
+ },
+ "hz027": {
+  "en": "As Long as I'm With My Friends",
+  "ar": "ما دمت مع أصدقائي"
+ },
+ "hz028": {
+  "en": "The Stolen Treasure",
+  "ar": "الكنز المسروق"
+ },
+ "hz029": {
+  "en": "Orla and the Poké Ball Craftsman",
+  "ar": "أورلا وحرفي كرات البوكيمون"
+ },
+ "hz030": {
+  "en": "The Slipping, Smashing Mystery Pokémon!?",
+  "ar": "البوكيمون الغامض المنزلق المحطم!؟"
+ },
+ "hz031": {
+  "en": "The Singing Voice in the White Mist",
+  "ar": "صوت الغناء في الضباب الأبيض"
+ },
+ "hz032": {
+  "en": "Lapras's Memories of its Companions",
+  "ar": "ذكريات لابراس عن رفاقه"
+ },
+ "hz033": {
+  "en": "The Roaring Black Rayquaza",
+  "ar": "رايكوازا الأسود الهادر"
+ },
+ "hz034": {
+  "en": "Respective Departures",
+  "ar": "رحيل كلٍّ على حدة"
+ },
+ "hz035": {
+  "en": "A Duo in the Wilderness: Friede and Cap",
+  "ar": "ثنائي في البرية: فريدي وكاب"
+ },
+ "hz036": {
+  "en": "Operation Oinkologne Friendship!",
+  "ar": "عملية صداقة أوينكولون!"
+ },
+ "hz037": {
+  "en": "Fuecoco, You're Becoming a Delinquent?!",
+  "ar": "فويكوكو، هل أصبحت جانحًا؟!"
+ },
+ "hz038": {
+  "en": "SOS from Tandemaus?",
+  "ar": "نداء استغاثة من تانديماوس؟"
+ },
+ "hz039": {
+  "en": "Tinkatink and its Special Hammer",
+  "ar": "تينكاتينك ومطرقتها الخاصة"
+ },
+ "hz040": {
+  "en": "Farewell, Sprigatito?",
+  "ar": "وداعًا يا سبريغاتيتو؟"
+ },
+ "hz041": {
+  "en": "Enter the Intense Mom!",
+  "ar": "دخول الأم الشديدة!"
+ },
+ "hz042": {
+  "en": "Transform! The Hero of the Sea, Palafin!",
+  "ar": "تحول! بطل البحر، بالافين!"
+ },
+ "hz043": {
+  "en": "A Letter of Challenge from the Explorers",
+  "ar": "رسالة تحدٍّ من المستكشفين"
+ },
+ "hz044": {
+  "en": "A Plan to Capture Rayquaza",
+  "ar": "خطة للإمساك برايكوازا"
+ },
+ "hz045": {
+  "en": "To a Place Far, Far Away",
+  "ar": "إلى مكان بعيد، بعيد جدًا"
+ },
+ "hz046": {
+  "en": "How Thrilling! Naranja Academy",
+  "ar": "كم هو مثير! أكاديمية نارانخا"
+ },
+ "hz047": {
+  "en": "Liko and Floragato, Put All Your Heart Into It",
+  "ar": "ليكو وفلوراغاتو، ضعا كل قلبكما فيه"
+ },
+ "hz048": {
+  "en": "Shine! The Brilliance of Fire and Art",
+  "ar": "تألق! بريق النار والفن"
+ },
+ "hz049": {
+  "en": "Dot and Nidothing",
+  "ar": "دوت ونيدوثينغ"
+ },
+ "hz050": {
+  "en": "Shine, Terastal! Dance Dance Quaxly!!",
+  "ar": "تألق يا تيراستال! ارقص ارقص يا كواكسلي!!"
+ },
+ "hz051": {
+  "en": "Thorny Floragato!? The Mysterious Flower Pillar",
+  "ar": "فلوراغاتو الشائك!؟ عمود الزهرة الغامض"
+ },
+ "hz052": {
+  "en": "Wattrel, High Wind Warning!",
+  "ar": "واتريل، تحذير رياح عاتية!"
+ },
+ "hz053": {
+  "en": "Hatenna and the Unworldly",
+  "ar": "هاتينا والعالم الآخر"
+ },
+ "hz054": {
+  "en": "The Eternal Blessing",
+  "ar": "البركة الأبدية"
+ },
+ "hz055": {
+  "en": "Showdown! Elite Four of Paldea",
+  "ar": "مواجهة! الأربعة النخبة في بالديا"
+ },
+ "hz056": {
+  "en": "Liko VS Rika! Beyond the Battle",
+  "ar": "ليكو ضد ريكا! ما وراء المعركة"
+ },
+ "hz057": {
+  "en": "A Terapagos I Don't Know",
+  "ar": "تيراباغوس لا أعرفه"
+ },
+ "hz058": {
+  "en": "The Signature Pokémon is Kingambit!?",
+  "ar": "البوكيمون المميز هو كينغامبيت!؟"
+ },
+ "hz059": {
+  "en": "Dance, Quaxly! Blue Medali Steps!!",
+  "ar": "ارقص يا كواكسلي! خطوات ميدالي الزرقاء!!"
+ },
+ "hz060": {
+  "en": "The First Snow! Fue Fue Co!!",
+  "ar": "الثلج الأول! فوي فوي كو!!"
+ },
+ "hz061": {
+  "en": "Let Your Soul Resonate! A Challenge to Ryme",
+  "ar": "دع روحك ترن! تحدٍّ لرايم"
+ },
+ "hz062": {
+  "en": "Me and Fuecoco's Song",
+  "ar": "أغنيتي أنا وفويكوكو"
+ },
+ "hz063": {
+  "en": "Battle of Ice! The Cold-Eyed Grusha",
+  "ar": "معركة الجليد! غروشا بارد العينين"
+ },
+ "hz064": {
+  "en": "Glaseado Mountain, the Creeping Shadow",
+  "ar": "جبل غلاسيادو، الظل الزاحف"
+ },
+ "hz065": {
+  "en": "Liko and Amethio",
+  "ar": "ليكو وأميثيو"
+ },
+ "hz066": {
+  "en": "System Invasion! Crisis at Naranja Academy!!",
+  "ar": "غزو النظام! أزمة في أكاديمية نارانخا!!"
+ },
+ "hz067": {
+  "en": "Shine, Terastal! Liko VS Roy!!",
+  "ar": "تألق يا تيراستال! ليكو ضد روي!!"
+ },
+ "hz068": {
+  "en": "To a New Sky! Brave Olivine!!",
+  "ar": "إلى سماء جديدة! بريف أوليفين!!"
+ },
+ "hz069": {
+  "en": "I'm a Pokémon and You're Me!?",
+  "ar": "أنا بوكيمون وأنت أنا!؟"
+ },
+ "hz070": {
+  "en": "Tinkatink's Hammer Wasn't Made in a Day",
+  "ar": "مطرقة تينكاتينك لم تُصنع في يوم واحد"
+ },
+ "hz071": {
+  "en": "Encounter at the Crystal Pool",
+  "ar": "لقاء عند بركة البلور"
+ },
+ "hz072": {
+  "en": "Pursuit! The Search for Kleavor!!",
+  "ar": "مطاردة! البحث عن كليفور!!"
+ },
+ "hz073": {
+  "en": "The Lone Warrior Kleavor",
+  "ar": "المحارب الوحيد كليفور"
+ },
+ "hz074": {
+  "en": "The Three Explorers",
+  "ar": "المستكشفون الثلاثة"
+ },
+ "hz075": {
+  "en": "The Entrusted Future, the Shine of This World",
+  "ar": "المستقبل الموكول، بريق هذا العالم"
+ },
+ "hz076": {
+  "en": "Wynaut? Wy-Yes!",
+  "ar": "واينوت؟ نعم بالتأكيد!"
+ },
+ "hz077": {
+  "en": "Ludlow Returns Home",
+  "ar": "لودلو يعود إلى المنزل"
+ },
+ "hz078": {
+  "en": "Fierce Fighting Entei! War Cry of Flames!!",
+  "ar": "قتال شرس إنتي! صرخة حرب اللهب!!"
+ },
+ "hz079": {
+  "en": "Over the La Primera",
+  "ar": "تجاوز لا بريميرا"
+ },
+ "hz080": {
+  "en": "Totally Awesome Pokémon in Area Zero?!",
+  "ar": "بوكيمون رائع تمامًا في المنطقة صفر؟!"
+ },
+ "hz081": {
+  "en": "A Great Battle! The Earth-Gouging Fire",
+  "ar": "معركة عظيمة! نار حفر الأرض"
+ },
+ "hz082": {
+  "en": "At the End of the Shining Rainbow",
+  "ar": "في نهاية قوس قزح المشع"
+ },
+ "hz083": {
+  "en": "The Truth Revealed? Amethio's Determination!",
+  "ar": "الحقيقة مكشوفة؟ عزيمة أميثيو!"
+ },
+ "hz084": {
+  "en": "Where Heaven and Earth Meet",
+  "ar": "حيث تلتقي السماء والأرض"
+ },
+ "hz085": {
+  "en": "Arrival! The Paradise of Laqua",
+  "ar": "الوصول! جنة لاكوا"
+ },
+ "hz086": {
+  "en": "The Rising Volt Tacklers VS The Explorers!",
+  "ar": "مهاجمو الفولت الصاعدون ضد المستكشفين!"
+ },
+ "hz087": {
+  "en": "Guidance of the Black Rayquaza",
+  "ar": "إرشاد رايكوازا الأسود"
+ },
+ "hz088": {
+  "en": "Shockwaves from the White Zygarde",
+  "ar": "موجات صادمة من زايغارد الأبيض"
+ },
+ "hz089": {
+  "en": "At the End of the Adventure",
+  "ar": "في نهاية المغامرة"
+ },
+ "hz090": {
+  "en": "Once More, To the Skies, Part 1",
+  "ar": "مرة أخرى، إلى السماء، الجزء ١"
+ },
+ "hz091": {
+  "en": "Once More, To the Skies, Part 2",
+  "ar": "مرة أخرى، إلى السماء، الجزء ٢"
+ },
+ "hz092": {
+  "en": "Follow the Laquium Signs",
+  "ar": "اتبعوا علامات لاكويوم"
+ },
+ "hz093": {
+  "en": "Super-Stans?! A Nidothing Fan Battle!!",
+  "ar": "معجبون خارقون؟! معركة معجبي نيدوثينغ!!"
+ },
+ "hz094": {
+  "en": "The Pokémon Center Lady",
+  "ar": "سيدة مركز البوكيمون"
+ },
+ "hz095": {
+  "en": "The Strong Sphere",
+  "ar": "الكرة القوية"
+ },
+ "hz096": {
+  "en": "Clash! The Team Dragon Rampage",
+  "ar": "صدام! هيجان فريق التنين"
+ },
+ "hz097": {
+  "en": "The Mischievous Stunfisk's Great Smile?",
+  "ar": "ابتسامة ستانضدك المشاغب الكبيرة؟"
+ },
+ "hz098": {
+  "en": "Reunion in Cortondo!",
+  "ar": "لمّ الشمل في كورتوندو!"
+ },
+ "hz099": {
+  "en": "With a Flightless Orla",
+  "ar": "مع أورلا العاجزة عن الطيران"
+ },
+ "hz100": {
+  "en": "We Are the Rising Volt Tacklers!",
+  "ar": "نحن مهاجمو الفولت الصاعدون!"
+ },
+ "hz101": {
+  "en": "Fight! Terastal VS Mega Evolution!!",
+  "ar": "قاتلوا! تيراستال ضد التطور الميغا!!"
+ },
+ "hz102": {
+  "en": "The Knight Encountered in the Ruins",
+  "ar": "الفارس الذي التقيناه في الأطلال"
+ },
+ "hz103": {
+  "en": "Burn, Nidothing Love!",
+  "ar": "احترق يا حب نيدوثينغ!"
+ },
+ "hz104": {
+  "en": "Charcadet's Wish",
+  "ar": "أمنية تشاركاديت"
+ },
+ "hz105": {
+  "en": "Surfing Gholdengo After the Storm",
+  "ar": "غولدينغو راكب الأمواج بعد العاصفة"
+ },
+ "hz106": {
+  "en": "Mega Awesome!? The Unopenable Dusk Ball",
+  "ar": "رائع ميغا!؟ كرة الغسق التي لا تُفتح"
+ },
+ "hz107": {
+  "en": "Two People, As Friends",
+  "ar": "شخصان، كصديقين"
+ },
+ "hz108": {
+  "en": "Diana Comes Back!!!!",
+  "ar": "ديانا تعود!!!!"
+ },
+ "hz109": {
+  "en": "How Tinkatuff Makes the Ultimate Hammer",
+  "ar": "كيف تصنع تينكاتاف المطرقة القصوى"
+ },
+ "hz110": {
+  "en": "The Six Heroes Bare Their Fangs",
+  "ar": "الأبطال الستة يكشفون أنيابهم"
+ },
+ "hz111": {
+  "en": "Get Stronger, Aim Higher",
+  "ar": "ازدد قوة، استهدف الأعلى"
+ },
+ "hz112": {
+  "en": "Roy—Training",
+  "ar": "روي — التدريب"
+ },
+ "hz113": {
+  "en": "Ult—Strongest",
+  "ar": "أولت — الأقوى"
+ },
+ "hz114": {
+  "en": "Mega Evolution—Bonds",
+  "ar": "التطور الميغا — الروابط"
+ },
+ "hz115": {
+  "en": "Tera☆Sparkle! Blueberry Academy",
+  "ar": "تيرا☆تألق! أكاديمية بلو بيري"
+ },
+ "hz116": {
+  "en": "Training Begins! Terarium Dome",
+  "ar": "بدء التدريب! قبة التيراريوم"
+ },
+ "hz117": {
+  "en": "Quiz Time! What is Ult's Training?",
+  "ar": "وقت المسابقة! ما هو تدريب أولت؟"
+ },
+ "hz118": {
+  "en": "Liko and Hattrem - The Bond of Happiness!",
+  "ar": "ليكو وهاتريم - رابطة السعادة!"
+ },
+ "hz119": {
+  "en": "Give it Your All, Crocalor - For the Sake of Tomorrow",
+  "ar": "ابذل كل ما لديك يا كروكالور - من أجل الغد"
+ },
+ "hz120": {
+  "en": "Dot and Penny! Secret Mission",
+  "ar": "دوت وبيني! مهمة سرية"
+ },
+ "hz121": {
+  "en": "The Catcher in the Sky",
+  "ar": "الماسك في السماء"
+ },
+ "hz122": {
+  "en": "Wings of Blazing Heat! Roy VS Friede",
+  "ar": "أجنحة الحرارة المشتعلة! روي ضد فريدي"
+ },
+ "hz123": {
+  "en": "Tremble with Fear! Mochi Mayhem on the Ship",
+  "ar": "ارتجفوا خوفًا! فوضى الموتشي على السفينة"
+ },
+ "hz124": {
+  "en": "Break In! The Explorers' Headquarters",
+  "ar": "اقتحام! مقر المستكشفين"
+ },
+ "hz125": {
+  "en": "Get The Six Heroes Back!",
+  "ar": "استعيدوا الأبطال الستة!"
+ },
+ "hz126": {
+  "en": "A Battle You Can’t Afford to Lose! The Bond That's Put to the Test!!",
+  "ar": "معركة لا يمكنك تحمل خسارتها! الرابطة على المحك!!"
+ },
+ "hz127": {
+  "en": "Hyper Training! Everyone's Respective Feelings",
+  "ar": "تدريب فائق! مشاعر كلٍّ على حدة"
+ },
+ "hz128": {
+  "en": "Step by Step! Dot and Quaxwell!!",
+  "ar": "خطوة بخطوة! دوت وكواكسويل!!"
+ },
+ "hz129": {
+  "en": "The Black Rayquaza, Time for the Showdown",
+  "ar": "رايكوازا الأسود، حان وقت المواجهة"
+ },
+ "hz130": {
+  "en": "Hamber on the Night of the Blood Moon",
+  "ar": "هامبر في ليلة القمر الدموي"
+ },
+ "hz131": {
+  "en": "Come On! Gather Up! Our Fellow Companions",
+  "ar": "هيا! اجتمعوا! رفاقنا"
+ },
+ "hz132": {
+  "en": "The Revenge Match! Lucario's Challenge!!",
+  "ar": "مباراة الانتقام! تحدي لوكاريو!!"
+ },
+ "hz133": {
+  "en": "To the Final Battle",
+  "ar": "إلى المعركة الأخيرة"
+ },
+ "hz134": {
+  "en": "Showdown at the Summit! Mega Evolution!!",
+  "ar": "مواجهة عند القمة! التطور الميغا!!"
+ }
+}
