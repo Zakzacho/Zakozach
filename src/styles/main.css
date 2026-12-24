@@ -2095,14 +2095,16 @@ body[data-view="broadcast"] .programmes-crumb { display:flex; }
 .season-wrap { display: grid; gap: 10px; min-width: 0; }
 .season-wrap > * { min-width: 0; }
 .season-bar {
-    display: flex; gap: 8px; overflow-x: auto; padding: 2px;
-    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    /* Wrap, never scroll: every era + its count stays visible on a
+       phone (a scrollable bar hid the active largest era off-screen). */
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+    gap: 8px; padding: 2px;
 }
 .season-bar::-webkit-scrollbar { display: none; }
 .season-chip {
-    flex: 0 0 auto; padding: 7px 16px; border-radius: 999px;
+    padding: 7px 10px; border-radius: 999px; white-space: nowrap;
     border: 1px solid var(--border); background: linear-gradient(180deg, #20252f, #171b22);
-    color: inherit; font: inherit; font-weight: 600; cursor: pointer;
+    color: inherit; font: inherit; font-size: .94rem; font-weight: 600; cursor: pointer;
     -webkit-tap-highlight-color: transparent;
     transition: border-color .2s ease, background-color .2s ease;
 }
@@ -2111,6 +2113,15 @@ body[data-view="broadcast"] .programmes-crumb { display:flex; }
     background: linear-gradient(145deg, #e52b2b, #bd171f);
     border-color: rgba(255,255,255,.28); color: #fff;
 }
+.season-total {
+    margin: 0; font-size: .92rem; font-weight: 700; color: var(--text-muted, #9aa3af);
+}
+.season-chip-count {
+    display: inline-block; margin-inline-start: 7px; padding: 1px 8px;
+    border-radius: 999px; font-size: .8em; font-weight: 700; line-height: 1.5;
+    background: rgba(240,58,58,.16); color: #ff8a8a; vertical-align: 1px;
+}
+.season-chip.is-active .season-chip-count { background: rgba(255,255,255,.22); color: #fff; }
 .season-chip:focus-visible { outline: 2px solid rgba(240,58,58,.7); outline-offset: 2px; }
 .season-chip:active { box-shadow: 0 0 0 4px rgba(217,35,35,.18); }
 .season-loading { margin: 0; padding: 14px; text-align: center; color: var(--text-muted, #9aa3af); }

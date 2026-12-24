@@ -56,6 +56,7 @@ export default {
  "episodeTitle": "第{{n}}話",
  "seasonLabel": "シーズン{{n}}",
  "seasonSelectorLabel": "シーズンを選択",
+ "eraCount": "{{count}}シリーズ",
  "loadingEpisodes": "エピソードを読み込み中…",
  "episodeSegments": "セグメント {{range}}",
  "episodeUnavailable": "アーカイブにありません",

@@ -56,6 +56,7 @@ export default {
  "episodeTitle": "الحلقة {{n}}",
  "seasonLabel": "الموسم {{n}}",
  "seasonSelectorLabel": "اختيار الموسم",
+ "eraCount": "{{count}} أجيال",
  "loadingEpisodes": "جارٍ تحميل الحلقات…",
  "episodeSegments": "المقاطع {{range}}",
  "episodeUnavailable": "غير متاحة في الأرشيف",

@@ -56,6 +56,7 @@ export default {
  "episodeTitle": "Épisode {{n}}",
  "seasonLabel": "Saison {{n}}",
  "seasonSelectorLabel": "Choisir la saison",
+ "eraCount": "{{count}} ères",
  "loadingEpisodes": "Chargement des épisodes…",
  "episodeSegments": "Segments {{range}}",
  "episodeUnavailable": "Absent de l'archive",

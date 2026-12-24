@@ -413,6 +413,7 @@ export const App = {
             <span class="item-description">${esc(I18n.t(series.descriptionKey))}</span>
             <span class="card-meta">
               <span class="card-badge">${ICONS.episodes}<span>${esc(I18n.t('episodeCount', { count: series.episodeCount ?? series.episodes.length }))}</span></span>
+              ${series.seasons?.length ? `<span class="card-badge"><span>${esc(I18n.t('eraCount', { count: series.seasons.length }))}</span></span>` : ''}
               <span class="card-badge">${ICONS.headphones}<span>${dubCount} ${esc(I18n.t('dubVersions'))}</span></span>
               <span class="card-badge">${ICONS.family}<span>${esc(I18n.t('badgeFamily'))}</span></span>
             </span>
@@ -511,13 +512,20 @@ export const App = {
   async _viewSeasonedSeries(series, seasonN) {
     const grid = document.getElementById('libraryGrid');
     if (!grid) return;
-    const season = seasonN ?? series._season ?? series.seasons[0].n;
+    // Default to the largest era, never the smallest first one: opening
+    // on a partial era (34 of 597) read as "only 34 episodes exist".
+    const largest = series.seasons.reduce((a, s) => ((s.count || 0) > (a.count || 0) ? s : a));
+    const season = seasonN ?? series._season ?? largest.n;
     series._season = season;
     const token = ++this._playToken;
+    const total = series.episodeCount
+      ?? series.seasons.reduce((sum, s) => sum + (s.count || 0), 0);
     const chips = series.seasons.map((s) => `
       <button type="button" class="season-chip${s.n === season ? ' is-active' : ''}"
-        data-season="${s.n}" aria-pressed="${s.n === season}">${esc(s.label ? localText(s.label) : I18n.t('seasonLabel', { n: s.n }))}</button>`).join('');
+        data-season="${s.n}" aria-pressed="${s.n === season}"
+        aria-label="${esc(s.label ? localText(s.label) : I18n.t('seasonLabel', { n: s.n }))} — ${esc(I18n.t('episodeCount', { count: s.count || 0 }))}">${esc(s.label ? localText(s.label) : I18n.t('seasonLabel', { n: s.n }))}<span class="season-chip-count">${s.count || 0}</span></button>`).join('');
     grid.innerHTML = `<div class="season-wrap">
+      <p class="season-total">${esc(I18n.t('episodeCount', { count: total }))} · ${esc(I18n.t('eraCount', { count: series.seasons.length }))}</p>
       <div class="season-bar" role="group" aria-label="${esc(I18n.t('seasonSelectorLabel'))}">${chips}</div>
       <div class="episode-list"><p class="season-loading" role="status">${esc(I18n.t('loadingEpisodes'))}</p></div>
     </div>`;
