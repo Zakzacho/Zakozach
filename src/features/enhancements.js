@@ -243,7 +243,7 @@ export const Enhancements = {
     const favOnly = document.getElementById('favoritesOnly')?.getAttribute('aria-pressed') === 'true';
     const favs = this.favorites();
     let visible = 0;
-    grid.querySelectorAll('.library-item, .episode-row[data-episode]').forEach((card) => {
+    grid.querySelectorAll('.library-item, .episode-row').forEach((card) => {
       const id = card.dataset.episode || card.dataset.series || '';
       const okQuery = matchesQuery(card.dataset.search || card.textContent, query);
       const okFav = !favOnly || favs.has(id) || [...favs].some((f) => f.endsWith(`/${id}`) || f.startsWith(`${id}/`));

@@ -40,12 +40,18 @@ async function showModal(kind) {
 const esc = Utils.escapeHtml;
 // Episodes beyond the first carry no bespoke title keys: their title
 // is the numbered template and their description the segment range.
+const localText = (value) => typeof value === 'object' && value
+  ? (value[I18n.language] ?? value.en ?? Object.values(value)[0] ?? '')
+  : (value ?? '');
 export const epTitle = (ep) => ep.titleKey
   ? I18n.t(ep.titleKey)
-  : I18n.t('episodeTitle', { n: String(ep.n).padStart(2, '0') });
+  : (localText(ep.title) || I18n.t('episodeTitle', { n: String(ep.n).padStart(2, '0') }));
 export const epDesc = (ep) => ep.descriptionKey
   ? I18n.t(ep.descriptionKey)
-  : I18n.t('episodeSegments', { range: ep.segments.join(' + ') });
+  : (localText(ep.description)
+    || (ep.segments ? I18n.t('episodeSegments', { range: ep.segments.join(' + ') })
+      : ep.seasonLabel ? localText(ep.seasonLabel)
+      : ep.season ? I18n.t('seasonLabel', { n: ep.season }) : ''));
 
 export const App = {
   library: LIBRARY,
@@ -121,7 +127,7 @@ export const App = {
     if (route.view === 'video') {
       const series = LIBRARY.series.find((x) => x.id === route.seriesId);
       const ep = series?.episodes.find((x) => x.id === route.episodeId);
-      if (series && ep) { if (route.time > 0) sessionStorage.setItem('darnafull_seek', String(route.time)); this.currentSeries = series; this.playEpisode(ep.id); return true; }
+      if (series && (ep || series.seasons)) { if (route.time > 0) sessionStorage.setItem('darnafull_seek', String(route.time)); this.currentSeries = series; this.playEpisode(route.episodeId); return true; }
     }
     this.renderHome();
     return true;
@@ -393,10 +399,10 @@ export const App = {
     const grid = document.getElementById('libraryGrid');
     if (grid) {
       grid.innerHTML = LIBRARY.series.map((series) => {
-        const dubCount = Math.max(0, ...series.episodes.map((ep) => Object.keys(ep.versions ?? {}).length));
+        const dubCount = series.versionCount ?? Math.max(0, ...series.episodes.map((ep) => Object.keys(ep.versions ?? {}).length));
         const title = esc(I18n.t(series.titleKey));
         return `
-        <button type="button" class="library-item" data-series="${esc(series.id)}" data-search="${title} ${esc(I18n.t(series.descriptionKey))}" aria-label="${title}">
+        <button type="button" class="library-item" data-series="${esc(series.id)}" data-search="${title} ${esc(I18n.t(series.descriptionKey))} ${esc(series.searchText ?? '')}" aria-label="${title}">
           <span class="item-cover" style="--cover:url('${esc(`../../${series.cover}`)}')">
             <img src="${esc(series.cover)}" srcset="${esc(series.cover)} 800w, ${esc(series.coverLarge)} 1280w"
               sizes="(max-width: 768px) calc(100vw - 64px), 760px" width="800" height="450"
@@ -406,7 +412,7 @@ export const App = {
             <span class="item-title">${title}</span>
             <span class="item-description">${esc(I18n.t(series.descriptionKey))}</span>
             <span class="card-meta">
-              <span class="card-badge">${ICONS.episodes}<span>${esc(I18n.t('episodeCount', { count: series.episodes.length }))}</span></span>
+              <span class="card-badge">${ICONS.episodes}<span>${esc(I18n.t('episodeCount', { count: series.episodeCount ?? series.episodes.length }))}</span></span>
               <span class="card-badge">${ICONS.headphones}<span>${dubCount} ${esc(I18n.t('dubVersions'))}</span></span>
               <span class="card-badge">${ICONS.family}<span>${esc(I18n.t('badgeFamily'))}</span></span>
             </span>
@@ -435,6 +441,7 @@ export const App = {
       titleText: I18n.t(series.titleKey),
       subtitleText: I18n.t(series.descriptionKey),
     });
+    if (series.seasons?.length) { this._viewSeasonedSeries(series); return; }
     const grid = document.getElementById('libraryGrid');
     if (grid) {
       // Many episodes: one compact numbered row each (with a muted
@@ -450,7 +457,7 @@ export const App = {
           if (!ep) {
             rows.push(`<div class="episode-row is-missing" aria-disabled="true">
               <span class="episode-num">${num}</span>
-              <span class="episode-row-title">${esc(I18n.t('episodeTitle', { n: num }))}</span>
+              <span class="episode-row-title" dir="auto">${esc(I18n.t('episodeTitle', { n: num }))}</span>
               <span class="episode-row-meta">${esc(I18n.t('episodeUnavailable'))}</span>
             </div>`);
             continue;
@@ -459,7 +466,7 @@ export const App = {
           rows.push(`<button type="button" class="episode-row" data-episode="${esc(ep.id)}"
               data-search="${title} ${esc(epDesc(ep))}" aria-label="${title}">
             <span class="episode-num">${num}</span>
-            <span class="episode-row-title">${title}</span>
+            <span class="episode-row-title" dir="auto">${title}</span>
             <span class="episode-row-meta">${esc(ep.incomplete ? I18n.t('episodeIncomplete') : epDesc(ep))}</span>
             <span class="episode-row-play" aria-hidden="true">${ICONS.play}</span>
           </button>`);
@@ -497,6 +504,56 @@ export const App = {
       ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   },
 
+  // Seasoned series (Pokémon): one slim season-chip row, then the
+  // selected season's episodes load as their own lazy chunk and
+  // render as the same compact rows; search filters the loaded
+  // season by title (all languages) / number via data-search.
+  async _viewSeasonedSeries(series, seasonN) {
+    const grid = document.getElementById('libraryGrid');
+    if (!grid) return;
+    const season = seasonN ?? series._season ?? series.seasons[0].n;
+    series._season = season;
+    const token = ++this._playToken;
+    const chips = series.seasons.map((s) => `
+      <button type="button" class="season-chip${s.n === season ? ' is-active' : ''}"
+        data-season="${s.n}" aria-pressed="${s.n === season}">${esc(s.label ? localText(s.label) : I18n.t('seasonLabel', { n: s.n }))}</button>`).join('');
+    grid.innerHTML = `<div class="season-wrap">
+      <div class="season-bar" role="group" aria-label="${esc(I18n.t('seasonSelectorLabel'))}">${chips}</div>
+      <div class="episode-list"><p class="season-loading" role="status">${esc(I18n.t('loadingEpisodes'))}</p></div>
+    </div>`;
+    grid.querySelectorAll('[data-season]').forEach((el) =>
+      el.addEventListener('click', () => this._viewSeasonedSeries(series, Number(el.dataset.season))));
+    this.currentView = 'series';
+    this._setView('series');
+    let episodes = [];
+    try { episodes = await series.loadSeason(season); }
+    catch (e) { console.error('Season load failed', e); }
+    if (token !== this._playToken || this.currentSeries !== series) return;
+    series.episodes = episodes;
+    const rows = episodes.map((ep) => {
+      const num = String(ep.n).padStart(2, '0');
+      const title = esc(epTitle(ep));
+      if (ep.placeholder) return `<div class="episode-row is-missing" aria-disabled="true"
+          data-search="${esc(ep.searchText ?? title)}">
+        <span class="episode-num">${num}</span>
+        <span class="episode-row-title" dir="auto">${title}</span>
+        <span class="episode-row-meta">${esc(I18n.t('episodeUnavailable'))}</span>
+      </div>`;
+      return `<button type="button" class="episode-row" data-episode="${esc(ep.id)}"
+          data-search="${title} ${esc(ep.searchText ?? '')} ${esc(epDesc(ep))}" aria-label="${title}">
+        <span class="episode-num">${num}</span>
+        <span class="episode-row-title" dir="auto">${title}</span>
+        <span class="episode-row-meta">${esc(epDesc(ep))}</span>
+        <span class="episode-row-play" aria-hidden="true">${ICONS.play}</span>
+      </button>`;
+    }).join('');
+    const list = grid.querySelector('.episode-list');
+    if (list) list.innerHTML = rows;
+    grid.querySelectorAll('[data-episode]').forEach((el) =>
+      el.addEventListener('click', () => this.playEpisode(el.dataset.episode)));
+    Enhancements.refresh();
+  },
+
   _setWatchTexts() {
     const ep = this.currentEpisode;
     if (!ep) return;
@@ -511,8 +568,18 @@ export const App = {
   },
 
   async playEpisode(episodeId) {
-    const episode = this.currentSeries?.episodes.find((e) => e.id === episodeId);
-    if (!episode) return;
+    let episode = this.currentSeries?.episodes.find((e) => e.id === episodeId);
+    if (!episode && this.currentSeries?.seasons) {
+      const season = Number(episodeId.match(/^s(\d+)ep/)?.[1]);
+      if (season) {
+        try {
+          this.currentSeries.episodes = await this.currentSeries.loadSeason(season);
+          this.currentSeries._season = season;
+          episode = this.currentSeries.episodes.find((e) => e.id === episodeId);
+        } catch (e) { console.error('Season load failed', e); }
+      }
+    }
+    if (!episode || episode.placeholder) return;
     const token = ++this._playToken;
     const watch = await loadWatch();
     // Navigated away while the chunk loaded: do not yank the user back.

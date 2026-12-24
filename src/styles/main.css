@@ -1990,7 +1990,7 @@ body[data-view="broadcast"] .programmes-crumb { display:flex; }
 /* Compact episode list (many episodes): one slim numbered row each,
    same dark surface / controlled red identity as the cards. */
 .library-grid:has(> .episode-list) { grid-template-columns: minmax(0, 860px); justify-content: center; }
-.episode-list { display: grid; gap: 8px; }
+.episode-list { display: grid; gap: 8px; min-width: 0; grid-template-columns: minmax(0, 1fr); }
 .episode-row {
     display: flex; align-items: center; gap: 12px; width: 100%;
     padding: 10px 14px; border-radius: 14px; text-align: start;
@@ -2005,7 +2005,7 @@ body[data-view="broadcast"] .programmes-crumb { display:flex; }
     border-radius: 10px; font-weight: 700; font-variant-numeric: tabular-nums;
     background: rgba(217,35,35,.14); color: #ff6b6b;
 }
-.episode-row-title { flex: 1 1 auto; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.episode-row-title { flex: 1 1 auto; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .episode-row-meta { flex: 0 0 auto; color: var(--text-muted, #9aa3af); font-size: .85rem; }
 .episode-row-play { flex: 0 0 auto; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(217,35,35,.16); color: #ff6b6b; }
 .episode-row-play svg { width: 15px; height: 15px; margin-inline-start: 2px; }
@@ -2088,3 +2088,29 @@ body[data-view="broadcast"] .programmes-crumb { display:flex; }
 }
 .player-error { display:flex; align-items:center; gap:10px; padding:10px 14px; border-radius:999px; white-space:nowrap; }
 .player-error.hidden { display:none; }
+
+/* Seasoned series (Pokémon): one slim scrollable season-chip row
+   above the compact episode list — no filler, same red identity. */
+.library-grid:has(> .season-wrap) { grid-template-columns: minmax(0, 860px); justify-content: center; }
+.season-wrap { display: grid; gap: 10px; min-width: 0; }
+.season-wrap > * { min-width: 0; }
+.season-bar {
+    display: flex; gap: 8px; overflow-x: auto; padding: 2px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.season-bar::-webkit-scrollbar { display: none; }
+.season-chip {
+    flex: 0 0 auto; padding: 7px 16px; border-radius: 999px;
+    border: 1px solid var(--border); background: linear-gradient(180deg, #20252f, #171b22);
+    color: inherit; font: inherit; font-weight: 600; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color .2s ease, background-color .2s ease;
+}
+.season-chip:hover { border-color: rgba(240,58,58,.48); }
+.season-chip.is-active {
+    background: linear-gradient(145deg, #e52b2b, #bd171f);
+    border-color: rgba(255,255,255,.28); color: #fff;
+}
+.season-chip:focus-visible { outline: 2px solid rgba(240,58,58,.7); outline-offset: 2px; }
+.season-chip:active { box-shadow: 0 0 0 4px rgba(217,35,35,.18); }
+.season-loading { margin: 0; padding: 14px; text-align: center; color: var(--text-muted, #9aa3af); }
