@@ -37,7 +37,7 @@ export default {
  "statusJapanese": "La version japonaise originale est en cours",
  "statusSubtitleLoading": "Chargement des sous-titres…",
  "statusSubtitleUnavailable": "Les sous-titres ne sont pas disponibles pour cet épisode",
- "originalSeasonSubtitleNote": "Série originale : japonais uniquement pour le moment — aucun sous-titre valide n'est encore disponible dans cette ère (les fichiers de sous-titres de l'épisode 1 sont actuellement mal formés).",
+ "originalSeasonSubtitleNote": "Série originale : japonais uniquement pour le moment — les sous-titres de cette ère ne sont pas encore disponibles sur le site.",
  "appTitle": "Darnafull",
  "justNow": "à l'instant",
  "minutesAgo": "il y a {{count}}m",

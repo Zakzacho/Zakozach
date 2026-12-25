@@ -135,3 +135,26 @@ for (const dir of ['spies', 'ppg']) {
   }
 }
 console.log('broadcast subtitle stability OK');
+
+// Every shipped .vtt must be browser-parseable WebVTT: WEBVTT
+// header, dot timestamps (SRT comma timings load zero cues in a
+// <track> — pokemon-original/ep001 once shipped that way), and
+// at least one cue.
+{
+  const subsRoot = new URL('../subtitles/', import.meta.url);
+  let checked = 0;
+  for (const dir of readdirSync(subsRoot)) {
+    let names = [];
+    try { names = readdirSync(new URL(`${dir}/`, subsRoot)); } catch { continue; }
+    for (const name of names.filter((n) => n.endsWith('.vtt'))) {
+      const text = readFileSync(new URL(`${dir}/${name}`, subsRoot), 'utf8');
+      assert.ok(text.startsWith('WEBVTT'), `${dir}/${name} missing WEBVTT header`);
+      assert.ok(!/\d{2}:\d{2}:\d{2},\d{3}\s+-->/.test(text),
+        `${dir}/${name} has SRT comma timestamps`);
+      assert.ok(parseCues(text).length > 0, `${dir}/${name} has no cues`);
+      checked += 1;
+    }
+  }
+  assert.ok(checked > 1000, `expected 1000+ vtt files, checked ${checked}`);
+  console.log(`all ${checked} vtt files browser-parseable OK`);
+}
