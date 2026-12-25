@@ -158,3 +158,19 @@ console.log('broadcast subtitle stability OK');
   assert.ok(checked > 1000, `expected 1000+ vtt files, checked ${checked}`);
   console.log(`all ${checked} vtt files browser-parseable OK`);
 }
+
+// Pokémon Original ep001 segmentation: the source arrived as 110
+// merged mega-cues (median 10.2s, up to 53s on screen). It is now
+// re-segmented to site norms; keep it that way.
+for (const lang of ['ar', 'en']) {
+  const cues = parseCues(readFileSync(
+    new URL(`../subtitles/pokemon-original/ep001.${lang}.vtt`, import.meta.url), 'utf8'));
+  assert.ok(cues.length > 300, `ep001.${lang} too few cues (${cues.length})`);
+  for (const cue of cues) {
+    assert.ok(cue.end - cue.start <= 6,
+      `ep001.${lang} cue too long on screen (${(cue.end - cue.start).toFixed(1)}s)`);
+    assert.ok(cue.text.replace(/\s+/g, ' ').length <= 52,
+      `ep001.${lang} cue text too long`);
+  }
+}
+console.log('pokemon-original ep001 segmentation OK');
