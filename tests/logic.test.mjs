@@ -4,6 +4,7 @@ import {
   escapeHtml, validateComment, resolvePendingComment, commentFlags,
   parseRoute, buildRoute, formatClock, progressPercent, nameHue, sortComments,
   matchesQuery, dayPhase, houseFillPercent, isSlowConnection,
+  subtitleTrackState, subtitleStatusKey,
 } from '../src/core/logic.js';
 import { PROGRAMMES, MAIN_PROGRAMME } from '../src/data/programmes.js';
 import { LIBRARY } from '../src/data/catalogue.js';
@@ -55,6 +56,27 @@ for (const [lang, resource] of languages) {
   for (const key of ['statusArabic', 'statusEnglish', 'badgeDub']) {
     assert.ok(!/دبلجة|\bdub\b|doublage|吹き替え/i.test(resource.translation[key]),
       `${lang}.${key} mislabels subtitles as a dub: ${resource.translation[key]}`);
+  }
+}
+
+// Honest subtitle status: only a track loaded with cues is 'on'.
+// Zero cues (malformed .vtt) or a load error reads unavailable, and
+// a still-loading track never flashes unavailable.
+assert.equal(subtitleTrackState({ hasSubtitle: false }), 'none');
+assert.equal(subtitleTrackState({ hasSubtitle: true }), 'loading');
+assert.equal(subtitleTrackState({ hasSubtitle: true, loaded: true, cueCount: 0 }), 'unavailable');
+assert.equal(subtitleTrackState({ hasSubtitle: true, error: true }), 'unavailable');
+assert.equal(subtitleTrackState({ hasSubtitle: true, loaded: true, cueCount: 110 }), 'available');
+assert.equal(subtitleStatusKey('japanese', 'none'), 'statusJapanese');
+assert.equal(subtitleStatusKey('english', 'loading'), 'statusSubtitleLoading');
+assert.equal(subtitleStatusKey('arabic', 'loading'), 'statusSubtitleLoading');
+assert.equal(subtitleStatusKey('english', 'unavailable'), 'statusSubtitleUnavailable');
+assert.equal(subtitleStatusKey('arabic', 'unavailable'), 'statusSubtitleUnavailable');
+assert.equal(subtitleStatusKey('english', 'available'), 'statusEnglish');
+assert.equal(subtitleStatusKey('arabic', 'available'), 'statusArabic');
+for (const [lang, resource] of languages) {
+  for (const key of ['statusSubtitleLoading', 'statusSubtitleUnavailable', 'originalSeasonSubtitleNote']) {
+    assert.ok(resource.translation[key]?.length > 0, `${lang}.${key} missing`);
   }
 }
 

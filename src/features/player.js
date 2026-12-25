@@ -1,3 +1,5 @@
+import { subtitleTrackState } from '../core/logic.js';
+
 /**
  * Darnafull's own video player for series episodes.
  * Each language version is a complete direct file (Internet Archive),
@@ -15,6 +17,10 @@ export const DubEngine = {
   _defaultMode: 'japanese',
   _generation: 0,
   _partIndex: 0,
+  _subtitleState: 'none',
+  _subtitleToken: 0,
+  // App hook: (mode, state) => void, state from subtitleTrackState.
+  onSubtitleState: null,
 
   init(versions, poster) {
     this.cleanup();
@@ -401,12 +407,27 @@ export const DubEngine = {
     this._video?.classList.remove('is-43');
   },
 
-  /** Attach the version's subtitle track (e.g. English), if any. */
+  _emitSubtitleState(state) {
+    this._subtitleState = state;
+    this.onSubtitleState?.(this.state.currentMode, state);
+  },
+
+  /** Attach the version's subtitle track (e.g. English), if any.
+   *  The status line only claims subtitles are on once the track
+   *  has loaded with actual cues: a malformed file (SRT comma
+   *  timestamps in a .vtt) loads with zero cues and a failed fetch
+   *  errors, and both must read as unavailable, not enabled. Until
+   *  load/error settles the state is 'loading', never unavailable. */
   _applySubtitle(version) {
     const video = this._video;
     if (!video) return;
+    const token = ++this._subtitleToken;
     video.querySelectorAll('track').forEach((t) => t.remove());
-    if (!version?.subtitle) return;
+    if (!version?.subtitle) {
+      this._emitSubtitleState(subtitleTrackState({ hasSubtitle: false }));
+      return;
+    }
+    this._emitSubtitleState(subtitleTrackState({ hasSubtitle: true }));
     const track = document.createElement('track');
     track.kind = 'subtitles';
     track.src = version.subtitle.src;
@@ -414,22 +435,47 @@ export const DubEngine = {
     track.label = version.subtitle.label ?? 'English';
     track.default = true;
     video.append(track);
-    // Playlist subtitle files carry combined timings across parts;
-    // shift cues by the current part's offset so they line up with
-    // the part file's own clock.
-    const offset = this._partOffset(version, this._partIndex);
-    if (offset > 0) {
-      track.addEventListener('load', () => {
+    const current = () => token === this._subtitleToken && track.isConnected;
+    const show = () => {
+      for (const t of video.textTracks) t.mode = t === track.track ? 'showing' : 'disabled';
+    };
+    track.addEventListener('load', () => {
+      if (!current()) return;
+      // Playlist subtitle files carry combined timings across parts;
+      // shift cues by the current part's offset so they line up with
+      // the part file's own clock.
+      const offset = this._partOffset(version, this._partIndex);
+      if (offset > 0) {
         for (const cue of track.track.cues ?? []) {
           cue.startTime = Math.max(0, cue.startTime - offset);
           cue.endTime = Math.max(cue.startTime, cue.endTime - offset);
         }
-      });
-    }
-    const show = () => {
-      for (const t of video.textTracks) t.mode = t === track.track ? 'showing' : 'disabled';
-    };
-    track.addEventListener('load', show);
+      }
+      show();
+      this._emitSubtitleState(subtitleTrackState({
+        hasSubtitle: true, loaded: true,
+        cueCount: track.track?.cues?.length ?? 0,
+      }));
+    });
+    track.addEventListener('error', () => {
+      if (!current()) return;
+      this._emitSubtitleState(subtitleTrackState({ hasSubtitle: true, error: true }));
+    });
+    // Some browsers settle a track without firing load/error on the
+    // element; if it is still 'loading' after a grace period, fall
+    // back to its readyState (2 = loaded, 3 = error). A track still
+    // genuinely loading stays 'loading' — no premature unavailable.
+    setTimeout(() => {
+      if (!current() || this._subtitleState !== 'loading') return;
+      if (track.readyState === 2) {
+        this._emitSubtitleState(subtitleTrackState({
+          hasSubtitle: true, loaded: true,
+          cueCount: track.track?.cues?.length ?? 0,
+        }));
+      } else if (track.readyState === 3) {
+        this._emitSubtitleState(subtitleTrackState({ hasSubtitle: true, error: true }));
+      }
+    }, 10000);
     show();
   },
 
@@ -514,6 +560,8 @@ export const DubEngine = {
 
   cleanup() {
     this._generation += 1;
+    this._subtitleToken += 1;
+    this._subtitleState = 'none';
     if (this._fsListener) {
       document.removeEventListener('fullscreenchange', this._fsListener);
       this._fsListener = null;

@@ -108,6 +108,27 @@ export function dayPhase(hour) {
 }
 /** How full the house is: broadcast block progress, 0..100. */
 export const houseFillPercent = (offsetSec, durationSec) => progressPercent(offsetSec, durationSec);
+/** Honest subtitle status: a version only counts as subtitled once
+ *  its track actually loaded with cues. A malformed file (e.g. SRT
+ *  comma timestamps inside a .vtt) loads with zero cues, and a
+ *  failed fetch errors — both are 'unavailable', never 'on'. While
+ *  the track is still loading the state stays 'loading' so the UI
+ *  does not flash an unavailable message prematurely. */
+export function subtitleTrackState({ hasSubtitle = false, loaded = false, cueCount = 0, error = false } = {}) {
+  if (!hasSubtitle) return 'none';
+  if (error) return 'unavailable';
+  if (!loaded) return 'loading';
+  return cueCount > 0 ? 'available' : 'unavailable';
+}
+
+/** i18n key for the player status line given mode + track state. */
+export function subtitleStatusKey(mode, state) {
+  if (mode === 'japanese' || state === 'none') return 'statusJapanese';
+  if (state === 'loading') return 'statusSubtitleLoading';
+  if (state === 'unavailable') return 'statusSubtitleUnavailable';
+  return mode === 'arabic' ? 'statusArabic' : 'statusEnglish';
+}
+
 export function isSlowConnection(connection) {
   if (!connection) return false;
   return connection.saveData === true || ['slow-2g', '2g'].includes(connection.effectiveType);

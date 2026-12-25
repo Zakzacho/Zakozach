@@ -4,7 +4,7 @@ import { I18n } from './data/i18n.js';
 import { ICONS, injectIconSprite } from './ui/icons.js';
 import { Utils } from './core/utils.js';
 import { Enhancements } from './features/enhancements.js';
-import { parseRoute, buildRoute, formatClock } from './core/logic.js';
+import { parseRoute, buildRoute, formatClock, subtitleStatusKey } from './core/logic.js';
 // Route features (watch, broadcast, modal) load lazily so the home
 // route stays light and a stale-cache/network failure in any of them
 // can never kill navigation (a static import failure would prevent
@@ -70,6 +70,8 @@ export const App = {
   lastDubMode: localStorage.getItem(STORAGE_KEYS.lastDub) || 'arabic',
   dubSelectorVisible: false,
   dubEngine: null,
+  _statusMode: 'japanese',
+  _subtitleState: 'none',
   comments: null,
   _watchReady: false,
   _playToken: 0,
@@ -533,6 +535,7 @@ export const App = {
     grid.innerHTML = `<div class="season-wrap">
       <p class="season-total">${esc(I18n.t('episodeCount', { count: total }))} · ${esc(I18n.t('eraCount', { count: series.seasons.length }))}</p>
       <div class="season-bar" role="group" aria-label="${esc(I18n.t('seasonSelectorLabel'))}">${chips}</div>
+      ${season === 0 ? `<p class="season-total" role="note">${esc(I18n.t('originalSeasonSubtitleNote'))}</p>` : ''}
       <div class="episode-list"><p class="season-loading" role="status">${esc(I18n.t('loadingEpisodes'))}</p></div>
     </div>`;
     grid.querySelectorAll('[data-season]').forEach((el) =>
@@ -603,6 +606,12 @@ export const App = {
     if (watch && !this._watchReady) {
       this._watchReady = true;
       this.dubEngine = watch.DubEngine;
+      // Player reports the real track state (loading / available /
+      // unavailable); the status line follows it instead of merely
+      // echoing the selected version.
+      this.dubEngine.onSubtitleState = (mode, state) => {
+        if (mode === this._statusMode) this._updateStatusIndicator(mode, state);
+      };
       this.comments = watch.Comments;
       try { watch.Comments.init(() => this.currentView === 'video'); }
       catch (e) { console.error('Comments init failed', e); }
@@ -703,13 +712,20 @@ export const App = {
     this._updateStatusIndicator(activeMode);
   },
 
-  _updateStatusIndicator(mode) {
+  _updateStatusIndicator(mode, subtitleState) {
     const el = document.getElementById('statusText');
     if (!el) return;
-    const keys = { japanese: 'statusJapanese', english: 'statusEnglish', arabic: 'statusArabic' };
+    // No explicit state: keep the known state when re-rendering the
+    // same mode (e.g. interface-language switch); a fresh subtitle
+    // mode starts at 'loading' until the player reports the track.
+    const state = subtitleState
+      ?? (mode === this._statusMode ? this._subtitleState
+        : (this.currentEpisode?.versions?.[mode]?.subtitle ? 'loading' : 'none'));
+    this._statusMode = mode;
+    this._subtitleState = state;
     const icons = { japanese: ICONS.play, english: ICONS.language, arabic: ICONS.volume };
     el.innerHTML = `<span class="status-icon" aria-hidden="true">${icons[mode] ?? icons.japanese}</span> `
-      + esc(I18n.t(keys[mode] ?? keys.japanese));
+      + esc(I18n.t(subtitleStatusKey(mode, state)));
   },
 
   _updateDubToggleUi() {
