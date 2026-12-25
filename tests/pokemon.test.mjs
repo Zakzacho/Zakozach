@@ -57,6 +57,12 @@ for (const s of POKEMON_SEASONS) {
     assert.ok(ep.title?.ar, `${ep.code} missing Arabic title`);
     assert.ok(!/[A-Za-z]/.test(ep.title.ar),
       `${ep.code} Arabic title has Latin: ${ep.title.ar}`);
+    // One hero name (آش, the dominant form) and Western digits,
+    // matching the UI numbering; no Eastern Arabic digits.
+    assert.ok(!/ساتوشي/.test(ep.title.ar),
+      `${ep.code} Arabic title mixes ساتوشي with آش: ${ep.title.ar}`);
+    assert.ok(!/[٠-٩]/.test(ep.title.ar),
+      `${ep.code} Arabic title has Eastern digits: ${ep.title.ar}`);
     assert.ok(ep.seasonLabel?.ar && !/[A-Za-z]/.test(ep.seasonLabel.ar),
       `${ep.code} season label`);
     assert.equal(ep.placeholder, false, ep.code);

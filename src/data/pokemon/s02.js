@@ -749,7 +749,7 @@ export default {
    "code": "xy037",
    "title": {
     "en": "Reflection Cave! Mirror World Ash and Satoshi!?",
-    "ar": "كهف الانعكاس! آش عالم المرآة وساتوشي!؟"
+    "ar": "كهف الانعكاس! آش عالم المرآة وآش الأصلي!؟"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY_037_Reflection_Cave%21_Satoshi_and_Satoshi_Through_the_Looking-Glass%21%5BH264_720P%5D%5B94113BF4%5D.mp4",
    "duration": 1495,
@@ -2555,7 +2555,7 @@ export default {
    "code": "xyz033",
    "title": {
     "en": "Mega Sceptile VS Raichu! I Received Some Experience Points!!",
-    "ar": "ميغا سيبتايل ضد رايتشو! حصلت على بعض نقاط الخبرة!!"
+    "ar": "ميغا سيبتايل ضد رايتشو! اكتسبت نقاط خبرة!!"
    },
    "src": "https://archive.org/download/PocketMonstersFansubs_20181105/%5BPM%5DPocket_Monsters_XY%26Z_033_Mega_Jukain_VS_Raichu%21_I_Received_Some_EXP%21%21%5BH264_720P%5D%5B3FF3BDA8%5D.mp4",
    "duration": 1496,

@@ -875,7 +875,7 @@ export default {
    "code": "jn042",
    "title": {
     "en": "Sword & Shield I - \"Slumbering Weald\"",
-    "ar": "السيف والدرع ١ - «الغابة النائمة»"
+    "ar": "السيف والدرع 1 - «الغابة النائمة»"
    },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_042_%281080p%29_%5B2B8ABC69%5D.mp4",
    "duration": 1475,
@@ -896,7 +896,7 @@ export default {
    "code": "jn043",
    "title": {
     "en": "Sword & Shield II - \"Darkest Day\"",
-    "ar": "السيف والدرع ٢ - «اليوم الأظلم»"
+    "ar": "السيف والدرع 2 - «اليوم الأظلم»"
    },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_043_%281080p%29_%5B992B3B7D%5D.mp4",
    "duration": 1416,
@@ -917,7 +917,7 @@ export default {
    "code": "jn044",
    "title": {
     "en": "Sword & Shield III - \"Eternatus\"",
-    "ar": "السيف والدرع ٣ - «إتيرناتوس»"
+    "ar": "السيف والدرع 3 - «إتيرناتوس»"
    },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_044_%281080p%29_%5BFFAF4E96%5D.mp4",
    "duration": 1416,
@@ -938,7 +938,7 @@ export default {
    "code": "jn045",
    "title": {
     "en": "Sword & Shield IV - \"The Ultimate Sword and Shield\"",
-    "ar": "السيف والدرع ٤ - «السيف والدرع الأقصيان»"
+    "ar": "السيف والدرع 4 - «السيف والدرع الأقصيان»"
    },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_045_%281080p%29_%5BBFBCF6C5%5D.mp4",
    "duration": 1416,
@@ -2555,7 +2555,7 @@ export default {
    "code": "jn122",
    "title": {
     "en": "The Semifinals I: \"Overwhelming Victory\"",
-    "ar": "نصف النهائي ١: «نصر ساحق»"
+    "ar": "نصف النهائي 1: «نصر ساحق»"
    },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_122_%281080p%29_%5B877C383F%5D.mp4",
    "duration": 1416,
@@ -2576,7 +2576,7 @@ export default {
    "code": "jn123",
    "title": {
     "en": "The Semifinals II: \"Dazzle\"",
-    "ar": "نصف النهائي ٢: «إبهار»"
+    "ar": "نصف النهائي 2: «إبهار»"
    },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_123_%281080p%29_%5BE4A012ED%5D.mp4",
    "duration": 1416,
@@ -2597,7 +2597,7 @@ export default {
    "code": "jn124",
    "title": {
     "en": "The Semifinals III: \"Valor\"",
-    "ar": "نصف النهائي ٣: «بسالة»"
+    "ar": "نصف النهائي 3: «بسالة»"
    },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_124_%281080p%29_%5B8553DA58%5D.mp4",
    "duration": 1416,
@@ -2618,7 +2618,7 @@ export default {
    "code": "jn125",
    "title": {
     "en": "The Semifinals IV: \"Impact\"",
-    "ar": "نصف النهائي ٤: «تأثير»"
+    "ar": "نصف النهائي 4: «تأثير»"
    },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_125_%281080p%29_%5B37B6DE19%5D.mp4",
    "duration": 1416,
@@ -2702,7 +2702,7 @@ export default {
    "code": "jn129",
    "title": {
     "en": "The Finals I: \"Torrent\"",
-    "ar": "النهائي ١: «سيل جارف»"
+    "ar": "النهائي 1: «سيل جارف»"
    },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_129_%281080p%29_%5BECE39F4E%5D.mp4",
    "duration": 1416,
@@ -2723,7 +2723,7 @@ export default {
    "code": "jn130",
    "title": {
     "en": "The Finals II: \"Toy Around\"",
-    "ar": "النهائي ٢: «العبث»"
+    "ar": "النهائي 2: «العبث»"
    },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_130_%281080p%29_%5B195EFB58%5D.mp4",
    "duration": 1416,
@@ -2744,7 +2744,7 @@ export default {
    "code": "jn131",
    "title": {
     "en": "The Finals III: \"The Strongest\"",
-    "ar": "النهائي ٣: «الأقوى»"
+    "ar": "النهائي 3: «الأقوى»"
    },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_131_%281080p%29_%5BA7E32972%5D.mp4",
    "duration": 1416,
@@ -2765,7 +2765,7 @@ export default {
    "code": "jn132",
    "title": {
     "en": "The Finals IV: \"Partner\"",
-    "ar": "النهائي ٤: «الشريك»"
+    "ar": "النهائي 4: «الشريك»"
    },
    "src": "https://archive.org/download/FossilBarrier/%5BSome-Stuffs%5D_Pocket_Monsters_%282019%29_132_%281080p%29_%5BE78E236A%5D.mp4",
    "duration": 1416,

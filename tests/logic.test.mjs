@@ -48,6 +48,16 @@ for (const [lang, resource] of languages) {
 }
 
 
+// Version labels must say subtitles, not dubbing: every episode
+// version is the Japanese audio plus a subtitle track (Arabic is
+// machine-translated), in all four interface languages.
+for (const [lang, resource] of languages) {
+  for (const key of ['statusArabic', 'statusEnglish', 'badgeDub']) {
+    assert.ok(!/دبلجة|\bdub\b|doublage|吹き替え/i.test(resource.translation[key]),
+      `${lang}.${key} mislabels subtitles as a dub: ${resource.translation[key]}`);
+  }
+}
+
 // Broadcast schedule: position, wrap-around, now/next, guide.
 const blocks = [
   { title: 'A', url: 'a.mp4', durationSeconds: 100 },

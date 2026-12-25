@@ -81,7 +81,7 @@
  },
  "ag021": {
   "en": "Wurmple VS Kemusso! Which is Which!?",
-  "ar": "ورمبل ضد كيموسو! أيهما أيّ!؟"
+  "ar": "ورمبل ضد ورمبل! أيهما أيّ!؟"
  },
  "ag022": {
   "en": "Steven, Aron, Aggron!",
@@ -161,7 +161,7 @@
  },
  "ag041": {
   "en": "Treecko's New Move!! Bullet Seed Machine Gun in the Watermelon Field!",
-  "ar": "حركة تريكو الجديدة!! رشاش بذور الرصاص في حقل البطيخ!"
+  "ar": "حركة تريكو الجديدة!! وابل بذور الرصاص في حقل البطيخ!"
  },
  "ag042": {
   "en": "Volbeat and Illumise! Dance of Love!",
@@ -181,7 +181,7 @@
  },
  "ag046": {
   "en": "The Winstrate Family! 4 VS 4!!",
-  "ar": "عائلة وينستريت! ٤ ضد ٤!!"
+  "ar": "عائلة وينستريت! 4 ضد 4!!"
  },
  "ag047": {
   "en": "Skitty and Aromatherapy!",
@@ -341,7 +341,7 @@
  },
  "xy037": {
   "en": "Reflection Cave! Mirror World Ash and Satoshi!?",
-  "ar": "كهف الانعكاس! آش عالم المرآة وساتوشي!؟"
+  "ar": "كهف الانعكاس! آش عالم المرآة وآش الأصلي!؟"
  },
  "xy038": {
   "en": "Trevenant of the Crawling Forest!",
@@ -685,7 +685,7 @@
  },
  "xyz033": {
   "en": "Mega Sceptile VS Raichu! I Received Some Experience Points!!",
-  "ar": "ميغا سيبتايل ضد رايتشو! حصلت على بعض نقاط الخبرة!!"
+  "ar": "ميغا سيبتايل ضد رايتشو! اكتسبت نقاط خبرة!!"
  },
  "xyz034": {
   "en": "The Semifinal Full Battle! Ash VS Sawyer!!",
@@ -1257,7 +1257,7 @@
  },
  "sm129": {
   "en": "The Great Fray! Battle Royal 151!!",
-  "ar": "العراك الكبير! المعركة الملكية ١٥١!!"
+  "ar": "العراك الكبير! المعركة الملكية 151!!"
  },
  "sm130": {
   "en": "Mallow and Lana! Super Full-Force Friendship Battle!!",
@@ -1493,19 +1493,19 @@
  },
  "jn042": {
   "en": "Sword & Shield I - \"Slumbering Weald\"",
-  "ar": "السيف والدرع ١ - «الغابة النائمة»"
+  "ar": "السيف والدرع 1 - «الغابة النائمة»"
  },
  "jn043": {
   "en": "Sword & Shield II - \"Darkest Day\"",
-  "ar": "السيف والدرع ٢ - «اليوم الأظلم»"
+  "ar": "السيف والدرع 2 - «اليوم الأظلم»"
  },
  "jn044": {
   "en": "Sword & Shield III - \"Eternatus\"",
-  "ar": "السيف والدرع ٣ - «إتيرناتوس»"
+  "ar": "السيف والدرع 3 - «إتيرناتوس»"
  },
  "jn045": {
   "en": "Sword & Shield IV - \"The Ultimate Sword and Shield\"",
-  "ar": "السيف والدرع ٤ - «السيف والدرع الأقصيان»"
+  "ar": "السيف والدرع 4 - «السيف والدرع الأقصيان»"
  },
  "jn046": {
   "en": "Battle & Catch! The Revival of Mewtwo",
@@ -1813,19 +1813,19 @@
  },
  "jn122": {
   "en": "The Semifinals I: \"Overwhelming Victory\"",
-  "ar": "نصف النهائي ١: «نصر ساحق»"
+  "ar": "نصف النهائي 1: «نصر ساحق»"
  },
  "jn123": {
   "en": "The Semifinals II: \"Dazzle\"",
-  "ar": "نصف النهائي ٢: «إبهار»"
+  "ar": "نصف النهائي 2: «إبهار»"
  },
  "jn124": {
   "en": "The Semifinals III: \"Valor\"",
-  "ar": "نصف النهائي ٣: «بسالة»"
+  "ar": "نصف النهائي 3: «بسالة»"
  },
  "jn125": {
   "en": "The Semifinals IV: \"Impact\"",
-  "ar": "نصف النهائي ٤: «تأثير»"
+  "ar": "نصف النهائي 4: «تأثير»"
  },
  "jn126": {
   "en": "GO FOR DREAM! Goh's Road to Mew!!",
@@ -1841,19 +1841,19 @@
  },
  "jn129": {
   "en": "The Finals I: \"Torrent\"",
-  "ar": "النهائي ١: «سيل جارف»"
+  "ar": "النهائي 1: «سيل جارف»"
  },
  "jn130": {
   "en": "The Finals II: \"Toy Around\"",
-  "ar": "النهائي ٢: «العبث»"
+  "ar": "النهائي 2: «العبث»"
  },
  "jn131": {
   "en": "The Finals III: \"The Strongest\"",
-  "ar": "النهائي ٣: «الأقوى»"
+  "ar": "النهائي 3: «الأقوى»"
  },
  "jn132": {
   "en": "The Finals IV: \"Partner\"",
-  "ar": "النهائي ٤: «الشريك»"
+  "ar": "النهائي 4: «الشريك»"
  },
  "jn133": {
   "en": "Project Mew",
@@ -1917,11 +1917,11 @@
  },
  "hz001": {
   "en": "The Pendant of Beginning, Part 1",
-  "ar": "قلادة البداية، الجزء ١"
+  "ar": "قلادة البداية، الجزء 1"
  },
  "hz002": {
   "en": "The Pendant of Beginning, Part 2",
-  "ar": "قلادة البداية، الجزء ٢"
+  "ar": "قلادة البداية، الجزء 2"
  },
  "hz003": {
   "en": "As Long as I'm With Sprigatito, I'm Sure",
@@ -2273,11 +2273,11 @@
  },
  "hz090": {
   "en": "Once More, To the Skies, Part 1",
-  "ar": "مرة أخرى، إلى السماء، الجزء ١"
+  "ar": "مرة أخرى، إلى السماء، الجزء 1"
  },
  "hz091": {
   "en": "Once More, To the Skies, Part 2",
-  "ar": "مرة أخرى، إلى السماء، الجزء ٢"
+  "ar": "مرة أخرى، إلى السماء، الجزء 2"
  },
  "hz092": {
   "en": "Follow the Laquium Signs",

@@ -14,7 +14,7 @@ export default {
    "code": "hz001",
    "title": {
     "en": "The Pendant of Beginning, Part 1",
-    "ar": "قلادة البداية، الجزء ١"
+    "ar": "قلادة البداية، الجزء 1"
    },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-liko-and-roy-set-off/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20001%20%281080p%29%20%5BBA1A573D%5D.mp4",
    "duration": 1471,
@@ -35,7 +35,7 @@ export default {
    "code": "hz002",
    "title": {
     "en": "The Pendant of Beginning, Part 2",
-    "ar": "قلادة البداية، الجزء ٢"
+    "ar": "قلادة البداية، الجزء 2"
    },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-liko-and-roy-set-off/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20002%20%281080p%29%20%5BC5CEA0C8%5D.mp4",
    "duration": 1471,
@@ -1883,7 +1883,7 @@ export default {
    "code": "hz090",
    "title": {
     "en": "Once More, To the Skies, Part 1",
-    "ar": "مرة أخرى، إلى السماء، الجزء ١"
+    "ar": "مرة أخرى، إلى السماء، الجزء 1"
    },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-mega-voltage/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20090%20%281080p%29%20%5B73336819%5D.mp4",
    "duration": 1471,
@@ -1904,7 +1904,7 @@ export default {
    "code": "hz091",
    "title": {
     "en": "Once More, To the Skies, Part 2",
-    "ar": "مرة أخرى، إلى السماء، الجزء ٢"
+    "ar": "مرة أخرى، إلى السماء، الجزء 2"
    },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-2023-mega-voltage/%5BSome-Stuffs%5D%20Pocket%20Monsters%20%282023%29%20091%20%281080p%29%20%5BC37F22E0%5D.mp4",
    "duration": 1471,

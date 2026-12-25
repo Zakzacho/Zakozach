@@ -2702,7 +2702,7 @@ export default {
    "code": "sm129",
    "title": {
     "en": "The Great Fray! Battle Royal 151!!",
-    "ar": "العراك الكبير! المعركة الملكية ١٥١!!"
+    "ar": "العراك الكبير! المعركة الملكية 151!!"
    },
    "src": "https://archive.org/download/some-stuffs-pocket-monsters-sun-moon-001-alola-the-first-island-the-first-pokemon/%5BSome-Stuffs%5D_Pocket_Monsters_Sun_%26_Moon_129_The%20Great%20Fray%21%20Battle%20Royal%20151%21%21.mp4",
    "duration": 1475,

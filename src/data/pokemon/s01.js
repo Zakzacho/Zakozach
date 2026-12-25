@@ -434,7 +434,7 @@ export default {
    "code": "ag021",
    "title": {
     "en": "Wurmple VS Kemusso! Which is Which!?",
-    "ar": "ورمبل ضد كيموسو! أيهما أيّ!؟"
+    "ar": "ورمبل ضد ورمبل! أيهما أيّ!؟"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_297_-_AG021_-_Kemusso_VS_Kemusso!_Dotchi_ga_dotchi!%5B98979FD8%5D.mp4",
    "duration": 1475,
@@ -854,7 +854,7 @@ export default {
    "code": "ag041",
    "title": {
     "en": "Treecko's New Move!! Bullet Seed Machine Gun in the Watermelon Field!",
-    "ar": "حركة تريكو الجديدة!! رشاش بذور الرصاص في حقل البطيخ!"
+    "ar": "حركة تريكو الجديدة!! وابل بذور الرصاص في حقل البطيخ!"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_317_-_AG041_-_Kimori_no_shin_waza!!_Suika_hatena_no_Tane_Mashin_Gan!!%5BDA1703E6%5D.mp4",
    "duration": 1475,
@@ -959,7 +959,7 @@ export default {
    "code": "ag046",
    "title": {
     "en": "The Winstrate Family! 4 VS 4!!",
-    "ar": "عائلة وينستريت! ٤ ضد ٤!!"
+    "ar": "عائلة وينستريت! 4 ضد 4!!"
    },
    "src": "https://archive.org/download/stitchix-pokemon-pocket-monsters-advanced-generation-ag-001-193-raw/Pocket_Monsters_-_322_-_AG046_-_Kachinuki_Famirii!_4_VS_4_!!%5BAC303A14%5D.mp4",
    "duration": 1475,

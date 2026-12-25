@@ -49,10 +49,13 @@ const localText = (value) => typeof value === 'object' && value
 export const epTitle = (ep) => ep.titleKey
   ? I18n.t(ep.titleKey)
   : (localText(ep.title) || I18n.t('episodeTitle', { n: String(ep.n).padStart(2, '0') }));
+// Segment ranges are wrapped in a bidi isolate (LRI…PDI) so
+// "4 + 5 + 6" keeps its logical order inside RTL Arabic text
+// instead of rendering reversed as "6 + 5 + 4".
 export const epDesc = (ep) => ep.descriptionKey
   ? I18n.t(ep.descriptionKey)
   : (localText(ep.description)
-    || (ep.segments ? I18n.t('episodeSegments', { range: ep.segments.join(' + ') })
+    || (ep.segments ? I18n.t('episodeSegments', { range: `\u2066${ep.segments.join(' + ')}\u2069` })
       : ep.seasonLabel ? localText(ep.seasonLabel)
       : ep.season ? I18n.t('seasonLabel', { n: ep.season }) : ''));
 
