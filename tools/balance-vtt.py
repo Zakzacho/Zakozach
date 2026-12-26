@@ -16,8 +16,13 @@ a silence gap. Flash cues (< 0.8s) borrow following silence up to
 1.1s when the next cue leaves room. Text is preserved word for
 word; output cues are sorted by start time.
 
-Usage: python3 tools/balance-vtt.py [--check]
-  --check  report violations without writing (exit 1 if any)
+Usage: python3 tools/balance-vtt.py [--check] [--trim-ends] [dir ...]
+  --check      report violations without writing (exit 1 if any)
+  --trim-ends  also cap each cue's display time at its reading
+               time (clamp(chars/cps, 1.2, 4) * 1.25 + 0.3s) so
+               text disappears during silence instead of hanging
+               until the next cue; dirs limit the run (default:
+               every subtitles/*/ directory)
 """
 import re, sys, pathlib, collections
 
@@ -102,7 +107,7 @@ def fmt(t):
     ms = int(round(t * 1000))
     return f"{ms//3600000:02d}:{ms//60000%60:02d}:{ms//1000%60:02d}.{ms%1000:03d}"
 
-def balance(cues, cps):
+def balance(cues, cps, trim_ends=False):
     """Return (new_cues, stats). Only violating cues change."""
     stats = collections.Counter()
     out = []
@@ -142,15 +147,26 @@ def balance(cues, cps):
             else:
                 out.append([start, end, text])
         else:
+            if trim_ends:
+                cap = min(max(len(flat) / cps, 1.2), 4.0) * 1.25 + 0.3
+                if dur > cap + 0.01:
+                    stats["ends_trimmed"] += 1
+                    end = start + cap
             out.append([start, end, text])
     out.sort(key=lambda c: c[0])
     return out, stats
 
 def main():
     check = "--check" in sys.argv
+    trim_ends = "--trim-ends" in sys.argv
+    dirs = [a for a in sys.argv[1:] if not a.startswith("--")]
     totals = collections.Counter()
     changed_files = 0
-    for path in sorted((ROOT / "subtitles").glob("*/*.vtt")):
+    paths = []
+    for d in dirs or [str(ROOT / "subtitles")]:
+        paths += sorted(pathlib.Path(d).glob("*.vtt")) if dirs else \
+            sorted(pathlib.Path(d).glob("*/*.vtt"))
+    for path in paths:
         lang = path.name.split(".")[-2]
         cps = 14 if lang == "ar" else 16
         cues = parse(path.read_text())
@@ -158,7 +174,7 @@ def main():
         # flash piece that then borrows following silence.
         new, stats = cues, collections.Counter()
         for _ in range(3):
-            new, round_stats = balance(new, cps)
+            new, round_stats = balance(new, cps, trim_ends)
             if not round_stats:
                 break
             stats.update(round_stats)
@@ -177,7 +193,8 @@ def main():
         path.write_text(f"WEBVTT\n\n{body}\n")
     print(f"{'would change' if check else 'changed'} {changed_files} files: "
           f"{totals['resegmented']} cues re-segmented into {totals['pieces']}, "
-          f"{totals['flash_extended']} flash cues extended")
+          f"{totals['flash_extended']} flash cues extended, "
+          f"{totals['ends_trimmed']} cue ends trimmed")
     if check and changed_files:
         sys.exit(1)
 
