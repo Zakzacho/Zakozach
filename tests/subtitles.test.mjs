@@ -192,3 +192,16 @@ console.log('pokemon-original ep001 segmentation OK');
   }
   console.log(`all ${checked} vtt files within balance limits OK`);
 }
+
+// PPG/Spies carry both tracks like Doraemon/Pokémon: every Arabic
+// file has an English sibling with real cues.
+for (const dir of ['ppg', 'spies']) {
+  const names = readdirSync(new URL(`../subtitles/${dir}/`, import.meta.url));
+  for (const name of names.filter((n) => n.endsWith('.ar.vtt'))) {
+    const enName = name.replace('.ar.vtt', '.en.vtt');
+    assert.ok(names.includes(enName), `${dir}/${enName} missing`);
+    const en = parseCues(readFileSync(new URL(`../subtitles/${dir}/${enName}`, import.meta.url), 'utf8'));
+    assert.ok(en.length > 50, `${dir}/${enName} too few cues (${en.length})`);
+  }
+}
+console.log('ppg/spies arabic+english tracks OK');

@@ -117,6 +117,7 @@ export default {
  "chooseProgramme": "番組を選ぶ",
  "programmeEpisodes": "話",
  "arabicSubtitles": "アラビア語字幕",
+ "englishSubtitles": "英語字幕",
  "englishBadge": "英語",
  "schedulePast": "放送済み",
  "scheduleLive": "現在",

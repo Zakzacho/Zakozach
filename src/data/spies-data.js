@@ -301,7 +301,14 @@ export function buildSpiesBlocks(activeSubtitles = ACTIVE_SUBTITLES) {
       durationSeconds)));
   const english = SPIES_ENGLISH_ORIGINAL.map(({ id, subtitleActive, ...block }) => (
     activeSubtitles.has(id)
-      ? { ...block, subtitle: { src: `subtitles/spies/${id}.ar.vtt`, lang: 'ar', label: 'العربية' } }
+      ? {
+          ...block,
+          subtitle: { src: `subtitles/spies/${id}.ar.vtt`, lang: 'ar', label: 'العربية' },
+          subtitles: {
+            ar: { src: `subtitles/spies/${id}.ar.vtt`, lang: 'ar', label: 'العربية' },
+            en: { src: `subtitles/spies/${id}.en.vtt`, lang: 'en', label: 'English' },
+          },
+        }
       : block));
   return [...dubbed, ...english]
     .sort((a, b) => a.season - b.season || a.episode - b.episode);

@@ -201,7 +201,12 @@ export const PPG_BLOCKS = ROWS.map((row) => {
     english: true, // Arabic-subs pill eligibility
     original: true, // drives the «إنجليزي»+CC badge in guide and now/next card
     ...(PPG_SUBTITLES.has(episode === 'S1' ? `s0${season}s1` : `s0${season}e${pad(episode)}`)
-      ? { subtitle: { src: `subtitles/ppg/${episode === 'S1' ? `s0${season}s1` : `s0${season}e${pad(episode)}`}.ar.vtt`, lang: 'ar', label: 'العربية' } }
+      ? (() => {
+          const id = episode === 'S1' ? `s0${season}s1` : `s0${season}e${pad(episode)}`;
+          const ar = { src: `subtitles/ppg/${id}.ar.vtt`, lang: 'ar', label: 'العربية' };
+          const en = { src: `subtitles/ppg/${id}.en.vtt`, lang: 'en', label: 'English' };
+          return { subtitle: ar, subtitles: { ar, en } };
+        })()
       : {}),
   };
 });

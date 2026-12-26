@@ -117,6 +117,7 @@ export default {
  "chooseProgramme": "Choisir un programme",
  "programmeEpisodes": "épisodes",
  "arabicSubtitles": "Sous-titres arabes",
+ "englishSubtitles": "Sous-titres anglais",
  "englishBadge": "Anglais",
  "schedulePast": "Diffusé",
  "scheduleLive": "Maintenant",

@@ -47,7 +47,8 @@ export const Broadcast = {
   _bound: false,
   _fxIndex: 0,
   _fxTimer: null,
-  _subsOn: false, // Arabic MT subtitles, English episodes only
+  _subsOn: false, // subtitles showing (Arabic/English), English episodes only
+  _subsLang: null, // null = off, 'ar' | 'en' = showing that track
   _subsEligible: false,
 
   _elements() {
@@ -93,7 +94,9 @@ export const Broadcast = {
   // path (join, CH+/CH-, preload, crossfade, programme switch).
   _applySubtitle(video, block) {
     if (!video) return;
-    const sub = this._subsAvailable(block) ? block.subtitle : null;
+    const sub = this._subsAvailable(block)
+      ? (block.subtitles?.[this._subsLang ?? 'ar'] ?? block.subtitle)
+      : null;
     const existing = video.querySelector('track');
     if (!sub?.src) { existing?.remove(); return; }
     if (existing && existing.getAttribute('src') === sub.src) {
@@ -142,10 +145,13 @@ export const Broadcast = {
     const eligible = this._subsAvailable(block);
     if (!eligible && this._subsOn) {
       this._subsOn = false;
+      this._subsLang = null;
       for (const v of this._elements().videos) this._applySubtitle(v, null);
     }
     this._subsEligible = eligible;
     btn.setAttribute('aria-pressed', String(this._subsOn));
+    const label = btn.querySelector('[data-i18n]');
+    if (label) label.textContent = I18n.t(this._subsLang === 'en' ? 'englishSubtitles' : 'arabicSubtitles');
     const slot = btn.parentElement;
     if (eligible) {
       clearTimeout(this._subsHideTimer); this._subsHideTimer = null;
@@ -172,7 +178,13 @@ export const Broadcast = {
     const block = (pos ? this._blocks[pos.index] : null) ?? this._blocks[this.currentIndex] ?? null;
     if (this.pausedByUser || this._manual || (pos && pos.index !== this.currentIndex)) return;
     if (!this._subsAvailable(block)) { this._syncSubsButton(block); return; }
-    this._subsOn = !this._subsOn;
+    // Cycle off -> Arabic -> English -> off (English only when the
+    // block carries both tracks, e.g. PPG/Spies).
+    const hasEn = Boolean(block.subtitles?.en?.src);
+    this._subsLang = !this._subsLang ? 'ar'
+      : this._subsLang === 'ar' && hasEn ? 'en'
+      : null;
+    this._subsOn = Boolean(this._subsLang);
     const video = this._activeVideo();
     if (video) this._applySubtitle(video, block);
     this._syncSubsButton(block);
@@ -216,6 +228,7 @@ export const Broadcast = {
     this.joined = false;
     this.pausedByUser = false;
     this._subsOn = false;
+    this._subsLang = null;
     this._manual = null;
     this._offsetMs = 0; // re-entering always starts at the true live edge
     this._bindControls();
@@ -263,6 +276,7 @@ export const Broadcast = {
     this._manual = null;
     this._offsetMs = 0;
     this._subsOn = false;
+    this._subsLang = null;
     this._syncSubsButton(null);
     this._stopStatic();
     this._stopGuideFx();
