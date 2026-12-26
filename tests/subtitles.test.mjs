@@ -95,20 +95,16 @@ import { readFileSync, readdirSync } from 'node:fs';
 const doraDir = new URL('../subtitles/doraemon/', import.meta.url);
 for (const name of readdirSync(doraDir).filter((n) => n.endsWith('.ar.vtt'))) {
   const ar = parseCues(readFileSync(new URL(name, doraDir), 'utf8'));
-  const en = parseCues(readFileSync(new URL(name.replace('.ar.', '.en.'), doraDir), 'utf8'));
-  assert.equal(ar.length, en.length, `${name} cue count matches English`);
+  // Cue counts no longer pair 1:1 with English: balancing
+  // (tools/balance-vtt.py) re-segments each language on its own.
   ar.forEach((cue, i) => {
     const text = cue.text.replace(/\s+/g, ' ').trim();
     assert.ok(text.length <= 170, `${name}#${i} cue too long (${text.length})`);
-    assert.ok(text.length <= 2.2 * en[i].text.length + 40,
-      `${name}#${i} cue >> English (${text.length} vs ${en[i].text.length})`);
     const words = text.split(' ');
     const counts = {};
     for (const w of words) counts[w] = (counts[w] || 0) + 1;
     const [topWord, topCount] = Object.entries(counts).sort((a, b) => b[1] - a[1])[0] || ['', 0];
-    const enWords = en[i].text.split(/\s+/);
-    const enTop = Math.max(0, ...Object.values(enWords.reduce((m, w) => ((m[w] = (m[w] || 0) + 1), m), {})));
-    assert.ok(!(topCount >= 6 && topCount / words.length > 0.3 && enTop < topCount - 2),
+    assert.ok(!(topCount >= 6 && topCount / words.length > 0.3 && text.length > 70),
       `${name}#${i} repetition loop: ${topWord} x${topCount}`);
   });
 }
@@ -174,3 +170,25 @@ for (const lang of ['ar', 'en']) {
   }
 }
 console.log('pokemon-original ep001 segmentation OK');
+
+// Global balance guard (tools/balance-vtt.py): no cue stays on
+// screen over 6s and none carries over 84 characters, in any file.
+{
+  const subsRoot = new URL('../subtitles/', import.meta.url);
+  let checked = 0;
+  for (const dir of readdirSync(subsRoot)) {
+    let names = [];
+    try { names = readdirSync(new URL(`${dir}/`, subsRoot)); } catch { continue; }
+    for (const name of names.filter((n) => n.endsWith('.vtt'))) {
+      const cues = parseCues(readFileSync(new URL(`${dir}/${name}`, subsRoot), 'utf8'));
+      for (const cue of cues) {
+        assert.ok(cue.end - cue.start <= 6.01,
+          `${dir}/${name} cue on screen ${(cue.end - cue.start).toFixed(1)}s`);
+        assert.ok(cue.text.replace(/\s+/g, ' ').length <= 84,
+          `${dir}/${name} cue text too long`);
+      }
+      checked += 1;
+    }
+  }
+  console.log(`all ${checked} vtt files within balance limits OK`);
+}
