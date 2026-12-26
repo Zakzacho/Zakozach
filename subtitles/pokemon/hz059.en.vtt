@@ -18,19 +18,19 @@ And now, it’s finally time for Dot’s implementation test.
 00:00:20.630 --> 00:00:21.670
 Huh?!
 
-00:00:22.130 --> 00:00:24.960
+00:00:22.130 --> 00:00:24.618
 Gym Leader Aoki isn’t here?!
 
-00:00:24.960 --> 00:00:27.050
+00:00:24.960 --> 00:00:26.760
 I do apologize.
 
-00:00:27.050 --> 00:00:30.680
+00:00:27.050 --> 00:00:30.397
 Aoki’s out making the rounds right now.
 
 00:00:30.680 --> 00:00:32.050
 Making the rounds?
 
-00:00:32.050 --> 00:00:36.350
+00:00:32.050 --> 00:00:35.397
 He’s gone out to meet with Gym clients.
 
 00:00:36.350 --> 00:00:39.440
@@ -60,7 +60,7 @@ And since we have to use two Pokémon in our implementation tests,
 00:01:06.710 --> 00:01:10.720
 I’ve come up with strategies for both Kuwassu and Kanuchan!
 
-00:01:16.470 --> 00:01:19.270
+00:01:16.470 --> 00:01:18.723
 Oh, geez... Are you okay?
 
 00:01:19.270 --> 00:01:20.600
@@ -111,7 +111,7 @@ Yeah, yeah, yeah, yeah, yeah
 00:01:57.890 --> 00:01:58.680
 (hey buddy)
 
-00:01:58.680 --> 00:02:02.940
+00:01:58.680 --> 00:02:02.105
 Imagining, dreaming, with my friend (oh)
 
 00:02:02.940 --> 00:02:05.730
@@ -123,7 +123,7 @@ Once it catches your eye
 00:02:07.860 --> 00:02:10.030
 The rest is easy, leave it to me
 
-00:02:10.030 --> 00:02:13.860
+00:02:10.030 --> 00:02:13.377
 You and I will add to our story (oh-oh)
 
 00:02:13.860 --> 00:02:15.820
@@ -132,25 +132,25 @@ Always a little bit more (We are)
 00:02:15.820 --> 00:02:18.030
 Closer than yesterday (Best friends)
 
-00:02:18.030 --> 00:02:22.160
+00:02:18.030 --> 00:02:21.846
 I’m making my debut into a new world with you
 
-00:02:22.160 --> 00:02:25.080
+00:02:22.160 --> 00:02:24.101
 We’re the challengers
 
-00:02:25.080 --> 00:02:29.590
+00:02:25.080 --> 00:02:29.052
 It’s set into motion now, our fateful adventure
 
-00:02:29.590 --> 00:02:33.170
+00:02:29.590 --> 00:02:31.531
 We’re the challengers
 
-00:02:33.170 --> 00:02:35.340
+00:02:33.170 --> 00:02:35.032
 Watch us, tell us...
 
 00:02:35.340 --> 00:02:36.720
 (hey buddy, let’s go)
 
-00:02:36.720 --> 00:02:41.180
+00:02:36.720 --> 00:02:41.004
 We are buddy-buddy-buddies, chasing piles of dreams
 
 00:02:41.180 --> 00:02:43.270
@@ -165,16 +165,16 @@ Now, to chase spark-spark-sparkling bright tomorrows
 00:02:48.560 --> 00:02:50.530
 Leap out into that vast sky
 
-00:02:50.530 --> 00:02:53.320
+00:02:50.530 --> 00:02:52.705
 You sparkling Challenger
 
-00:02:53.320 --> 00:02:56.160
+00:02:53.320 --> 00:02:55.261
 We’re the challengers
 
-00:02:56.160 --> 00:03:01.040
+00:02:56.160 --> 00:02:59.272
 Hand in hand, flying up-up-up higher
 
-00:03:01.040 --> 00:03:04.710
+00:03:01.040 --> 00:03:02.981
 We’re the challengers
 
 00:03:04.710 --> 00:03:06.460
@@ -183,22 +183,22 @@ Yeah, yeah, yeah, yeah, yeah
 00:03:06.460 --> 00:03:08.000
 (Take a step out, go!)
 
-00:03:08.000 --> 00:03:10.800
+00:03:08.000 --> 00:03:09.800
 Let’s challenge
 
-00:03:15.050 --> 00:03:20.810
+00:03:15.050 --> 00:03:16.850
 Dance, Kuwassu!
 
-00:03:15.050 --> 00:03:20.810
+00:03:15.050 --> 00:03:17.225
 The Blue Champuru Step!!
 
-00:03:26.310 --> 00:03:28.480
+00:03:26.310 --> 00:03:28.110
 Where’s Kuwassu?
 
 00:03:28.480 --> 00:03:30.820
 There’s lots of people here.
 
-00:03:30.820 --> 00:03:32.940
+00:03:30.820 --> 00:03:32.620
 Over there!
 
 00:03:33.570 --> 00:03:36.610
@@ -207,7 +207,7 @@ Kuwassu! You can’t just run off like that!
 00:03:49.580 --> 00:03:51.210
 One last dance step!
 
-00:03:51.750 --> 00:03:54.340
+00:03:51.750 --> 00:03:54.316
 Odoridori! Use Feather Dance!
 
 00:04:03.850 --> 00:04:05.020
@@ -228,7 +228,7 @@ No way! We can’t waste time like that!
 00:04:20.240 --> 00:04:22.950
 We need to find Mr. Aoki, quick!
 
-00:04:22.950 --> 00:04:26.870
+00:04:22.950 --> 00:04:26.766
 Oh, are you guys looking for Gym Leader Aoki?
 
 00:04:26.870 --> 00:04:28.120
@@ -237,16 +237,16 @@ Do you know him?
 00:04:28.120 --> 00:04:29.580
 Sure do!
 
-00:04:29.580 --> 00:04:32.210
+00:04:29.580 --> 00:04:32.146
 He’s a big name in this town.
 
-00:04:32.210 --> 00:04:34.630
+00:04:32.210 --> 00:04:34.619
 You wanna know where he is?
 
 00:04:34.630 --> 00:04:35.920
 Yeah, please!
 
-00:04:37.170 --> 00:04:39.510
+00:04:37.170 --> 00:04:38.970
 Okay! But first...
 
 00:04:39.880 --> 00:04:41.930
@@ -255,7 +255,7 @@ Let’s get acquainted by dancing together.
 00:04:41.930 --> 00:04:42.760
 Huh?
 
-00:04:42.760 --> 00:04:45.770
+00:04:42.760 --> 00:04:44.560
 Yay!
 
 00:04:45.770 --> 00:04:47.640
@@ -270,7 +270,7 @@ He’s doing Kick Down dance steps!
 00:05:03.320 --> 00:05:04.450
 So cool!
 
-00:05:14.250 --> 00:05:16.300
+00:05:14.250 --> 00:05:16.050
 Not half bad.
 
 00:05:16.300 --> 00:05:17.800
@@ -285,7 +285,7 @@ Those movements...
 00:05:32.810 --> 00:05:34.650
 That’s Awakening Dance!
 
-00:05:36.150 --> 00:05:38.650
+00:05:36.150 --> 00:05:37.950
 Ooh! So pretty!
 
 00:05:55.670 --> 00:05:56.880
@@ -294,13 +294,13 @@ Kuwassu?
 00:05:56.880 --> 00:05:58.380
 He’s doing the same dance?
 
-00:06:02.680 --> 00:06:05.180
+00:06:02.680 --> 00:06:04.480
 Whoo! Good stuff!
 
-00:06:05.800 --> 00:06:08.760
+00:06:05.800 --> 00:06:08.366
 Show ‘em your sizzling steps!
 
-00:06:23.780 --> 00:06:26.030
+00:06:23.780 --> 00:06:25.580
 That was unreal!
 
 00:06:26.030 --> 00:06:29.410
@@ -312,13 +312,13 @@ You must’ve had a lot of practice!
 00:06:34.250 --> 00:06:36.790
 Yeah, Kuwassu is always working hard.
 
-00:06:39.340 --> 00:06:41.880
+00:06:39.340 --> 00:06:41.437
 So... Where’s Mr. Aoki?
 
-00:06:41.880 --> 00:06:43.760
+00:06:41.880 --> 00:06:43.680
 Oh, right.
 
-00:06:49.810 --> 00:06:52.310
+00:06:49.810 --> 00:06:51.672
 The Treasure Eatery?
 
 00:06:52.310 --> 00:06:56.020
@@ -330,7 +330,7 @@ Yeah. I’d heard about it, but it sure is something...
 00:06:59.690 --> 00:07:00.820
 Let’s go.
 
-00:07:01.610 --> 00:07:03.820
+00:07:01.610 --> 00:07:03.410
 Heya! Come on in!
 
 00:07:05.240 --> 00:07:06.660
@@ -348,7 +348,7 @@ Actually, we came here to meet with Mr. Aoki, the Gym Leader.
 00:07:13.450 --> 00:07:15.460
 We heard he’d be here.
 
-00:07:15.460 --> 00:07:18.290
+00:07:15.460 --> 00:07:18.104
 Oh, acquaintances of Mr. Aoki?
 
 00:07:18.290 --> 00:07:19.960
@@ -360,7 +360,7 @@ Very well.
 00:07:38.190 --> 00:07:41.400
 Ms. Dot, isn’t it? Here for your implementation test, yes?
 
-00:07:41.400 --> 00:07:44.070
+00:07:41.400 --> 00:07:43.731
 Good day. My name is Aoki.
 
 00:07:44.070 --> 00:07:46.990
@@ -414,7 +414,7 @@ Nice, it’s finally time!
 00:08:36.080 --> 00:08:38.160
 Can’t wait to see this, Mr. Aoki!
 
-00:08:54.180 --> 00:08:56.430
+00:08:54.180 --> 00:08:55.980
 Huh?!
 
 00:09:11.950 --> 00:09:13.410
@@ -429,7 +429,7 @@ I’ve just finished eating, so let’s not strain ourselves too hard.
 00:09:28.840 --> 00:09:32.890
 For your implementation test, you’ll battle with two Pokémon.
 
-00:09:33.510 --> 00:09:39.020
+00:09:33.510 --> 00:09:38.810
 You will be judged on how well you make use of Terastal under those conditions.
 
 00:09:39.020 --> 00:09:40.680
@@ -500,7 +500,7 @@ Nokokotchi. Use Snake Glare.
 00:10:49.300 --> 00:10:50.250
 Don’t look, Kuwassu!
 
-00:10:57.390 --> 00:10:59.220
+00:10:57.390 --> 00:10:59.190
 He’s paralyzed!
 
 00:10:59.220 --> 00:11:01.140
@@ -509,7 +509,7 @@ Gotta avoid looking at that pattern!
 00:11:02.310 --> 00:11:03.770
 He shut that down in no time...
 
-00:11:03.770 --> 00:11:07.270
+00:11:03.770 --> 00:11:07.039
 Next, we will attack with Blast Waves.
 
 00:11:11.150 --> 00:11:12.570
@@ -527,7 +527,7 @@ It’s Kanuchan’s first battle!
 00:11:28.290 --> 00:11:29.750
 Go for it!
 
-00:11:46.230 --> 00:11:48.150
+00:11:46.230 --> 00:11:48.092
 All right! Let’s go!
 
 00:11:48.150 --> 00:11:50.560
@@ -581,7 +581,7 @@ Let’s keep it up, Kanuchan. Do another Brutal Swing!
 00:12:47.870 --> 00:12:49.500
 Nokokotchi, return.
 
-00:12:51.790 --> 00:12:53.920
+00:12:51.790 --> 00:12:53.590
 Mukuhawk, let’s go.
 
 00:12:58.050 --> 00:12:58.920
@@ -596,7 +596,7 @@ I can see Kanuchan is unable to battle.
 00:13:10.100 --> 00:13:13.020
 You did your best though, Kanuchan. Return.
 
-00:13:14.900 --> 00:13:17.440
+00:13:14.900 --> 00:13:16.700
 Will that be all?
 
 00:13:23.870 --> 00:13:25.330
@@ -629,16 +629,16 @@ Kuwassu!
 00:13:50.890 --> 00:13:52.730
 Sneak around in the smoke!
 
-00:13:54.940 --> 00:13:56.980
+00:13:54.940 --> 00:13:56.740
 Now! Aqua Break!
 
-00:13:57.320 --> 00:13:59.320
+00:13:57.320 --> 00:13:59.120
 Use Wing Attack.
 
 00:14:04.320 --> 00:14:05.530
 Kuwassu!
 
-00:14:10.250 --> 00:14:12.330
+00:14:10.250 --> 00:14:12.191
 Will Kuwassu be okay?
 
 00:14:13.540 --> 00:14:15.290
@@ -647,7 +647,7 @@ Hang in there, Kuwassu!
 00:14:16.460 --> 00:14:20.170
 No way... No matter what plan or attack I go with...
 
-00:14:20.170 --> 00:14:22.590
+00:14:20.170 --> 00:14:22.579
 He’s always one step ahead.
 
 00:14:22.590 --> 00:14:24.010
@@ -665,7 +665,7 @@ Kuwassu’s... flapping his wings?
 00:14:33.810 --> 00:14:35.520
 Could that mean...?
 
-00:14:35.520 --> 00:14:39.270
+00:14:35.520 --> 00:14:38.476
 He’s trying to move like Mukuhawk?
 
 00:14:39.820 --> 00:14:43.860
@@ -674,10 +674,10 @@ Of course! He’s had a ton of practice copying how others move...
 00:14:43.860 --> 00:14:45.240
 In that case...
 
-00:14:45.240 --> 00:14:47.070
+00:14:45.240 --> 00:14:47.040
 Do this, Kuwassu!
 
-00:14:52.450 --> 00:14:56.330
+00:14:52.450 --> 00:14:56.031
 Remember?! Blend those movements together!
 
 00:14:56.330 --> 00:14:58.340
@@ -719,7 +719,7 @@ Wing Attack!
 00:15:51.680 --> 00:15:53.270
 Mm... You’re strong.
 
-00:16:03.190 --> 00:16:05.240
+00:16:03.190 --> 00:16:05.052
 Great work, Kuwassu!
 
 00:16:05.820 --> 00:16:06.780
@@ -740,7 +740,7 @@ That’s so cool!
 00:16:36.100 --> 00:16:37.480
 Quite the surprise.
 
-00:16:37.480 --> 00:16:39.980
+00:16:37.480 --> 00:16:39.655
 Now’s the time, Welcamo!
 
 00:16:40.350 --> 00:16:43.150
@@ -782,7 +782,7 @@ Use False Bravado!
 00:18:20.330 --> 00:18:21.620
 Welcamo...
 
-00:18:29.300 --> 00:18:31.260
+00:18:29.300 --> 00:18:31.100
 Task complete.
 
 00:18:31.260 --> 00:18:32.970
@@ -791,10 +791,10 @@ That’s our Aoki!
 00:18:32.970 --> 00:18:33.840
 You did it!
 
-00:18:33.840 --> 00:18:36.850
+00:18:33.840 --> 00:18:36.406
 You did well too, challenger!
 
-00:18:39.430 --> 00:18:41.770
+00:18:39.430 --> 00:18:41.230
 I was so close...
 
 00:18:48.070 --> 00:18:48.900
@@ -845,13 +845,13 @@ Your hard work studying the basics has paid off in your implementation test.
 00:19:35.700 --> 00:19:37.320
 Congratulations.
 
-00:19:39.620 --> 00:19:41.540
+00:19:39.620 --> 00:19:41.420
 Thank you so much.
 
 00:19:42.040 --> 00:19:43.620
 Does that mean...
 
-00:19:43.620 --> 00:19:49.210
+00:19:43.620 --> 00:19:48.920
 ...you kept throwing out emotionless attacks in order to teach me all that?
 
 00:19:50.340 --> 00:19:51.590
@@ -866,7 +866,7 @@ Congrats!
 00:20:01.890 --> 00:20:02.890
 Oh, right!
 
-00:20:03.890 --> 00:20:07.060
+00:20:03.890 --> 00:20:07.002
 Welcamo. Lesson Pokémon. Water type.
 
 00:20:07.060 --> 00:20:10.360
@@ -890,7 +890,7 @@ I thought we were both growing together,
 00:20:28.540 --> 00:20:30.830
 but you passed me right on by again.
 
-00:20:30.830 --> 00:20:33.250
+00:20:30.830 --> 00:20:33.005
 I better catch up quick!
 
 00:20:33.250 --> 00:20:35.170
@@ -905,7 +905,7 @@ Yeah!
 00:20:39.760 --> 00:20:40.860
 Huh?
 
-00:20:44.010 --> 00:20:46.020
+00:20:44.010 --> 00:20:45.810
 I knew it...
 
 00:20:49.900 --> 00:20:52.440
@@ -914,7 +914,7 @@ The Treasure Eatery’s secret menu item:
 00:20:52.440 --> 00:20:55.280
 Onigiri à la Great Blaze with lemon!
 
-00:20:55.280 --> 00:20:57.650
+00:20:55.280 --> 00:20:57.080
 Time to dig in!
 
 00:21:02.530 --> 00:21:04.160
@@ -947,7 +947,7 @@ So good!
 00:21:36.900 --> 00:21:37.860
 What do you think?
 
-00:21:45.450 --> 00:21:48.850
+00:21:45.450 --> 00:21:48.406
 Professor Friede's
 Pokémon Seminar
 
@@ -960,35 +960,35 @@ It’s time for my Pokémon Seminar!
 00:21:50.910 --> 00:21:54.460
 Today, let’s take a look at the Lesson Pokémon, Welcamo.
 
-00:21:54.750 --> 00:21:58.150
+00:21:54.750 --> 00:21:57.706
 Welcamo Lesson
 Pokémon Type: Water
 
 00:21:55.170 --> 00:21:58.300
 A very diligent and disciplined Pokémon.
 
-00:21:55.420 --> 00:21:58.300
+00:21:55.420 --> 00:21:57.220
 Height 1.2m
 
 00:21:58.300 --> 00:22:02.220
 They tend to compete with one another in a certain field,
 
-00:21:59.010 --> 00:22:02.220
+00:21:59.010 --> 00:22:00.810
 Weight 21.5kg
 
 00:22:02.220 --> 00:22:05.010
 but do you know what that field is?
 
-00:22:02.880 --> 00:22:07.430
+00:22:02.880 --> 00:22:05.055
 What do they compete on?
 
-00:22:02.880 --> 00:22:07.430
+00:22:02.880 --> 00:22:04.680
 Hairstyles
 
-00:22:02.880 --> 00:22:07.430
+00:22:02.880 --> 00:22:04.680
 Footwork
 
-00:22:02.880 --> 00:22:05.010
+00:22:02.880 --> 00:22:04.680
 Swimming
 
 00:22:05.010 --> 00:22:07.430
@@ -1006,7 +1006,7 @@ Ride on! In peak form! Hey!
 00:22:15.310 --> 00:22:16.820
 Coolly say "Let me battle"
 
-00:22:16.820 --> 00:22:20.240
+00:22:16.820 --> 00:22:19.776
 That mysterious power everyone has
 
 00:22:20.240 --> 00:22:23.320
@@ -1018,7 +1018,7 @@ Heart pounding at the display (display)
 00:22:25.120 --> 00:22:26.740
 Leap past it, runaway (Yeah)
 
-00:22:26.740 --> 00:22:31.290
+00:22:26.740 --> 00:22:30.399
 Action! Dodging and weaving every which way
 
 00:22:31.290 --> 00:22:34.830
@@ -1033,7 +1033,7 @@ Gotta beat my yesterday 1,2,3,4!!
 00:22:40.510 --> 00:22:43.220
 Even by the smallest margin (Trial & error)
 
-00:22:43.220 --> 00:22:45.510
+00:22:43.220 --> 00:22:45.473
 It's a new personal best!
 
 00:22:45.510 --> 00:22:47.220
@@ -1045,7 +1045,7 @@ Look to the future, someday I'll get to claim Victory
 00:22:49.100 --> 00:22:50.680
 Nice to meet you, to the beat y'all
 
-00:22:50.680 --> 00:22:52.980
+00:22:50.680 --> 00:22:52.621
 It's super promising!
 
 00:22:52.980 --> 00:22:56.650
@@ -1072,7 +1072,7 @@ Just seek out my way, 'til I catch it for sure
 00:23:10.370 --> 00:23:12.080
 Again, again, again...
 
-00:23:12.080 --> 00:23:14.160
+00:23:12.080 --> 00:23:13.880
 Hello, future!
 
 00:23:14.160 --> 00:23:16.580
@@ -1093,20 +1093,20 @@ Aee aye (Hey! Hey! Hey! Hey!...)
 00:23:30.890 --> 00:23:31.930
 Alright, stay tuned, come on!
 
-00:23:31.930 --> 00:23:36.100
+00:23:31.930 --> 00:23:34.027
 See you again tomorrow!
 
-00:23:37.440 --> 00:23:40.840
+00:23:37.440 --> 00:23:40.396
 Professor Friede's
 Pokémon Seminar
 
 00:23:38.230 --> 00:23:40.440
 Now, time to announce the correct answer!
 
-00:23:40.440 --> 00:23:42.840
+00:23:40.440 --> 00:23:42.615
 What do they compete on?
 
-00:23:41.070 --> 00:23:44.030
+00:23:41.070 --> 00:23:43.401
 The answer is B: Footwork.
 
 00:23:44.030 --> 00:23:47.740
@@ -1139,14 +1139,14 @@ It snows on Mt. Nappé, right?! You gotta be looking forward to that, right, Hog
 00:24:18.900 --> 00:24:21.650
 And so, to be continued next time on Pocket Monsters!
 
-00:24:21.650 --> 00:24:24.900
+00:24:21.650 --> 00:24:23.981
 Our First Snow! Ho! Hoga!!
 
-00:24:24.900 --> 00:24:26.900
+00:24:24.900 --> 00:24:26.700
 Ho! Hoga!
 
-00:24:26.900 --> 00:24:30.410
+00:24:26.900 --> 00:24:28.700
 Make sure to watch!
 
-00:24:26.900 --> 00:24:30.410
+00:24:26.900 --> 00:24:29.231
 Our First Snow! Ho! Hoga!!
