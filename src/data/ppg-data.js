@@ -204,7 +204,7 @@ export const PPG_BLOCKS = ROWS.map((row) => {
       ? (() => {
           const id = episode === 'S1' ? `s0${season}s1` : `s0${season}e${pad(episode)}`;
           const ar = { src: `subtitles/ppg/${id}.ar.vtt`, lang: 'ar', label: 'العربية' };
-          const en = { src: `subtitles/ppg/${id}.en.vtt`, lang: 'en', label: 'English' };
+          const en = { src: `subtitles/ppg/${id}.en.vtt`, lang: 'en', label: 'English (machine)' };
           return { subtitle: ar, subtitles: { ar, en } };
         })()
       : {}),

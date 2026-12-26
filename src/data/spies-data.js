@@ -306,7 +306,7 @@ export function buildSpiesBlocks(activeSubtitles = ACTIVE_SUBTITLES) {
           subtitle: { src: `subtitles/spies/${id}.ar.vtt`, lang: 'ar', label: 'العربية' },
           subtitles: {
             ar: { src: `subtitles/spies/${id}.ar.vtt`, lang: 'ar', label: 'العربية' },
-            en: { src: `subtitles/spies/${id}.en.vtt`, lang: 'en', label: 'English' },
+            en: { src: `subtitles/spies/${id}.en.vtt`, lang: 'en', label: 'English (machine)' },
           },
         }
       : block));
