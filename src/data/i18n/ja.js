@@ -37,7 +37,7 @@ export default {
  "statusJapanese": "日本語オリジナルが再生中です",
  "statusSubtitleLoading": "字幕を読み込み中…",
  "statusSubtitleUnavailable": "このエピソードでは字幕を利用できません",
- "originalSeasonSubtitleNote": "オリジナルシリーズ：現在は日本語のみで、この世代の字幕はまだサイトで利用できません。",
+ "originalSeasonSubtitleNote": "オリジナルシリーズ：アラビア語と英語の字幕を1話ずつ追加中です。完了したエピソードではプレーヤーに言語セレクターが表示されます。",
  "appTitle": "Darnafull",
  "justNow": "今",
  "minutesAgo": "{{count}}分前",

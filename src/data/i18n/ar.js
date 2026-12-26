@@ -37,7 +37,7 @@ export default {
  "statusJapanese": "اليابانية الأصلية قيد التشغيل",
  "statusSubtitleLoading": "جارٍ تحميل الترجمة…",
  "statusSubtitleUnavailable": "الترجمة غير متاحة لهذه الحلقة",
- "originalSeasonSubtitleNote": "الموسم الأصلي: ياباني فقط حاليًا — ترجمة هذا الموسم غير متاحة على الموقع بعد.",
+ "originalSeasonSubtitleNote": "السلسلة الأصلية: الترجمة العربية والإنجليزية تُضاف حلقة بحلقة — الحلقات المنجزة تحمل شريط اختيار اللغة في المشغل.",
  "appTitle": "Darnafull",
  "justNow": "للتو",
  "minutesAgo": "منذ {{count}} دقيقة",

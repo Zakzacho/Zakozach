@@ -37,7 +37,7 @@ export default {
  "statusJapanese": "Japanese original is playing",
  "statusSubtitleLoading": "Loading subtitles…",
  "statusSubtitleUnavailable": "Subtitles are not available for this episode",
- "originalSeasonSubtitleNote": "Original Series: Japanese only for now — subtitles for this era are not available on the site yet.",
+ "originalSeasonSubtitleNote": "Original Series: Arabic and English subtitles are being added episode by episode — finished episodes carry the language selector in the player.",
  "appTitle": "Darnafull",
  "justNow": "just now",
  "minutesAgo": "{{count}}m ago",
