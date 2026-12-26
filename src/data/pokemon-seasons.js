@@ -31,7 +31,7 @@ export const POKEMON_SEASONS = [
       "fr": "Soleil et Lune",
       "ja": "サン＆ムーン"
     },
-    "count": 146
+    "count": 145
   },
   {
     "n": 4,

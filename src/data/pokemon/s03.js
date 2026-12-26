@@ -31,27 +31,6 @@ export default {
    }
   },
   {
-   "n": 2,
-   "code": "sm002",
-   "title": {
-    "en": "The Guardian Deity Tapu Koko Appears! Challenge, Our Z-Move!!",
-    "ar": "ظهور الإله الحارس تابو كوكو! التحدي، حركتنا زد!!"
-   },
-   "src": "https://archive.org/download/some-stuffs-pocket-monsters-sun-moon-001-alola-the-first-island-the-first-pokemon/%5BSome-Stuffs%5D_Pocket_Monsters_Sun_%26_Moon_002_Guardian%20Deity%20Kapu-Kokeko%20Appears%21%20Challenge%2C%20Our%20Z-Move%21%21.mp4",
-   "duration": 1471,
-   "aspect": "16/9",
-   "subtitles": {
-    "en": "subtitles/pokemon/sm002.en.vtt",
-    "ar": "subtitles/pokemon/sm002.ar.vtt"
-   },
-   "seasonLabel": {
-    "ar": "الشمس والقمر",
-    "en": "Sun & Moon",
-    "fr": "Soleil et Lune",
-    "ja": "サン＆ムーン"
-   }
-  },
-  {
    "n": 3,
    "code": "sm003",
    "title": {

@@ -142,10 +142,16 @@ function emitSubtitle(code, lang, sourcePath) {
 }
 
 const later = JSON.parse(readFileSync(join(data, 'later/manifest.json'), 'utf8'));
+// Episodes removed from the site at the owner's request; never
+// re-emit them (or their subtitles) on regeneration. SM002's
+// title names a guardian deity (removed 2026-12-26, list jumps
+// ep001 -> ep003).
+const EXCLUDED = new Set(['sm002']);
 const byEra = new Map(ERAS.map((e) => [e.code, []]));
 for (const ep of later.episodes) {
   if (ep.status !== 'done' || ep.en_status !== 'done' || ep.ar_status !== 'done') continue;
   const code = ep.code.toLowerCase();
+  if (EXCLUDED.has(code)) continue;
   byEra.get(ep.series).push({
     n: ep.n, code,
     title: { ...(ep.title_en ? { en: ep.title_en } : {}),

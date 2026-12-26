@@ -113,7 +113,9 @@ export const POKEMON_ERA_METADATA = [
       ja: 'サン＆ムーン',
     },
     total: 146,
-    missing: [],
+    // SM002 removed at the owner's request (2026-12-26): its title
+    // names a guardian deity. The list jumps ep001 -> ep003.
+    missing: [2],
     unaired: [],
     specials: [],
   },

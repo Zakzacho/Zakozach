@@ -16,9 +16,9 @@ assert.deepEqual(POKEMON_ERA_METADATA.map((e) => e.code),
 assert.deepEqual(POKEMON_ERA_METADATA.map((e) => e.total),
   [276, 193, 191, 142, 140, 146, 147, 134]);
 
-// Totals: 1369 numbered episodes = 613 on-site + 753 missing + 3 unaired.
+// Totals: 1369 numbered episodes = 612 on-site + 754 missing + 3 unaired.
 assert.deepEqual(POKEMON_METADATA_TOTALS,
-  { total: 1369, onSite: 613, missing: 753, unaired: 3, specials: 1 });
+  { total: 1369, onSite: 612, missing: 754, unaired: 3, specials: 1 });
 
 // On-site counts must match the playable catalogue exactly.
 assert.equal(POKEMON_METADATA_TOTALS.onSite, POKEMON_EPISODE_COUNT);
@@ -50,6 +50,7 @@ assert.equal(byCode('xy').xy012, 'missing');
 assert.equal(byCode('xy').xy043, 'missing');
 assert.equal(byCode('xy').xy046, 'missing');
 assert.equal(byCode('xy').xyz021, 'missing');
+assert.equal(byCode('sm').sm002, 'missing'); // removed at owner's request
 assert.equal(byCode('sm').sm146, 'on-site');
 assert.equal(byCode('jn').jn147, 'on-site');
 assert.equal(byCode('hz').hz134, 'on-site');
@@ -74,4 +75,4 @@ assert.ok(!/https?:\/\//.test(source), 'metadata must not contain URLs');
 assert.ok(!/\bsrc\s*:/.test(source), 'metadata must not contain src fields');
 
 console.log('pokemon-metadata.test.mjs OK (8 eras, 1369 episodes: ' +
-  '613 on-site, 753 missing, 3 unaired, 1 special)');
+  '612 on-site, 754 missing, 3 unaired, 1 special)');
