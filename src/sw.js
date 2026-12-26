@@ -24,6 +24,18 @@ self.addEventListener('fetch', (event) => {
       .catch(async () => (await caches.match('./index.html')) || caches.match('./offline.html')));
     return;
   }
+  // Code and subtitles change between publishes under the same URL
+  // (e.g. chunk-ORIGINAL.js gains wired episodes hourly), so they
+  // are network-first: fresh when online, cache only as offline
+  // fallback. Cache-first here hid new episodes' language selector
+  // from returning visitors until a manual cache clear.
+  if (/\.(?:js|vtt)$/.test(url.pathname)) {
+    event.respondWith(fetch(request).then((res) => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(request, copy)); }
+      return res;
+    }).catch(() => caches.match(request)));
+    return;
+  }
   event.respondWith(caches.match(request).then((hit) => hit || fetch(request).then((res) => {
     if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(request, copy)); }
     return res;
