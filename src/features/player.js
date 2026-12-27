@@ -237,7 +237,8 @@ export const DubEngine = {
       container.classList.toggle('is-playing', playing);
       // Only (re)arm auto-hide on the play transition: sync runs on
       // every timeupdate and would otherwise postpone hiding forever.
-      if (playing && !sync._wasPlaying) showControls();
+      // No showControls on the play transition: resuming must
+      // let the dock/medallion disappearance play out visibly.
       // Force-show only on the pause/end transition (and first sync),
       // so a manual tap-to-hide while paused is not undone by sync.
       if (!playing && sync._wasPlaying !== false) {
@@ -274,10 +275,16 @@ export const DubEngine = {
       if (!video.getAttribute('src')) this._seekGlobal(at, true);
     });
     const togglePlay = () => {
-      if (video.ended) { this._seekGlobal(0, true); return; }
-      if (video.paused) video.play().catch(() => sync());
-      else video.pause();
-      showControls();
+      if (video.ended) { this._seekGlobal(0, true); hideControls(); return; }
+      if (video.paused) {
+        video.play().catch(() => sync());
+        // Resume: hide at once so the disappearance animation
+        // is actually seen, instead of the dock popping back.
+        hideControls();
+      } else {
+        video.pause();
+        showControls();
+      }
     };
     playBtn.addEventListener('click', togglePlay);
     center.addEventListener('click', togglePlay);
