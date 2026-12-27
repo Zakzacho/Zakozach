@@ -95,9 +95,9 @@ export const DubEngine = {
       play: icon('<path d="M3.5 10.2 12 3.4l8.5 6.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.6 10.4v8.2c0 .9 1 1.5 1.8 1l6.4-4.1c.7-.5.7-1.6 0-2l-6.4-4.1c-.8-.5-1.8.1-1.8 1z"/>', true),
       pause: icon('<path d="M3.5 8.6 12 2.6l8.5 6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><rect x="6.6" y="10" width="3.6" height="10" rx="1.8"/><rect x="13.8" y="10" width="3.6" height="10" rx="1.8"/>', true),
       replay: icon('<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.4"/><path d="M4 3.8v4.4h4.4"/><path d="m10.4 9.4 4.6 2.6-4.6 2.6z" fill="currentColor" stroke="none"/>'),
-      volume: icon('<path d="M10.8 5.2 6.2 9H3.4v6h2.8l4.6 3.8c.7.6 1.7.1 1.7-.8V6c0-.9-1-1.4-1.7-.8z" fill="currentColor" stroke="none"/><path d="M15.6 9.2a4.2 4.2 0 0 1 0 5.6M18.2 6.8a7.6 7.6 0 0 1 0 10.4"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/>'),
+      volume: icon('<path d="M10.8 5.2 6.2 9H3.4v6h2.8l4.6 3.8c.7.6 1.7.1 1.7-.8V6c0-.9-1-1.4-1.7-.8z" fill="currentColor" stroke="none"/><path d="M15.6 9.2a4.2 4.2 0 0 1 0 5.6M18.2 6.8a7.6 7.6 0 0 1 0 10.4"/>'),
       muted: icon('<path d="M10.8 5.2 6.2 9H3.4v6h2.8l4.6 3.8c.7.6 1.7.1 1.7-.8V6c0-.9-1-1.4-1.7-.8z" fill="currentColor" stroke="none"/><path d="m15.8 9.8 4.4 4.4M20.2 9.8l-4.4 4.4"/>'),
-      pip: icon('<path d="M3.8 9.6 12 3.2l8.2 6.4" /><path d="M5.6 8.8v9.4c0 1 .8 1.8 1.8 1.8h9.2c1 0 1.8-.8 1.8-1.8V8.8"/><rect x="12.2" y="12.6" width="4.6" height="3.6" rx="1" fill="currentColor" stroke="none"/>'),
+      pip: icon('<path d="M3.8 9.6 12 3.2l8.2 6.4" /><path d="M5.6 8.8v9.4c0 1 .8 1.8 1.8 1.8h9.2c1 0 1.8-.8 1.8-1.8V8.8"/><rect x="11.6" y="12.2" width="5.4" height="4.2" rx="1.1" fill="currentColor" stroke="none"/>'),
       expand: icon('<path d="M4 9.5v-4A1.5 1.5 0 0 1 5.5 4h4M20 9.5v-4A1.5 1.5 0 0 0 18.5 4h-4M4 14.5v4A1.5 1.5 0 0 0 5.5 20h4M20 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-4"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/>'),
       shrink: icon('<path d="M9.5 4v4A1.5 1.5 0 0 1 8 9.5H4M14.5 4v4A1.5 1.5 0 0 0 16 9.5h4M9.5 20v-4A1.5 1.5 0 0 0 8 14.5H4M14.5 20v-4a1.5 1.5 0 0 1 1.5-1.5h4"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/>'),
     };
@@ -209,13 +209,31 @@ export const DubEngine = {
       seek.style.setProperty('--buffered', `${Math.min(100, bufferedPct)}%`);
       clock.textContent = `${this._fmt(now)} / ${this._fmt(Math.round(total))}`;
       const playing = !video.paused && !video.ended;
-      playBtn.innerHTML = playing ? ICONS.pause : ICONS.play;
-      center.innerHTML = video.ended ? ICONS.replay
-        : '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6.5 9.5V20h11V9.5"/><path d="M10.2 16.8v-4.6l4 2.3z" fill="currentColor" stroke="none"/></svg>';
+      // Rewrite an icon only when its state actually changes:
+      // sync runs on every timeupdate, and recreating the <svg>
+      // each time restarted its swap animation mid-flight, which
+      // read as the pause icon drifting off-balance.
+      const setIcon = (el, key, html) => {
+        if (el.dataset.icon === key) return;
+        el.dataset.icon = key;
+        el.innerHTML = html;
+        el.classList.remove('is-swapping');
+        void el.offsetWidth;
+        el.classList.add('is-swapping');
+      };
+      setIcon(playBtn, playing ? 'pause' : 'play',
+        playing ? ICONS.pause : ICONS.play);
+      setIcon(center, video.ended ? 'replay' : 'house-play', video.ended
+        ? ICONS.replay
+        : '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6.5 9.5V20h11V9.5"/><path d="M10.2 16.8v-4.6l4 2.3z" fill="currentColor" stroke="none"/></svg>');
       center.classList.toggle('is-visible', !playing && !buffering);
       center.setAttribute('aria-label', video.ended ? 'Replay' : 'Play');
-      muteBtn.innerHTML = (video.muted || video.volume === 0) ? ICONS.muted : ICONS.volume;
-      fsBtn.innerHTML = document.fullscreenElement ? ICONS.shrink : ICONS.expand;
+      const muted = video.muted || video.volume === 0;
+      setIcon(muteBtn, muted ? 'muted' : 'volume',
+        muted ? ICONS.muted : ICONS.volume);
+      const fs = !!document.fullscreenElement;
+      setIcon(fsBtn, fs ? 'shrink' : 'expand',
+        fs ? ICONS.shrink : ICONS.expand);
       container.classList.toggle('is-playing', playing);
       // Only (re)arm auto-hide on the play transition: sync runs on
       // every timeupdate and would otherwise postpone hiding forever.
