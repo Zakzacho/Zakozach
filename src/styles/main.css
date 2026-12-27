@@ -2543,3 +2543,27 @@ body[data-view="broadcast"] .programmes-crumb { display:flex; }
   .player-btnrow .player-btn.is-swapping svg,
   .player-center.is-swapping svg { animation: none; }
 }
+
+/* Frame-by-frame polish (2026-12-27, from owner's recording):
+   medallion must melt away, dock must fade in, and the play
+   button must never show an empty frame during icon swap. */
+.player-center {
+  transition: opacity .45s ease, transform .45s cubic-bezier(.22,1,.36,1),
+    filter .45s ease, visibility 0s linear .45s;
+}
+.player-center:not(.is-visible) {
+  transform: translate(-50%,-50%) scale(.8) translateZ(0);
+  filter: blur(4px) saturate(.85);
+}
+.player-center svg { width: 40px; height: 40px; }
+@keyframes playerIconSwap {
+  0% { transform: scale(.85); opacity: .35; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.player-bar {
+  transition: opacity .38s ease, transform .42s cubic-bezier(.22,1,.36,1),
+    visibility 0s linear .42s;
+}
+.video-container.controls-hidden .player-bar {
+  transform: translateY(8px) translateZ(34px);
+}

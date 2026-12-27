@@ -225,7 +225,7 @@ export const DubEngine = {
         playing ? ICONS.pause : ICONS.play);
       setIcon(center, video.ended ? 'replay' : 'house-play', video.ended
         ? ICONS.replay
-        : '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6.5 9.5V20h11V9.5"/><path d="M10.2 16.8v-4.6l4 2.3z" fill="currentColor" stroke="none"/></svg>');
+        : '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6.5 9.5V20h11V9.5"/><path d="M9.8 17.4v-5.8l5.2 2.9z" fill="currentColor" stroke="none"/></svg>');
       center.classList.toggle('is-visible', !playing && !buffering);
       center.setAttribute('aria-label', video.ended ? 'Replay' : 'Play');
       const muted = video.muted || video.volume === 0;
