@@ -628,7 +628,7 @@ export const App = {
     this.dubSelectorVisible = true;
     this._setupDubButtons('japanese');
     this._updateDubToggleUi();
-    this.dubEngine?.init(episode.versions, episode.cover);
+    this.dubEngine?.init(episode.versions, episode.playerCover ?? episode.cover);
     this.currentView = 'video';
     this._setView('video');
     this.comments?.enterView();
@@ -637,7 +637,8 @@ export const App = {
     }));
     this._setRoute({ view: 'video', seriesId: this.currentSeries.id, episodeId });
     document.getElementById('videoContainer')
-      ?.style.setProperty('--ambient-cover', `url('../../${episode.cover}')`);
+      ?.style.setProperty('--ambient-cover',
+        `url('../../${episode.playerCover ?? episode.cover}')`);
     clearInterval(this._progressTimer);
     this._progressTimer = setInterval(() => {
       if (this.currentView === 'video' && !document.hidden) {

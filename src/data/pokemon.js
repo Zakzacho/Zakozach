@@ -59,6 +59,11 @@ export function adaptPokemonEpisode(raw, season) {
     placeholder: !src && !raw.playlist,
     ...COVER,
     ...(raw.cover ? { cover: raw.cover } : {}),
+    // Player poster differs from the library cover (owner request
+    // 2026-12-27): Original Series episodes open on this artwork
+    // inside the player, while cards keep the sunset cover.
+    ...(season === 0
+      ? { playerCover: 'covers/pokemon-original-player.svg' } : {}),
     versions,
     searchText: `${titleText} ${id} ${raw.code ?? ''} s${pad(season)}e${pad(n)} ${n} ${pad(n)}`,
   };
