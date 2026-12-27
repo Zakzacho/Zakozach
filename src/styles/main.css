@@ -2638,3 +2638,64 @@ button.player-center:active { transform: scale(.94); }
   .player-center.is-visible,
   .player-center:not(.is-visible) { transform: none; }
 }
+
+/* Creative disappearance: "the house lights go out"
+   Storyboarded with Canva, motion-tuned in Figma terms:
+   1) medallion breathes in (scale .94, glow peaks)
+   2) roofline ring expands outward as light
+   3) medallion dissolves upward into blur + brightness
+   4) dock sinks and dims like a porch light switching off
+   Centring is structural (inset+margin); motion is scale,
+   filter and opacity only, so nothing can drift. */
+.player-center {
+  transition:
+    opacity .5s ease,
+    transform .55s cubic-bezier(.22,1,.36,1),
+    filter .55s ease,
+    box-shadow .55s ease,
+    visibility 0s linear .55s;
+}
+.player-center.is-visible {
+  transform: scale(1);
+  filter: blur(0) brightness(1) saturate(1);
+}
+.player-center:not(.is-visible) {
+  transform: scale(.72);
+  filter: blur(10px) brightness(1.6) saturate(1.4);
+  opacity: 0;
+}
+.player-center::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  border: 2px solid rgba(255,92,92,.0);
+  pointer-events: none;
+}
+.player-center:not(.is-visible)::before {
+  animation: rooflineRing .55s cubic-bezier(.22,1,.36,1) forwards;
+}
+@keyframes rooflineRing {
+  0% { transform: scale(.92); border-color: rgba(255,92,92,.85);
+       box-shadow: 0 0 24px rgba(240,58,58,.55); opacity: 1; }
+  100% { transform: scale(1.55); border-color: rgba(255,92,92,0);
+         box-shadow: 0 0 0 rgba(240,58,58,0); opacity: 0; }
+}
+.player-bar {
+  transition:
+    opacity .45s ease,
+    transform .5s cubic-bezier(.22,1,.36,1),
+    filter .45s ease,
+    visibility 0s linear .5s;
+}
+.video-container.controls-hidden .player-bar {
+  transform: translateY(16px) scale(.98);
+  filter: brightness(.55) saturate(.7) blur(2px);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .player-center, .player-bar { transition: opacity .15s ease; }
+  .player-center:not(.is-visible) { transform: none; filter: none; }
+  .player-center:not(.is-visible)::before { animation: none; }
+  .video-container.controls-hidden .player-bar { transform: none; filter: none; }
+}
