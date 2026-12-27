@@ -2420,3 +2420,57 @@ body[data-view="broadcast"] .programmes-crumb { display:flex; }
 @media (prefers-reduced-motion: reduce) {
   .player-btnrow .player-btn:active { transform: none; }
 }
+
+/* Balanced disappearance (2026-12-27): the house medallion
+   settles straight into the centre — symmetric scale, soft
+   blur, roofline ring contracting — never sliding to a corner.
+   The dock sinks vertically on its own axis the same way. */
+.player-center {
+  transform-origin: 50% 50%;
+  transition:
+    opacity .38s ease,
+    transform .42s cubic-bezier(.22,1.2,.36,1),
+    filter .38s ease;
+  will-change: transform, opacity, filter;
+}
+.player-center:not(.is-visible) {
+  transform: translate(-50%,-50%) scale(.72) translateZ(0);
+  filter: blur(6px) saturate(.7);
+}
+.player-center.is-visible {
+  transform: translate(-50%,-50%) scale(1) translateZ(48px);
+  filter: blur(0) saturate(1);
+}
+.player-center::after { transition: opacity .3s ease; }
+.player-center:not(.is-visible)::after { animation: none; opacity: 0; }
+.player-bar {
+  transform-origin: 50% 100%;
+  transition:
+    opacity .34s ease,
+    transform .4s cubic-bezier(.22,1,.36,1),
+    filter .34s ease;
+  will-change: transform, opacity;
+}
+.video-container.controls-hidden .player-bar {
+  opacity: 0;
+  transform: translateY(14px) scale(.985) translateZ(34px);
+  filter: blur(3px);
+  pointer-events: none;
+}
+/* Play/pause icon swap: gentle centred morph, no jump */
+@keyframes playerIconSwap {
+  0% { transform: scale(.6) rotate(-8deg); opacity: 0; }
+  60% { transform: scale(1.12) rotate(2deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+.player-btnrow .player-btn svg,
+.player-center svg {
+  transform-origin: 50% 50%;
+  animation: playerIconSwap .32s cubic-bezier(.22,1.2,.36,1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .player-center, .player-bar { transition: opacity .15s ease; filter: none; }
+  .player-center:not(.is-visible) { transform: translate(-50%,-50%); }
+  .video-container.controls-hidden .player-bar { transform: none; filter: none; }
+  .player-btnrow .player-btn svg, .player-center svg { animation: none; }
+}
