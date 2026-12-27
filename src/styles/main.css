@@ -2337,3 +2337,86 @@ body[data-view="broadcast"] .programmes-crumb { display:flex; }
 @media (prefers-reduced-motion: reduce) {
   .player-center::after { animation: none; opacity: 0; }
 }
+
+/* 3D × 2D depth pass (2026-12-27): flat Darnafull graphics
+   lifted with real depth — layered frame extrusion, dock
+   floating above the picture, bevelled buttons, spherical
+   seek thumb. Icons stay pure vector, never emoji. */
+.video-section { perspective: 1400px; }
+.video-container {
+  transform-style: preserve-3d;
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.1),
+    inset 0 1px 0 rgba(255,255,255,.16),
+    0 2px 0 rgba(240,58,58,.35),
+    0 6px 0 rgba(163,18,26,.28),
+    0 12px 0 rgba(60,6,10,.35),
+    0 34px 70px rgba(0,0,0,.62),
+    0 0 54px rgba(217,35,35,.16);
+}
+.player-dock {
+  transform: translateZ(34px);
+  box-shadow:
+    0 3px 0 rgba(0,0,0,.45),
+    0 10px 0 rgba(163,18,26,.18),
+    0 26px 54px rgba(0,0,0,.6),
+    inset 0 1px 0 rgba(255,255,255,.16),
+    inset 0 -1px 0 rgba(240,58,58,.22);
+}
+.video-container.controls-hidden .player-bar { transform: translateY(10px) translateZ(34px); }
+.player-btnrow .player-btn {
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    inset 0 -3px 0 rgba(0,0,0,.38),
+    0 4px 10px rgba(0,0,0,.4);
+}
+.player-btnrow .player-btn:active {
+  transform: translateY(2px) scale(.96);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.12),
+    inset 0 -1px 0 rgba(0,0,0,.4),
+    0 2px 5px rgba(0,0,0,.4);
+}
+.player-btnrow .player-btn.is-primary {
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.45),
+    inset 0 -4px 0 rgba(90,4,10,.55),
+    0 6px 0 rgba(120,10,16,.5),
+    0 16px 32px rgba(217,35,35,.45);
+}
+.player-btnrow .player-btn svg {
+  filter: drop-shadow(0 2px 1px rgba(0,0,0,.55)) drop-shadow(0 0 6px rgba(255,122,122,.18));
+}
+.player-center {
+  transform: translate(-50%,-50%) scale(.92) translateZ(48px);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.5),
+    inset 0 -10px 20px rgba(0,0,0,.32),
+    0 8px 0 rgba(120,10,16,.55),
+    0 30px 60px rgba(217,35,35,.5);
+}
+.player-center.is-visible { transform: translate(-50%,-50%) translateZ(48px); }
+.player-dock .player-seek::-webkit-slider-thumb {
+  background:
+    radial-gradient(circle at 34% 28%, #fff 0 18%, rgba(255,255,255,.0) 42%),
+    radial-gradient(circle at 50% 55%, #ff6b6b, #d92323 58%, #8f0f16 100%);
+  box-shadow:
+    0 4px 10px rgba(0,0,0,.6),
+    0 0 0 4px rgba(240,58,58,.22),
+    inset 0 -3px 5px rgba(0,0,0,.35);
+}
+.player-dock .player-seek::-moz-range-thumb {
+  background:
+    radial-gradient(circle at 34% 28%, #fff 0 18%, rgba(255,255,255,.0) 42%),
+    radial-gradient(circle at 50% 55%, #ff6b6b, #d92323 58%, #8f0f16 100%);
+  box-shadow: 0 4px 10px rgba(0,0,0,.6), 0 0 0 4px rgba(240,58,58,.22);
+}
+.player-dock .player-clock {
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.14),
+    inset 0 -2px 0 rgba(0,0,0,.35),
+    0 4px 10px rgba(0,0,0,.35);
+}
+@media (prefers-reduced-motion: reduce) {
+  .player-btnrow .player-btn:active { transform: none; }
+}
