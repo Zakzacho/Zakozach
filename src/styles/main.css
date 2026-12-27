@@ -2599,3 +2599,12 @@ body[data-view="broadcast"] .programmes-crumb { display:flex; }
 .player-center:not(.is-visible):active {
   transform: translate(-50%,-50%) scale(.8);
 }
+
+/* Long-press hardening (2026-12-27): no callout/selection
+   while holding the medallion or dock buttons. */
+.player-center, .player-btnrow .player-btn {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
