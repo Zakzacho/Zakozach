@@ -143,6 +143,7 @@ export const DubEngine = {
     let scrubbing = false;
     let hideTimer = null;
     let flashTimer = null;
+    let resumeGuardUntil = 0;
     let buffering = false;
     const alive = () => generation === this._generation && this._video === video;
     // Auto-hide 1.8s after the last interaction while playing.
@@ -241,7 +242,8 @@ export const DubEngine = {
       // let the dock/medallion disappearance play out visibly.
       // Force-show only on the pause/end transition (and first sync),
       // so a manual tap-to-hide while paused is not undone by sync.
-      if (!playing && sync._wasPlaying !== false) {
+      if (!playing && sync._wasPlaying !== false
+          && performance.now() >= resumeGuardUntil) {
         clearTimeout(hideTimer); container.classList.remove('controls-hidden');
       }
       sync._wasPlaying = playing;
@@ -277,6 +279,7 @@ export const DubEngine = {
     const togglePlay = () => {
       if (video.ended) { this._seekGlobal(0, true); hideControls(); return; }
       if (video.paused) {
+        resumeGuardUntil = performance.now() + 1200;
         video.play().catch(() => sync());
         // Resume: hide at once so the disappearance animation
         // is actually seen, instead of the dock popping back.
@@ -323,6 +326,9 @@ export const DubEngine = {
     let lastTapAt = 0;
     video.addEventListener('click', (e) => {
       if (!alive()) return;
+      // The tap that resumed playback must not re-show the dock
+      // a beat later and cover the disappearance animation.
+      if (performance.now() < resumeGuardUntil) return;
       const now = performance.now();
       if (now - lastTapAt < 320) {
         lastTapAt = 0;
