@@ -2617,3 +2617,24 @@ button.player-center.is-visible:active,
 button.player-center:not(.is-visible):active {
   transform: translate(-50%,-50%) scale(.94);
 }
+
+/* Structural centring: inset+margin centres the medallion
+   without transform, so no press state can ever displace it.
+   Motion is scale/fade only from here on. */
+.player-center {
+  inset: 0;
+  margin: auto;
+}
+.player-center.is-visible,
+.player-center:not(.is-visible),
+button.player-center.is-visible:active,
+button.player-center:not(.is-visible):active,
+.player-center:active {
+  transform: scale(1);
+}
+.player-center:not(.is-visible) { transform: scale(.8); }
+button.player-center:active { transform: scale(.94); }
+@media (prefers-reduced-motion: reduce) {
+  .player-center.is-visible,
+  .player-center:not(.is-visible) { transform: none; }
+}

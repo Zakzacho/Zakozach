@@ -281,6 +281,7 @@ export const DubEngine = {
     };
     playBtn.addEventListener('click', togglePlay);
     center.addEventListener('click', togglePlay);
+    container.addEventListener('contextmenu', (e) => e.preventDefault());
     muteBtn.addEventListener('click', () => {
       video.muted = !video.muted;
       if (!video.muted && video.volume === 0) video.volume = 1;
