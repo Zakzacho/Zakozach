@@ -89,14 +89,17 @@ export const DubEngine = {
     const icon = (paths, fill = false) =>
       `<svg viewBox="0 0 24 24" width="20" height="20" ${fill ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'} aria-hidden="true">${paths}</svg>`;
     const ICONS = {
-      play: icon('<path d="M8 5.5v13l11-6.5z"/>', true),
-      pause: icon('<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>', true),
-      replay: icon('<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>'),
-      volume: icon('<path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>'),
-      muted: icon('<path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 5 6M21 9l-5 6"/>'),
-      pip: icon('<rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="12" width="6" height="4" rx="1" fill="currentColor" stroke="none"/>'),
-      expand: icon('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),
-      shrink: icon('<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>'),
+      // Darnafull house motif: play triangle under a roof chevron,
+      // twin pillars for pause, window for PiP, corner brackets
+      // with roof dots for fullscreen.
+      play: icon('<path d="M3.5 10.2 12 3.4l8.5 6.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.6 10.4v8.2c0 .9 1 1.5 1.8 1l6.4-4.1c.7-.5.7-1.6 0-2l-6.4-4.1c-.8-.5-1.8.1-1.8 1z"/>', true),
+      pause: icon('<path d="M3.5 8.6 12 2.6l8.5 6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><rect x="6.6" y="10" width="3.6" height="10" rx="1.8"/><rect x="13.8" y="10" width="3.6" height="10" rx="1.8"/>', true),
+      replay: icon('<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.4"/><path d="M4 3.8v4.4h4.4"/><path d="m10.4 9.4 4.6 2.6-4.6 2.6z" fill="currentColor" stroke="none"/>'),
+      volume: icon('<path d="M10.8 5.2 6.2 9H3.4v6h2.8l4.6 3.8c.7.6 1.7.1 1.7-.8V6c0-.9-1-1.4-1.7-.8z" fill="currentColor" stroke="none"/><path d="M15.6 9.2a4.2 4.2 0 0 1 0 5.6M18.2 6.8a7.6 7.6 0 0 1 0 10.4"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/>'),
+      muted: icon('<path d="M10.8 5.2 6.2 9H3.4v6h2.8l4.6 3.8c.7.6 1.7.1 1.7-.8V6c0-.9-1-1.4-1.7-.8z" fill="currentColor" stroke="none"/><path d="m15.8 9.8 4.4 4.4M20.2 9.8l-4.4 4.4"/>'),
+      pip: icon('<path d="M3.8 9.6 12 3.2l8.2 6.4" /><path d="M5.6 8.8v9.4c0 1 .8 1.8 1.8 1.8h9.2c1 0 1.8-.8 1.8-1.8V8.8"/><rect x="12.2" y="12.6" width="4.6" height="3.6" rx="1" fill="currentColor" stroke="none"/>'),
+      expand: icon('<path d="M4 9.5v-4A1.5 1.5 0 0 1 5.5 4h4M20 9.5v-4A1.5 1.5 0 0 0 18.5 4h-4M4 14.5v4A1.5 1.5 0 0 0 5.5 20h4M20 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-4"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/>'),
+      shrink: icon('<path d="M9.5 4v4A1.5 1.5 0 0 1 8 9.5H4M14.5 4v4A1.5 1.5 0 0 0 16 9.5h4M9.5 20v-4A1.5 1.5 0 0 0 8 14.5H4M14.5 20v-4a1.5 1.5 0 0 1 1.5-1.5h4"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/>'),
     };
     const ui = document.createElement('div');
     ui.className = 'player-ui';
@@ -115,7 +118,7 @@ export const DubEngine = {
           <div class="player-ticks" aria-hidden="true"></div>
         </div>
         <div class="player-btnrow">
-          <button type="button" class="player-btn" data-act="play" aria-label="Play / pause"></button>
+          <button type="button" class="player-btn is-primary" data-act="play" aria-label="Play / pause"></button>
           <button type="button" class="player-btn" data-act="mute" aria-label="Mute / unmute"></button>
           <span class="player-clock">0:00 / 0:00</span>
           <span class="player-spacer"></span>
