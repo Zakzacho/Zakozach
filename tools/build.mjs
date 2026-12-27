@@ -64,7 +64,7 @@ const shell = [
   `./assets/js/app.js?v=${VERSION}`,
   ...jsFiles.filter((f) => f !== 'app.js').map((f) => `./assets/js/${f}`),
   `./assets/logo.svg?v=${VERSION}`, `./assets/favicon.svg?v=${VERSION}`,
-  './assets/icon-192.png', './assets/icon-512.png',
+  './assets/icon-192.svg', './assets/icon-512.svg',
 ];
 const sw = readFileSync(join(root, 'src/sw.js'), 'utf8')
   .replaceAll('__VERSION__', VERSION)
