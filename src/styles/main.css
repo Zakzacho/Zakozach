@@ -2567,3 +2567,24 @@ body[data-view="broadcast"] .programmes-crumb { display:flex; }
 .video-container.controls-hidden .player-bar {
   transform: translateY(8px) translateZ(34px);
 }
+
+/* No-drift fix (2026-12-27): owner still sees a right-down
+   slide. Root cause candidate: 3D projection (perspective +
+   translateZ) shifts the projected centre as depth animates.
+   Remove depth from the motion entirely: pure centred 2D
+   scale + fade for the medallion, pure vertical fade for the
+   dock. Depth stays in shadows only. */
+.video-container { perspective: none; }
+.player-ui { transform-style: flat; }
+.player-center.is-visible { transform: translate(-50%,-50%) scale(1); }
+.player-center:not(.is-visible) {
+  transform: translate(-50%,-50%) scale(.8);
+}
+.player-dock { transform: none; }
+.video-container.controls-hidden .player-bar {
+  transform: translateY(8px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .player-center.is-visible,
+  .player-center:not(.is-visible) { transform: translate(-50%,-50%); }
+}
