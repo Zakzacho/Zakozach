@@ -133,7 +133,7 @@ for (const block of BROADCAST_BLOCKS) {
 // Programmes: classic is main/default; spies = S1-S6 complete (128 dubbed + 28 English).
 assert.equal(MAIN_PROGRAMME.id, 'classic');
 assert.equal(MAIN_PROGRAMME.main, true);
-assert.deepEqual(PROGRAMMES.map((p) => p.id), ['classic', 'spies', 'ppg']);
+assert.deepEqual(PROGRAMMES.map((p) => p.id), ['classic', 'spies', 'ppg', 'angelo', 'titans', 'dcgirls', 'unikitty']);
 assert.equal(PROGRAMMES[2].episodes, 80);
 // Powerpuff: all 80 English, all badged «إنجليزي»+CC (original:true)
 // with an Arabic subtitle file attached, like the spies English eps.

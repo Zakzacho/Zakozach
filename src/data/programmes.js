@@ -46,6 +46,14 @@ export const PROGRAMMES = [
       return { blocks: m.PPG_BLOCKS, epochMs: m.PPG_EPOCH_MS };
     },
   },
+  { id: 'angelo', main: false, logo: 'angelo', titleKey: 'programmeAngelo', episodes: 0, soon: true,
+    load: async () => ({ blocks: [], epochMs: BROADCAST_EPOCH_MS }) },
+  { id: 'titans', main: false, logo: 'titans', titleKey: 'programmeTitans', episodes: 0, soon: true,
+    load: async () => ({ blocks: [], epochMs: BROADCAST_EPOCH_MS }) },
+  { id: 'dcgirls', main: false, logo: 'dcgirls', titleKey: 'programmeDcGirls', episodes: 0, soon: true,
+    load: async () => ({ blocks: [], epochMs: BROADCAST_EPOCH_MS }) },
+  { id: 'unikitty', main: false, logo: 'unikitty', titleKey: 'programmeUnikitty', episodes: 0, soon: true,
+    load: async () => ({ blocks: [], epochMs: BROADCAST_EPOCH_MS }) },
 ];
 
 export const MAIN_PROGRAMME = PROGRAMMES[0];

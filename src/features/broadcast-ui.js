@@ -244,11 +244,9 @@ export const BroadcastUI = {
   _programmeLogo(id) {
     // Zakaria's own transparent artwork, shown at the same 42px menu
     // size as the previous drawn badges (assets are 3x for retina).
-    const src = id === 'spies'
-      ? 'assets/programme-spies.svg'
-      : id === 'ppg'
-        ? 'assets/programme-ppg.svg'
-        : 'assets/programme-classic.svg';
+    const src = ['spies', 'ppg', 'angelo', 'titans', 'dcgirls', 'unikitty'].includes(id)
+      ? `assets/programme-${id}.svg`
+      : 'assets/programme-classic.svg';
     return `<img class="programme-logo programme-logo-${id}" src="${src}" alt="" aria-hidden="true" width="42" height="42" loading="lazy" decoding="async">`;
   },
 
@@ -302,7 +300,7 @@ export const BroadcastUI = {
             ${this._programmeLogo(p.logo)}
             <span class="programme-item-main">
               <span class="programme-item-title">${I18n.t(p.titleKey)}</span>
-              <span class="programme-item-meta">${p.episodes} ${I18n.t('programmeEpisodes')}</span>
+              <span class="programme-item-meta">${p.soon ? I18n.t('programmeSoon') : `${p.episodes} ${I18n.t('programmeEpisodes')}`}</span>
             </span>
             ${p.main ? `<span class="programme-main-badge">${I18n.t('mainProgramme')}</span>` : ''}
             ${p.id === currentId ? `<span class="programme-live-dot" aria-hidden="true"></span>` : ''}
@@ -318,6 +316,7 @@ export const BroadcastUI = {
         const id = item.dataset.programme;
         close();
         if (id === currentId) return;
+        if (PROGRAMMES.find((p) => p.id === id)?.soon) return;
         try {
           const { Broadcast } = await import('./broadcast.js');
           await Broadcast.switchProgramme(id);
