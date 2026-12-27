@@ -2588,3 +2588,14 @@ body[data-view="broadcast"] .programmes-crumb { display:flex; }
   .player-center.is-visible,
   .player-center:not(.is-visible) { transform: translate(-50%,-50%); }
 }
+
+/* Medallion press fix (2026-12-27): the generic
+   button:active scale replaced translate(-50%,-50%), so on
+   press the medallion jumped right-down by half its size.
+   Keep the centring translate in every state. */
+.player-center:active {
+  transform: translate(-50%,-50%) scale(.94);
+}
+.player-center:not(.is-visible):active {
+  transform: translate(-50%,-50%) scale(.8);
+}
