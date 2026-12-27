@@ -2608,3 +2608,12 @@ body[data-view="broadcast"] .programmes-crumb { display:flex; }
   user-select: none;
   touch-action: manipulation;
 }
+
+/* Specificity fix (2026-12-27): button:not(:disabled):active
+   is (0,2,1) and beat .player-center:active (0,2,0), so the
+   medallion still lost its centring translate on long press.
+   Outrank it in every state. */
+button.player-center.is-visible:active,
+button.player-center:not(.is-visible):active {
+  transform: translate(-50%,-50%) scale(.94);
+}
