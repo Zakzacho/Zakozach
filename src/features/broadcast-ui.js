@@ -244,7 +244,7 @@ export const BroadcastUI = {
   _programmeLogo(id) {
     // Zakaria's own transparent artwork, shown at the same 42px menu
     // size as the previous drawn badges (assets are 3x for retina).
-    const src = ['spies', 'ppg', 'angelo', 'titans', 'dcgirls', 'unikitty'].includes(id)
+    const src = ['spies', 'ppg', 'angelo', 'titans', 'dcgirls', 'unikitty', 'hero108', 'xiaolin', 'kim', 'pony', 'yinyang'].includes(id)
       ? `assets/programme-${id}.svg`
       : 'assets/programme-classic.svg';
     return `<img class="programme-logo programme-logo-${id}" src="${src}" alt="" aria-hidden="true" width="42" height="42" loading="lazy" decoding="async">`;

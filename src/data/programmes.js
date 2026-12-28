@@ -54,6 +54,16 @@ export const PROGRAMMES = [
     load: async () => ({ blocks: [], epochMs: BROADCAST_EPOCH_MS }) },
   { id: 'unikitty', main: false, logo: 'unikitty', titleKey: 'programmeUnikitty', episodes: 0, soon: true,
     load: async () => ({ blocks: [], epochMs: BROADCAST_EPOCH_MS }) },
+  { id: 'hero108', main: false, logo: 'hero108', titleKey: 'programmeHero108', episodes: 0, soon: true,
+    load: async () => ({ blocks: [], epochMs: BROADCAST_EPOCH_MS }) },
+  { id: 'xiaolin', main: false, logo: 'xiaolin', titleKey: 'programmeXiaolin', episodes: 0, soon: true,
+    load: async () => ({ blocks: [], epochMs: BROADCAST_EPOCH_MS }) },
+  { id: 'kim', main: false, logo: 'kim', titleKey: 'programmeKim', episodes: 0, soon: true,
+    load: async () => ({ blocks: [], epochMs: BROADCAST_EPOCH_MS }) },
+  { id: 'pony', main: false, logo: 'pony', titleKey: 'programmePony', episodes: 0, soon: true,
+    load: async () => ({ blocks: [], epochMs: BROADCAST_EPOCH_MS }) },
+  { id: 'yinyang', main: false, logo: 'yinyang', titleKey: 'programmeYinYang', episodes: 0, soon: true,
+    load: async () => ({ blocks: [], epochMs: BROADCAST_EPOCH_MS }) },
 ];
 
 export const MAIN_PROGRAMME = PROGRAMMES[0];
