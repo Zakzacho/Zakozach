@@ -1326,15 +1326,52 @@ body[data-view="home"] .breadcrumb { display:none; }
 .broadcast-watermark { position:absolute; top:14px; inset-inline-end:14px; width:44px; height:44px; z-index:3; opacity:.82; filter:drop-shadow(0 4px 14px rgba(0,0,0,.55)); pointer-events:none; }
 .broadcast-buffering { position:absolute; inset:0; z-index:4; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; color:#e8edf5; background:rgba(5,7,10,.20); pointer-events:none; }
 .broadcast-buffering.hidden { display:none; }
-/* Connecting loader: three soft dough dots orbiting in place, 3D shading
-   (inset highlight + cast shadow) on flat blob shapes, house red/cream. */
-.broadcast-dough { position:relative; width:54px; height:54px; transform:perspective(220px) rotateX(18deg); animation:broadcastDoughOrbit 1.6s cubic-bezier(.45,.05,.55,.95) infinite; filter:drop-shadow(0 10px 14px rgba(0,0,0,.45)); }
-.broadcast-dough i { position:absolute; top:50%; left:50%; width:17px; height:17px; margin:-8.5px; border-radius:58% 42% 55% 45% / 52% 58% 42% 48%; box-shadow:inset -3px -4px 6px rgba(0,0,0,.28),inset 3px 4px 5px rgba(255,255,255,.55),0 3px 6px rgba(0,0,0,.35); animation:broadcastDoughSquash 1.6s ease-in-out infinite; }
-.broadcast-dough i:nth-child(1) { background:radial-gradient(circle at 32% 28%,#ff8a7a,#f03a3a 55%,#bd171f); transform:rotate(0deg) translateY(-17px); }
-.broadcast-dough i:nth-child(2) { background:radial-gradient(circle at 32% 28%,#fffaf0,#f3e2c7 55%,#d9b98c); transform:rotate(120deg) translateY(-17px); animation-delay:-.53s; }
-.broadcast-dough i:nth-child(3) { background:radial-gradient(circle at 32% 28%,#5a6472,#232833 55%,#0d1015); transform:rotate(240deg) translateY(-17px); animation-delay:-1.06s; }
+/* Connecting loader: three dough balls orbiting in place, hybrid 3D+2D.
+   Each ball is kneaded by its own physics: volume-preserving squash and
+   stretch along the tangential/radial axes (scaleX*scaleY ~ 1), multi-stage
+   border-radius morph, a whisper of skew, moving specular light and a
+   breathing cast shadow. Independent durations/delays keep the masses from
+   ever synchronising; elastic cubic-bezier overshoot sells the softness. */
+.broadcast-dough { position:relative; width:56px; height:56px; transform:perspective(220px) rotateX(18deg); animation:broadcastDoughOrbit 2.2s cubic-bezier(.45,.05,.55,.95) infinite; filter:drop-shadow(0 10px 14px rgba(0,0,0,.45)); }
+.broadcast-dough i { --a:0deg; position:absolute; top:50%; left:50%; width:17px; height:17px; margin:-8.5px; border-radius:50%; will-change:transform,border-radius; }
+.broadcast-dough i::before { content:""; position:absolute; inset:0; border-radius:inherit; background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.85),rgba(255,255,255,0) 46%); animation:broadcastDoughLight 1.9s ease-in-out infinite; }
+.broadcast-dough i:nth-child(1) { --a:0deg; background:radial-gradient(circle at 34% 30%,#ff9a86,#f03a3a 55%,#a8121c); animation:broadcastDoughKnead1 1.9s cubic-bezier(.34,1.3,.5,1) infinite; }
+.broadcast-dough i:nth-child(2) { --a:120deg; background:radial-gradient(circle at 34% 30%,#fffaf0,#f3e2c7 55%,#c9a876); animation:broadcastDoughKnead2 2.35s cubic-bezier(.34,1.3,.5,1) -.8s infinite; }
+.broadcast-dough i:nth-child(3) { --a:240deg; background:radial-gradient(circle at 34% 30%,#6b7686,#232833 55%,#090c11); animation:broadcastDoughKnead3 2.7s cubic-bezier(.34,1.3,.5,1) -1.7s infinite; }
+.broadcast-dough i:nth-child(2)::before { animation-duration:2.35s; animation-delay:-.8s; }
+.broadcast-dough i:nth-child(3)::before { animation-duration:2.7s; animation-delay:-1.7s; }
 @keyframes broadcastDoughOrbit { from { transform:perspective(220px) rotateX(18deg) rotate(0deg); } to { transform:perspective(220px) rotateX(18deg) rotate(360deg); } }
-@keyframes broadcastDoughSquash { 0%,100% { border-radius:58% 42% 55% 45% / 52% 58% 42% 48%; } 50% { border-radius:44% 56% 46% 54% / 60% 42% 58% 40%; } }
+/* Knead cycle: rest sphere -> tangential stretch (centrifugal pull) ->
+   elastic overshoot squash -> wobble settle -> sphere. Mass breathes
+   +-4% around the volume-preserving axis swap. */
+@keyframes broadcastDoughKnead1 {
+  0%,100% { transform:rotate(var(--a)) translateY(-17px) scale(1,1) skewX(0deg); border-radius:50% 50% 50% 50% / 50% 50% 50% 50%; box-shadow:inset -3px -4px 6px rgba(0,0,0,.28),inset 3px 4px 5px rgba(255,255,255,.5),0 3px 6px rgba(0,0,0,.35); }
+  22% { transform:rotate(var(--a)) translateY(-17.6px) scale(1.16,.87) skewX(-4deg); border-radius:62% 38% 44% 56% / 42% 58% 44% 56%; box-shadow:inset -4px -3px 7px rgba(0,0,0,.32),inset 4px 3px 5px rgba(255,255,255,.62),0 4px 8px rgba(0,0,0,.3); }
+  45% { transform:rotate(var(--a)) translateY(-16.6px) scale(.9,1.13) skewX(3deg); border-radius:42% 58% 60% 40% / 60% 42% 56% 44%; box-shadow:inset -2px -5px 6px rgba(0,0,0,.3),inset 2px 5px 6px rgba(255,255,255,.55),0 2px 5px rgba(0,0,0,.4); }
+  63% { transform:rotate(var(--a)) translateY(-17.3px) scale(1.07,.95) skewX(-2deg); border-radius:56% 44% 47% 53% / 46% 55% 47% 53%; box-shadow:inset -3px -4px 6px rgba(0,0,0,.28),inset 3px 4px 5px rgba(255,255,255,.58),0 3px 7px rgba(0,0,0,.33); }
+  80% { transform:rotate(var(--a)) translateY(-16.9px) scale(.97,1.04) skewX(1.5deg); border-radius:47% 53% 54% 46% / 54% 47% 52% 48%; box-shadow:inset -3px -4px 6px rgba(0,0,0,.27),inset 3px 4px 5px rgba(255,255,255,.52),0 3px 6px rgba(0,0,0,.36); }
+}
+@keyframes broadcastDoughKnead2 {
+  0%,100% { transform:rotate(var(--a)) translateY(-17px) scale(1.02,.99) skewX(0deg); border-radius:52% 48% 49% 51% / 49% 52% 48% 51%; box-shadow:inset -3px -4px 6px rgba(0,0,0,.24),inset 3px 4px 5px rgba(255,255,255,.6),0 3px 6px rgba(0,0,0,.33); }
+  26% { transform:rotate(var(--a)) translateY(-16.5px) scale(.88,1.15) skewX(5deg); border-radius:40% 60% 58% 42% / 62% 40% 58% 42%; box-shadow:inset -2px -5px 7px rgba(0,0,0,.28),inset 2px 5px 6px rgba(255,255,255,.68),0 2px 5px rgba(0,0,0,.38); }
+  50% { transform:rotate(var(--a)) translateY(-17.7px) scale(1.18,.86) skewX(-5deg); border-radius:64% 36% 42% 58% / 40% 60% 42% 58%; box-shadow:inset -4px -3px 7px rgba(0,0,0,.3),inset 4px 3px 5px rgba(255,255,255,.7),0 4px 9px rgba(0,0,0,.28); }
+  68% { transform:rotate(var(--a)) translateY(-17.2px) scale(.95,1.06) skewX(2.5deg); border-radius:45% 55% 56% 44% / 57% 45% 53% 47%; box-shadow:inset -3px -4px 6px rgba(0,0,0,.25),inset 3px 4px 5px rgba(255,255,255,.62),0 3px 6px rgba(0,0,0,.34); }
+  84% { transform:rotate(var(--a)) translateY(-17.4px) scale(1.05,.96) skewX(-1.5deg); border-radius:55% 45% 46% 54% / 45% 56% 46% 54%; box-shadow:inset -3px -4px 6px rgba(0,0,0,.24),inset 3px 4px 5px rgba(255,255,255,.6),0 3px 7px rgba(0,0,0,.32); }
+}
+@keyframes broadcastDoughKnead3 {
+  0%,100% { transform:rotate(var(--a)) translateY(-17px) scale(.99,1.01) skewX(0deg); border-radius:49% 51% 52% 48% / 51% 49% 51% 49%; box-shadow:inset -3px -4px 6px rgba(0,0,0,.4),inset 3px 4px 5px rgba(255,255,255,.4),0 3px 6px rgba(0,0,0,.42); }
+  20% { transform:rotate(var(--a)) translateY(-17.5px) scale(1.13,.9) skewX(-3.5deg); border-radius:60% 40% 45% 55% / 44% 57% 45% 55%; box-shadow:inset -4px -3px 7px rgba(0,0,0,.44),inset 4px 3px 5px rgba(255,255,255,.5),0 4px 8px rgba(0,0,0,.36); }
+  42% { transform:rotate(var(--a)) translateY(-16.7px) scale(.91,1.12) skewX(4deg); border-radius:43% 57% 61% 39% / 61% 41% 57% 43%; box-shadow:inset -2px -5px 6px rgba(0,0,0,.42),inset 2px 5px 6px rgba(255,255,255,.46),0 2px 5px rgba(0,0,0,.46); }
+  60% { transform:rotate(var(--a)) translateY(-17.4px) scale(1.08,.94) skewX(-2.5deg); border-radius:57% 43% 46% 54% / 45% 56% 46% 54%; box-shadow:inset -3px -4px 6px rgba(0,0,0,.4),inset 3px 4px 5px rgba(255,255,255,.48),0 3px 7px rgba(0,0,0,.4); }
+  78% { transform:rotate(var(--a)) translateY(-16.8px) scale(.96,1.05) skewX(2deg); border-radius:46% 54% 55% 45% / 55% 46% 53% 47%; box-shadow:inset -3px -4px 6px rgba(0,0,0,.39),inset 3px 4px 5px rgba(255,255,255,.43),0 3px 6px rgba(0,0,0,.43); }
+}
+/* Specular light slides across the dough as it deforms. */
+@keyframes broadcastDoughLight {
+  0%,100% { transform:translate(0,0) scale(1); opacity:.9; }
+  25% { transform:translate(1.6px,-.8px) scale(1.12,.9); opacity:1; }
+  50% { transform:translate(-1.4px,1px) scale(.9,1.1); opacity:.75; }
+  75% { transform:translate(.8px,.6px) scale(1.05,.97); opacity:.95; }
+}
 .broadcast-buffering-text { font-size:.82rem; font-weight:800; letter-spacing:.14em; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 12px rgba(217,35,35,.45); }
 .broadcast-frame.is-buffering .broadcast-ctl-live { opacity:0; }
 .broadcast-join { position:absolute; inset:0; z-index:5; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:24px; text-align:center; background:linear-gradient(180deg,rgba(7,9,13,.42),rgba(7,9,13,.78)); backdrop-filter:blur(3px) saturate(1.05); }
@@ -1407,7 +1444,7 @@ body[data-view="home"] .breadcrumb { display:none; }
     .nav-link .icon-nav { width:17px; height:17px; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .live-dot::after,.nav-live-dot::after,.broadcast-dough,.broadcast-dough i { animation:none; }
+    .live-dot::after,.nav-live-dot::after,.broadcast-dough,.broadcast-dough i,.broadcast-dough i::before { animation:none; }
     .broadcast-video,.broadcast-progress span,.broadcast-join-btn { transition:none; }
 }
 
