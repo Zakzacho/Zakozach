@@ -133,7 +133,7 @@ export default {
  "scheduleLive": "الآن",
  "broadcastSoon": "البث قريبًا",
  "broadcastSoonText": "نجهّز أرشيف القناة الآن. عد قريبًا لتجد البث جاريًا على مدار الساعة.",
- "broadcastBuffering": "جارٍ الاتصال بالبث…",
+ "broadcastBuffering": "جاري البث",
  "broadcastError": "تعذّر تحميل هذه الكتلة، ننتقل إلى التالية…",
  "broadcastSample": "كتل تجريبية من الأرشيف الكلاسيكي ريثما يجهز أرشيف القناة",
  "searchLabel": "ابحث في المكتبة",

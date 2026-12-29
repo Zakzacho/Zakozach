@@ -50,6 +50,7 @@ export const Broadcast = {
   _subsOn: false, // subtitles showing (Arabic/English), English episodes only
   _subsLang: null, // null = off, 'ar' | 'en' = showing that track
   _subsEligible: false,
+  _chromeTimer: null, // auto-hide timer for the player chrome
 
   _elements() {
     if (this._els) return this._els;
@@ -236,6 +237,7 @@ export const Broadcast = {
     els.soon.classList.toggle('hidden', !empty);
     els.join.classList.toggle('hidden', empty);
     els.controls.classList.add('hidden');
+    this._showChrome();
     els.nowCard.classList.toggle('hidden', empty);
     this._syncProgrammeChrome();
     this._renderGuide();
@@ -281,6 +283,7 @@ export const Broadcast = {
     this._stopStatic();
     this._stopGuideFx();
     this._setBuffering(false);
+    this._showChrome();
   },
 
   refreshLanguage() {
@@ -297,6 +300,14 @@ export const Broadcast = {
     const els = this._elements();
     els.joinBtn.addEventListener('click', () => this._join());
     els.playBtn.addEventListener('click', () => this._togglePause());
+    // Player chrome (control chip, pause, fullscreen, shading) fades
+    // out shortly after joining/playback; any tap or move over the
+    // frame brings it back and restarts the countdown.
+    const wake = () => { if (this.joined) { this._showChrome(); this._scheduleChromeHide(); } };
+    els.frame.addEventListener('pointermove', wake);
+    els.frame.addEventListener('pointerdown', wake);
+    els.frame.addEventListener('touchstart', wake, { passive: true });
+    els.frame.addEventListener('focusin', wake);
     els.subsBtn?.addEventListener('click', () => this._toggleSubs());
     document.addEventListener('visibilitychange', () => {
       if (this.active && this.joined && !this.pausedByUser && !document.hidden) {
@@ -321,6 +332,10 @@ export const Broadcast = {
         if (this.active && video === this._activeVideo()) {
           this._setBuffering(false);
           this._errorStreak = 0;
+          if (this.joined && !this.pausedByUser) {
+            this._showChrome();
+            this._scheduleChromeHide();
+          }
         }
       });
       video.addEventListener('loadedmetadata', () => {
@@ -338,6 +353,8 @@ export const Broadcast = {
     const els = this._elements();
     els.join.classList.add('hidden');
     els.controls.classList.remove('hidden');
+    this._showChrome();
+    this._scheduleChromeHide();
     this._applyAudio();
     this._syncControlLabels();
     const video = this._activeVideo();
@@ -361,10 +378,12 @@ export const Broadcast = {
       this._offsetMs = 0; // resume = back to the true live edge
       this._joinLiveEdge();
       this._renderGuide();
+      this._scheduleChromeHide();
     } else {
       this.pausedByUser = true;
       video.pause();
       this._setBuffering(false);
+      this._showChrome(); // paused: chrome stays until resume
     }
     this._syncControlLabels();
   },
@@ -385,7 +404,40 @@ export const Broadcast = {
   },
 
   _setBuffering(on) {
-    this._elements().buffering.classList.toggle('hidden', !on);
+    const els = this._elements();
+    els.buffering.classList.toggle('hidden', !on);
+    els.frame.classList.toggle('is-buffering', on);
+    // Connecting state stays uncrowded: chrome (and its live badge)
+    // steps aside until playback actually starts.
+    if (on && this.joined) this._hideChrome();
+  },
+
+  // --- player chrome auto-hide ---
+  // Balanced disappearance in place: opacity + blur + a slight sink,
+  // never a shift toward a corner. The house badge is not chrome and
+  // stays visible throughout.
+  _showChrome() {
+    clearTimeout(this._chromeTimer);
+    this._chromeTimer = null;
+    this._elements().frame.classList.remove('chrome-idle');
+  },
+
+  _hideChrome() {
+    clearTimeout(this._chromeTimer);
+    this._chromeTimer = null;
+    if (!this.joined || this.pausedByUser) return;
+    // Keep the toggle reachable while the control bar below is open.
+    if (document.getElementById('broadcastControlBar')?.classList.contains('is-open')) {
+      this._scheduleChromeHide();
+      return;
+    }
+    this._elements().frame.classList.add('chrome-idle');
+  },
+
+  _scheduleChromeHide() {
+    clearTimeout(this._chromeTimer);
+    if (!this.joined || this.pausedByUser) return;
+    this._chromeTimer = setTimeout(() => this._hideChrome(), 2500);
   },
 
   _setStatus(message) {

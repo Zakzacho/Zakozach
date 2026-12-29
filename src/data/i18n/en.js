@@ -133,7 +133,7 @@ export default {
  "scheduleLive": "Now",
  "broadcastSoon": "Broadcast coming soon",
  "broadcastSoonText": "We are preparing the channel archive. Come back soon to find the broadcast running around the clock.",
- "broadcastBuffering": "Connecting to the broadcast…",
+ "broadcastBuffering": "Broadcasting",
  "broadcastError": "This block could not load, moving to the next one…",
  "broadcastSample": "Sample blocks from the classic archive while the channel archive is prepared",
  "searchLabel": "Search the library",

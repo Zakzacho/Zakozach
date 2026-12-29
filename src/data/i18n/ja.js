@@ -133,7 +133,7 @@ export default {
  "scheduleLive": "現在",
  "broadcastSoon": "放送は近日開始",
  "broadcastSoonText": "チャンネルのアーカイブを準備中です。24時間放送の開始をお楽しみに。",
- "broadcastBuffering": "放送に接続中…",
+ "broadcastBuffering": "放送中",
  "broadcastError": "このブロックを読み込めませんでした。次へ移動します…",
  "broadcastSample": "チャンネル用アーカイブ準備中のサンプル放送",
  "searchLabel": "ライブラリを検索",

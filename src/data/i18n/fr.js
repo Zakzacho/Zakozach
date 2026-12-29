@@ -133,7 +133,7 @@ export default {
  "scheduleLive": "Maintenant",
  "broadcastSoon": "Diffusion bientôt",
  "broadcastSoonText": "Nous préparons les archives de la chaîne. Revenez bientôt pour une diffusion 24h/24.",
- "broadcastBuffering": "Connexion à la diffusion…",
+ "broadcastBuffering": "Diffusion",
  "broadcastError": "Ce bloc n’a pas pu se charger, passage au suivant…",
  "broadcastSample": "Blocs d’essai des archives classiques en attendant les archives de la chaîne",
  "searchLabel": "Rechercher dans la bibliothèque",
