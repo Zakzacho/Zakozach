@@ -1332,12 +1332,12 @@ body[data-view="home"] .breadcrumb { display:none; }
    border-radius morph, a whisper of skew, moving specular light and a
    breathing cast shadow. Independent durations/delays keep the masses from
    ever synchronising; elastic cubic-bezier overshoot sells the softness. */
-.broadcast-dough { position:relative; width:56px; height:56px; transform:perspective(220px) rotateX(18deg); animation:broadcastDoughOrbit 2.2s cubic-bezier(.45,.05,.55,.95) infinite; filter:drop-shadow(0 10px 14px rgba(0,0,0,.45)); }
-.broadcast-dough i { --a:0deg; position:absolute; top:50%; left:50%; width:17px; height:17px; margin:-8.5px; border-radius:50%; will-change:transform,border-radius; }
+.broadcast-dough { position:relative; width:56px; height:56px; transform:perspective(220px) rotateX(18deg); animation:broadcastDoughOrbit 2.2s cubic-bezier(.35,.15,.65,.85) infinite,broadcastDoughBrake 49.3s linear 6.5s infinite; filter:drop-shadow(0 10px 14px rgba(0,0,0,.45)); }
+.broadcast-dough i { --a:0deg; position:absolute; top:50%; left:50%; width:17px; height:17px; margin:-8.5px; border-radius:50%; will-change:transform,translate,scale,border-radius; }
 .broadcast-dough i::before { content:""; position:absolute; inset:0; border-radius:inherit; background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.85),rgba(255,255,255,0) 46%); animation:broadcastDoughLight 17.9s ease-in-out infinite; }
-.broadcast-dough i:nth-child(1) { --a:0deg; background:radial-gradient(circle at 34% 30%,#ff9a86,#f03a3a 55%,#a8121c); animation:broadcastDoughKnead1 17.9s linear infinite; }
-.broadcast-dough i:nth-child(2) { --a:120deg; background:radial-gradient(circle at 34% 30%,#fffaf0,#f3e2c7 55%,#c9a876); animation:broadcastDoughKnead2 22.3s linear -7.4s infinite; }
-.broadcast-dough i:nth-child(3) { --a:240deg; background:radial-gradient(circle at 34% 30%,#6b7686,#232833 55%,#090c11); animation:broadcastDoughKnead3 27.1s linear -13.9s infinite; }
+.broadcast-dough i:nth-child(1) { --a:0deg; background:radial-gradient(circle at 34% 30%,#ff9a86,#f03a3a 55%,#a8121c); animation:broadcastDoughKnead1 17.9s linear infinite,broadcastDoughMerge1 49.3s linear 6.5s infinite; }
+.broadcast-dough i:nth-child(2) { --a:120deg; background:radial-gradient(circle at 34% 30%,#fffaf0,#f3e2c7 55%,#c9a876); animation:broadcastDoughKnead2 22.3s linear -7.4s infinite,broadcastDoughMerge2 49.3s linear 6.61s infinite; }
+.broadcast-dough i:nth-child(3) { --a:240deg; background:radial-gradient(circle at 34% 30%,#6b7686,#232833 55%,#090c11); animation:broadcastDoughKnead3 27.1s linear -13.9s infinite,broadcastDoughMerge3 49.3s linear 6.41s infinite; }
 .broadcast-dough i:nth-child(2)::before { animation-duration:22.3s; animation-delay:-7.4s; }
 .broadcast-dough i:nth-child(3)::before { animation-duration:27.1s; animation-delay:-13.9s; }
 @keyframes broadcastDoughOrbit { from { transform:perspective(220px) rotateX(18deg) rotate(0deg); } to { transform:perspective(220px) rotateX(18deg) rotate(360deg); } }
@@ -1493,6 +1493,96 @@ body[data-view="home"] .breadcrumb { display:none; }
   84% { transform:translate(-2px,-.4px) scale(.86,1.16); opacity:.94; }
   93% { transform:translate(.9px,.7px) scale(1.04,.98); opacity:.88; }
 }
+
+/* Very rare adhesion (once per 49.3s cycle, first at ~6.5s of buffering,
+   slower than every knead move): the three balls spiral in with a
+   tangential lag, touch with a squash, grow a neck, fuse into one
+   breathing tri-colour mass, then peel apart with hysteresis -- neck
+   stretches thin, snaps, overshoots the orbit and settles. Driven by
+   the independent translate/scale properties so the knead transform
+   keeps running untouched underneath; vectors are in container space
+   (red top, cream 120deg, dark 240deg -- keep in sync with --a).
+   Fused centres rest on a 6.9px triangle at scale 1.05 (pull = 17*scale - radius, since independent scale also magnifies the orbit), preserving
+   total area; the marbled ::after disc (conic sectors aligned to the
+   balls) covers the centre cusps so it reads as one kneaded lump,
+   not a Venn diagram. No goo filter: at 17px it would eat the
+   shading and specular light that give the balls their identity. */
+.broadcast-dough::after { content:""; position:absolute; top:50%; left:50%; width:29.5px; height:29.5px; margin:-14.75px; border-radius:50%; opacity:0; pointer-events:none; background:radial-gradient(circle at 36% 24%,rgba(255,255,255,.26),rgba(255,255,255,0) 38%),radial-gradient(circle closest-side at 50% 50%,rgba(0,0,0,0) 58%,rgba(0,0,0,.48) 100%),conic-gradient(from -42deg,#e8322f 0deg 84deg,#f3e2c7 120deg 204deg,#232833 240deg 324deg,#e8322f 360deg); -webkit-mask-image:radial-gradient(circle closest-side,#000 86%,transparent 99%); mask-image:radial-gradient(circle closest-side,#000 86%,transparent 99%); animation:broadcastDoughMass 49.3s linear 6.5s infinite; }
+@keyframes broadcastDoughMerge1 {
+  0.00% { translate:0.00px 0.00px; scale:1.000; animation-timing-function:cubic-bezier(.48,.04,.28,1); }
+  2.64% { translate:2.85px 2.57px; scale:1.010; animation-timing-function:cubic-bezier(.30,.55,.30,1); }
+  4.67% { translate:1.70px 6.04px; scale:1.026; animation-timing-function:cubic-bezier(.22,.61,.36,1); }
+  6.19% { translate:0.80px 6.67px; scale:0.972; animation-timing-function:cubic-bezier(.34,1.22,.44,1); }
+  7.95% { translate:0.30px 9.40px; scale:1.038; animation-timing-function:cubic-bezier(.45,.05,.25,1); }
+  9.23% { translate:0.00px 10.95px; scale:1.050; animation-timing-function:cubic-bezier(.37,0,.63,1); }
+  10.89% { translate:0.00px 11.79px; scale:1.082; animation-timing-function:cubic-bezier(.37,0,.63,1); }
+  12.01% { translate:0.00px 10.39px; scale:1.024; animation-timing-function:cubic-bezier(.37,0,.63,1); }
+  13.35% { translate:0.00px 11.39px; scale:1.064; animation-timing-function:cubic-bezier(.37,0,.63,1); }
+  14.81% { translate:0.00px 10.95px; scale:1.050; animation-timing-function:cubic-bezier(.55,.09,.78,.52); }
+  17.06% { translate:-1.35px 10.47px; scale:1.072; animation-timing-function:cubic-bezier(.16,1,.30,1); }
+  18.05% { translate:-2.10px 2.69px; scale:0.982; animation-timing-function:cubic-bezier(.34,1.38,.50,1); }
+  19.31% { translate:-1.40px -0.84px; scale:1.024; animation-timing-function:cubic-bezier(.25,1.28,.45,1); }
+  20.45% { translate:0.35px 0.23px; scale:0.996; animation-timing-function:cubic-bezier(.40,.10,.30,1); }
+  21.60% { translate:0.00px 0.00px; scale:1.000; animation-timing-function:linear; }
+  100% { translate:0px 0px; scale:1.000; }
+}
+@keyframes broadcastDoughMerge2 {
+  0.00% { translate:-0.00px 0.00px; scale:1.000; animation-timing-function:cubic-bezier(.48,.04,.28,1); }
+  2.64% { translate:-3.65px 1.18px; scale:1.010; animation-timing-function:cubic-bezier(.30,.55,.30,1); }
+  4.67% { translate:-6.08px -1.55px; scale:1.026; animation-timing-function:cubic-bezier(.22,.61,.36,1); }
+  6.19% { translate:-6.18px -2.64px; scale:0.972; animation-timing-function:cubic-bezier(.34,1.22,.44,1); }
+  7.95% { translate:-8.29px -4.44px; scale:1.038; animation-timing-function:cubic-bezier(.45,.05,.25,1); }
+  9.23% { translate:-9.48px -5.48px; scale:1.050; animation-timing-function:cubic-bezier(.37,0,.63,1); }
+  10.89% { translate:-10.21px -5.90px; scale:1.082; animation-timing-function:cubic-bezier(.37,0,.63,1); }
+  12.01% { translate:-9.00px -5.19px; scale:1.024; animation-timing-function:cubic-bezier(.37,0,.63,1); }
+  13.35% { translate:-9.86px -5.69px; scale:1.064; animation-timing-function:cubic-bezier(.37,0,.63,1); }
+  14.81% { translate:-9.48px -5.48px; scale:1.050; animation-timing-function:cubic-bezier(.55,.09,.78,.52); }
+  17.06% { translate:-8.40px -6.41px; scale:1.072; animation-timing-function:cubic-bezier(.16,1,.30,1); }
+  18.05% { translate:-1.28px -3.17px; scale:0.982; animation-timing-function:cubic-bezier(.34,1.38,.50,1); }
+  19.31% { translate:1.43px -0.79px; scale:1.024; animation-timing-function:cubic-bezier(.25,1.28,.45,1); }
+  20.45% { translate:-0.38px 0.19px; scale:0.996; animation-timing-function:cubic-bezier(.40,.10,.30,1); }
+  21.60% { translate:-0.00px 0.00px; scale:1.000; animation-timing-function:linear; }
+  100% { translate:0px 0px; scale:1.000; }
+}
+@keyframes broadcastDoughMerge3 {
+  0.00% { translate:0.00px -0.00px; scale:1.000; animation-timing-function:cubic-bezier(.48,.04,.28,1); }
+  2.64% { translate:0.80px -3.75px; scale:1.010; animation-timing-function:cubic-bezier(.30,.55,.30,1); }
+  4.67% { translate:4.38px -4.49px; scale:1.026; animation-timing-function:cubic-bezier(.22,.61,.36,1); }
+  6.19% { translate:5.38px -4.03px; scale:0.972; animation-timing-function:cubic-bezier(.34,1.22,.44,1); }
+  7.95% { translate:7.99px -4.96px; scale:1.038; animation-timing-function:cubic-bezier(.45,.05,.25,1); }
+  9.23% { translate:9.48px -5.48px; scale:1.050; animation-timing-function:cubic-bezier(.37,0,.63,1); }
+  10.89% { translate:10.21px -5.90px; scale:1.082; animation-timing-function:cubic-bezier(.37,0,.63,1); }
+  12.01% { translate:9.00px -5.19px; scale:1.024; animation-timing-function:cubic-bezier(.37,0,.63,1); }
+  13.35% { translate:9.86px -5.69px; scale:1.064; animation-timing-function:cubic-bezier(.37,0,.63,1); }
+  14.81% { translate:9.48px -5.48px; scale:1.050; animation-timing-function:cubic-bezier(.55,.09,.78,.52); }
+  17.06% { translate:9.75px -4.07px; scale:1.072; animation-timing-function:cubic-bezier(.16,1,.30,1); }
+  18.05% { translate:3.38px 0.47px; scale:0.982; animation-timing-function:cubic-bezier(.34,1.38,.50,1); }
+  19.31% { translate:-0.03px 1.63px; scale:1.024; animation-timing-function:cubic-bezier(.25,1.28,.45,1); }
+  20.45% { translate:0.03px -0.42px; scale:0.996; animation-timing-function:cubic-bezier(.40,.10,.30,1); }
+  21.60% { translate:0.00px -0.00px; scale:1.000; animation-timing-function:linear; }
+  100% { translate:0px 0px; scale:1.000; }
+}
+@keyframes broadcastDoughMass {
+  0.00% { opacity:0; scale:0.660; rotate:-7deg; animation-timing-function:cubic-bezier(.37,0,.63,1); }
+  6.19% { opacity:0.35; scale:0.660; rotate:-5deg; animation-timing-function:cubic-bezier(.37,0,.63,1); }
+  7.95% { opacity:0.78; scale:0.880; rotate:-2deg; animation-timing-function:cubic-bezier(.37,0,.63,1); }
+  9.23% { opacity:1; scale:1.000; rotate:0deg; animation-timing-function:cubic-bezier(.37,0,.63,1); }
+  10.89% { opacity:1; scale:1.034; rotate:1.8deg; animation-timing-function:cubic-bezier(.37,0,.63,1); }
+  12.01% { opacity:1; scale:0.986; rotate:-1.2deg; animation-timing-function:cubic-bezier(.37,0,.63,1); }
+  13.35% { opacity:1; scale:1.022; rotate:1.1deg; animation-timing-function:cubic-bezier(.37,0,.63,1); }
+  14.81% { opacity:1; scale:1.000; rotate:0deg; animation-timing-function:cubic-bezier(.37,0,.63,1); }
+  17.06% { opacity:0.28; scale:0.640; rotate:6.5deg; animation-timing-function:cubic-bezier(.37,0,.63,1); }
+  18.05% { opacity:0; scale:0.660; rotate:7deg; animation-timing-function:cubic-bezier(.37,0,.63,1); }
+  21.60% { opacity:0; scale:0.660; rotate:-7deg; animation-timing-function:cubic-bezier(.37,0,.63,1); }
+  100% { opacity:0; scale:.660; rotate:-7deg; }
+}
+@keyframes broadcastDoughBrake {
+  0.00% { rotate:0deg; animation-timing-function:cubic-bezier(.37,0,.63,1); }
+  9.23% { rotate:-45deg; animation-timing-function:cubic-bezier(.33,.33,.67,.67); }
+  14.81% { rotate:-215deg; animation-timing-function:cubic-bezier(.37,0,.63,1); }
+  21.60% { rotate:-285deg; animation-timing-function:cubic-bezier(.37,0,.63,1); }
+  100.00% { rotate:0deg; animation-timing-function:linear; }
+}
 .broadcast-buffering-text { font-size:.82rem; font-weight:800; letter-spacing:.14em; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 12px rgba(217,35,35,.45); }
 .broadcast-frame.is-buffering .broadcast-ctl-live { opacity:0; }
 .broadcast-join { position:absolute; inset:0; z-index:5; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:24px; text-align:center; background:linear-gradient(180deg,rgba(7,9,13,.42),rgba(7,9,13,.78)); backdrop-filter:blur(3px) saturate(1.05); }
@@ -1565,7 +1655,8 @@ body[data-view="home"] .breadcrumb { display:none; }
     .nav-link .icon-nav { width:17px; height:17px; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .live-dot::after,.nav-live-dot::after,.broadcast-dough,.broadcast-dough i,.broadcast-dough i::before { animation:none; }
+    .live-dot::after,.nav-live-dot::after,.broadcast-dough,.broadcast-dough i,.broadcast-dough i::before,.broadcast-dough::after { animation:none; }
+    .broadcast-dough i { transform:rotate(var(--a)) translateY(-17px); }
     .broadcast-video,.broadcast-progress span,.broadcast-join-btn { transition:none; }
 }
 
