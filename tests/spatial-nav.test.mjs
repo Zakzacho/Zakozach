@@ -59,3 +59,17 @@ assert.equal(arrowDirection({ key: 'Unidentified', keyCode: 40 }), 'down');
 assert.equal(arrowDirection({ key: 'a' }), null);
 
 console.log('spatial-nav tests passed');
+
+// Direction cone: Left from the leftmost card must not jump
+// diagonally to a header button; no candidate means stay put.
+{
+  const pokemon = rect('pokemon', 100, 300, 500, 300);
+  const doraemon = rect('doraemon', 640, 300, 500, 300);
+  const nav = rect('nav', 800, 0, 100, 40);
+  assert.equal(pickNext(pokemon, [doraemon, nav], 'left'), null);
+  assert.equal(pickNext(pokemon, [doraemon, nav], 'right').id, 'doraemon');
+  // Down from a card with nothing below in its column reaches the
+  // footer link aligned under it.
+  const privacy = rect('privacy', 700, 900, 140, 30);
+  assert.equal(pickNext(doraemon, [pokemon, privacy], 'down').id, 'privacy');
+}

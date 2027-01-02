@@ -64,6 +64,10 @@ export function pickNext(from, rects, dir) {
         - Math.min(r.right, from.right));
     }
     if (primary <= 4) continue;
+    // Direction cone: a far-off-axis element is not "in that
+    // direction" — pressing Left on the leftmost card must stay
+    // put, not jump diagonally up to the header.
+    if (perp > primary + 80) continue;
     const score = Math.max(gap, 0) + primary * 0.5 + perp * 3;
     if (score < bestScore) { bestScore = score; best = r; }
   }
@@ -154,7 +158,8 @@ export const SpatialNav = {
     };
     // Returning to a view restores where the remote left off.
     const remembered = this._remembered.get(app.currentView);
-    if (remembered?.isConnected && isVisible(remembered)) return remembered;
+    if (remembered?.isConnected && isVisible(remembered)
+      && !remembered.closest('header, footer')) return remembered;
     if (app.currentView === 'video') {
       return first('#videoContainer [data-act="play"]')
         ?? first('#dubToggle') ?? first('#backBtn');
@@ -178,13 +183,21 @@ export const SpatialNav = {
     if (!this._active) return;
     // View changes render synchronously or after a lazy chunk; retry
     // briefly until focus lands somewhere sensible in the new view.
+    // If the view changed, move focus into it even when the pressed
+    // element survives (e.g. the broadcast nav button) — unless the
+    // user has already moved focus somewhere else themselves.
+    const viewBefore = this.app.currentView;
+    const pressedEl = document.activeElement;
     let tries = 0;
     const attempt = () => {
       const el = document.activeElement;
       const lost = !el || el === document.body || !el.isConnected || !isVisible(el);
-      if (lost) this._focus(this._initialTarget());
-      if (++tries < 6 && (!document.activeElement
-        || document.activeElement === document.body)) {
+      const viewChanged = this.app.currentView !== viewBefore;
+      if (lost || (viewChanged && el === pressedEl)) {
+        this._focus(this._initialTarget());
+      }
+      if (++tries < 6 && (lost || viewChanged)
+        && document.activeElement === pressedEl) {
         setTimeout(attempt, 120);
       }
     };
