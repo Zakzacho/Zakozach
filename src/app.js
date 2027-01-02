@@ -4,6 +4,7 @@ import { I18n } from './data/i18n.js';
 import { ICONS, injectIconSprite } from './ui/icons.js';
 import { Utils } from './core/utils.js';
 import { Enhancements } from './features/enhancements.js';
+import { SpatialNav } from './features/spatial-nav.js';
 import { parseRoute, buildRoute, formatClock, subtitleStatusKey } from './core/logic.js';
 // Route features (watch, broadcast, modal) load lazily so the home
 // route stays light and a stale-cache/network failure in any of them
@@ -84,6 +85,7 @@ export const App = {
     try { await I18n.init(); } catch (e) { console.error('I18n init failed', e); }
     try { this._syncLanguageMenu(); } catch (e) { console.error('Language menu sync failed', e); }
     try { Enhancements.init(this); } catch (e) { console.error('Enhancements init failed', e); }
+    try { SpatialNav.init(this); } catch (e) { console.error('SpatialNav init failed', e); }
     addEventListener('hashchange', () => {
       if (!this._routing) this._applyRoute(parseRoute(location.hash));
     });

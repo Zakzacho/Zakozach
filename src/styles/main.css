@@ -3059,3 +3059,23 @@ button.player-center:active { transform: scale(.94); }
   .continue-card { transition: none; }
   .continue-card:hover, .continue-card:active { transform: none; }
 }
+
+/* Remote-control navigation: the focus frame exists only while the
+   arrows/OK/Back are in use (html.remote-nav, set by spatial-nav.js
+   and cleared on the first pointer press). Mouse/touch rendering is
+   byte-for-byte what it was. */
+html.remote-nav :focus {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px rgba(240,58,58,.65), 0 0 28px rgba(217,35,35,.55);
+  scroll-margin-block: 104px 28px;
+  scroll-margin-inline: 28px;
+}
+html.remote-nav .episode-row:focus,
+html.remote-nav .season-chip:focus,
+html.remote-nav .library-item:focus {
+  outline-color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.remote-nav :focus { box-shadow: 0 0 0 7px rgba(240,58,58,.65); }
+}

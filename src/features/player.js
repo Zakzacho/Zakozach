@@ -152,6 +152,13 @@ export const DubEngine = {
     // it practically never hid — and pointermove kept re-arming it.)
     const hideControls = () => {
       clearTimeout(hideTimer); hideTimer = null;
+      // Remote navigation: keep the dock up while focus is inside it,
+      // so the focused button never fades from under the user.
+      if (document.documentElement.classList.contains('remote-nav')
+        && container.contains(document.activeElement)) {
+        hideTimer = setTimeout(hideControls, 1800);
+        return;
+      }
       if (alive() && !scrubbing && errorBox.classList.contains('hidden')) {
         container.classList.add('controls-hidden');
       }

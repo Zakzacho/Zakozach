@@ -426,6 +426,12 @@ export const Broadcast = {
     clearTimeout(this._chromeTimer);
     this._chromeTimer = null;
     if (!this.joined || this.pausedByUser) return;
+    // Remote navigation: keep chrome up while focus is inside it.
+    if (document.documentElement.classList.contains('remote-nav')
+      && this._elements().frame.contains(document.activeElement)) {
+      this._scheduleChromeHide();
+      return;
+    }
     // Keep the toggle reachable while the control bar below is open.
     if (document.getElementById('broadcastControlBar')?.classList.contains('is-open')) {
       this._scheduleChromeHide();
