@@ -76,8 +76,8 @@ export function pickNext(from, rects, dir) {
     // Direction cone: a far-off-axis element is not "in that
     // direction" — pressing Left on the leftmost card must not
     // jump diagonally up to the header.
-    if (perp > primary + 80) continue;
-    const score = Math.max(gap, 0) + perp * 2.5;
+    if (perp > primary * 2 + 100) continue;
+    const score = Math.max(gap, 0) + perp * 1.5;
     if (score < bestScore - 0.01) { bestScore = score; best = r; }
   }
   return best;
