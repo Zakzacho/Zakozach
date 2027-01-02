@@ -64,12 +64,21 @@ export function pickNext(from, rects, dir) {
         - Math.min(r.right, from.right));
     }
     if (primary <= 4) continue;
+    // The candidate must actually lie in that direction by its
+    // edges, not just its centre: a wide search box above the cards
+    // has its centre left of the right card, but ArrowLeft from that
+    // card belongs to the neighbouring card, not the search box.
+    // (Elements nested inside the current one, like a favourite
+    // star on a card, are exempt.)
+    const nested = r.left >= from.left && r.right <= from.right
+      && r.top >= from.top && r.bottom <= from.bottom;
+    if (!nested && gap < -24) continue;
     // Direction cone: a far-off-axis element is not "in that
-    // direction" — pressing Left on the leftmost card must stay
-    // put, not jump diagonally up to the header.
+    // direction" — pressing Left on the leftmost card must not
+    // jump diagonally up to the header.
     if (perp > primary + 80) continue;
-    const score = Math.max(gap, 0) + primary * 0.5 + perp * 3;
-    if (score < bestScore) { bestScore = score; best = r; }
+    const score = Math.max(gap, 0) + perp * 2.5;
+    if (score < bestScore - 0.01) { bestScore = score; best = r; }
   }
   return best;
 }

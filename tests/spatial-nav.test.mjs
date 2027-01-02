@@ -73,3 +73,14 @@ console.log('spatial-nav tests passed');
   const privacy = rect('privacy', 700, 900, 140, 30);
   assert.equal(pickNext(doraemon, [pokemon, privacy], 'down').id, 'privacy');
 }
+
+// Wide element above the cards must not steal ArrowLeft from the
+// right card: the neighbouring card wins by edge geometry.
+{
+  const search = rect('search', 100, 100, 1040, 48);
+  const doraemon = rect('doraemon', 640, 180, 500, 300);
+  const pokemon = rect('pokemon', 100, 180, 500, 300);
+  assert.equal(pickNext(doraemon, [search, pokemon], 'left').id, 'pokemon');
+  assert.equal(pickNext(pokemon, [search, doraemon], 'right').id, 'doraemon');
+  assert.equal(pickNext(doraemon, [search, pokemon], 'up').id, 'search');
+}
