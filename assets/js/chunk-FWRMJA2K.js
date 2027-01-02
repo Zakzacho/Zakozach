@@ -20,10 +20,9 @@ import{d as l}from"./chunk-NXUVHW5Q.js";var a={_previouslyFocused:null,_keydownH
                     <li><strong>بيانات التصفح:</strong> نجمع بيانات مجهولة حول كيفية استخدامك للموقع لتحسين الخدمة.</li>
                 </ul>
 
-                <h3>2. استخدام Google Analytics و Google AdSense</h3>
+                <h3>2. استخدام Google Analytics</h3>
                 <ul>
                     <li><strong>Google Analytics:</strong> نستخدم Google Analytics لتحليل حركة المرور على الموقع. يتم جمع البيانات بشكل مجهول ولا تحتوي على معلومات شخصية محددة.</li>
-                    <li><strong>Google AdSense:</strong> قد نعرض إعلانات من Google AdSense. قد تستخدم Google ملفات تعريف الارتباط لعرض إعلانات مخصصة بناءً على زياراتك السابقة.</li>
                 </ul>
 
                 <h3>3. استضافة الفيديو والخصوصية</h3>
@@ -66,10 +65,9 @@ import{d as l}from"./chunk-NXUVHW5Q.js";var a={_previouslyFocused:null,_keydownH
                     <li><strong>Browsing Data:</strong> We collect anonymous data about how you use the site to improve our service.</li>
                 </ul>
 
-                <h3>2. Use of Google Analytics & Google AdSense</h3>
+                <h3>2. Use of Google Analytics</h3>
                 <ul>
                     <li><strong>Google Analytics:</strong> We use Google Analytics to analyze site traffic. Data is collected anonymously and does not contain specific personal information.</li>
-                    <li><strong>Google AdSense:</strong> We may display ads from Google AdSense. Google may use cookies to show personalized ads based on your previous visits.</li>
                 </ul>
 
                 <h3>3. Video Hosting & Privacy</h3>
@@ -112,10 +110,9 @@ import{d as l}from"./chunk-NXUVHW5Q.js";var a={_previouslyFocused:null,_keydownH
                     <li><strong>Données de navigation:</strong> Nous collectons des données anonymes sur la façon dont vous utilisez le site pour améliorer notre service.</li>
                 </ul>
 
-                <h3>2. Utilisation de Google Analytics et Google AdSense</h3>
+                <h3>2. Utilisation de Google Analytics</h3>
                 <ul>
                     <li><strong>Google Analytics:</strong> Nous utilisons Google Analytics pour analyser le trafic du site. Les données sont collectées de manière anonyme et ne contiennent pas d'informations personnelles spécifiques.</li>
-                    <li><strong>Google AdSense:</strong> Nous pouvons afficher des publicités de Google AdSense. Google peut utiliser des cookies pour afficher des publicités personnalisées en fonction de vos visites précédentes.</li>
                 </ul>
 
                 <h3>3. Hébergement vidéo et confidentialité</h3>
@@ -158,10 +155,9 @@ import{d as l}from"./chunk-NXUVHW5Q.js";var a={_previouslyFocused:null,_keydownH
                     <li><strong>閲覧データ:</strong> サービスを改善するために、サイトの使用方法に関する匿名データを収集します。</li>
                 </ul>
 
-                <h3>2. Google AnalyticsとGoogle AdSenseの使用</h3>
+                <h3>2. Google Analyticsの使用</h3>
                 <ul>
                     <li><strong>Google Analytics:</strong> サイトのトラフィックを分析するためにGoogle Analyticsを使用します。データは匿名で収集され、特定の個人情報は含まれません。</li>
-                    <li><strong>Google AdSense:</strong> Google AdSenseからの広告を表示する場合があります。Googleは、以前の訪問に基づいてパーソナライズされた広告を表示するためにCookieを使用する場合があります。</li>
                 </ul>
 
                 <h3>3. 動画ホスティングとプライバシー</h3>
