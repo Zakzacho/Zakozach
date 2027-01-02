@@ -98,7 +98,8 @@ function isVisible(el) {
   if (rect.width < 2 || rect.height < 2) return false;
   const style = getComputedStyle(el);
   if (style.display === 'none' || style.visibility === 'hidden') return false;
-  if (Number(style.opacity) === 0) return false;
+  if (style.pointerEvents === 'none') return false;
+  if (Number(style.opacity) === 0 && !el.getAnimations?.().length) return false;
   return true;
 }
 
@@ -271,11 +272,6 @@ export const SpatialNav = {
       this._focus(document.getElementById('langToggle'));
       return true;
     }
-    if (this.app.dubSelectorVisible) {
-      this.app.toggleDubSelector();
-      this._focus(document.getElementById('dubToggle'));
-      return true;
-    }
     const bar = document.getElementById('broadcastControlBar');
     if (bar?.classList.contains('is-open')) {
       document.getElementById('broadcastControlsToggle')?.click();
@@ -315,8 +311,19 @@ export const SpatialNav = {
     const dir = arrowDirection(e);
 
     if (dir) {
-      // In a text field, Left/Right move the caret; Up/Down leave it.
-      if (typing && (dir === 'left' || dir === 'right')) return;
+      // In a text field, Left/Right move the caret; Up/Down leave
+      // it, and Left/Right at the caret's visual edge leave too, so
+      // the remote can never get trapped in the search box.
+      if (typing && (dir === 'left' || dir === 'right')) {
+        const rtl = getComputedStyle(target).direction === 'rtl';
+        const atStart = target.selectionStart === 0
+          && target.selectionEnd === 0;
+        const atEnd = target.selectionStart === target.value.length
+          && target.selectionEnd === target.value.length;
+        const exits = dir === 'right' ? (rtl ? atStart : atEnd)
+          : (rtl ? atEnd : atStart);
+        if (!exits) return;
+      }
       if (target?.tagName === 'SELECT') return;
       // On the seek bar, Left/Right scrub by 10s in the physical
       // direction of the timeline (player UI is LTR); Up/Down leave.
@@ -343,7 +350,6 @@ export const SpatialNav = {
       const view = this.app.currentView;
       const hasLayer = document.querySelector('dialog[open], #modalContainer .modal-close')
         || document.fullscreenElement
-        || this.app.dubSelectorVisible
         || !document.getElementById('langMenu')?.classList.contains('hidden')
         || document.getElementById('broadcastControlBar')?.classList.contains('is-open')
         || view !== 'home';
